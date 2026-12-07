@@ -1511,6 +1511,81 @@ def build(
     return outputs
 
 
+def build_chat_preview(run_dir: Path, max_units: int = 5) -> str:
+    """Build a chat-ready Markdown deliverable putting story cards first (not review.md)."""
+    pkg_path = run_dir / "package.json"
+    run_path = run_dir / "run.json"
+    check(pkg_path.exists() and run_path.exists(), f"Missing package.json or run.json in {run_dir}")
+    pkg = load_json(pkg_path)
+    run = load_json(run_path)
+
+    if pkg.get("status") == "needs_input":
+        lines = ["# 待补材料 · Needs Input"] + [f"- {m}" for m in pkg.get("missing", [])]
+        return "\n".join(lines) + "\n"
+
+    parts: list[str] = []
+    stories_path = run_dir / "stories.md"
+    units_path = run_dir / "units.md"
+
+    if pkg.get("narrative_cards") and stories_path.exists():
+        parts.append("## 阶段 B · 五段叙事故事卡 / Narrative Story Cards\n\n" + stories_path.read_text(encoding="utf-8").strip())
+
+    q_cards = pkg.get("question_cards") or []
+    if q_cards and units_path.exists():
+        unique_orders = sorted({c["episode_order"] for c in q_cards})
+        if len(unique_orders) <= max_units:
+            parts.append("## 阶段 A · 讨论问题单元卡 / Question Unit Cards\n\n" + units_path.read_text(encoding="utf-8").strip())
+        else:
+            raw_units = units_path.read_text(encoding="utf-8")
+            cutoff_order = unique_orders[max_units]
+            marker = f"\n## Q{cutoff_order} · "
+            idx = raw_units.find(marker)
+            shown = raw_units[:idx].strip() if idx != -1 else raw_units.strip()
+            rest_orders = unique_orders[max_units:]
+            rest_rows = []
+            for order in rest_orders:
+                zh = next((c for c in q_cards if c["episode_order"] == order and c["locale"] == "zh"), None)
+                en = next((c for c in q_cards if c["episode_order"] == order and c["locale"] == "en"), None)
+                title = (zh or en)["question"]
+                pot = (zh or en)["narrative_potential"]
+                rest_rows.append(f"| Q{order} | {title} | `{pot}` |")
+            rest_block = (
+                f"\n\n### 其余 {len(rest_orders)} 组问题单元（完整双语正文见 `units.md` 与 `cards.html`）\n\n"
+                "| 序号 | 讨论问题 | 叙事潜力 |\n|---|---|---|\n"
+                + "\n".join(rest_rows)
+            )
+            parts.append("## 阶段 A · 讨论问题单元卡（前 " + str(max_units) + " 组完整预览）\n\n" + shown + rest_block)
+
+    file_lines = ["## 交付文件 / Deliverables"]
+    for fname, desc in (
+        ("cards.html", "浏览器可视化双语故事卡（推荐直接打开）"),
+        ("stories.md", "阶段 B 五段叙事双语卡（Markdown）"),
+        ("units.md", "阶段 A 问题单元双语卡（Markdown）"),
+        ("review.md", "完整人工审稿单与原文主张核查表"),
+        ("package.json", "结构化双语卡片与主张双向引用数据"),
+        ("run.json", "校验结果、指纹与覆盖范围"),
+    ):
+        fpath = run_dir / fname
+        if fpath.exists():
+            file_lines.append(f"- `{fname}` — {desc}：`{fpath.resolve()}`")
+    parts.append("\n".join(file_lines))
+
+    claims = pkg.get("claims") or []
+    inferred_cnt = sum(1 for c in claims if c.get("speaker_inferred"))
+    inf_cnt = sum(1 for c in claims if c.get("attribution") == "editor_inference")
+    ranges = ", ".join(f"P{lo}–P{hi}" for lo, hi in run.get("reviewed_ranges", []))
+    skipped_cnt = len(run.get("skipped_segments") or [])
+    non_inferred_warns = [w for w in (run.get("warnings") or []) if "inferred" not in w]
+    review_lines = [
+        "## 人工审稿摘要 / Review Summary",
+        f"- 核对范围：{ranges}（{'部分覆盖' if run.get('partial') else '全集覆盖'}）；跳过片段：{skipped_cnt} 处；主张总数：{len(claims)} 条（含推断说话人 {inferred_cnt} 条、编辑推断 {inf_cnt} 条）。",
+        f"- 结构校验：`{run.get('validation')}`；其他自动提示：{len(non_inferred_warns)} 条。",
+        "- 发布前请按 `review.md` 与 `docs/human-review.md` 逐语言核对语义、说话人与限定语。",
+    ]
+    parts.append("\n".join(review_lines))
+    return "\n\n---\n\n".join(parts) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
@@ -1538,8 +1613,15 @@ def main(argv: list[str] | None = None) -> int:
     p_cfg.add_argument("--config", help="Optional override config.json")
     p_cfg.add_argument("--user-dir", help="Override ~/.follow-podcast directory")
 
+    p_prev = sub.add_parser("preview", help="Print chat-ready story cards (cards first, compact review summary last)")
+    p_prev.add_argument("--dir", required=True, help="Output directory created by render")
+    p_prev.add_argument("--max-units", type=int, default=5, help="Max Stage A question units to print in full")
+
     args = parser.parse_args(argv)
     try:
+        if args.mode == "preview":
+            print(build_chat_preview(Path(args.dir), max_units=max(1, args.max_units)), end="")
+            return 0
         if args.mode == "prompts":
             udir = Path(args.user_dir).expanduser() if args.user_dir else None
             print(json.dumps({"prompts": resolve_prompts(udir)}, ensure_ascii=False, indent=2))

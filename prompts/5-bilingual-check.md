@@ -45,4 +45,7 @@
      --out runs/<episode>-<stage>-r<N>
    ```
 2. 若 `render` 返回非零退出码，按报错字段精确修复后重试（最多 2 轮；仍无法解决则如实报告给用户）。
-3. 成功后向用户汇报输出目录、卡片数量、跳过片段与非阻断警告，并提醒按 `docs/human-review.md` 完成人工审核。
+3. `render` 成功后，运行 `python3 scripts/podcast.py preview --dir runs/<episode>-<stage>-r<N>`，并按 `SKILL.md` 的**对话交付展示规则**回复用户：
+   - **第一屏必须直接完整输出故事卡正文**（优先展示 `stories.md` 五段叙事双语卡，再展示 `units.md` 问题单元双语卡；若问题卡超过 5 组，展示前 3–5 组正文并附其余清单）。
+   - **第二屏必须附上交付文件链接**（特别是 `cards.html`、`stories.md`、`units.md`、`review.md`），提示打开 `cards.html` 查看浏览器可视化卡片。
+   - **第三屏仅用 3–5 行汇总审稿要点**（核对范围、跳过片段、推断说话人或编辑推断提醒，参照 `docs/human-review.md`）。**禁止只粘贴 `review.md` 而不展示故事卡正文。**

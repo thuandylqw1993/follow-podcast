@@ -51,6 +51,6 @@
 
 ## 结束动作（根据 `config.workflow.mode` 二选一）
 
-- **半自动模式（默认）**：先用 `scripts/podcast.py render` 把阶段 A 写入 `runs/<episode>-a-r1`，向用户展示总览与候选选题，**停下来询问**：
+- **半自动模式（默认）**：先用 `scripts/podcast.py render` 把阶段 A 写入 `runs/<episode>-a-r1`，并运行 `python3 scripts/podcast.py preview --dir runs/<episode>-a-r1`。向用户**直接展示阶段 A 双语问题单元卡正文**（超过 5 组时完整展示前 3–5 组并附 `units.md` / `cards.html` 链接）以及候选五段叙事选题表，再**停下来询问**：
   > 「阶段 A 双语问题单元卡已生成。请告诉我你想把哪些候选编号（或哪几个 `Q` 单元合并）写成五段叙事故事卡？也可以直接回复"全部推荐项"或"暂不生成阶段 B"。」
 - **全自动模式**（配置 `mode: "auto"` 或用户已明确授权）：自动选取 `high`（必要时补充 `medium`）候选，直接进入第 4 步（`prompts/4-narrative-story.md`）。

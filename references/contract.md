@@ -25,6 +25,9 @@ python3 scripts/podcast.py prepare --source work/ep1/source.json --transcript wo
 # 校验并原子输出（每次必须指定新目录，防止覆盖人工稿）
 python3 scripts/podcast.py render --source work/ep1/source.json --transcript work/ep1/transcript.vtt --draft work/ep1/draft.json --out runs/ep1-r1
 
+# 打印对话交付预览（故事卡正文优先 + 文件清单 + 精简审稿摘要，避免只贴 review.md）
+python3 scripts/podcast.py preview --dir runs/ep1-r1
+
 # 缺料交付（无逐字稿时直接产出 needs_input 报告）
 python3 scripts/podcast.py render --source work/ep1/source.json --out runs/ep1-missing-r1
 ```

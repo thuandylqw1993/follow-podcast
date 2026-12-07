@@ -176,6 +176,24 @@ class PodcastWorkflowTests(unittest.TestCase):
         self.assertNotIn('<script>alert("x")</script>', html_text)
         self.assertIn("&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; {{FOOTER}}", html_text)
 
+    def test_preview_subcommand_puts_story_cards_first(self):
+        out = self.success(dest="prev")
+        proc = subprocess.run(
+            [sys.executable, str(PODCAST), "preview", "--dir", str(out)],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        text_out = proc.stdout
+        self.assertIn("阶段 B · 五段叙事故事卡", text_out)
+        self.assertIn("阶段 A · 讨论问题单元卡", text_out)
+        self.assertIn("英文邮件两分钟写好，为什么报价要等到第二天？", text_out)
+        self.assertIn("cards.html", text_out)
+        self.assertIn("人工审稿摘要", text_out)
+        self.assertNotIn("共享主张核查表", text_out)
+        self.assertLess(text_out.index("阶段 B · 五段叙事故事卡"), text_out.index("人工审稿摘要"))
+
     def test_link_only_and_secondary_return_needs_input(self):
         for source_kind in ("creator_transcript", "secondary"):
             self.meta["kind"] = source_kind

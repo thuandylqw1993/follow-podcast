@@ -2,6 +2,14 @@
 
 记录 prompt、数据契约与脚本的每次变更，方便使用者评估对输出的影响。
 
+## [0.2.1] - 2026-12-08
+
+### 修复与优化
+- **修复 ChatGPT / Agent 客户端只贴审稿单而不展示故事卡的问题**：在 `SKILL.md`、`prompts/3-narrative-pitch.md` 与 `prompts/5-bilingual-check.md` 中新增硬性「对话交付展示规则」，要求第一屏直接完整输出故事卡正文（`stories.md` / `units.md`），第二屏提供 `cards.html` 等文件下载链接，第三屏仅给 3–5 行审稿摘要，禁止用 `review.md` 替代故事卡。
+- 新增 `python3 scripts/podcast.py preview --dir <run_dir>` 子命令，一键输出“故事卡优先”的对话交付稿。
+- `SKILL.md` 补充 `$SKILL_DIR` 路径定位提示，避免在其他工作目录调用脚本报找不到文件。
+- 整合真机测试修复：支持 `(00:00)` 小括号章节格式、`yt-dlp` 遇 429 回退 `youtube-transcript-api` 时合并保留元数据与章节、venv 同级目录自动发现 `yt-dlp`。
+
 ## [0.2.0] - 2026-12-07
 
 ### 新增

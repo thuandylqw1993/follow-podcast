@@ -19,7 +19,9 @@ description: Fetch YouTube podcast transcripts locally (single video URL or chan
 
 ## 配置与自定义 Prompt
 
-开始任务前，先运行以下两个只读命令确认生效配置与 Prompt 路径：
+所有脚本均位于本 `SKILL.md` 所在目录（记为 `$SKILL_DIR`）。若当前工作目录不是 Skill 根目录，请使用 `$SKILL_DIR/scripts/...` 执行命令。
+
+开始任务前，先运行以下只读命令确认生效配置与 Prompt 路径：
 
 ```bash
 python3 scripts/podcast.py config
@@ -65,7 +67,7 @@ python3 scripts/podcast.py prompts
 
 ### 停顿与模式切换规则（可配置）
 
-- **半自动模式（默认，`workflow.mode: "semi_auto"` 或 `stop_after_stage_a: true`）**：完成步骤 2（阶段 A）与步骤 3（候选叙事选题）后，先运行 `render` 落盘阶段 A（例如 `runs/<episode>-a-r1`），把双语问题单元卡摘要与候选话题表展示给用户，**停下来等待用户勾选或合并话题**，再执行步骤 4–6 输出完整包（`runs/<episode>-full-r1`）。
+- **半自动模式（默认，`workflow.mode: "semi_auto"` 或 `stop_after_stage_a: true`）**：完成步骤 2（阶段 A）与步骤 3（候选叙事选题）后，先运行 `render` 落盘阶段 A（例如 `runs/<episode>-a-r1`），**在对话框直接展示阶段 A 的双语问题单元卡正文**（见下方交付展示规则）以及候选话题表，再**停下来等待用户勾选或合并话题**；用户确认后执行步骤 4–6 输出完整包（`runs/<episode>-full-r1`）。
 - **全自动模式（`workflow.mode: "auto"`，或用户在对话中明确说"全自动 / 一次直接全部生成"）**：不中途停顿，自动挑选 `narrative_potential` 为 `high`（必要时含 `medium`）且不超过 `limits.max_narrative_candidates` 的话题，直接完成阶段 A + 阶段 B 并一次 `render`。
 - **单阶段调用**：用户可指定"只做问题单元卡（阶段 A）"或"基于已有问题卡写五段叙事卡（阶段 B）"。
 - **超长单集处理**：若逐字稿过长，按连续段落分块读取，并在 `reviewed_ranges` 如实记录实际读完的区间；若中途停止，明确标出部分覆盖与未读缺口，不做无人值守后台重试。
@@ -78,7 +80,18 @@ python3 scripts/podcast.py prompts
 - **不伪造冲突**：没有真实阻力或转折的问答留在阶段 A，不要在阶段 B 强行编造戏剧弧光。
 - **保护人工修订**：每次 `render` 必须使用新的输出目录（递增 `r1 / r2 / ...` 与 `revision`），禁止覆盖已存在的审核目录。
 
-## 交付与人工审核
+## 交付与对话展示规则（必须严格遵守）
 
-- 交付物位于新的 `runs/<episode>-<stage>-r<N>/` 目录：`cards.html`（单文件双语可视化故事卡，样式见 `templates/card-theme.css`）、`units.md`（阶段 A）、`stories.md`（阶段 B）、`review.md`（审稿单）、`package.json`（完整双向溯源数据）、`run.json`（运行指纹与校验报告）。
-- 交付后提醒用户参照 [docs/human-review.md](docs/human-review.md) 完成逐语言人工核对与发布。程序只校验"引文逐字存在"与"字段/ID 关系一致"，不能替代人工判断语义与论断强度。
+**严禁只汇报文件路径或只粘贴 `review.md`（编辑审稿单）而隐藏故事卡正文！**
+
+每次 `render` 成功后，运行 `python3 scripts/podcast.py preview --dir runs/<episode>-<stage>-r<N>` 获取对话交付稿，并**严格按以下顺序回复用户**：
+
+1. **第一屏：直接完整展示故事卡正文（用户最核心的交付）**
+   - 若本次包含阶段 B（`stories.md`）：**把每一张五段叙事故事卡的中英双语正文（标题、核心问题、五句列表故事线、起点-阻力-冲突-转折-发展五段详情、Source 链接）直接输出在回复最前面。**
+   - 若本次包含阶段 A（`units.md`）：**把问题单元卡的中英双语正文（问题、核心回应、要点、短原句、结论边界、秒级跳转链接）直接输出在对话中**；若单集超过 5 组问题卡，完整展示前 3–5 组并附其余问题清单与完整文件链接。
+2. **第二屏：提供全部交付文件的打开 / 下载链接**
+   - 交付物位于 `runs/<episode>-<stage>-r<N>/`：`cards.html`（单文件浏览器可视化双语卡片，样式见 `templates/card-theme.css`）、`stories.md`（阶段 B）、`units.md`（阶段 A）、`review.md`（编辑审稿单）、`package.json`、`run.json`。
+   - 在 ChatGPT、WorkBuddy 等支持文件下载/沙盒附件的客户端中，**务必把 `cards.html`、`stories.md`、`units.md`、`review.md` 作为可点击下载链接附在回复里**，并提示打开 `cards.html` 即可浏览可视化双语卡片。
+3. **第三屏（放最后，精简 3–5 行）：人工审核摘要**
+   - 仅简要列出：核对范围、跳过片段、需要注意的 `speaker_inferred` / `editor_inference` 或警告项，提醒参照 [docs/human-review.md](docs/human-review.md) 完成人工签核。
+   - **不要**默认把完整的 `review.md` 粘贴到对话里淹没故事卡正文；仅在用户明确要求“查看完整审稿单 / 证据表”时再展开。
