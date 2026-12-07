@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{PAGE_TITLE}}</title>
+  <style>
+{{THEME_CSS}}
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">{{BRAND_LABEL}}</div>
+      <h1 class="fp-episode-title">
+        <a href="{{EPISODE_URL}}" target="_blank" rel="noopener noreferrer">{{EPISODE_TITLE}}</a>
+      </h1>
+      <p class="fp-episode-meta">{{EPISODE_META}}</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    {{TOOLBAR}}
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    {{CONTENT}}
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      {{FOOTER}}
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

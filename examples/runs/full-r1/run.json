@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0",
+  "run_id": "full-r1",
+  "timestamp": "2026-12-07T08:20:09+00:00",
+  "status": "draft",
+  "stage_mode": "full",
+  "transcript_sha256": "cb6f9f9df5bd0fb088ccb8d50a2038a37b48fc17bb666654b3a96f4002bd6138",
+  "vtt_cleaned": false,
+  "paragraph_count": 8,
+  "reviewed_ranges": [
+    [
+      1,
+      8
+    ]
+  ],
+  "skipped_segments": [
+    {
+      "range": [
+        5,
+        5
+      ],
+      "reason": "sponsor_ad",
+      "note": "虚构赞助口播（AcmeSheet）"
+    }
+  ],
+  "partial": false,
+  "counts": {
+    "claims": 7,
+    "question_cards": 4,
+    "unique_questions": 2,
+    "narrative_cards": 2,
+    "unique_stories": 1
+  },
+  "limits": {
+    "quote_max_chars_zh": 40,
+    "quote_max_words_en": 25,
+    "qa_core_answer_max_chars_zh": 160,
+    "narrative_preview_max_chars_zh": 200,
+    "narrative_body_max_chars_zh": 800,
+    "narrative_body_max_words_en": null,
+    "max_narrative_candidates": 5
+  },
+  "model": null,
+  "model_version": null,
+  "tokens": null,
+  "warnings": [],
+  "errors": [],
+  "validation": "passed",
+  "clock_note": "虚构演示访谈时间戳；视频链接为占位 ID，核对原文请查看同目录 transcript.md。"
+}

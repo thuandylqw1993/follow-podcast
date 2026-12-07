@@ -1,0 +1,12 @@
+{
+  "channels": [
+    {
+      "name": "Example Channel (Handle)",
+      "url": "https://www.youtube.com/@LatentSpacePod"
+    },
+    {
+      "name": "Example Playlist",
+      "url": "https://www.youtube.com/playlist?list=PLOhHNjZItNnMm5tdW61JpnyxeYH5NDDx8"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "2.0",
+  "run_id": "missing-r1",
+  "timestamp": "2026-12-07T08:20:09+00:00",
+  "status": "needs_input",
+  "stage_mode": "needs_input",
+  "transcript_sha256": null,
+  "vtt_cleaned": false,
+  "paragraph_count": 0,
+  "reviewed_ranges": [],
+  "skipped_segments": [],
+  "partial": null,
+  "counts": {
+    "claims": 0,
+    "question_cards": 0,
+    "unique_questions": 0,
+    "narrative_cards": 0,
+    "unique_stories": 0
+  },
+  "limits": {
+    "quote_max_chars_zh": 40,
+    "quote_max_words_en": 25,
+    "qa_core_answer_max_chars_zh": 160,
+    "narrative_preview_max_chars_zh": 200,
+    "narrative_body_max_chars_zh": 800,
+    "narrative_body_max_words_en": null,
+    "max_narrative_candidates": 5
+  },
+  "model": null,
+  "model_version": null,
+  "tokens": null,
+  "warnings": [],
+  "errors": [
+    "readable primary transcript"
+  ],
+  "validation": "needs_input"
+}

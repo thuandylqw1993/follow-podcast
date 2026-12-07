@@ -1,0 +1,101 @@
+# Follow Podcast
+
+**Fetch YouTube podcast transcripts locally (or ingest local transcripts) and turn each episode into traceable, bilingual (`zh` / `en`) two-stage story cards.**
+
+Instead of collapsing an hour-long interview into a single generic summary, Follow Podcast splits the workflow into two layers backed by one verified `claims` table:
+1. **Stage A — Question Unit Cards (`units.md`)**: Faithfully breaks the episode down by original discussion question (in order), outputting a bilingual multi-card series with second-level YouTube jump links.
+2. **Stage B — 5-Stage Narrative Story Cards (`stories.md`)**: Selects or merges topics with real tension into a structured **Start → Obstacle → Conflict → Turn → Development** (`起点-阻力-冲突-转折-发展`) bilingual story card.
+
+[中文](README.md) | English
+
+## Pipeline
+
+```mermaid
+flowchart LR
+  A["YouTube Video / Channel<br/>or Local Transcript"] --> B["fetch_youtube.py<br/>Local captions & chapters"]
+  B --> C["podcast.py prepare<br/>Rolling VTT cleanup + P-index<br/>SHA-256 + jump links"]
+  C --> D["Stage A · Question Cards<br/>Per discussion question<br/>Bilingual multi-card series"]
+  D --> E{"Pick / Merge Topics<br/>(semi-auto by default)"}
+  E --> F["Stage B · Narrative Cards<br/>Start-Obstacle-Conflict-<br/>Turn-Development (zh/en)"]
+  D --> G["podcast.py render<br/>Deterministic checks & export"]
+  F --> G
+```
+
+## Key Features
+
+- **Zero API keys**: Discovers recent channel/playlist videos via YouTube Atom RSS with an HTML `ytInitialData` fallback, and downloads captions locally via `yt-dlp` (preferred, includes chapters) or `youtube-transcript-api`. Gracefully returns `needs_input` with manual paste instructions when unavailable.
+- **Rolling VTT cleanup**: Deduplicates overlapping YouTube auto-caption cues, strips inline `<00:01:02><c>` tags, recognizes `>>` speaker breaks, and merges fragments into readable `P1..Pn` paragraphs.
+- **No fabricated drama**: Straightforward Q&A stays in Stage A; only topics with real obstacles, conflict, or turns move to Stage B (and if a topic lacks a real turn, the prompt instructs the model to state where the evidence stops).
+- **Strict deterministic verification**: `scripts/podcast.py` (Python 3.9+ stdlib only) verifies verbatim substring excerpts, SHA-256 transcript integrity, speaker tags (plus `speaker_inferred` tracking for unlabeled auto-captions), identical bilingual `claim_ids` across every point and stage, configurable length caps, and atomic non-overwriting revision directories.
+- **User-overridable prompts**: Drop customized prompt files into `~/.follow-podcast/prompts/` to override built-in defaults safely across upgrades.
+
+## Installation
+
+Clone into your agent client's local skills directory:
+
+```bash
+git clone https://github.com/thuandylqw1993/follow-podcast ~/.claude/skills/follow-podcast
+# or for Codex project-level skills:
+git clone https://github.com/thuandylqw1993/follow-podcast .agents/skills/follow-podcast
+```
+
+Optional local transcript fetcher (pick one; core `podcast.py` needs only Python 3.9+):
+
+```bash
+brew install yt-dlp
+# or
+pip install youtube-transcript-api
+```
+
+## Quick Start (Offline Demo)
+
+```bash
+python3 scripts/podcast.py prepare \
+  --source examples/trade-demo/source.json \
+  --transcript examples/trade-demo/transcript.md
+
+python3 scripts/podcast.py render \
+  --source examples/trade-demo/source.json \
+  --transcript examples/trade-demo/transcript.md \
+  --draft examples/trade-demo/draft-full.json \
+  --out runs/demo-full-r1
+
+python3 -m unittest discover -s tests -v
+```
+
+Pre-rendered sample deliverables: [cards.html](examples/runs/full-r1/cards.html) (interactive bilingual cards) · [units.md](examples/runs/full-r1/units.md) · [stories.md](examples/runs/full-r1/stories.md) · [review.md](examples/runs/full-r1/review.md).
+
+## Card UI Customization
+
+Visual theme files live separately under [templates/](templates/README.md) with clearly marked editing windows:
+- `templates/card-theme.css` — palette, 5-stage accent colors (`--stage-start`..`--stage-development`), fonts, radii, widths, dark mode, print layout.
+- `templates/card-shell.html` — page header/brand logo slot, filter toolbar, footer slot.
+- Copy either file to `~/.follow-podcast/templates/` to override defaults safely across updates (`python3 scripts/podcast.py templates`).
+
+## Multi-Channel Roadmap
+
+`scripts/podcast.py` and `prompts/` are platform-agnostic (any fetcher producing `source.json` + TXT/MD/SRT/VTT works out of the box):
+- [x] **YouTube** (`scripts/fetch_youtube.py`) & local transcripts
+- [ ] **Podcast RSS** (`fetch_rss.py`)
+- [ ] **Bilibili** (`fetch_bilibili.py`)
+- [ ] **Xiaoyuzhou / 小宇宙** (`fetch_xiaoyuzhou.py`)
+
+## Configuration & Prompt Overrides
+
+- Copy `config/config.example.json` to `~/.follow-podcast/config.json` to switch `workflow.mode` (`"semi_auto"` vs `"auto"`), edit length limits, set `labels.curated_tag`, or set `output.publish_target`.
+- Copy `config/channels.example.json` to `~/.follow-podcast/channels.json` to track multiple YouTube channels/playlists with deduplication via `~/.follow-podcast/state.json`.
+- Copy any file from `prompts/` to `~/.follow-podcast/prompts/` to customize without touching the repository. Inspect active paths with `python3 scripts/podcast.py prompts`.
+
+## Documentation
+
+- [SKILL.md](SKILL.md) — Agent entry point & workflow rules
+- [references/contract.md](references/contract.md) — v2.0 CLI and JSON data contract
+- [docs/human-review.md](docs/human-review.md) — Human sign-off and platform-agnostic publishing SOP
+
+## Acknowledgments
+
+Inspired by [Zara Zhang · Follow Builders](https://github.com/zarazhangrui/follow-builders) (MIT License) for the layered skill architecture (source prep, independent user-overridable `prompts/`, deterministic output scripts) and zero-API-key YouTube Atom RSS / `ytInitialData` channel video discovery pattern.
+
+## License
+
+[MIT License](LICENSE) for all original code, prompts, and fictional demo fixtures. Third-party podcast transcripts, titles, quotes, and recordings remain the property of their respective copyright holders; keep excerpts brief and always link to the specific source episode.

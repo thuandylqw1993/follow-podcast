@@ -1,0 +1,37 @@
+# Changelog
+
+记录 prompt、数据契约与脚本的每次变更，方便使用者评估对输出的影响。
+
+## [0.2.0] - 2026-12-07
+
+### 新增
+- `scripts/fetch_youtube.py`：支持零 API Key 的本地 YouTube 频道/播放列表视频发现（Atom RSS + `ytInitialData` HTML 回退）、单集字幕与章节抓取（`yt-dlp` → `youtube-transcript-api` → `needs_input` 手动兜底）以及 `state.json` 去重。
+- **两阶段双语故事卡流水线**（Data Contract v2.0）：
+  - **阶段 A（`question_cards` → `units.md`）**：按原文顺序以每个讨论问题为单元，输出中英双语多卡系列。
+  - **阶段 B（`narrative_cards` → `stories.md`）**：按话题筛选/合并（支持 `source_question_ids` 溯源），输出五段叙事双语故事卡。
+  - 两层共享同一份 `claims` 证据表。
+- `scripts/podcast.py` 升级：
+  - WebVTT 滚动自动字幕去重、剥离 `<c>` / 词级时间标签、识别 `>>` 换人标记并合并为可读 `P` 段。
+  - 自动生成精确到秒的 YouTube 跳转链接（`?v=ID&t=Ns`）。
+  - 支持 `skipped_segments`（透明记录跳过的寒暄与赞助广告）。
+  - 支持无说话人自动字幕的 `speaker_inferred: true` 标记与 `asr_correction_note` 校对备注。
+  - 新增 `config` 与 `prompts` 子命令，支持 `~/.follow-podcast/` 配置与 Prompt 覆盖。
+- 5 份结构化模块化 Prompt（`1-segment-claims.md` 至 `5-bilingual-check.md`），统一包含角色、输入、步骤、规则与原因、边界情况、自检清单与结束动作。
+- 双语 README（`README.md` / `README.en.md`）与去私有化的人工审核 SOP（`docs/human-review.md`）。
+
+### 变更（Breaking Changes）
+- 五段叙事第 5 段由 `progress`（进展）统一重命名为 `development`（发展 / Development）。
+- `draft.json` 中 `stories` 拆分为 `question_cards` 与 `narrative_cards`，主 JSON 交付物更名为 `package.json`。
+- 移除所有私有品牌与特定电商平台硬编码，改为 `config.json` 可配置项。
+
+## [0.1.0] - 2026-12-02
+
+- 首版离线单层故事卡 Skill：支持手动提供单集逐字稿、`prepare` / `render` 校验、`pitch` / `story` / `review` 提示词与 14 项离线测试。
+
+---
+
+## 编辑修订记录模板
+
+| 日期 | card_id / story_id · 语言 · 修订号 | 修改前 → 修改后 | 理由与原文位置 | 审核人 / 结果 |
+|---|---|---|---|---|
+| 待填写 | | | | |

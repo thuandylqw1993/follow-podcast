@@ -1,0 +1,24 @@
+{
+  "source_id": "demo-quote-ep01",
+  "original_title": "一封等到第二天的报价 · AI 辅助外贸演练（虚构演示访谈）",
+  "platform": "YouTube · Ops Notes Demo (Fictional)",
+  "source_url": "https://www.youtube.com/watch?v=dEmO0000001",
+  "participants": [
+    {
+      "name": "林岚",
+      "transcript_label": "林岚",
+      "role": "主持人（演示角色）"
+    },
+    {
+      "name": "周宁",
+      "transcript_label": "周宁",
+      "role": "外贸运营（演示角色）"
+    }
+  ],
+  "source_published_at": "2026-11-10",
+  "kind": "creator_transcript",
+  "caption_language": "zh",
+  "has_speaker_labels": true,
+  "material_scope": "full_episode",
+  "clock_note": "虚构演示访谈时间戳；视频链接为占位 ID，核对原文请查看同目录 transcript.md。"
+}

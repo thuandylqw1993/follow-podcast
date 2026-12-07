@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+/runs/
+/work/
+.env
+.env.*
+.DS_Store
+state.json

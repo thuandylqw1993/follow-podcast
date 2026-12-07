@@ -1,0 +1,35 @@
+{
+  "workflow": {
+    "mode": "semi_auto",
+    "bilingual": true,
+    "locales": ["zh", "en"],
+    "stop_after_stage_a": true
+  },
+  "youtube": {
+    "preferred_langs": ["en", "zh-Hans", "zh-Hant", "zh"],
+    "prefer_manual_captions": true,
+    "merge_vtt": "auto"
+  },
+  "limits": {
+    "quote_max_chars_zh": 40,
+    "quote_max_words_en": 25,
+    "qa_core_answer_max_chars_zh": 160,
+    "narrative_preview_max_chars_zh": 200,
+    "narrative_body_max_chars_zh": 800,
+    "narrative_body_max_words_en": null,
+    "max_narrative_candidates": 5
+  },
+  "labels": {
+    "brand_label": "Follow Podcast · Story Cards",
+    "curated_tag": null,
+    "inference_prefix_zh": "编辑判断：",
+    "inference_prefix_en": "Editorial inference: "
+  },
+  "output": {
+    "render_html": true,
+    "include_attribution": true,
+    "attribution_text": "Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)",
+    "include_jump_links": true,
+    "publish_target": null
+  }
+}

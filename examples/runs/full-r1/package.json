@@ -1,0 +1,500 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "demo-quote-ep01",
+      "original_title": "一封等到第二天的报价 · AI 辅助外贸演练（虚构演示访谈）",
+      "platform": "YouTube · Ops Notes Demo (Fictional)",
+      "source_url": "https://www.youtube.com/watch?v=dEmO0000001",
+      "participants": [
+        {
+          "name": "林岚",
+          "transcript_label": "林岚",
+          "role": "主持人（演示角色）"
+        },
+        {
+          "name": "周宁",
+          "transcript_label": "周宁",
+          "role": "外贸运营（演示角色）"
+        }
+      ],
+      "source_published_at": "2026-11-10",
+      "kind": "creator_transcript",
+      "caption_language": "zh",
+      "has_speaker_labels": true,
+      "material_scope": "full_episode",
+      "clock_note": "虚构演示访谈时间戳；视频链接为占位 ID，核对原文请查看同目录 transcript.md。"
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [
+    {
+      "range": [
+        5,
+        5
+      ],
+      "reason": "sponsor_ad",
+      "note": "虚构赞助口播（AcmeSheet）"
+    }
+  ],
+  "series": null,
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "demo-quote-ep01",
+      "claim": "团队用一封二十箱配件的旧询盘演练 AI 起草英文报价邮件，不到两分钟写出草稿。",
+      "speaker": "周宁",
+      "attribution": "speaker_statement",
+      "paragraph": "P2",
+      "excerpt": "拿一封二十箱配件的旧询盘做演练，让助手起草英文报价邮件。不到两分钟草稿就写好了。",
+      "condition": "单封旧询盘演练，时长仅指起草邮件。",
+      "speaker_inferred": false,
+      "time": "00:18",
+      "start_sec": 18,
+      "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=18s"
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "demo-quote-ep01",
+      "claim": "表格中有数量与单价，但缺少该航线当天的实时运价。",
+      "speaker": "周宁",
+      "attribution": "speaker_statement",
+      "paragraph": "P3",
+      "excerpt": "数量和单价都在表里，但表里没有这条航线当天的运价。",
+      "condition": "针对该条航线的当次演练。",
+      "speaker_inferred": false,
+      "time": "00:46",
+      "start_sec": 46,
+      "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=46s"
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "demo-quote-ep01",
+      "claim": "若沿用旧运价报到岸价，运价差额可能需卖方自行承担。",
+      "speaker": "周宁",
+      "attribution": "speaker_statement",
+      "paragraph": "P3",
+      "excerpt": "如果按旧运价报到岸价，差额可能要我们自己承担。",
+      "condition": "讲者对风险的判断，未实际发生亏损。",
+      "speaker_inferred": false,
+      "time": "00:46",
+      "start_sec": 46,
+      "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=46s"
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "demo-quote-ep01",
+      "claim": "同事将运费标为待确认并询问货代，次日拿到新运价后才算出到岸价。",
+      "speaker": "周宁",
+      "attribution": "speaker_statement",
+      "paragraph": "P4",
+      "excerpt": "把运费改成待确认，又去问货代。第二天拿到新运价，才算出那一单的到岸价。",
+      "condition": "等待货代跨日完成。",
+      "speaker_inferred": false,
+      "time": "01:15",
+      "start_sec": 75,
+      "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=75s"
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "demo-quote-ep01",
+      "claim": "本次仅为旧询盘演练，未实际发送邮件，也未记录全流程工时。",
+      "speaker": "周宁",
+      "attribution": "speaker_statement",
+      "paragraph": "P7",
+      "excerpt": "没有真的发邮件，也没记整个流程用了多少工时。",
+      "condition": "无真实成交、无对照组、无端到端工时记录。",
+      "speaker_inferred": false,
+      "time": "02:26",
+      "start_sec": 146,
+      "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=146s"
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "demo-quote-ep01",
+      "claim": "团队计划下一步用五笔真实询盘小范围试用，并拆分记录起草、复核与等待货代时间。",
+      "speaker": "周宁",
+      "attribution": "speaker_statement",
+      "paragraph": "P8",
+      "excerpt": "先找五笔真实询盘做小范围试用，把起草、复核和等货代的时间分开记下来",
+      "condition": "录制时尚在计划阶段，尚未执行。",
+      "speaker_inferred": false,
+      "time": "02:54",
+      "start_sec": 174,
+      "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=174s"
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "demo-quote-ep01",
+      "claim": "单看起草环节的耗时容易高估整体提效，需将人工复核与外部等待一并纳入评估。",
+      "speaker": "周宁",
+      "attribution": "editor_inference",
+      "paragraph": "P8",
+      "excerpt": "把起草、复核和等货代的时间分开记下来，再决定要不要扩大。",
+      "condition": "编辑基于原话的延伸判断，待五笔试用结果验证。",
+      "speaker_inferred": false,
+      "time": "02:54",
+      "start_sec": 174,
+      "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=174s"
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "ep01-q01",
+      "locale": "zh",
+      "episode_order": 1,
+      "revision": 1,
+      "paragraph_range": [
+        1,
+        4
+      ],
+      "question": "AI 两分钟写好的英文报价邮件，外贸运营能直接发给买家吗？",
+      "topic_tags": [
+        "AI工作流",
+        "报价复核",
+        "运价风险"
+      ],
+      "core_answer": "不能直接发送。草稿虽在两分钟内完成，但表格缺少当天航线运价，必须人工标为待确认并向货代询价，次日才算出完整到岸价。",
+      "discussion_points": [
+        {
+          "point": "用一封二十箱配件的旧询盘做演练，AI 不到两分钟生成英文邮件草稿。",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "数量与单价已有记录，但缺少当天实时运价；直接沿用旧运价可能导致卖方自担差额。",
+          "claim_ids": [
+            "C2",
+            "C3"
+          ]
+        },
+        {
+          "point": "同事将运费改为待确认并联系货代，次日取得新运价后才算出到岸价。",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "如果按旧运价报到岸价，差额可能要我们自己承担。",
+        "paragraph": "P3",
+        "speaker": "周宁",
+        "translation": null
+      },
+      "boundary_note": "仅基于单封旧询盘演练；风险属于讲者预估，未发生真实亏损。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "demo-quote-ep01",
+      "status": "draft",
+      "time_range": "00:05–01:15",
+      "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=5s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T08:20:09+00:00"
+    },
+    {
+      "card_id": "ep01-q01",
+      "locale": "en",
+      "episode_order": 1,
+      "revision": 1,
+      "paragraph_range": [
+        1,
+        4
+      ],
+      "question": "Can an export operator send an AI-drafted English quote email directly to the buyer?",
+      "topic_tags": [
+        "ai-workflow",
+        "quote-review",
+        "freight-risk"
+      ],
+      "core_answer": "No. Even though the draft was ready in under two minutes, the table lacked that day's freight rate, so a colleague marked shipping as pending and waited until the next day for the forwarder's quote.",
+      "discussion_points": [
+        {
+          "point": "Using a past inquiry for twenty boxes of parts as a rehearsal, the assistant drafted the English email in under two minutes.",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "Quantity and unit price were on file, but current route freight was missing; quoting an old rate could leave the seller covering any shortfall.",
+          "claim_ids": [
+            "C2",
+            "C3"
+          ]
+        },
+        {
+          "point": "A colleague flagged freight as pending and asked the forwarder; the delivered price was calculated the next day after the new rate arrived.",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "如果按旧运价报到岸价，差额可能要我们自己承担。",
+        "paragraph": "P3",
+        "speaker": "周宁",
+        "translation": "If we quoted a delivered price using an old freight rate, we might have to absorb the difference ourselves."
+      },
+      "boundary_note": "Based on a single past inquiry rehearsal; the cost exposure describes a perceived risk rather than an actual loss.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "demo-quote-ep01",
+      "status": "draft",
+      "time_range": "00:05–01:15",
+      "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=5s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T08:20:09+00:00"
+    },
+    {
+      "card_id": "ep01-q02",
+      "locale": "zh",
+      "episode_order": 2,
+      "revision": 1,
+      "paragraph_range": [
+        6,
+        8
+      ],
+      "question": "两分钟出草稿说明省了多少人力？现在能全面推广吗？",
+      "topic_tags": [
+        "AI工作流",
+        "工时评估",
+        "小范围试点"
+      ],
+      "core_answer": "目前无法判断总节省工时，也不适合立刻推广。团队未记录全流程耗时，计划下一步先用五笔真实询盘拆分计时后再决定。",
+      "discussion_points": [
+        {
+          "point": "本次仅为旧询盘演练，既未发出邮件，也未统计端到端总工时。",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "point": "下一步计划选取五笔真实询盘做小范围试用，分开记录起草、复核与等货代的时间。",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "没有真的发邮件，也没记整个流程用了多少工时。",
+        "paragraph": "P7",
+        "speaker": "周宁",
+        "translation": null
+      },
+      "boundary_note": "五笔真实询盘试用截至录制时尚未启动，暂无实测数据。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "demo-quote-ep01",
+      "status": "draft",
+      "time_range": "02:10–02:54",
+      "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=130s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T08:20:09+00:00"
+    },
+    {
+      "card_id": "ep01-q02",
+      "locale": "en",
+      "episode_order": 2,
+      "revision": 1,
+      "paragraph_range": [
+        6,
+        8
+      ],
+      "question": "Does a two-minute draft prove overall labor savings, and is the team ready to roll it out?",
+      "topic_tags": [
+        "ai-workflow",
+        "time-measurement",
+        "pilot-design"
+      ],
+      "core_answer": "Not yet. The team did not track end-to-end labor time during the rehearsal and plans a five-inquiry trial with separated timing before deciding whether to expand.",
+      "discussion_points": [
+        {
+          "point": "This was strictly a rehearsal on an old inquiry; no email went to a buyer and total workflow time was unrecorded.",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "point": "Next, the team plans a small trial on five real inquiries, logging drafting, review, and forwarder wait times separately.",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "没有真的发邮件，也没记整个流程用了多少工时。",
+        "paragraph": "P7",
+        "speaker": "周宁",
+        "translation": "We didn't actually send the email, nor did we log how much labor time the whole process took."
+      },
+      "boundary_note": "The five-inquiry trial was still a plan at recording time, with no measured results yet.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "demo-quote-ep01",
+      "status": "draft",
+      "time_range": "02:10–02:54",
+      "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=130s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T08:20:09+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "demo-quote-two-clocks",
+      "locale": "zh",
+      "series_order": 1,
+      "revision": 1,
+      "source_question_ids": [
+        "ep01-q01",
+        "ep01-q02"
+      ],
+      "topic_tags": [
+        "AI工作流",
+        "报价复核",
+        "小范围试点"
+      ],
+      "core_question": "AI 两分钟写好外贸报价草稿后，团队该直接发送并推广，还是先补齐复核与计时？",
+      "editorial_title": "英文邮件两分钟写好，为什么报价要等到第二天？",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "周宁团队拿一封二十箱配件的旧询盘，演练让 AI 起草英文报价邮件。",
+          "body": "上周，外贸运营周宁选了一封二十箱配件的旧询盘做内部演练，让 AI 助手帮忙起草英文报价邮件，测试写作速度。",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "不到两分钟草稿就写完了，表格却缺少这条航线当天的运价。",
+          "body": "草稿在不到两分钟内生成。表格里有现成的数量和单价，唯独缺少会随市场波动的当天航线运价。",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "沿用旧运价能立刻补齐邮件，但运价差额可能要卖方自己兜底。",
+          "body": "想马上发信，只能填入旧运价；可一旦实际运费上涨，按旧价报出的到岸价差额可能得由卖方自行承担。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "同事把运费标成待确认并联系货代，次日拿到新运价才算出到岸价。",
+          "body": "团队没有直接发信。同事把草稿里的运费改为待确认，转头向货代询价。直到第二天拿到新运价，他们才算出这笔询盘的到岸价。",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "演练未发邮件也未测总工时，团队计划用五笔真实询盘拆分计时后再定推广。",
+          "body": "这次停在演练阶段，既没有真的发给买家，也没有记录全流程工时。下一步他们打算找五笔真实询盘做小范围试用，分开记录起草、复核和等货代的时间，再决定是否扩大。编辑判断：评估提效不能只看两分钟的起草时间，仍须等真实试用的完整计时结果。",
+          "claim_ids": [
+            "C5",
+            "C6",
+            "C7"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "demo-quote-ep01",
+      "status": "draft",
+      "series_id": null,
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T08:20:09+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "demo-quote-two-clocks",
+      "locale": "en",
+      "series_order": 1,
+      "revision": 1,
+      "source_question_ids": [
+        "ep01-q01",
+        "ep01-q02"
+      ],
+      "topic_tags": [
+        "ai-workflow",
+        "quote-review",
+        "pilot-design"
+      ],
+      "core_question": "After AI drafts an export quote email in two minutes, should a team send it and roll out immediately, or add review and end-to-end timing first?",
+      "editorial_title": "The Email Took Two Minutes. Why Did the Quote Wait Until Tomorrow?",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Zhou Ning's team rehearsed drafting an English quote email from an old twenty-box parts inquiry.",
+          "body": "Last week, export operator Zhou Ning pulled a past inquiry for twenty boxes of parts to run an internal rehearsal, testing how fast an AI assistant could draft the English quote email.",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "The draft arrived in under two minutes, but the sheet lacked that day's route freight rate.",
+          "body": "The draft was ready in under two minutes. Quantity and unit price were already in the spreadsheet, yet the one fluctuating number was missing: that day's freight rate for the route.",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "An old rate would finish the quote immediately, but the seller could be left absorbing any difference.",
+          "body": "Filling the blank with an old rate would make the email look ready to send, yet quoting a delivered price on stale freight could force the seller to cover any shortfall.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "A colleague flagged freight as pending and queried the forwarder, computing the price the next day.",
+          "body": "Rather than sending the email, a colleague changed the freight line to pending and contacted the forwarder. Only after the new rate returned the next day did they compute the delivered price.",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "No email went out and total time went unmeasured; next comes a five-inquiry trial with split timers.",
+          "body": "The exercise stopped at a rehearsal: no email was sent to a buyer and overall workflow time was not logged. Next, the team plans a small trial across five real inquiries, recording drafting, review, and forwarder wait times separately before deciding whether to scale. Editorial inference: judging ROI solely on the two-minute draft risks overstating gains until the five-inquiry timing data exists.",
+          "claim_ids": [
+            "C5",
+            "C6",
+            "C7"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "demo-quote-ep01",
+      "status": "draft",
+      "series_id": null,
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T08:20:09+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [],
+  "transcript_sha256": "cb6f9f9df5bd0fb088ccb8d50a2038a37b48fc17bb666654b3a96f4002bd6138"
+}
