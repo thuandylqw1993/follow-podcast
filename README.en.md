@@ -1,10 +1,9 @@
 # Follow Podcast
 
-**Fetch YouTube podcast transcripts locally (or ingest local transcripts) and turn each episode into traceable, bilingual (`zh` / `en`) two-stage story cards.**
+**Curated bilingual (`zh` / `en`) podcast story-card library & two-stage card generator Agent Skill (WorkBuddy, ChatGPT, Claude Code, Codex).**
 
-Instead of collapsing an hour-long interview into a single generic summary, Follow Podcast splits the workflow into two layers backed by one verified `claims` table:
-1. **Stage A — Question Unit Cards (`units.md`)**: Faithfully breaks the episode down by original discussion question (in order), outputting a bilingual multi-card series with second-level YouTube jump links.
-2. **Stage B — 5-Stage Narrative Story Cards (`stories.md`)**: Selects or merges topics with real tension into a structured **Start → Obstacle → Conflict → Turn → Development** (`起点-阻力-冲突-转折-发展`) bilingual story card.
+- **Mode 1 — Keyword Search over Curated Public Library (default, \$0 marginal creator API cost)**: Users type any keyword, topic, or guest name; `scripts/search_library.py` searches the lightweight `library/index.json` (syncing live from GitHub Raw with offline bundled fallback) using zero LLM tokens and returns traceable bilingual story cards directly in chat.
+- **Mode 2 — Bring Your Own YouTube Link / Transcript**: Fetch captions locally and split any episode into **Stage A — Question Unit Cards (`units.md`)** and **Stage B — 5-Stage Narrative Story Cards (`stories.md`: Start → Obstacle → Conflict → Turn → Development)** backed by one verified `claims` table.
 
 [中文](README.md) | English
 
@@ -34,9 +33,23 @@ flowchart LR
 Clone into your agent client's local skills directory:
 
 ```bash
+# WorkBuddy / CodeBuddy (or upload zip via WorkBuddy -> Skills -> Add Skill)
+git clone https://github.com/thuandylqw1993/follow-podcast .codebuddy/skills/follow-podcast
+# Claude Code
 git clone https://github.com/thuandylqw1993/follow-podcast ~/.claude/skills/follow-podcast
-# or for Codex project-level skills:
+# Codex
 git clone https://github.com/thuandylqw1993/follow-podcast .agents/skills/follow-podcast
+```
+
+Search the curated library from CLI or chat:
+```bash
+python3 scripts/search_library.py list
+python3 scripts/search_library.py search --query "Jolly logo" --format markdown
+```
+
+Publish a new curated episode (never copies raw transcripts):
+```bash
+python3 scripts/publish_to_library.py --run runs/<ep>-full-r1 --slug <slug> --reviewed-by thuandylqw1993
 ```
 
 Optional local transcript fetcher (pick one; core `podcast.py` needs only Python 3.9+):

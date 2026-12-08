@@ -2,6 +2,15 @@
 
 记录 prompt、数据契约与脚本的每次变更，方便使用者评估对输出的影响。
 
+## [0.3.0] - 2026-12-08
+
+### 新增
+- **公共精选播客库 `library/`**：新增静态总索引 `library/index.json` 与 `library/episodes/<slug>/` 目录规范，仅收录成品双语故事卡与简短逐字摘录（绝不收录第三方完整逐字稿），并以 Lenny's Podcast · *Meta's Muse* 作为第 1 期种子内容（标记为 `draft` 待人工最终签核）。
+- **`scripts/search_library.py`**（零依赖、0 Token 检索）：支持 `list` / `search` / `get`，优先拉取 GitHub Raw 最新索引并支持离线自动回退本地库；内置中英文混合分词（含中文 2 字切片）与字段加权排序，仅按需加载命中单集的卡片与关联 `claims`。
+- **`scripts/publish_to_library.py`**：策展人一键将通过校验的 `runs/<ep>` 收录进 `library/`、自动过滤掉原始逐字稿并重建 `library/index.json`。
+- **`prompts/6-library-query.md`**：定义公共库关键词检索、零命中同义词二次检索、以及基于真实证据跨卡重组五段叙事卡的规则。
+- 更新 `SKILL.md`、`README.md`、`README.en.md`、`config/config.example.json`，将「模式 1：关键词查公共库」设为默认入口，并补充 WorkBuddy 与 ChatGPT 安装说明。
+
 ## [0.2.1] - 2026-12-08
 
 ### 修复与优化

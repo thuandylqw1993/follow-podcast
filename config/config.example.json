@@ -5,6 +5,11 @@
     "locales": ["zh", "en"],
     "stop_after_stage_a": true
   },
+  "library": {
+    "remote_base": "https://raw.githubusercontent.com/thuandylqw1993/follow-podcast/main/library",
+    "source_mode": "auto",
+    "timeout_sec": 6
+  },
   "youtube": {
     "preferred_langs": ["en", "zh-Hans", "zh-Hant", "zh"],
     "prefer_manual_captions": true,

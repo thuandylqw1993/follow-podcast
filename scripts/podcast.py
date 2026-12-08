@@ -53,6 +53,7 @@ PROMPT_FILES = (
     "3-narrative-pitch.md",
     "4-narrative-story.md",
     "5-bilingual-check.md",
+    "6-library-query.md",
 )
 TEMPLATE_FILES = (
     "card-theme.css",
@@ -75,6 +76,11 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "bilingual": True,
         "locales": ["zh", "en"],
         "stop_after_stage_a": True,
+    },
+    "library": {
+        "remote_base": "https://raw.githubusercontent.com/thuandylqw1993/follow-podcast/main/library",
+        "source_mode": "auto",
+        "timeout_sec": 6,
     },
     "youtube": {
         "preferred_langs": ["en", "zh-Hans", "zh-Hant", "zh"],

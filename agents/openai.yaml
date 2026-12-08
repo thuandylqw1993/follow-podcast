@@ -1,4 +1,4 @@
 interface:
   display_name: "Follow Podcast"
-  short_description: "Fetch YouTube podcast transcripts and generate traceable bilingual two-stage story cards"
-  default_prompt: "Use $follow-podcast to fetch this YouTube podcast transcript, output bilingual question unit cards first, and suggest topics for 5-stage narrative story cards."
+  short_description: "Search curated bilingual podcast story cards by keyword, or generate traceable two-stage cards from YouTube links"
+  default_prompt: "Use $follow-podcast to search the curated podcast library by keyword and show matching bilingual story cards, or pass a YouTube podcast link to generate new cards."

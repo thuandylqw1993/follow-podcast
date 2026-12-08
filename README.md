@@ -1,8 +1,9 @@
 # Follow Podcast
 
-**抓取 YouTube 播客视频文稿（或读取本地逐字稿），把每期播客拆成可逐句溯源的中英双语两层故事卡。**
+**公共精选双语播客故事卡库 + YouTube 两阶段故事卡生成 Agent Skill（支持 WorkBuddy、ChatGPT、Claude Code、Codex）。**
 
-不是"一键糊成一段摘要"，而是面向内容编辑与研究者的开源 Agent Skill：先忠实按原文讨论问题输出多卡系列，再按话题提炼「**起点 → 阻力 → 冲突 → 转折 → 发展**」五段叙事卡，两层共享同一份逐字校验的证据库。
+- **模式 1 · 关键词查公共库（默认，策展人边际 API 成本 \$0）**：用户在对话框输入关键词、话题或嘉宾名，零 Token 检索脚本优先同步 GitHub 最新 `library/index.json`（离线自动回退随包本地库），直接展示可逐句回溯的中英双语故事卡。
+- **模式 2 · 贴链接/逐字稿现生成（按需扩展 & 策展人更新库）**：输入 YouTube 单集/频道链接或本地逐字稿，先按原文讨论问题输出**阶段 A（双语多卡系列）**，再按话题提炼**阶段 B（「起点 → 阻力 → 冲突 → 转折 → 发展」五段叙事卡）**，两层共享同一份逐字校验的证据库。
 
 中文 | [English](README.en.md)
 
@@ -10,13 +11,17 @@
 
 ```mermaid
 flowchart LR
+  U["用户输入关键词"] --> S["search_library.py<br/>0 Token 检索<br/>GitHub 最新索引优先 + 本地兜底"]
+  S --> OUT["直接展示双语故事卡<br/>（或跨卡重组五段叙事卡）"]
+
   A["YouTube 单集 / 频道<br/>或本地逐字稿"] --> B["fetch_youtube.py<br/>本地拉取字幕与章节"]
   B --> C["podcast.py prepare<br/>清洗滚动VTT + P段编号<br/>SHA-256 + 秒级跳转链接"]
-  C --> D["阶段 A · 问题单元卡<br/>按原文逐问题输出<br/>中英双语多卡系列"]
+  C --> D["阶段 A · 问题单元卡<br/>中英双语多卡系列"]
   D --> E{"按话题筛选/合并<br/>（默认停下确认，可全自动）"}
-  E --> F["阶段 B · 五段叙事卡<br/>起点-阻力-冲突-转折-发展<br/>中英双语故事卡"]
-  D --> G["podcast.py render<br/>确定性校验 + 交付"]
+  E --> F["阶段 B · 五段叙事卡<br/>起点-阻力-冲突-转折-发展"]
+  D --> G["podcast.py render + preview<br/>确定性校验 + cards.html"]
   F --> G
+  G --> P["publish_to_library.py<br/>一键入库并重建 index.json"]
 ```
 
 ### 为什么分两层？
@@ -24,41 +29,59 @@ flowchart LR
 - **阶段 B（`stories.md` / `narrative_cards`）**：从阶段 A 中按话题筛选或**跨问答合并**真正有阻碍、取舍与变化的内容，写成「起点-阻力-冲突-转折-发展」五段双语故事卡。
 - **共享证据底座（`claims`）**：两层卡片共用 `claim_ids`。脚本离线校验每条 `excerpt` 逐字出自原文 `P` 段、中英文版逐条/逐段绑定相同证据、中文正文不超字数上限。
 
-## 安装
+## 安装（WorkBuddy / ChatGPT / Claude Code / Codex）
 
-将本仓库放到你使用的 Agent 客户端本地 Skills 目录中，例如：
+本仓库遵循开放 `SKILL.md` Agent Skills 标准：
 
 ```bash
+# WorkBuddy / CodeBuddy 项目级目录（或在 WorkBuddy 界面「Skills → Add Skill」上传 zip）
+git clone https://github.com/thuandylqw1993/follow-podcast .codebuddy/skills/follow-podcast
+
 # Claude Code / 通用 ~/.claude/skills
 git clone https://github.com/thuandylqw1993/follow-podcast ~/.claude/skills/follow-podcast
 
-# 或 Codex 项目级目录
+# Codex 项目级目录
 git clone https://github.com/thuandylqw1993/follow-podcast .agents/skills/follow-podcast
 ```
 
+> **ChatGPT 用户**：直接下载仓库 zip 导入支持 `SKILL.md` 的 Agent Skills 入口即可。模式 1（查公共库）支持离线随包索引与 GitHub 远端最新索引自动回退。
+
 ### 依赖说明
-- **核心准备与校验脚本（`scripts/podcast.py`）**：零第三方依赖，仅需 **Python 3.9+** 标准库。
-- **本地 YouTube 字幕抓取（`scripts/fetch_youtube.py`）**：零 API Key。频道视频列表用纯标准库（YouTube Atom RSS + HTML 回退）；拉取单集字幕需在本机安装以下**任一**工具：
+- **公共库检索与校验脚本（`search_library.py` / `publish_to_library.py` / `podcast.py`）**：零第三方依赖，仅需 **Python 3.9+** 标准库。
+- **本地 YouTube 字幕抓取（`scripts/fetch_youtube.py`，仅模式 2 需要）**：零 API Key。频道视频列表用纯标准库；拉取单集字幕需在本机安装以下**任一**工具：
   ```bash
-  brew install yt-dlp                     # 推荐：同时获取字幕、完整元数据与 YouTube Chapters
+  pip3 install youtube-transcript-api     # 推荐：轻量、抗限流表现稳
   # 或
-  pip install youtube-transcript-api      # 轻量 Python 替代方案
+  brew install yt-dlp                     # 同时获取字幕、完整元数据与 YouTube Chapters
   ```
-  > 提示：若未安装抓取工具或视频关闭了字幕，脚本会返回 `needs_input`，你也可以直接在 YouTube 视频下方点击「显示转录稿」复制保存为 TXT / MD / VTT 后继续离线运行。
+  > 提示：若未安装抓取工具、遇到付费墙或视频关闭了字幕，脚本会返回 `needs_input`，可在 YouTube 视频下方点「显示转录稿」复制粘贴，或用本地免费 Whisper 转写纯音视频为 `.vtt`/`.srt` 后继续离线运行。
 
 ## 快速上手（对话示例）
 
-### 1. 抓单集（默认半自动：先出问题单元卡，选话题后再出五段卡）
+### 模式 1：按关键词检索公共精选库（默认，零成本即时出卡）
+> 用 follow-podcast 搜一下公共库里关于 `Jolly` 或 `品牌设计` 的故事卡。
+
+> follow-podcast 公共库里现在有哪些播客和热门话题？
+
+> 用 follow-podcast 查一下 `OpenClaw` 和 `发布节奏`，给我双语五段故事卡。
+
+### 模式 2：贴新链接现场生成两阶段卡片
 > 使用 follow-podcast 处理这期播客：`https://www.youtube.com/watch?v=VIDEO_ID`。先按原文讨论问题输出中英双语问题单元卡，并推荐适合写成五段叙事卡的话题，等我选好再写。
 
-选好话题后继续：
-> 把 Q1 和 Q3 合并写成一张中英双语五段叙事故事卡（起点-阻力-冲突-转折-发展）。
+### 策展人一键更新公共库（3 步闭环）
+```bash
+# 1. 本地跑完两阶段生成与审稿后，一键收录（只复制卡片与短摘录，绝不复制完整原始逐字稿）
+python3 scripts/publish_to_library.py --run runs/<episode>-full-r1 --slug <episode-slug> --reviewed-by thuandylqw1993
 
-### 2. 抓指定频道
-> 使用 follow-podcast 看看 `https://www.youtube.com/@SomePodcast` 最近 5 期视频，抓最新一期并做两阶段双语故事卡。
+# 2. 推送到 GitHub（联网用户无需重装 Skill，立刻就能查到新期数）
+git add library/ && git commit -m "content: publish <episode-slug> to library" && git push
+```
 
-### 3. 一键全自动
-> 使用 follow-podcast **全自动模式**处理这个链接，直接输出阶段 A 双语问题单元卡和阶段 B 高叙事潜力的五段故事卡。
+也可以直接命令行体验公共库检索：
+```bash
+python3 scripts/search_library.py list
+python3 scripts/search_library.py search --query "Jolly Logo" --format markdown
+```
 
 ## 本地离线复现示例
 

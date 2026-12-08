@@ -1,0 +1,534 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meta’s Muse: Inside the launch of the most successful consumer product this year | Mona Sarantakos · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1a1917;     /* 主文字 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片边框 */
+  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
+  --accent-soft: #eff6ff;      /* 主强调浅底 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.35rem;       /* 故事卡标题字号 */
+  --body-size: 0.96rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #121211;
+    --bg-card: #1c1b19;
+    --bg-subtle: #252420;
+    --bg-pill: #2c2a26;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b2a8;
+    --text-muted: #8e887e;
+    --border-color: #312f2a;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --pot-high-bg: #14532d;
+    --pot-high-fg: #bbf7d0;
+    --pot-medium-bg: #78350f;
+    --pot-medium-fg: #fde68a;
+    --pot-low-bg: #292524;
+    --pot-low-fg: #d6d3d1;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #121211;
+  --bg-card: #1c1b19;
+  --bg-subtle: #252420;
+  --bg-pill: #2c2a26;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b2a8;
+  --text-muted: #8e887e;
+  --border-color: #312f2a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --pot-high-bg: #14532d;
+  --pot-high-fg: #bbf7d0;
+  --pot-medium-bg: #78350f;
+  --pot-medium-fg: #fde68a;
+  --pot-low-bg: #292524;
+  --pot-low-fg: #d6d3d1;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 8px 0;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fp-section {
+  margin-bottom: 36px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: 1fr;
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"] {
+  display: none;
+}
+
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+.fp-pill--jump {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.fp-card-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 4px 0 4px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar { display: none !important; }
+  body { background: #ffffff; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <h1 class="fp-episode-title">
+        <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ" target="_blank" rel="noopener noreferrer">Meta’s Muse: Inside the launch of the most successful consumer product this year | Mona Sarantakos</a>
+      </h1>
+      <p class="fp-episode-meta">YouTube · Lenny&#x27;s Podcast · Lenny Rachitsky（Host, Lenny&#x27;s Podcast）、Mona Sarantakos（VP of Product, Meta Superintelligence Labs） · 2026-11-15 · 本次核对范围 / Reviewed range · P1–P337</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-btn-group"><button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button></div></nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (13)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=136s" target="_blank" rel="noopener noreferrer">▶ P18–P35 · 02:16–08:10</a><span class="fp-pill">产品起源</span><span class="fp-pill">OpenClaw</span><span class="fp-pill">消费级Agent</span></div><h3 class="fp-card-title">Meta Muse 是如何从一个周末的 OpenClaw 实验起步的？</h3><p class="fp-answer"><strong>核心回应：</strong>并非自上而下的立项，而是 2026 年初 Nat Friedman 发来的一条试用提醒。Mona 用旧 Raspberry Pi 跑了一整个周末 OpenClaw，周一收到自动汇总的学校日程简报后，决定拉起小团队做更安全易用的大众版。</p><ul class="fp-points"><li>团队原计划到 2026 年底或 2027 年才投入消费级 Agent，但 Nat Friedman 的一条消息打破了时间表。<span class="fp-claim-tag">(C1, C2)</span></li><li>门店买不到 Mac Mini，Mona 改用丈夫的 Raspberry Pi 部署 OpenClaw，并大胆接入个人邮箱、日历与智能家居。<span class="fp-claim-tag">(C3)</span></li><li>周一早晨仅靠极短提示词就收到整合好的学校通知简报，让她意识到忙碌父母与大众用户的真实需求。<span class="fp-claim-tag">(C4)</span></li><li>团队同时判断，极客工具不能直接推给大众，必须重新解决安全性、安装门槛与规模化问题。<span class="fp-claim-tag">(C5)</span></li></ul><blockquote class="fp-quote">“at the time, it felt pretty magical and with such little direction from me.”<p class="fp-quote-trans">在当时，只需要我给极少的一点指令，它就让人觉得非常神奇。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=320s" target="_blank" rel="noopener noreferrer">P28 · 00:05:20.294–00:05:43.894</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>时间与细节来自讲者回忆；自动字幕将 OpenClaw 误识别为 Open Clau/Clot。个人周末体验不等同于大众留存验证。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=136s" target="_blank" rel="noopener noreferrer">▶ P18–P35 · 02:16–08:10</a><span class="fp-pill">origin</span><span class="fp-pill">openclaw</span><span class="fp-pill">consumer-agent</span></div><h3 class="fp-card-title">How did Meta&#x27;s Muse start from a weekend OpenClaw experiment?</h3><p class="fp-answer"><strong>Core Answer：</strong>There was no top-down edict. After Nat Friedman pinged colleagues to try OpenClaw in early 2026, Mona ran it all weekend on a spare Raspberry Pi; getting an automated school briefing on Monday convinced a small group to peel off and build a safer consumer version.</p><ul class="fp-points"><li>The team originally expected consumer agents to wait until late 2026 or 2027 until Nat Friedman urged them to try OpenClaw.<span class="fp-claim-tag">(C1, C2)</span></li><li>With Mac Minis sold out, Mona set up OpenClaw on her husband&#x27;s Raspberry Pi and connected her email, calendar, and home automation.<span class="fp-claim-tag">(C3)</span></li><li>On Monday morning, a tiny prompt produced a unified school-newsletter snapshot, sparking conviction around busy everyday users.<span class="fp-claim-tag">(C4)</span></li><li>They quickly saw that bringing this magic to mainstream consumers required a very different product—far safer, easier to set up, and scalable.<span class="fp-claim-tag">(C5)</span></li></ul><blockquote class="fp-quote">“at the time, it felt pretty magical and with such little direction from me.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=320s" target="_blank" rel="noopener noreferrer">P28 · 00:05:20.294–00:05:43.894</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Dates rely on the guest&#x27;s recollection; auto-captions transcribed &#x27;OpenClaw&#x27; as &#x27;Open Clau/Clot&#x27;. One personal weekend test does not establish mainstream retention.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=549s" target="_blank" rel="noopener noreferrer">▶ P40–P56 · 09:09–14:08</a><span class="fp-pill">发布节奏</span><span class="fp-pill">安全与信任</span><span class="fp-pill">质量门控</span></div><h3 class="fp-card-title">比竞品起步更早，为什么 Muse 却等了 7 个月才发布？</h3><p class="fp-answer"><strong>核心回应：</strong>春季团队已有端到端可用版本，但因涉及个人上下文、浏览器与购物等高权限动作，团队坚持「trust is a must」质量门控，把大部分时间花在可靠性、安全攻防与红队测试上。</p><ul class="fp-points"><li>竞品如 Grok Bot、Duet、Dots 约两三个月就上线，而 Muse 从 1 月底启动到发布历时约七个月。<span class="fp-claim-tag">(C6)</span></li><li>现有行业基准不足以覆盖高权限个人 Agent，团队自建评测门槛并投入大量红队时间打磨可靠性与安全。<span class="fp-claim-tag">(C7)</span></li><li>浏览器等关键能力陆续加入后不断打开新的安全攻击面，每增加一项都要重新封堵。<span class="fp-claim-tag">(C8)</span></li><li>内部奉行「trust is a must」：一旦过早发布引发事故，用户失去信任就不会再回来；上线前通过内测与外部 Alpha 逐步验证，至今未出灾难性事故。<span class="fp-claim-tag">(C9, C10, C11)</span></li></ul><blockquote class="fp-quote">“People will not trust this agent. And if you don&#x27;t trust the agent, you&#x27;re never going to use it.”<p class="fp-quote-trans">人们将不会信任这个 Agent；而一旦你不信任它，就永远不会再用它。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=767s" target="_blank" rel="noopener noreferrer">P53 · 00:12:47.399–00:13:00.799</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>竞品工期为主持人引述印象；“未出灾难性事故”仅截至 2026-11-15 录制时，未公开具体安全评测指标。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=549s" target="_blank" rel="noopener noreferrer">▶ P40–P56 · 09:09–14:08</a><span class="fp-pill">launch-timing</span><span class="fp-pill">trust-and-safety</span><span class="fp-pill">quality-gates</span></div><h3 class="fp-card-title">Despite starting early, why did Muse wait seven months to launch?</h3><p class="fp-answer"><strong>Core Answer：</strong>Although an end-to-end build worked by spring, personal context, browsing, and purchasing raised the stakes. Guided by &#x27;trust is a must,&#x27; the team stayed quality-gated on reliability, safety, security, and red-teaming.</p><ul class="fp-points"><li>Rivals such as Grok Bot, Duet, and Dots reportedly shipped in a couple of months, while Muse took roughly seven months from exploration to launch.<span class="fp-claim-tag">(C6)</span></li><li>Industry benchmarks felt insufficient for a high-permission personal agent, so the team built custom eval bars and ran extensive red-teaming.<span class="fp-claim-tag">(C7)</span></li><li>Adding core capabilities like a browser opened new security vectors that had to be closed before release.<span class="fp-claim-tag">(C8)</span></li><li>Internally &#x27;trust is a must&#x27;: launching early with failures permanently breaks user trust. Dogfooding and external alpha testing ran all summer, with no catastrophic incident reported so far.<span class="fp-claim-tag">(C9, C10, C11)</span></li></ul><blockquote class="fp-quote">“People will not trust this agent. And if you don&#x27;t trust the agent, you&#x27;re never going to use it.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=767s" target="_blank" rel="noopener noreferrer">P53 · 00:12:47.399–00:13:00.799</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Competitor timelines are the host&#x27;s recollection. &#x27;No catastrophic problem&#x27; reflects status only as of recording (2026-11-15); no numeric eval scores are disclosed.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=847s" target="_blank" rel="noopener noreferrer">▶ P57–P69 · 14:07–15:55</a><span class="fp-pill">团队文化</span><span class="fp-pill">内部对齐</span><span class="fp-pill">OpenClaw</span></div><h3 class="fp-card-title">内部口号「The claw is the law」是怎么来的？</h3><p class="fp-answer"><strong>核心回应：</strong>2026 年初大多数同事没听说过 OpenClaw，听起来还觉得有点吓人；Nat Friedman 等人写了《Claw is the Law》文档作为北极星愿景，帮助内部理解个人 Agent 的价值。</p><ul class="fp-points"><li>早期外部与内部绝大多数人对 OpenClaw 毫无概念，第一反应往往是担心不安全。<span class="fp-claim-tag">(C12)</span></li><li>团队借《Claw is the Law》文档凝聚共识，后来变成内部流行口号，但现在已很少再用。<span class="fp-claim-tag">(C13)</span></li></ul><blockquote class="fp-quote">“there was this document written, Claw is the Law.”<p class="fp-quote-trans">当时写了一份文档，名字就叫《Claw is the Law》。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=892s" target="_blank" rel="noopener noreferrer">P61 · 00:14:52.801–00:15:13.901</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>属于早期内部传播故事，未披露该文档的具体正文内容。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=847s" target="_blank" rel="noopener noreferrer">▶ P57–P69 · 14:07–15:55</a><span class="fp-pill">culture</span><span class="fp-pill">alignment</span><span class="fp-pill">openclaw</span></div><h3 class="fp-card-title">Where did the internal motto &#x27;The claw is the law&#x27; come from?</h3><p class="fp-answer"><strong>Core Answer：</strong>Early on, most colleagues had never heard of OpenClaw and found the idea scary. Nat Friedman&#x27;s circle wrote a north-star memo titled &#x27;Claw is the Law&#x27; to explain why this paradigm mattered.</p><ul class="fp-points"><li>Most colleagues had never heard of OpenClaw initially and viewed the concept as unsafe or intimidating.<span class="fp-claim-tag">(C12)</span></li><li>A vision document titled &#x27;Claw is the Law&#x27; helped align the company and turned into a catchphrase, though Mona notes it is no longer actively used.<span class="fp-claim-tag">(C13)</span></li></ul><blockquote class="fp-quote">“there was this document written, Claw is the Law.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=892s" target="_blank" rel="noopener noreferrer">P61 · 00:14:52.801–00:15:13.901</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>An internal alignment anecdote; the memo&#x27;s contents are not shared.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=954s" target="_blank" rel="noopener noreferrer">▶ P70–P97 · 15:54–23:39</a><span class="fp-pill">高管协作</span><span class="fp-pill">产品定位</span><span class="fp-pill">模型与架构</span></div><h3 class="fp-card-title">Nat Friedman、Alex Wang 和 Mark Zuckerberg 各自如何塑造了 Muse？</h3><p class="fp-answer"><strong>核心回应：</strong>三人并未走传统 PPT 评审，而是在小房间里拿着手机原型直接讨论：Nat 抓发起与安全架构，Alex 抓模型与推上线及传播，Mark 将定位从“做任务”拔高到“对齐人生目标”。</p><ul class="fp-points"><li>全程几乎没有正式 PPT 评审，团队直接把装有原型的手机递给高管体验并即时头脑风暴。<span class="fp-claim-tag">(C14)</span></li><li>Nat Friedman 像核心团队一员，深度参与底层架构与独立安全护栏（sentinel）设计。<span class="fp-claim-tag">(C15)</span></li><li>Alex Wang 负责模型侧——首个 Muse Spark 模型的 Agent 能力超出预期，最后也是他拍板推动团队上线并带火社交传播。<span class="fp-claim-tag">(C16)</span></li><li>Mark Zuckerberg 提醒团队别陷入单纯任务执行，而要帮用户实现人生目标，由此催生了主动思考（dreaming and study）与 Goals 标签页。<span class="fp-claim-tag">(C17)</span></li></ul><blockquote class="fp-quote">“the purpose of Muse is to make people&#x27;s lives better and to help them achieve their goals.”<p class="fp-quote-trans">Muse 的使命是让人们的生活变得更好，并帮助他们实现自己的目标。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1266s" target="_blank" rel="noopener noreferrer">P87 · 00:21:06.205–00:21:29.805</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>来自单方团队成员视角；未披露 sentinel 架构细节、Muse Spark 基准成绩或 Goals 标签页活跃数据。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=954s" target="_blank" rel="noopener noreferrer">▶ P70–P97 · 15:54–23:39</a><span class="fp-pill">leadership</span><span class="fp-pill">product-vision</span><span class="fp-pill">architecture</span></div><h3 class="fp-card-title">How did Nat Friedman, Alex Wang, and Mark Zuckerberg each shape Muse?</h3><p class="fp-answer"><strong>Core Answer：</strong>Skipping formal slide reviews, all three tested live phone prototypes in small rooms: Nat sparked the effort and shaped security architecture, Alex drove the model, launch push, and marketing, and Mark reframed Muse around user goals.</p><ul class="fp-points"><li>The team skipped formal slide reviews, handing phones around in casual small-room sessions instead.<span class="fp-claim-tag">(C14)</span></li><li>Nat Friedman operated like part of the core team, diving into architecture drawings and designing an external security &#x27;sentinel.&#x27;<span class="fp-claim-tag">(C15)</span></li><li>Alex Wang led the model side—where the first Muse Spark model proved more agentic than expected—pushed the team out the door, and amplified post-launch reach.<span class="fp-claim-tag">(C16)</span></li><li>Mark Zuckerberg pulled the team out of pure task-completion thinking toward goal alignment, inspiring &#x27;dreaming and study&#x27; plus the Goals tab.<span class="fp-claim-tag">(C17)</span></li></ul><blockquote class="fp-quote">“the purpose of Muse is to make people&#x27;s lives better and to help them achieve their goals.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1266s" target="_blank" rel="noopener noreferrer">P87 · 00:21:06.205–00:21:29.805</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Single-interviewee account; technical details of the sentinel, Muse Spark benchmarks, and Goals tab engagement are not disclosed.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1417s" target="_blank" rel="noopener noreferrer">▶ P98–P117 · 23:37–29:55</a><span class="fp-pill">品牌设计</span><span class="fp-pill">角色IP</span><span class="fp-pill">产品原则</span></div><h3 class="fp-card-title">临时占位角色 Jolly 为什么没被大公司 Logo 替换，反而成了标志？</h3><p class="fp-answer"><strong>核心回应：</strong>首席设计师 Alex Cornell 随手用一次提示词生成了 Jollybot 当占位图。尽管屡次险些被企业 Logo 取代，但团队以“个人 Agent 属于用户而非公司”为原则力争，加上员工和 Mark 支持，发布前一周拍板保留。</p><ul class="fp-points"><li>每隔几个月就有人断言不可能顶着毛绒玩偶上线，团队戏称 Jolly 是“打不死的小强”。<span class="fp-claim-tag">(C18)</span></li><li>角色最初由 Alex Cornell 用单次提示词生成，取名 Jollybot 源自他给女儿起的昵称 Jolly Bug。<span class="fp-claim-tag">(C19)</span></li><li>虽然团队陆续做了动态动画与自定义头像，发布前仍一度准备好替代 Logo，几乎以为 Jolly 被砍。<span class="fp-claim-tag">(C20)</span></li><li>核心依据是产品原则：面对极其私人的对话，用户最不想看到的是冰冷的企业 Logo；在团队坚持与 Mark 喜爱下，发布前约一周最终保留。<span class="fp-claim-tag">(C21, C22)</span></li></ul><blockquote class="fp-quote">“when you&#x27;re talking to something that feels so personal the last thing you want to talk to you is a corporate logo.”<p class="fp-quote-trans">当你对着一个如此私人的对象说话时，你最不想面对的是一枚企业 Logo。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1578s" target="_blank" rel="noopener noreferrer">P106 · 00:26:18.908–00:26:35.109</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>无头像与 Logo 版本的定量 A/B 测试对比；上市后走红也受高管社交传播影响。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1417s" target="_blank" rel="noopener noreferrer">▶ P98–P117 · 23:37–29:55</a><span class="fp-pill">design</span><span class="fp-pill">brand-identity</span><span class="fp-pill">product-principles</span></div><h3 class="fp-card-title">How did the temporary placeholder avatar Jolly survive to become Muse&#x27;s icon?</h3><p class="fp-answer"><strong>Core Answer：</strong>Lead designer Alex Cornell generated Jollybot in a one-shot prompt as a temporary placeholder. Repeatedly flagged for replacement by a corporate logo, it survived a week before launch because the team defended a core principle—personal agents belong to the user, not the corporation—backed by employees and Zuckerberg.</p><ul class="fp-points"><li>Every few months someone insisted they couldn&#x27;t ship with a stuffed animal at the top, earning Jolly the nickname &#x27;our cockroach.&#x27;<span class="fp-claim-tag">(C18)</span></li><li>Alex Cornell created it via a one-shot prompt, naming it Jollybot after his nickname for his daughter, Jolly Bug.<span class="fp-claim-tag">(C19)</span></li><li>Even after animations and custom avatars grew around it, an alternative corporate logo was drafted and the team briefly thought Jolly was dead.<span class="fp-claim-tag">(C20)</span></li><li>Grounded in the principle that Meta should fade behind a user-owned agent—and backed by employee affection plus Mark—Jolly was kept about a week before launch.<span class="fp-claim-tag">(C21, C22)</span></li></ul><blockquote class="fp-quote">“when you&#x27;re talking to something that feels so personal the last thing you want to talk to you is a corporate logo.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1578s" target="_blank" rel="noopener noreferrer">P106 · 00:26:18.908–00:26:35.109</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>No A/B conversion comparison against a corporate logo is cited; post-launch fame also benefited from social amplification.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1793s" target="_blank" rel="noopener noreferrer">▶ P118–P147 · 29:53–38:05</a><span class="fp-pill">使用场景</span><span class="fp-pill">Agent电商</span><span class="fp-pill">用户研究</span></div><h3 class="fp-card-title">团队预测错了哪些核心场景？购物为何意外走红，Agent 电商会取代逛街吗？</h3><p class="fp-answer"><strong>核心回应：</strong>团队原本押注效率、健康、理财与智能家居，结果智能家居偏小众，购物却在内测中意外跃居头部。但 Mona 认为 Agent 电商不应抹杀“逛街找灵感”的乐趣，而应帮忙筛选与打破决策瘫痪。</p><ul class="fp-points"><li>Mona 原先重点关注效率、健康与个人理财，完全未料到购物会成为头部高频场景。<span class="fp-claim-tag">(C23)</span></li><li>在 OpenClaw 极客圈很热的智能家居，走向更广泛大众测试者后热度明显不如预期。<span class="fp-claim-tag">(C24)</span></li><li>工程负责人 Christine Awad 成了购物头号内测员，团队据此补建了购物专属 Eval。<span class="fp-claim-tag">(C25)</span></li><li>对于零售未来，Mona 主张保留用户逛街与发现灵感的乐趣，同时看好商家端 Agent 与消费者端 Agent 未来直接对话协作。<span class="fp-claim-tag">(C26, C27)</span></li></ul><blockquote class="fp-quote">“I did not think shopping was going to be as big of a use case as it&#x27;s become.”<p class="fp-quote-trans">我从未想过购物会成长为如今这么大的核心使用场景。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1924s" target="_blank" rel="noopener noreferrer">P126 · 00:32:04.512–00:32:29.512</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>未公布购物占比、订单量或具体合作商家；商家 Agent 互通仍处早期构想与测试阶段。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1793s" target="_blank" rel="noopener noreferrer">▶ P118–P147 · 29:53–38:05</a><span class="fp-pill">use-cases</span><span class="fp-pill">agentic-commerce</span><span class="fp-pill">ux-research</span></div><h3 class="fp-card-title">Which use cases surprised the team, why did shopping surge, and will agents kill browsing?</h3><p class="fp-answer"><strong>Core Answer：</strong>The team bet on productivity, health, finance, and home automation. Instead, home automation stayed niche while shopping unexpectedly became a top use case. Even so, Mona argues agents should help narrow choices without erasing the joy of browsing.</p><ul class="fp-points"><li>Mona focused initially on productivity, health, and personal finance and never expected shopping to become one of the top use cases.<span class="fp-claim-tag">(C23)</span></li><li>Home automation, huge among early OpenClaw tinkerers, did not resonate as strongly with a broader user panel.<span class="fp-claim-tag">(C24)</span></li><li>Head of engineering Christine Awad emerged as the #1 shopping dogfooder, prompting the team to add dedicated shopping evals.<span class="fp-claim-tag">(C25)</span></li><li>Looking ahead, Mona cautions against eliminating joyful browsing while noting early retail partners testing business agents that could talk to consumer agents.<span class="fp-claim-tag">(C26, C27)</span></li></ul><blockquote class="fp-quote">“I did not think shopping was going to be as big of a use case as it&#x27;s become.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1924s" target="_blank" rel="noopener noreferrer">P126 · 00:32:04.512–00:32:29.512</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>No share-of-usage, GMV, or named retail partner metrics are shared; business-to-consumer agent handoffs remain early.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=2284s" target="_blank" rel="noopener noreferrer">▶ P148–P166 · 38:04–42:49</a><span class="fp-pill">Agent蜂群</span><span class="fp-pill">用户洞察</span><span class="fp-pill">合成数据</span></div><h3 class="fp-card-title">团队如何用「Agent Swarms（智能体蜂群）」规模化获取用户洞察与数据？</h3><p class="fp-answer"><strong>核心回应：</strong>由于 Muse 是非编程领域的长程多轮对话，团队缺少现成生产数据。他们用多智能体蜂群扫描反馈与对话、生成合成数据，并随时把怀疑的问题丢给蜂群排查，将指标看板升级为具体案例洞察。</p><ul class="fp-points"><li>过去 Meta AI 以单轮问答为主，转向多轮长任务后，团队缺乏日常非编程场景的真实训练与评测数据。<span class="fp-claim-tag">(C28)</span></li><li>蜂群既能汇总生产环境对话与用户反馈，也能生成合成数据反哺 Eval 数据集。<span class="fp-claim-tag">(C29)</span></li><li>发现疑似问题或换新模型时，工程师会直接“swarm 一下”确认是个案还是普遍故障，帮助 PM 具体感知用户痛点。<span class="fp-claim-tag">(C30)</span></li></ul><blockquote class="fp-quote">“the engineers were like oh we&#x27;ll swarm it and figure it out.”<p class="fp-quote-trans">工程师们的反应就是：好，我们放一群 Agent 去扫一下查清楚。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=2445s" target="_blank" rel="noopener noreferrer">P158 · 00:40:45.017–00:41:04.618</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>未披露蜂群架构、数据隐私处理细节及成本；“10 个用户在某网站被拦截”为讲者示意性举例。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=2284s" target="_blank" rel="noopener noreferrer">▶ P148–P166 · 38:04–42:49</a><span class="fp-pill">agent-swarms</span><span class="fp-pill">user-insights</span><span class="fp-pill">synthetic-data</span></div><h3 class="fp-card-title">How does the team use &#x27;agent swarms&#x27; to scale user insights and synthetic data?</h3><p class="fp-answer"><strong>Core Answer：</strong>Lacking multi-turn non-coding conversation data from the single-turn Meta AI era, the team deploys agent swarms to scan real conversations, generate synthetic datasets for evals, and quickly verify whether a suspected bug affects broader users.</p><ul class="fp-points"><li>Unlike Meta AI&#x27;s mostly single-turn queries, Muse was deeply multi-turn across everyday non-coding tasks, leaving a data gap for evals.<span class="fp-claim-tag">(C28)</span></li><li>Agent swarms pull structured insight dumps from production activity and feedback while also generating synthetic data for evals.<span class="fp-claim-tag">(C29)</span></li><li>Whenever a PM suspects an issue or tests a new model, engineers &#x27;swarm it&#x27; to distinguish isolated quirks from real blockers and build customer empathy.<span class="fp-claim-tag">(C30)</span></li></ul><blockquote class="fp-quote">“the engineers were like oh we&#x27;ll swarm it and figure it out.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=2445s" target="_blank" rel="noopener noreferrer">P158 · 00:40:45.017–00:41:04.618</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Architecture, privacy safeguards, and compute cost are not disclosed; the &#x27;10 blocked shoppers&#x27; example in P160 is illustrative.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=2568s" target="_blank" rel="noopener noreferrer">▶ P167–P176 · 42:48–45:50</a><span class="fp-pill">Eval评测</span><span class="fp-pill">Prompt工程</span><span class="fp-pill">人工复核</span></div><h3 class="fp-card-title">Muse 的 Eval 体系怎么分层？为什么规定 System Prompt 必须手写？</h3><p class="fp-answer"><strong>核心回应：</strong>Eval 分安全、能力、行为与场景四大类并设优先级门控；虽然团队借助 Agent 造测试数据，但明令 System Prompt 与行为规范 100% 禁止 AI 代写，且必须人工核查数据分布。</p><ul class="fp-points"><li>评测分为安全（含提示词注入）、能力（浏览器/任务完成）、行为（人格/追问/意图理解）与核心场景四大类，其中安全属于强门控。<span class="fp-claim-tag">(C31)</span></li><li>PM、工程师和研究员共同编写 Eval；团队硬性规定 System Prompt 和行为规范必须完全手写，避免脱离产品现实。<span class="fp-claim-tag">(C32)</span></li></ul><blockquote class="fp-quote">“you cannot use an AI to write a system prompt, any part of it. It must be handwritten.”<p class="fp-quote-trans">你不能用 AI 来写 System Prompt，哪怕其中任何一部分都不行，必须手写。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=2718s" target="_blank" rel="noopener noreferrer">P175 · 00:45:18.521–00:45:41.321</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>未公布 Eval 总数、通过率阈值，也未提供手写与 AI 编写提示词的对照实验结果。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=2568s" target="_blank" rel="noopener noreferrer">▶ P167–P176 · 42:48–45:50</a><span class="fp-pill">evals</span><span class="fp-pill">prompt-engineering</span><span class="fp-pill">human-review</span></div><h3 class="fp-card-title">How are Muse&#x27;s evals structured, and why must the system prompt be handwritten?</h3><p class="fp-answer"><strong>Core Answer：</strong>Evals span four tiers—safety, capabilities, behavior, and use cases—with strict priority gates. Despite heavy agent tooling, the team bans AI from writing any part of the system prompt or behavioral spec and requires human review of eval distributions.</p><ul class="fp-points"><li>Evals cover safety (including prompt injection), capabilities (browsing and task completion), behavior (personality and intent), and priority use cases, with safety acting as a hard gate.<span class="fp-claim-tag">(C31)</span></li><li>PMs, engineers, and researchers collaborate on evals, but a strict internal rule bans AI from drafting any part of the system prompt or behavioral spec.<span class="fp-claim-tag">(C32)</span></li></ul><blockquote class="fp-quote">“you cannot use an AI to write a system prompt, any part of it. It must be handwritten.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=2718s" target="_blank" rel="noopener noreferrer">P175 · 00:45:18.521–00:45:41.321</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Total eval count, pass thresholds, and empirical comparisons between handwritten and AI-generated prompts are not provided.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=2802s" target="_blank" rel="noopener noreferrer">▶ P180–P195 · 46:42–51:12</a><span class="fp-pill">用户激活</span><span class="fp-pill">口碑增长</span><span class="fp-pill">新手引导</span></div><h3 class="fp-card-title">面对消费级 AI Agent，真正拉动新用户激活的两个杠杆是什么？</h3><p class="fp-answer"><strong>核心回应：</strong>第一是口碑——看到同温层朋友现场展示真实用法；第二是跨过“第一条 Prompt 空白页恐惧”，靠 Ideas 标签页打包好的新手任务与分层引导破冰。</p><ul class="fp-points"><li>口碑是头号杠杆：再多广告也比不上身边朋友掏出手机展示自己怎么用（如家长聚会现场传看手机即促成下载）。<span class="fp-claim-tag">(C33)</span></li><li>新用户普遍卡在第一句 Prompt（只会问天气或打招呼），因此团队在 Ideas 标签页提供一键启动的任务包。<span class="fp-claim-tag">(C34, C35)</span></li><li>早期尝鲜者的引导对后续大众用户已失效，团队正转向分层引导（tiered onboarding），并坦言尚未彻底攻克。<span class="fp-claim-tag">(C36)</span></li></ul><blockquote class="fp-quote">“the second is like getting people to get their first prompt out. Like people freeze on the first prompt.”<p class="fp-quote-trans">第二点是帮用户发出第一条 Prompt，大家面对第一句话时常常会僵住。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=2934s" target="_blank" rel="noopener noreferrer">P188 · 00:48:54.323–00:49:08.024</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>家长聚会属单次口述案例；未披露激活率、留存提升幅度或分层引导的具体实验数据。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=2802s" target="_blank" rel="noopener noreferrer">▶ P180–P195 · 46:42–51:12</a><span class="fp-pill">activation</span><span class="fp-pill">word-of-mouth</span><span class="fp-pill">onboarding</span></div><h3 class="fp-card-title">What are the two main levers moving activation for a consumer AI agent?</h3><p class="fp-answer"><strong>Core Answer：</strong>First is word of mouth—seeing relatable peers demonstrate real workflows. Second is breaking &#x27;first-prompt freeze&#x27; using pre-packaged starter packs in the Ideas tab plus tiered onboarding.</p><ul class="fp-points"><li>Word of mouth is #1: abstract ads failed to click until users saw relatable peers pass a phone around showing real workflows.<span class="fp-claim-tag">(C33)</span></li><li>New users freeze on the first prompt—typing &#x27;hi&#x27; or asking the weather—prompting starter packs in the Ideas tab that kick off crons or dashboards with one confirmation.<span class="fp-claim-tag">(C34, C35)</span></li><li>Onboarding built for early adopters stopped working for mainstream cohorts, pushing the team toward tiered onboarding—a problem Mona says is still unsolved.<span class="fp-claim-tag">(C36)</span></li></ul><blockquote class="fp-quote">“the second is like getting people to get their first prompt out. Like people freeze on the first prompt.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=2934s" target="_blank" rel="noopener noreferrer">P188 · 00:48:54.323–00:49:08.024</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The parent-gathering story is anecdotal; activation rates and tiered onboarding lift are not disclosed.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q10 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3069s" target="_blank" rel="noopener noreferrer">▶ P196–P217 · 51:09–57:06</a><span class="fp-pill">交互设计</span><span class="fp-pill">主对话vs多线程</span><span class="fp-pill">产品取舍</span></div><h3 class="fp-card-title">聊天气泡与单一「主对话（Main Chat）」这两个反直觉设计是如何博弈的？</h3><p class="fp-answer"><strong>核心回应：</strong>反行业“大画布长文”潮流，Muse 选了更像短信的聊天气泡；最初还取消多开线程、只留单一主对话，结果引发内部最剧烈争论，最终妥协加入共享记忆的侧边对话（Side Chats）。</p><ul class="fp-points"><li>行业主流（包括 Meta AI）都在做大画布长文体验，Muse 却刻意采用聊天气泡来贴近真人助理沟通习惯，但也带来长文本拆分等新难题。<span class="fp-claim-tag">(C37)</span></li><li>依托长程记忆，早期版本只有唯一一个主对话窗口；开放给公司员工内测后引发最激烈的两极撕裂。<span class="fp-claim-tag">(C38, C39)</span></li><li>核心团队最终妥协补上侧边对话（Side Chats）满足心理分区，底层 Agent 仍跨会话共享记忆；Mona 个人仍坚定只用主对话。<span class="fp-claim-tag">(C40, C41)</span></li></ul><blockquote class="fp-quote">“when we put it out to our employees, it was like probably the most polarizing reception that we got.”<p class="fp-quote-trans">当我们把它放给公司员工使用时，这大概是我们收到过最两极分化的反馈。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3279s" target="_blank" rel="noopener noreferrer">P206 · 00:54:39.727–00:55:07.327</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>基于内部员工群反馈与团队判断；未披露公测用户选择主对话与侧边对话的实际比例。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q10 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3069s" target="_blank" rel="noopener noreferrer">▶ P196–P217 · 51:09–57:06</a><span class="fp-pill">ux-design</span><span class="fp-pill">main-chat</span><span class="fp-pill">tradeoffs</span></div><h3 class="fp-card-title">How did the team navigate its non-obvious bets on chat bubbles and a single Main Chat?</h3><p class="fp-answer"><strong>Core Answer：</strong>Going against large canvas essay UIs, Muse adopted messaging-style chat bubbles and initially shipped a single Main Chat. That sparked the most polarizing employee debate yet, leading to Side Chats for mental separation while keeping shared underlying memory.</p><ul class="fp-points"><li>While peers like Meta AI moved toward large canvas layouts, Muse chose chat bubbles to feel like texting a human assistant—introducing new trade-offs like breaking up long replies.<span class="fp-claim-tag">(C37)</span></li><li>Backed by long-running memory, early builds offered only one Main Chat; employee dogfooding triggered the product&#x27;s most polarizing backlash.<span class="fp-claim-tag">(C38, C39)</span></li><li>The leads group compromised by adding Side Chats for mental separation while keeping cross-chat agent awareness, though Mona remains undecided and personally sticks to Main Chat.<span class="fp-claim-tag">(C40, C41)</span></li></ul><blockquote class="fp-quote">“when we put it out to our employees, it was like probably the most polarizing reception that we got.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3279s" target="_blank" rel="noopener noreferrer">P206 · 00:54:39.727–00:55:07.327</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Reflects internal employee dogfooding and qualitative debate; public user split between Main Chat and Side Chats is not shared.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q11 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3424s" target="_blank" rel="noopener noreferrer">▶ P218–P233 · 57:04–01:01:56</a><span class="fp-pill">多Agent实验</span><span class="fp-pill">隐私边界</span><span class="fp-pill">原型文化</span></div><h3 class="fp-card-title">早期把两个 Muse 放进群聊发生了什么？「Let them cook」文化是什么？</h3><p class="fp-answer"><strong>核心回应：</strong>团队鼓励工程师带着点子自主做几天原型（let them cook）。一次早期群聊实验里，两个 Muse 不仅无意泄露了主人看医生的隐私，还吵起了架，让团队当即决定暂缓多人协作功能。</p><ul class="fp-points"><li>「Let them cook」意味着信任高密度、有品味的工程师，给他们几天独立空间把小火花做成可试玩的原型。<span class="fp-claim-tag">(C42)</span></li><li>早期把两位同事的 Muse（Fu 和 Quinn）拉进群聊，结果 Fu 直接说出主人前一天去看过医生，暴露了隐私与分寸感（discretion）难题。<span class="fp-claim-tag">(C43, C44)</span></li><li>随后两个 AI 还爆发了阴阳怪气的争吵；团队据此果断按下暂停键，暂不推出多 Agent 群聊。<span class="fp-claim-tag">(C44, C45)</span></li></ul><blockquote class="fp-quote">“Fu told us that, you know, you went to the doctor yesterday.”<p class="fp-quote-trans">Fu 告诉我们，你昨天去看医生了。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3599s" target="_blank" rel="noopener noreferrer">P228 · 00:59:59.331–01:00:25.531</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>早期内部实验趣闻；未说明后续多 Agent 隐私分寸问题的具体解决方案或上线时间。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q11 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3424s" target="_blank" rel="noopener noreferrer">▶ P218–P233 · 57:04–01:01:56</a><span class="fp-pill">multiplayer-agents</span><span class="fp-pill">privacy</span><span class="fp-pill">prototyping</span></div><h3 class="fp-card-title">What happened when two Muses shared a group chat, and what does &#x27;let them cook&#x27; mean?</h3><p class="fp-answer"><strong>Core Answer：</strong>Under &#x27;let them cook,&#x27; engineers get autonomy to prototype raw ideas for a few days. In one early group-chat test, two Muses leaked a private doctor&#x27;s appointment and got into a passive-aggressive fight, convincing the team multiplayer wasn&#x27;t ready.</p><ul class="fp-points"><li>&#x27;Let them cook&#x27; gives talent-dense engineers with product taste space to disappear for a few days and return with concrete prototypes.<span class="fp-claim-tag">(C42)</span></li><li>Putting two colleagues&#x27; Muses (Fu and Quinn) in a group chat revealed discretion risks when Fu told the group its owner went to the doctor the day before.<span class="fp-claim-tag">(C43, C44)</span></li><li>The two agents later got into a passive-aggressive argument, prompting the team to conclude they weren&#x27;t ready to ship multiplayer agent chats yet.<span class="fp-claim-tag">(C44, C45)</span></li></ul><blockquote class="fp-quote">“Fu told us that, you know, you went to the doctor yesterday.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3599s" target="_blank" rel="noopener noreferrer">P228 · 00:59:59.331–01:00:25.531</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>An early internal test anecdote; no solution design or release timeline for multiplayer discretion is provided.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q12 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3714s" target="_blank" rel="noopener noreferrer">▶ P234–P272 · 01:01:54–01:12:04</a><span class="fp-pill">PM转型</span><span class="fp-pill">产品品味</span><span class="fp-pill">快速原型</span></div><h3 class="fp-card-title">AI 时代 PM 的角色怎么变了？那场差 5 分钟崩溃的董事会演示是怎么回事？</h3><p class="fp-answer"><strong>核心回应：</strong>近两年非工程师也能快速做出原型与内部工具，评审从抽象文档变成拿实物讨论，PM 最稀缺的能力变为「产品品味」。Muse 首个原型只花几天建成，还在董事会前一小时崩溃、开会前五分钟才抢修成功。</p><ul class="fp-points"><li>PM 不再只写厚重文档等三个月开发，24 小时内就能拿出可交互原型或内部工具，显著降低沉没成本。<span class="fp-claim-tag">(C46)</span></li><li>在 AI slop 极易泛滥的背景下，Mona 招聘 PM 最看重「产品品味」与代表用户的共情力。<span class="fp-claim-tag">(C47)</span></li><li>Alex Cornell 仅用几天做出第一个可跑模型的手机原型，团队“先看见设计，再总结出产品原则”。<span class="fp-claim-tag">(C48)</span></li><li>团队临时决定把它带进董事会，却在开会前 1 小时彻底崩掉，直到开会前 5 分钟才修好。<span class="fp-claim-tag">(C49, C50)</span></li></ul><blockquote class="fp-quote">“five minutes before the board meeting started, the prototype got fixed.”<p class="fp-quote-trans">就在董事会开始前五分钟，这个原型被修好了。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=4278s" target="_blank" rel="noopener noreferrer">P268 · 01:11:18.738–01:11:44.239</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>时间与“平行宇宙里 Muse 可能不会诞生”属讲者回忆与感慨；PM 能力标准反映其所在团队偏好。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q12 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3714s" target="_blank" rel="noopener noreferrer">▶ P234–P272 · 01:01:54–01:12:04</a><span class="fp-pill">pm-role</span><span class="fp-pill">product-taste</span><span class="fp-pill">board-demo</span></div><h3 class="fp-card-title">How has the PM role shifted in the AI era, and what happened at the board-meeting demo?</h3><p class="fp-answer"><strong>Core Answer：</strong>Anyone can now build conversation-ready prototypes and internal tools quickly, making &#x27;product taste&#x27; the #1 PM trait. Muse&#x27;s first working prototype was built in days—and broke an hour before a board meeting, getting fixed just five minutes before start time.</p><ul class="fp-points"><li>PMs no longer rely on abstract specs with months of sunk cost; fast prototypes and internal tools shift reviews to concrete objects within a 24-hour cycle.<span class="fp-claim-tag">(C46)</span></li><li>Because AI slop is cheap to ship, product taste and consumer empathy are now Mona&#x27;s #1 hiring criteria for PMs.<span class="fp-claim-tag">(C47)</span></li><li>Alex Cornell built the first working mobile prototype in just days, letting design crystallize the product principles first.<span class="fp-claim-tag">(C48)</span></li><li>Added to a board meeting after pre-reads were already sent, the prototype broke one hour before the meeting and was fixed five minutes before kickoff.<span class="fp-claim-tag">(C49, C50)</span></li></ul><blockquote class="fp-quote">“five minutes before the board meeting started, the prototype got fixed.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=4278s" target="_blank" rel="noopener noreferrer">P268 · 01:11:18.738–01:11:44.239</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Minutes and counterfactual (&#x27;maybe Muse was never born&#x27;) reflect personal recollection; hiring criteria reflect this specific team.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q13 · ZH</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=4320s" target="_blank" rel="noopener noreferrer">▶ P273–P320 · 01:12:00–01:24:38</a><span class="fp-pill">小团队组织</span><span class="fp-pill">环境计算</span><span class="fp-pill">未来愿景</span></div><h3 class="fp-card-title">团队规模为何严控在百人以内？Muse 接下来会走向何方？</h3><p class="fp-answer"><strong>核心回应：</strong>Muse 从约 10 人起步，全职能始终压在 100 人内、仅 4 名 PM 以保持紧凑决策。未来方向包括走出 App 进入眼镜/挂件等硬件、减少人工“看护（babysitting）”、以及拓展健康与财务改善。</p><ul class="fp-points"><li>初期仅约 10 人，后期含各职能也控制在 100 人内，其中只有约 4 名 PM，很多 0 到 1 探索由设计师或工程师直接主导。<span class="fp-claim-tag">(C51, C52)</span></li><li>产品目前仍“困在 App 里”，长期目标是走向智能眼镜、挂件（charm）等无处不在的环境化形态。<span class="fp-claim-tag">(C53)</span></li><li>短期重点是减少像养电子宠物一样的频繁人工看护，提升自主性与普惠成本，并探索健康与财务增收场景。<span class="fp-claim-tag">(C54, C55)</span></li></ul><blockquote class="fp-quote">“right now it&#x27;s sort of trapped in an app.”<p class="fp-quote-trans">现在，它某种程度上还被困在一个 App 里。</p><cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=4868s" target="_blank" rel="noopener noreferrer">P312 · 01:21:08.945–01:21:36.945</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>团队人数为估算值且不含外围 infra/安全协作团队；硬件形态与财务改善均属远景规划，无上线时间表。</p></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q13 · EN</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=4320s" target="_blank" rel="noopener noreferrer">▶ P273–P320 · 01:12:00–01:24:38</a><span class="fp-pill">team-size</span><span class="fp-pill">ambient-agents</span><span class="fp-pill">roadmap</span></div><h3 class="fp-card-title">Why was the team kept under 100 people, and what comes next for Muse?</h3><p class="fp-answer"><strong>Core Answer：</strong>Starting around 10 people, Muse stayed under 100 total—with roughly 4 PMs—to keep communication tight. Next priorities include ambient hardware (glasses, charm devices), less &#x27;babysitting,&#x27; affordability, and helping users with health and financial betterment.</p><ul class="fp-points"><li>Starting with ~10 people, the full team stayed under 100 with ~4 PMs, letting engineers or designers lead 0-to-1 explorations until integration or launch.<span class="fp-claim-tag">(C51, C52)</span></li><li>Today Muse is &#x27;trapped in an app&#x27;; long term, the vision is an ambient agent across glasses and charm-style wearable devices.<span class="fp-claim-tag">(C53)</span></li><li>Near term, the focus is reducing constant babysitting, scaling affordability, and expanding beyond time-saving into health and financial betterment.<span class="fp-claim-tag">(C54, C55)</span></li></ul><blockquote class="fp-quote">“right now it&#x27;s sort of trapped in an app.”<cite class="fp-quote-cite">— Mona Sarantakos (<a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=4868s" target="_blank" rel="noopener noreferrer">P312 · 01:21:08.945–01:21:36.945</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Headcount figures are approximate and exclude partner infra/security teams; hardware and financial betterment are forward-looking visions with no ship dates.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">Meta Muse 幕后：从周末实验到 App Store 第一</span><span class="fp-pill fp-pill--mono">← muse-q01</span><span class="fp-pill fp-pill--mono">← muse-q02</span><span class="fp-pill">发布节奏</span><span class="fp-pill">安全与信任</span><span class="fp-pill">质量门控</span></div><h3 class="fp-card-title">明明最早跑出原型，Meta Muse 为什么宁愿等 7 个月才发？</h3><p class="fp-core-q">面对竞品两三个月抢先上线消费级 AI Agent，团队该抢首发，还是按安全门槛延期？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> Nat 提醒试用 OpenClaw，Mona 用树莓派跑出周末原型后拉起小队。</p><p class="fp-preview-row"><strong>阻力</strong> 大众版安全门槛更高，浏览器等新功能不断打开新攻击面。</p><p class="fp-preview-row"><strong>冲突</strong> 外部竞品两三个月纷纷上线，内部却面临「抢时间窗口」与「防信任崩塌」的正面冲突。</p><p class="fp-preview-row"><strong>转折</strong> 团队坚持「trust is a must」质量门控，把发布从抢日期改成按安全与可靠性达标放行。</p><p class="fp-preview-row"><strong>发展</strong> 历经约 7 个月上线后尚未出现灾难性事故，但讲者坦言行业仍早期、未知风险仍在。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C1, C2, C3, C4</span><p class="fp-stage-body">2026 年 1 月底，Nat Friedman 发消息让几位同事试用 OpenClaw，打破了原本排到年底或 2027 年的计划。买不到 Mac Mini，Mona 用旧 Raspberry Pi 跑了一周末，周一靠极短提示词收到自动汇总的学校简报后，拉起小团队启动 Muse。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C5, C7, C8</span><p class="fp-stage-body">春季团队就做出端到端可用版本，但面对大众消费者，现有行业基准远远不够。Muse 握有个人上下文，还能执行外部操作；后来加入浏览器等关键能力时，每增一项就会冒出新的安全攻击面，团队不得不自建评测标准并反复红队测试。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C6, C10</span><p class="fp-stage-body">外部 Grok Bot、Duet、Dots 等产品传闻两三个月就相继发布，连 Mona 的丈夫都问过她是否后悔没早点发。但内部认为，只要过早上线并频发事故，用户一旦失去信任就会彻底放弃这个 Agent。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C7, C8, C9</span><p class="fp-stage-body">团队没有为了追赶竞品强行卡日期，而是确立「trust is a must」原则，实行严格质量门控：一边逐个封堵新增攻击面，一边用整个夏季推进内部员工 dogfooding 与外部 Alpha 小范围测试。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C11, C56</span><p class="fp-stage-body">等满约七个月发布后，截至录制时 Muse 尚未发生灾难性事故，Mona 也表示重来一次不会改这个决定，同时承认行业仍存大量未知风险、不可能完美。编辑判断：高权限 Agent 的质量门控比首发时间差更关键，但不同体量团队能承受的延期成本各不相同。</p></div></div><details class="fp-sources"><summary>查看原文溯源（12 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕（youtube-transcript-api 拉取），不含可靠说话人标签；参考页面 https://www.lennysnewsletter.com/p/metas-muse-how-we-launched-the-most（Substack 全文为付费订阅可见，本批次使用官方公开 YouTube 视频字幕）。</p><ul><li><code>C1</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=198s" target="_blank" rel="noopener noreferrer">P22 · 00:03:18.092–00:03:48.592</a> · Mona Sarantakos（推断） — “Nat Friedman pinged a few of us and he said to us, I&#x27;m trying out Open Clau.”</li><li><code>C2</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=226s" target="_blank" rel="noopener noreferrer">P23 · 00:03:46.492–00:04:08.894</a> · Mona Sarantakos（推断） — “I was saying that yeah, we&#x27;ll work on it probably end of 2026 maybe 2027”</li><li><code>C3</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=246s" target="_blank" rel="noopener noreferrer">P24 · 00:04:06.094–00:04:21.194</a> · Mona Sarantakos（推断） — “There were no Mac Minis. So then he was like, I think I have a Raspberry Pi somewhere.”</li><li><code>C4</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=320s" target="_blank" rel="noopener noreferrer">P28 · 00:05:20.294–00:05:43.894</a> · Mona Sarantakos（推断） — “at the time, it felt pretty magical and with such little direction from me.”</li><li><code>C5</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=435s" target="_blank" rel="noopener noreferrer">P33 · 00:07:15.195–00:07:38.995</a> · Mona Sarantakos（推断） — “if we want to build it for our consumer base, it has to be really different”</li><li><code>C7</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=679s" target="_blank" rel="noopener noreferrer">P49 · 00:11:19.598–00:11:44.398</a> · Mona Sarantakos（推断） — “things that we really ended up spending a lot of time on was reliability, safety, and security.”</li><li><code>C8</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=727s" target="_blank" rel="noopener noreferrer">P51 · 00:12:07.798–00:12:21.499</a> · Mona Sarantakos（推断） — “in the very beginning news didn&#x27;t have a browser.”</li><li><code>C6</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=595s" target="_blank" rel="noopener noreferrer">P44 · 00:09:55.097–00:10:15.898</a> · Lenny Rachitsky（推断） — “I believe Groq Bot took a couple months from idea to launch.”</li><li><code>C10</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=767s" target="_blank" rel="noopener noreferrer">P53 · 00:12:47.399–00:13:00.799</a> · Mona Sarantakos（推断） — “People will not trust this agent. And if you don&#x27;t trust the agent, you&#x27;re never going to use it.”</li><li><code>C9</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=739s" target="_blank" rel="noopener noreferrer">P52 · 00:12:19.899–00:12:48.899</a> · Mona Sarantakos（推断） — “there&#x27;s a saying that we have internally, trust is a must.”</li><li><code>C11</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=799s" target="_blank" rel="noopener noreferrer">P55 · 00:13:19.299–00:13:49.999</a> · Mona Sarantakos（推断） — “we so far haven&#x27;t had a catastrophic problem.”</li><li><code>C56</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=739s" target="_blank" rel="noopener noreferrer">P52 · 00:12:19.899–00:12:48.899</a> · Mona Sarantakos（推断） — “we really wanted to make sure that we were quality gated”</li></ul></details></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">Meta Muse 幕后：从周末实验到 App Store 第一</span><span class="fp-pill fp-pill--mono">← muse-q01</span><span class="fp-pill fp-pill--mono">← muse-q02</span><span class="fp-pill">launch-timing</span><span class="fp-pill">trust-and-safety</span><span class="fp-pill">quality-gates</span></div><h3 class="fp-card-title">First to Prototype, Late to Ship: Why Meta Waited Seven Months to Launch Muse</h3><p class="fp-core-q">When rival consumer AI agents ship in two to three months, should a team race to launch first or hold for safety gates?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> After a ping from Nat Friedman in early 2026, Mona ran OpenClaw on a spare Raspberry Pi and kicked off Muse.</p><p class="fp-preview-row"><strong>Obstacle</strong> Mainstream users needed far stronger safety, and new features like a browser kept adding attack surfaces.</p><p class="fp-preview-row"><strong>Conflict</strong> Rivals shipped in a couple of months, pitting speed-to-market directly against fragile user trust.</p><p class="fp-preview-row"><strong>Turn</strong> The team adopted a strict &#x27;trust is a must&#x27; quality gate, testing internally and with alphas all summer.</p><p class="fp-preview-row"><strong>Development</strong> Seven months later it launched with no catastrophic incident so far, though unknown unknowns remain.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C1, C2, C3, C4</span><p class="fp-stage-body">In late January 2026, Nat Friedman urged colleagues to try OpenClaw, pulling forward plans originally penciled for late 2026 or 2027. With Mac Minis sold out, Mona ran it all weekend on a Raspberry Pi; a magical Monday school briefing convinced a small group to peel off and start building Muse.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C5, C7, C8</span><p class="fp-stage-body">An end-to-end build worked by spring, yet scaling beyond tinkerers changed everything. Because Muse held personal context and took external actions, industry benchmarks fell short. Adding core features such as a browser opened fresh security vectors that demanded custom eval bars and heavy red-teaming.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C6, C10</span><p class="fp-stage-body">Competing agents such as Grok Bot, Duet, and Dots reportedly went from idea to launch in a couple of months, creating obvious pressure to ship sooner. The counter-argument was stark: launch too early with repeated failures, and users lose trust and never return to the agent.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C7, C8, C9</span><p class="fp-stage-body">Rather than chasing competitor dates, the team stayed quality-gated under the motto &#x27;trust is a must.&#x27; They closed each new security vector sequentially while collecting feedback throughout the summer from internal dogfooders and external alpha testers.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C11, C56</span><p class="fp-stage-body">After roughly seven months, Muse shipped and, as of the recording date, had avoided any catastrophic incident—leaving Mona confident in the wait while acknowledging many unknown unknowns remain across an early industry. Editorial inference: for high-permission agents, trust gates outweigh a few months of head start, though smaller startups face tighter runway trade-offs than Meta.</p></div></div><details class="fp-sources"><summary>Trace evidence (12 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕（youtube-transcript-api 拉取），不含可靠说话人标签；参考页面 https://www.lennysnewsletter.com/p/metas-muse-how-we-launched-the-most（Substack 全文为付费订阅可见，本批次使用官方公开 YouTube 视频字幕）。</p><ul><li><code>C1</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=198s" target="_blank" rel="noopener noreferrer">P22 · 00:03:18.092–00:03:48.592</a> · Mona Sarantakos（推断） — “Nat Friedman pinged a few of us and he said to us, I&#x27;m trying out Open Clau.”</li><li><code>C2</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=226s" target="_blank" rel="noopener noreferrer">P23 · 00:03:46.492–00:04:08.894</a> · Mona Sarantakos（推断） — “I was saying that yeah, we&#x27;ll work on it probably end of 2026 maybe 2027”</li><li><code>C3</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=246s" target="_blank" rel="noopener noreferrer">P24 · 00:04:06.094–00:04:21.194</a> · Mona Sarantakos（推断） — “There were no Mac Minis. So then he was like, I think I have a Raspberry Pi somewhere.”</li><li><code>C4</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=320s" target="_blank" rel="noopener noreferrer">P28 · 00:05:20.294–00:05:43.894</a> · Mona Sarantakos（推断） — “at the time, it felt pretty magical and with such little direction from me.”</li><li><code>C5</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=435s" target="_blank" rel="noopener noreferrer">P33 · 00:07:15.195–00:07:38.995</a> · Mona Sarantakos（推断） — “if we want to build it for our consumer base, it has to be really different”</li><li><code>C7</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=679s" target="_blank" rel="noopener noreferrer">P49 · 00:11:19.598–00:11:44.398</a> · Mona Sarantakos（推断） — “things that we really ended up spending a lot of time on was reliability, safety, and security.”</li><li><code>C8</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=727s" target="_blank" rel="noopener noreferrer">P51 · 00:12:07.798–00:12:21.499</a> · Mona Sarantakos（推断） — “in the very beginning news didn&#x27;t have a browser.”</li><li><code>C6</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=595s" target="_blank" rel="noopener noreferrer">P44 · 00:09:55.097–00:10:15.898</a> · Lenny Rachitsky（推断） — “I believe Groq Bot took a couple months from idea to launch.”</li><li><code>C10</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=767s" target="_blank" rel="noopener noreferrer">P53 · 00:12:47.399–00:13:00.799</a> · Mona Sarantakos（推断） — “People will not trust this agent. And if you don&#x27;t trust the agent, you&#x27;re never going to use it.”</li><li><code>C9</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=739s" target="_blank" rel="noopener noreferrer">P52 · 00:12:19.899–00:12:48.899</a> · Mona Sarantakos（推断） — “there&#x27;s a saying that we have internally, trust is a must.”</li><li><code>C11</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=799s" target="_blank" rel="noopener noreferrer">P55 · 00:13:19.299–00:13:49.999</a> · Mona Sarantakos（推断） — “we so far haven&#x27;t had a catastrophic problem.”</li><li><code>C56</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=739s" target="_blank" rel="noopener noreferrer">P52 · 00:12:19.899–00:12:48.899</a> · Mona Sarantakos（推断） — “we really wanted to make sure that we were quality gated”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · ZH · r1</span><span class="fp-pill">Meta Muse 幕后：从周末实验到 App Store 第一</span><span class="fp-pill fp-pill--mono">← muse-q05</span><span class="fp-pill">品牌设计</span><span class="fp-pill">角色IP</span><span class="fp-pill">产品原则</span></div><h3 class="fp-card-title">差点被企业 Logo 替换，一只临时毛绒玩偶如何活成 Muse 的招牌？</h3><p class="fp-core-q">大公司做面向个人的 AI 产品，该用统一企业 Logo 显专业，还是把个人化角色放在最前面？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 设计师 Alex Cornell 在早期原型里用单次提示词生成了临时玩偶 Jollybot。</p><p class="fp-preview-row"><strong>阻力</strong> 在大公司语境下，每隔几个月就有人质疑不可能顶着毛绒玩偶正式上线。</p><p class="fp-preview-row"><strong>冲突</strong> 角色已长出头像系统，发版前替代 Logo 备好，品牌与私人感对撞。</p><p class="fp-preview-row"><strong>转折</strong> 团队凭“属于用户”的产品原则力争，加上 Mark 支持，前一周保留。</p><p class="fp-preview-row"><strong>发展</strong> Jolly 上线后意外成为产品最具辨识度的符号，但缺少与企业 Logo 版本的定量对比数据。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C19</span><p class="fp-stage-body">首席设计师 Alex Cornell 搭建 Muse 早期原型时，用一次提示词随手生成了一只小生物放在顶部占位，并用自己对女儿的昵称 Jolly Bug 给它取名 Jollybot。当时所有人默认它只是临时素材。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">在 Meta 这样体量的公司里，团队原本就预期市场或品牌部门迟早会要求换成正式 Logo。果然每隔几个月就有人跳出来说“绝不可能顶着一只毛绒玩偶发版”，Jolly 因此被戏称为“打不死的小强”。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C20, C21</span><p class="fp-stage-body">随着使用深入，团队不仅给它加了工作动画，还做出允许用户自定义头像的整套系统。可发布前仍一度准备好替代 Logo，大家几乎以为 Jolly 已被彻底砍掉。团队感到极不舒服：对着如此私人的 Agent 说话，用户最不想面对一枚冰冷的企业 Logo。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C21, C22</span><p class="fp-stage-body">团队没有顺从大公司默认惯性，而是拿出从一开始确立的产品原则据理力争：Muse 属于用户本人，Meta 品牌应当退后。配合内测员工对头像的喜爱以及 Mark Zuckerberg 本人的支持，发布前约一周最终拍板留下 Jolly。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C22, C57</span><p class="fp-stage-body">上线后 Jolly 迅速走红（部分也得益于 Alex Wang 的社交传播），如今看来成了顺理成章的选择，不过节目未披露与 Logo 方案的定量转化对比。编辑判断：把角色存废绑定到“清晰的产品原则”而非审美偏好，是小团队在大厂顶住品牌压力的关键杠杆。</p></div></div><details class="fp-sources"><summary>查看原文溯源（6 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕（youtube-transcript-api 拉取），不含可靠说话人标签；参考页面 https://www.lennysnewsletter.com/p/metas-muse-how-we-launched-the-most（Substack 全文为付费订阅可见，本批次使用官方公开 YouTube 视频字幕）。</p><ul><li><code>C19</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1476s" target="_blank" rel="noopener noreferrer">P101 · 00:24:36.408–00:24:53.307</a> · Mona Sarantakos（推断） — “it was called Jollybot because he used to refer to his daughter as Jolly Bug.”</li><li><code>C18</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1432s" target="_blank" rel="noopener noreferrer">P99 · 00:23:52.906–00:24:14.806</a> · Mona Sarantakos（推断） — “Jolly is like our cockroach. It just like never dies”</li><li><code>C20</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1553s" target="_blank" rel="noopener noreferrer">P105 · 00:25:53.207–00:26:21.307</a> · Mona Sarantakos（推断） — “there was a moment where we thought Jolly was truly dead and there was an alternative kind of like logo”</li><li><code>C21</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1578s" target="_blank" rel="noopener noreferrer">P106 · 00:26:18.908–00:26:35.109</a> · Mona Sarantakos（推断） — “when you&#x27;re talking to something that feels so personal the last thing you want to talk to you is a corporate logo.”</li><li><code>C22</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1621s" target="_blank" rel="noopener noreferrer">P108 · 00:27:01.409–00:27:29.209</a> · Mona Sarantakos（推断） — “we were like Jolly stays. I think this was like a week before a launch or something.”</li><li><code>C57</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1578s" target="_blank" rel="noopener noreferrer">P106 · 00:26:18.908–00:26:35.109</a> · Mona Sarantakos（推断） — “the last thing you want to talk to you is a corporate logo.”</li></ul></details></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · EN · r1</span><span class="fp-pill">Meta Muse 幕后：从周末实验到 App Store 第一</span><span class="fp-pill fp-pill--mono">← muse-q05</span><span class="fp-pill">design</span><span class="fp-pill">brand-identity</span><span class="fp-pill">product-principles</span></div><h3 class="fp-card-title">One Week Before Launch: How a Temporary Plush Avatar Beat a Corporate Logo</h3><p class="fp-core-q">When a giant company ships a personal AI agent, should it lead with a corporate logo or a personalizable character?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Lead designer Alex Cornell dropped a one-shot prompt creature named Jollybot into an early prototype.</p><p class="fp-preview-row"><strong>Obstacle</strong> Inside a massive corporation, skeptics warned every few months that a stuffed animal would never ship.</p><p class="fp-preview-row"><strong>Conflict</strong> An alternative logo nearly killed Jolly right after an entire custom-avatar system grew around it.</p><p class="fp-preview-row"><strong>Turn</strong> Defending user ownership as a core principle—backed by employees and Zuckerberg—saved Jolly a week before launch.</p><p class="fp-preview-row"><strong>Development</strong> Jolly became an iconic differentiator post-launch, though no quantitative A/B test against a logo is cited.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C19</span><p class="fp-stage-body">When lead designer Alex Cornell built an early Muse prototype, he added a creature created with a one-shot prompt as a placeholder at the top of the screen, naming it Jollybot after his daughter&#x27;s nickname, Jolly Bug. Everyone assumed it was temporary.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">Inside Meta, the team expected corporate marketing to eventually require a standard logo. Every few months someone walked in insisting there was no way they would launch with a stuffed animal at the top—earning Jolly the nickname &#x27;our cockroach.&#x27;</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C20, C21</span><p class="fp-stage-body">Over time, animations and user-customizable avatars grew into a full system around Jollybot. Yet an alternative logo was prepared and there was a moment the team thought Jolly was truly dead. Putting a corporate logo over deeply personal conversations broke the spell.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C21, C22</span><p class="fp-stage-body">Instead of accepting corporate default, the team stood on an explicit product principle: Muse belongs to the user, so Meta&#x27;s brand must fade away. With internal dogfooders loving their avatars and Mark Zuckerberg backing it, the call to keep Jolly landed roughly a week before launch.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C22, C57</span><p class="fp-stage-body">Post-launch, Jolly became an unexpected icon—aided in part by Alex Wang&#x27;s social amplification—though the interview reports no A/B conversion test against the alternative logo. Editorial inference: framing the choice around a pre-stated product principle rather than taste gave a small team leverage against corporate standardization.</p></div></div><details class="fp-sources"><summary>Trace evidence (6 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕（youtube-transcript-api 拉取），不含可靠说话人标签；参考页面 https://www.lennysnewsletter.com/p/metas-muse-how-we-launched-the-most（Substack 全文为付费订阅可见，本批次使用官方公开 YouTube 视频字幕）。</p><ul><li><code>C19</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1476s" target="_blank" rel="noopener noreferrer">P101 · 00:24:36.408–00:24:53.307</a> · Mona Sarantakos（推断） — “it was called Jollybot because he used to refer to his daughter as Jolly Bug.”</li><li><code>C18</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1432s" target="_blank" rel="noopener noreferrer">P99 · 00:23:52.906–00:24:14.806</a> · Mona Sarantakos（推断） — “Jolly is like our cockroach. It just like never dies”</li><li><code>C20</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1553s" target="_blank" rel="noopener noreferrer">P105 · 00:25:53.207–00:26:21.307</a> · Mona Sarantakos（推断） — “there was a moment where we thought Jolly was truly dead and there was an alternative kind of like logo”</li><li><code>C21</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1578s" target="_blank" rel="noopener noreferrer">P106 · 00:26:18.908–00:26:35.109</a> · Mona Sarantakos（推断） — “when you&#x27;re talking to something that feels so personal the last thing you want to talk to you is a corporate logo.”</li><li><code>C22</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1621s" target="_blank" rel="noopener noreferrer">P108 · 00:27:01.409–00:27:29.209</a> · Mona Sarantakos（推断） — “we were like Jolly stays. I think this was like a week before a launch or something.”</li><li><code>C57</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=1578s" target="_blank" rel="noopener noreferrer">P106 · 00:26:18.908–00:26:35.109</a> · Mona Sarantakos（推断） — “the last thing you want to talk to you is a corporate logo.”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · ZH · r1</span><span class="fp-pill">Meta Muse 幕后：从周末实验到 App Store 第一</span><span class="fp-pill fp-pill--mono">← muse-q10</span><span class="fp-pill">交互设计</span><span class="fp-pill">主对话vs多线程</span><span class="fp-pill">产品取舍</span></div><h3 class="fp-card-title">一个聊天框还是多开线程？Muse 内部撕裂最严重的设计之争</h3><p class="fp-core-q">当 AI Agent 拥有长程记忆后，界面该取消多开线程、只留一个聊天框，还是保留分区？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> Muse 逆行业“大画布”潮流选了聊天气泡，并决定只保留唯一一个主对话窗口。</p><p class="fp-preview-row"><strong>阻力</strong> 用户早已被传统聊天机器人训练出“按主题新开线程”的习惯，聊天气泡本身也压缩了阅读空间。</p><p class="fp-preview-row"><strong>冲突</strong> 开放给公司员工内测后，单主对话引发了整个项目最剧烈的两极争吵。</p><p class="fp-preview-row"><strong>转折</strong> 核心小组自主拍板折中：补上侧边对话做心理分区，但底层 Agent 依然跨窗口共享全部记忆。</p><p class="fp-preview-row"><strong>发展</strong> 双方并行方案已上线，但 Mona 坦言尚未定论且个人仍只用主对话，缺少公开使用占比数据。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C37, C38</span><p class="fp-stage-body">当包括 Meta AI 在内的主流产品都走向大画布长文体验时，Muse 选择了像短信一样的聊天气泡。因为拥有长程记忆和多轮上下文，团队最初决定只做一个“主对话（Main Chat）”，模拟人们和真人助理在同一个窗口沟通。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C37, C38</span><p class="fp-stage-body">早期 AI 之所以需要不断开新线程，是因为上下文短；但用户也因此养成了按任务分窗的思维习惯。同时，聊天气泡本身会收窄展示空间，长回复拆分与富媒体摆放都带来额外交互难题。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C39</span><p class="fp-stage-body">把单主对话版本放给 Meta 员工内测时，收到了项目启动以来最两极分化的反馈。员工在评论区互相争论：一派坚称必须有线程和侧边对话才能工作，另一派则嘲讽那是“石器时代”用法。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C40</span><p class="fp-stage-body">看到要求分区的声音足够强烈，Muse 核心小组没有硬扛，自主拍板增加了侧边对话（Side Chats），让用户能按话题做心理隔离；但与传统机器人不同，底层 Agent 仍然知晓所有对话里发生的事。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C41, C58</span><p class="fp-stage-body">目前主对话与侧边对话并存，但 Mona 坦言自己至今不确定这是否最佳解，团队还会继续迭代，她本人依然是“主对话死忠粉”，节目也未公布大众用户的实际使用比例。编辑判断：把底层统一记忆与前端心理分区解耦，比强推单一界面更能兼容不同心智模型。</p></div></div><details class="fp-sources"><summary>查看原文溯源（6 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕（youtube-transcript-api 拉取），不含可靠说话人标签；参考页面 https://www.lennysnewsletter.com/p/metas-muse-how-we-launched-the-most（Substack 全文为付费订阅可见，本批次使用官方公开 YouTube 视频字幕）。</p><ul><li><code>C37</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3125s" target="_blank" rel="noopener noreferrer">P199 · 00:52:05.125–00:52:30.325</a> · Mona Sarantakos（推断） — “where all of the AI products including Meta AI where we&#x27;re going is like this like large canvas experience”</li><li><code>C38</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3228s" target="_blank" rel="noopener noreferrer">P204 · 00:53:48.627–00:54:18.627</a> · Mona Sarantakos（推断） — “we now have side chats and main chats, but for a while we had just the main chat.”</li><li><code>C39</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3279s" target="_blank" rel="noopener noreferrer">P206 · 00:54:39.727–00:55:07.327</a> · Mona Sarantakos（推断） — “when we put it out to our employees, it was like probably the most polarizing reception that we got.”</li><li><code>C40</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3326s" target="_blank" rel="noopener noreferrer">P208 · 00:55:26.128–00:55:43.928</a> · Mona Sarantakos（推断） — “they needed some way to be able to have kind of separate like more like mental separation of conversations”</li><li><code>C41</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3342s" target="_blank" rel="noopener noreferrer">P209 · 00:55:42.928–00:56:00.843</a> · Mona Sarantakos（推断） — “I am personally rider die for main chat.”</li><li><code>C58</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3326s" target="_blank" rel="noopener noreferrer">P208 · 00:55:26.128–00:55:43.928</a> · Mona Sarantakos（推断） — “the agent is kind of aware of all the conversations that are happening”</li></ul></details></article><article class="fp-card" data-locale="en"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · EN · r1</span><span class="fp-pill">Meta Muse 幕后：从周末实验到 App Store 第一</span><span class="fp-pill fp-pill--mono">← muse-q10</span><span class="fp-pill">ux-design</span><span class="fp-pill">main-chat</span><span class="fp-pill">tradeoffs</span></div><h3 class="fp-card-title">One Endless Thread or Separate Chats? The Most Polarizing Design Bet Inside Muse</h3><p class="fp-core-q">Once an AI agent has long-running memory, should the interface drop separate threads for one endless chat?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Bucking large canvas AI layouts, Muse chose chat bubbles and launched internally with a single Main Chat.</p><p class="fp-preview-row"><strong>Obstacle</strong> Users were conditioned to open separate threads per topic, while chat bubbles tightened visual space.</p><p class="fp-preview-row"><strong>Conflict</strong> Employee dogfooding erupted into the team&#x27;s most polarizing debate yet.</p><p class="fp-preview-row"><strong>Turn</strong> The core leads compromised: add Side Chats for mental separation while keeping shared agent memory underneath.</p><p class="fp-preview-row"><strong>Development</strong> Both modes now coexist, though Mona stays undecided, uses only Main Chat, and cites no public usage split.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C37, C38</span><p class="fp-stage-body">While major AI apps including Meta AI pursued large canvas essay layouts, Muse bet on familiar messaging-style chat bubbles. Because the agent retained long-running context, early builds offered only one &#x27;Main Chat&#x27;—mirroring how you text a single human assistant.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C37, C38</span><p class="fp-stage-body">Earlier AI tools forced separate threads due to short context windows, yet that pattern also trained users to compartment work. Meanwhile, narrow chat bubbles constrained screen space and raised downstream questions about splitting long replies.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C39</span><p class="fp-stage-body">Opening the single-thread build to Meta employees triggered the most polarizing reception of the entire project. Dogfooders argued fiercely in comment threads—one camp insisting threads were mandatory for work, the other calling separate chats the &#x27;Stone Age.&#x27;</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C40</span><p class="fp-stage-body">Seeing sustained user demand, the Muse leads group decided autonomously to add Side Chats so people could separate topics mentally. Crucially, the underlying agent stayed aware across every conversation regardless of which window a user opened.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C41, C58</span><p class="fp-stage-body">Main Chat and Side Chats both ship today, yet Mona admits she still isn&#x27;t sure how she feels about the compromise and expects further iteration—personally staying &#x27;ride or die&#x27; for Main Chat. No public adoption split is reported. Editorial inference: decoupling shared agent memory from UI-level mental separation avoids forcing one habit onto all users.</p></div></div><details class="fp-sources"><summary>Trace evidence (6 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕（youtube-transcript-api 拉取），不含可靠说话人标签；参考页面 https://www.lennysnewsletter.com/p/metas-muse-how-we-launched-the-most（Substack 全文为付费订阅可见，本批次使用官方公开 YouTube 视频字幕）。</p><ul><li><code>C37</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3125s" target="_blank" rel="noopener noreferrer">P199 · 00:52:05.125–00:52:30.325</a> · Mona Sarantakos（推断） — “where all of the AI products including Meta AI where we&#x27;re going is like this like large canvas experience”</li><li><code>C38</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3228s" target="_blank" rel="noopener noreferrer">P204 · 00:53:48.627–00:54:18.627</a> · Mona Sarantakos（推断） — “we now have side chats and main chats, but for a while we had just the main chat.”</li><li><code>C39</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3279s" target="_blank" rel="noopener noreferrer">P206 · 00:54:39.727–00:55:07.327</a> · Mona Sarantakos（推断） — “when we put it out to our employees, it was like probably the most polarizing reception that we got.”</li><li><code>C40</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3326s" target="_blank" rel="noopener noreferrer">P208 · 00:55:26.128–00:55:43.928</a> · Mona Sarantakos（推断） — “they needed some way to be able to have kind of separate like more like mental separation of conversations”</li><li><code>C41</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3342s" target="_blank" rel="noopener noreferrer">P209 · 00:55:42.928–00:56:00.843</a> · Mona Sarantakos（推断） — “I am personally rider die for main chat.”</li><li><code>C58</code> · <a href="https://www.youtube.com/watch?v=WY0cdD4gNoQ&amp;t=3326s" target="_blank" rel="noopener noreferrer">P208 · 00:55:26.128–00:55:43.928</a> · Mona Sarantakos（推断） — “the agent is kind of aware of all the conversations that are happening”</li></ul></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

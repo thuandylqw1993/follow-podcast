@@ -1,0 +1,3025 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "lenny-metas-muse",
+      "original_title": "Meta’s Muse: Inside the launch of the most successful consumer product this year | Mona Sarantakos",
+      "platform": "YouTube · Lenny's Podcast",
+      "source_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ",
+      "transcript_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ",
+      "participants": [
+        {
+          "name": "Lenny Rachitsky",
+          "transcript_label": null,
+          "role": "Host, Lenny's Podcast"
+        },
+        {
+          "name": "Mona Sarantakos",
+          "transcript_label": null,
+          "role": "VP of Product, Meta Superintelligence Labs"
+        }
+      ],
+      "source_published_at": "2026-11-15",
+      "kind": "auto_captions",
+      "caption_language": "en",
+      "has_speaker_labels": false,
+      "material_scope": "full_episode",
+      "clock_note": "时间戳来自 YouTube 自动字幕（youtube-transcript-api 拉取），不含可靠说话人标签；参考页面 https://www.lennysnewsletter.com/p/metas-muse-how-we-launched-the-most（Substack 全文为付费订阅可见，本批次使用官方公开 YouTube 视频字幕）。"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Teaser",
+      "start_time": "00:00",
+      "start_sec": 0,
+      "end_sec": 84,
+      "source": "description"
+    },
+    {
+      "title": "Introduction and Mona’s background",
+      "start_time": "01:24",
+      "start_sec": 84,
+      "end_sec": 134,
+      "source": "description"
+    },
+    {
+      "title": "A weekend with an early agentic AI",
+      "start_time": "02:14",
+      "start_sec": 134,
+      "end_sec": 548,
+      "source": "description"
+    },
+    {
+      "title": "The seven-month launch timeline",
+      "start_time": "09:08",
+      "start_sec": 548,
+      "end_sec": 847,
+      "source": "description"
+    },
+    {
+      "title": "\"The claw is the law\"",
+      "start_time": "14:07",
+      "start_sec": 847,
+      "end_sec": 953,
+      "source": "description"
+    },
+    {
+      "title": "Nat, Alex Wang, Zuckerberg, and how leadership shaped Muse",
+      "start_time": "15:53",
+      "start_sec": 953,
+      "end_sec": 1417,
+      "source": "description"
+    },
+    {
+      "title": "The Jolly origin story",
+      "start_time": "23:37",
+      "start_sec": 1417,
+      "end_sec": 1793,
+      "source": "description"
+    },
+    {
+      "title": "Priority use cases and the shopping surprise",
+      "start_time": "29:53",
+      "start_sec": 1793,
+      "end_sec": 2103,
+      "source": "description"
+    },
+    {
+      "title": "Agentic commerce and how shopping works",
+      "start_time": "35:03",
+      "start_sec": 2103,
+      "end_sec": 2283,
+      "source": "description"
+    },
+    {
+      "title": "Agent swarms and synthetic data",
+      "start_time": "38:03",
+      "start_sec": 2283,
+      "end_sec": 2568,
+      "source": "description"
+    },
+    {
+      "title": "Evals: structure, hierarchy, and who writes them",
+      "start_time": "42:48",
+      "start_sec": 2568,
+      "end_sec": 2797,
+      "source": "description"
+    },
+    {
+      "title": "Activation and word of mouth",
+      "start_time": "46:37",
+      "start_sec": 2797,
+      "end_sec": 3069,
+      "source": "description"
+    },
+    {
+      "title": "The design bets that defined Muse",
+      "start_time": "51:09",
+      "start_sec": 3069,
+      "end_sec": 3424,
+      "source": "description"
+    },
+    {
+      "title": "Prototyping culture and the two Muses that fought",
+      "start_time": "57:04",
+      "start_sec": 3424,
+      "end_sec": 3714,
+      "source": "description"
+    },
+    {
+      "title": "How the PM role has changed",
+      "start_time": "01:01:54",
+      "start_sec": 3714,
+      "end_sec": 4145,
+      "source": "description"
+    },
+    {
+      "title": "Muse's first prototype",
+      "start_time": "01:09:05",
+      "start_sec": 4145,
+      "end_sec": 4237,
+      "source": "description"
+    },
+    {
+      "title": "The board meeting prototype that almost didn’t work",
+      "start_time": "01:10:37",
+      "start_sec": 4237,
+      "end_sec": 4320,
+      "source": "description"
+    },
+    {
+      "title": "Team size, closeness, and culture",
+      "start_time": "01:12:00",
+      "start_sec": 4320,
+      "end_sec": 4855,
+      "source": "description"
+    },
+    {
+      "title": "What comes next: ambient agents and financial betterment",
+      "start_time": "01:20:55",
+      "start_sec": 4855,
+      "end_sec": null,
+      "source": "description"
+    }
+  ],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        13
+      ],
+      "reason": "intro_banter",
+      "note": "开场高光预告片段（正文均有完整讨论）"
+    },
+    {
+      "range": [
+        14,
+        17
+      ],
+      "reason": "intro_banter",
+      "note": "欢迎语与嘉宾背景介绍"
+    },
+    {
+      "range": [
+        36,
+        39
+      ],
+      "reason": "sponsor_ad",
+      "note": "赞助商口播：WorkOS"
+    },
+    {
+      "range": [
+        177,
+        178
+      ],
+      "reason": "sponsor_ad",
+      "note": "赞助商口播：DX（P179 结尾过渡至激活话题）"
+    },
+    {
+      "range": [
+        321,
+        337
+      ],
+      "reason": "outro",
+      "note": "结尾怀旧闲聊、内嵌反馈入口趣闻与节目片尾"
+    }
+  ],
+  "series": {
+    "series_id": "meta-muse-launch",
+    "series_title": "Meta Muse 幕后：从周末实验到 App Store 第一",
+    "source_id": "lenny-metas-muse"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "lenny-metas-muse",
+      "claim": "2026 年 1 月底至 2 月初，Nat Friedman 提醒团队试用 OpenClaw，称其改变了个人超级智能与消费级 Agent 的可能性。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P22",
+      "excerpt": "Nat Friedman pinged a few of us and he said to us, I'm trying out Open Clau.",
+      "condition": "讲者回忆的大致时间窗口（1 月底或 2 月初）。",
+      "asr_correction_note": "YouTube 自动字幕将 'OpenClaw' 识别为 'Open Clau'。",
+      "time": "00:03:18.092–00:03:48.592",
+      "start_sec": 198,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=198s"
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "lenny-metas-muse",
+      "claim": "在收到 Nat 消息前，Mona 曾在 H1 规划中预计消费级 Agent 要到 2026 年底甚至 2027 年才会成熟。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P23",
+      "excerpt": "I was saying that yeah, we'll work on it probably end of 2026 maybe 2027",
+      "condition": "基于讲者回忆的内部 H1 规划判断。",
+      "time": "00:03:46.492–00:04:08.894",
+      "start_sec": 226,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=226s"
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "lenny-metas-muse",
+      "claim": "因为 Apple Store 买不到 Mac Mini，Mona 和丈夫翻出一台旧 Raspberry Pi 在周末部署了 OpenClaw，并接入个人邮箱、日历和智能家居。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P24",
+      "excerpt": "There were no Mac Minis. So then he was like, I think I have a Raspberry Pi somewhere.",
+      "condition": "个人周末实验环境，非公司正式项目。",
+      "time": "00:04:06.094–00:04:21.194",
+      "start_sec": 246,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=246s"
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "lenny-metas-muse",
+      "claim": "周一早晨，OpenClaw 仅凭极短指令就汇总了学校通知和日程简报，让 Mona 首次感受到消费级 Agent 的实用价值。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P28",
+      "excerpt": "at the time, it felt pretty magical and with such little direction from me.",
+      "condition": "讲者个人主观体验；她同时提到如今回看不少助手也能做到。",
+      "time": "00:05:20.294–00:05:43.894",
+      "start_sec": 320,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=320s"
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "lenny-metas-muse",
+      "claim": "团队很快意识到，要把这种体验带给大众消费者，产品必须截然不同——更安全、更容易上手且可扩展。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P33",
+      "excerpt": "if we want to build it for our consumer base, it has to be really different",
+      "condition": "早期原型探索阶段的团队判断，未给出量化指标。",
+      "time": "00:07:15.195–00:07:38.995",
+      "start_sec": 435,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=435s"
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "lenny-metas-muse",
+      "claim": "主持人提到 Grok Bot、Claude Duet、Dots 等竞品大约只花两三个月就上线，而 Muse 从启动到发布用了七个月。",
+      "speaker": "Lenny Rachitsky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P44",
+      "excerpt": "I believe Groq Bot took a couple months from idea to launch.",
+      "condition": "主持人引述的外部报道与印象，非经独立核验的官方工期。",
+      "asr_correction_note": "YouTube 自动字幕将 'Grok Bot' 识别为 'Groq Bot'。",
+      "time": "00:09:55.097–00:10:15.898",
+      "start_sec": 595,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=595s"
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "lenny-metas-muse",
+      "claim": "尽管春季就做出端到端可用版本，团队仍把大量时间投入在可靠性、安全（safety）与信息安全（security）上，并自建评测标准与红队测试。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P49",
+      "excerpt": "things that we really ended up spending a lot of time on was reliability, safety, and security.",
+      "condition": "讲者对延期原因的总结，未披露具体评测通过率数字。",
+      "time": "00:11:19.598–00:11:44.398",
+      "start_sec": 679,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=679s"
+    },
+    {
+      "claim_id": "C8",
+      "source_id": "lenny-metas-muse",
+      "claim": "随着浏览器等关键能力陆续加入，每个新功能都会引入全新的安全攻击面，必须逐一封堵。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P51",
+      "excerpt": "in the very beginning news didn't have a browser.",
+      "condition": "以浏览器为例说明安全范围扩大。",
+      "asr_correction_note": "YouTube 自动字幕将 'Muse' 识别为 'news'。",
+      "time": "00:12:07.798–00:12:21.499",
+      "start_sec": 727,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=727s"
+    },
+    {
+      "claim_id": "C9",
+      "source_id": "lenny-metas-muse",
+      "claim": "团队内部实行质量门控（quality gated），遵循「trust is a must（信任是底线）」原则。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P52",
+      "excerpt": "there's a saying that we have internally, trust is a must.",
+      "condition": "团队内部口径与决策原则。",
+      "time": "00:12:19.899–00:12:48.899",
+      "start_sec": 739,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=739s"
+    },
+    {
+      "claim_id": "C10",
+      "source_id": "lenny-metas-muse",
+      "claim": "Mona 认为若过早发布并频发事故，用户一旦失去信任就会彻底放弃使用该 Agent。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P53",
+      "excerpt": "People will not trust this agent. And if you don't trust the agent, you're never going to use it.",
+      "condition": "讲者对用户信任损耗的判断。",
+      "time": "00:12:47.399–00:13:00.799",
+      "start_sec": 767,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=767s"
+    },
+    {
+      "claim_id": "C11",
+      "source_id": "lenny-metas-muse",
+      "claim": "截至录制时，团队通过整个夏季的内部 dogfooding 与外部 Alpha 测试收到了真实反馈，上线后尚未出现灾难性事故，但仍存在大量未知风险。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P55",
+      "excerpt": "we so far haven't had a catastrophic problem.",
+      "condition": "仅截至 2026-11-15 录制时的现状；讲者明确表示行业仍处早期、不可能完美。",
+      "time": "00:13:19.299–00:13:49.999",
+      "start_sec": 799,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=799s"
+    },
+    {
+      "claim_id": "C12",
+      "source_id": "lenny-metas-muse",
+      "claim": "早期绝大多数同事没听过 OpenClaw，听完第一反应往往是觉得不够安全、有些吓人。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P60",
+      "excerpt": "the majority of people had never heard of it, had no idea what it was, and it seemed pretty scary, honestly.",
+      "condition": "2026 年初项目刚萌芽时的内部认知。",
+      "time": "00:14:41.501–00:14:54.701",
+      "start_sec": 881,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=881s"
+    },
+    {
+      "claim_id": "C13",
+      "source_id": "lenny-metas-muse",
+      "claim": "Nat Friedman 等人写了一份名为《Claw is the Law》的内部愿景文档，用来向公司解释为何这种个人 Agent 范式代表未来。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P61",
+      "excerpt": "there was this document written, Claw is the Law.",
+      "condition": "讲者表示后来已有一段时间不再使用该口号。",
+      "time": "00:14:52.801–00:15:13.901",
+      "start_sec": 892,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=892s"
+    },
+    {
+      "claim_id": "C14",
+      "source_id": "lenny-metas-muse",
+      "claim": "与大公司常规高管评审不同，团队几乎不做 PPT 正式评审，而是直接把装有原型的手机递给高管试用、在小房间里随时讨论。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P74",
+      "excerpt": "we didn't do formal reviews, right? Like I didn't make any slides.",
+      "condition": "讲者称直到 8 月发布前才重新做过一次幻灯片。",
+      "time": "00:17:07.702–00:17:32.502",
+      "start_sec": 1027,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1027s"
+    },
+    {
+      "claim_id": "C15",
+      "source_id": "lenny-metas-muse",
+      "claim": "Nat Friedman 深度参与底层架构与安全设计，包括在核心 Muse Agent 之外设立独立护栏（sentinel）。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P81",
+      "excerpt": "how to build a sentinel so that, you know, we could create like a really secure way",
+      "condition": "未公开 sentinel 的具体技术实现细节。",
+      "time": "00:19:19.903–00:19:33.103",
+      "start_sec": 1159,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1159s"
+    },
+    {
+      "claim_id": "C16",
+      "source_id": "lenny-metas-muse",
+      "claim": "Alex Wang 负责模型侧；首个 Muse Spark 模型的 Agent 能力超出团队预期，他也在最后推动团队果断发布并主导发布后社交传播。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P83",
+      "excerpt": "the first Muse Spark model that we got was way more agentic than we thought it was going to be.",
+      "condition": "基于讲者定性评价，未给出模型基准分数。",
+      "time": "00:19:46.003–00:20:03.903",
+      "start_sec": 1186,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1186s"
+    },
+    {
+      "claim_id": "C17",
+      "source_id": "lenny-metas-muse",
+      "claim": "Mark Zuckerberg 把团队从单纯追求「完成单个任务」拉回到「与用户人生目标对齐」，催生了 24/7 主动思考（dreaming and study）与 Goals 标签页。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P87",
+      "excerpt": "the purpose of Muse is to make people's lives better and to help them achieve their goals.",
+      "condition": "反映产品定位转变；未披露 Goals 标签页的留存数据。",
+      "time": "00:21:06.205–00:21:29.805",
+      "start_sec": 1266,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1266s"
+    },
+    {
+      "claim_id": "C18",
+      "source_id": "lenny-metas-muse",
+      "claim": "每隔几个月就有人质疑不可能顶着一只毛绒玩偶上线，但角色 Jolly 屡次挺了过来，被团队戏称为“打不死的小强”。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P99",
+      "excerpt": "Jolly is like our cockroach. It just like never dies",
+      "condition": "讲者对内部反复争议的比喻性描述。",
+      "time": "00:23:52.906–00:24:14.806",
+      "start_sec": 1432,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1432s"
+    },
+    {
+      "claim_id": "C19",
+      "source_id": "lenny-metas-muse",
+      "claim": "首席设计师 Alex Cornell 在早期原型中用一次提示词生成了这个临时角色，因他平时叫女儿 Jolly Bug 而取名 Jollybot。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P101",
+      "excerpt": "it was called Jollybot because he used to refer to his daughter as Jolly Bug.",
+      "condition": "最初明确设定为临时占位素材。",
+      "time": "00:24:36.408–00:24:53.307",
+      "start_sec": 1476,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1476s"
+    },
+    {
+      "claim_id": "C20",
+      "source_id": "lenny-metas-muse",
+      "claim": "团队围绕角色逐步做出了动画和自定义头像系统，但发布前仍一度准备好替代 Logo，几乎以为 Jolly 已被砍掉。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P105",
+      "excerpt": "there was a moment where we thought Jolly was truly dead and there was an alternative kind of like logo",
+      "condition": "未说明替代 Logo 的具体设计样式。",
+      "time": "00:25:53.207–00:26:21.307",
+      "start_sec": 1553,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1553s"
+    },
+    {
+      "claim_id": "C21",
+      "source_id": "lenny-metas-muse",
+      "claim": "团队坚持「Muse 属于用户本人、Meta 品牌退居幕后」的原则，认为对着冰冷的企业 Logo 倾诉私人事务会破坏体验。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P106",
+      "excerpt": "when you're talking to something that feels so personal the last thing you want to talk to you is a corporate logo.",
+      "condition": "产品原则判断，未引用 A/B 测试转化对比。",
+      "time": "00:26:18.908–00:26:35.109",
+      "start_sec": 1578,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1578s"
+    },
+    {
+      "claim_id": "C22",
+      "source_id": "lenny-metas-muse",
+      "claim": "在团队坚持与员工喜爱之外，Mark Zuckerberg 也支持保留头像；直到发布前约一周才最终拍板留下 Jolly。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P108",
+      "excerpt": "we were like Jolly stays. I think this was like a week before a launch or something.",
+      "condition": "讲者回忆大约为发布前一周；上市后走红部分也归功于 Alex Wang 的传播。",
+      "time": "00:27:01.409–00:27:29.209",
+      "start_sec": 1621,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1621s"
+    },
+    {
+      "claim_id": "C23",
+      "source_id": "lenny-metas-muse",
+      "claim": "Mona 原本押注个人效率、健康与个人理财三大场景，完全没想到购物会跃升为 Muse 的核心高频场景之一。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P126",
+      "excerpt": "I did not think shopping was going to be as big of a use case as it's become.",
+      "condition": "讲者未披露购物场景的具体占比或交易额。",
+      "time": "00:32:04.512–00:32:29.512",
+      "start_sec": 1924,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1924s"
+    },
+    {
+      "claim_id": "C24",
+      "source_id": "lenny-metas-muse",
+      "claim": "OpenClaw 早期圈层里很火的智能家居，在走向更广泛大众用户后反而没有像预期那样爆发。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P128",
+      "excerpt": "automation, which we thought was going to be huge just wasn't as big.",
+      "condition": "基于团队自 3 月起的外部 UXR 小组与内部 Workplace 反馈观察。",
+      "time": "00:32:54.813–00:33:20.113",
+      "start_sec": 1974,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1974s"
+    },
+    {
+      "claim_id": "C25",
+      "source_id": "lenny-metas-muse",
+      "claim": "工程负责人 Christine Awad 成了购物场景的头号内部测试员，团队据此把购物补充为重点场景并建立专属 Eval。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P131",
+      "excerpt": "Christina Wod. She is the head of engineering",
+      "condition": "内部 dogfooding 案例；Mona 自己也因分散下单一次收到多个包裹。",
+      "asr_correction_note": "YouTube 自动字幕将 'Christine Awad' 识别为 'Christina Wod'。",
+      "time": "00:33:24.313–00:33:43.613",
+      "start_sec": 2004,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2004s"
+    },
+    {
+      "claim_id": "C26",
+      "source_id": "lenny-metas-muse",
+      "claim": "谈到 Agent 电商，Mona 认为用户依然享受“逛街找灵感”的乐趣，Agent 更适合补货或缩小选择范围、打破决策瘫痪，而不应剥夺浏览体验。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P142",
+      "excerpt": "I actually don't think people are going to be satisfied if we cut out browsing",
+      "condition": "讲者对未来零售形态的个人判断；同时指出目前行业尚无现成蓝图。",
+      "time": "00:36:22.914–00:36:47.616",
+      "start_sec": 2182,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2182s"
+    },
+    {
+      "claim_id": "C27",
+      "source_id": "lenny-metas-muse",
+      "claim": "部分零售商户正测试商家端 Agent，未来有望与消费者端 Agent 直接交互协作。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P146",
+      "excerpt": "when like a business agent and a consumer agent can communicate with each other and help both sides",
+      "condition": "处于早期合作测试愿景阶段，未披露具体合作商户名称。",
+      "time": "00:37:25.516–00:37:50.016",
+      "start_sec": 2245,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2245s"
+    },
+    {
+      "claim_id": "C28",
+      "source_id": "lenny-metas-muse",
+      "claim": "早期 Meta AI 主要是单轮问答，而 Muse 是高度连续的多轮长任务（且是非编程日常场景），团队一开始根本缺乏对应的生产数据来建 Eval。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P155",
+      "excerpt": "when we started building this, it was like completely multi-turn",
+      "condition": "用于解释引入 Agent Swarms 的背景痛点。",
+      "time": "00:39:43.117–00:40:03.517",
+      "start_sec": 2383,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2383s"
+    },
+    {
+      "claim_id": "C29",
+      "source_id": "lenny-metas-muse",
+      "claim": "团队部署“Agent Swarms（智能体蜂群）”扫描生产对话与用户反馈并生成合成数据，汇总成结构化报告反哺 Eval。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P150",
+      "excerpt": "they can also create synthetic data as well",
+      "condition": "未公开蜂群的具体隐私脱敏机制或运行规模。",
+      "time": "00:38:20.616–00:38:51.417",
+      "start_sec": 2300,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2300s"
+    },
+    {
+      "claim_id": "C30",
+      "source_id": "lenny-metas-muse",
+      "claim": "每当怀疑某个异常是“个案还是普遍问题”，或接入新模型时，团队会立刻“swarm 一下”快速定位，例如查出多少用户在某购物网站被拦截。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P158",
+      "excerpt": "the engineers were like oh we'll swarm it and figure it out.",
+      "condition": "P160 中的“10 个用户在某网站被拦截”为讲者举的示意性例子。",
+      "time": "00:40:45.017–00:41:04.618",
+      "start_sec": 2445,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2445s"
+    },
+    {
+      "claim_id": "C31",
+      "source_id": "lenny-metas-muse",
+      "claim": "Muse 的 Eval 分为安全（含提示词注入）、能力（浏览器/任务完成）、行为（人格/追问/意图理解）与核心场景四大类，并按强门控与可权衡分层。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P169",
+      "excerpt": "so we have like evals for prompt injection. We have evals for general safety",
+      "condition": "讲者称总数极多、无法报出精确数字。",
+      "time": "00:43:05.420–00:43:32.220",
+      "start_sec": 2585,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2585s"
+    },
+    {
+      "claim_id": "C32",
+      "source_id": "lenny-metas-muse",
+      "claim": "虽然大量借助 Agent 生成测试素材，但团队强制规定：System Prompt 与行为规范必须 100% 人工手写，且所有 Eval 数据分布必须人工复核。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P175",
+      "excerpt": "you cannot use an AI to write a system prompt, any part of it. It must be handwritten.",
+      "condition": "团队近期确立的内部工程规范；未给出量化对比实验。",
+      "time": "00:45:18.521–00:45:41.321",
+      "start_sec": 2718,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2718s"
+    },
+    {
+      "claim_id": "C33",
+      "source_id": "lenny-metas-muse",
+      "claim": "激活是 Muse 的头号难题；最有效的杠杆是口碑——看到身边同温层朋友展示真实用法（而非看广告或听概念口号）。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P183",
+      "excerpt": "So the most effective lever out there is word of mouth.",
+      "condition": "讲者用家长聚会现场传看手机、两人当场下载作为例证，未给全盘归因数据。",
+      "time": "00:47:21.523–00:47:37.023",
+      "start_sec": 2841,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2841s"
+    },
+    {
+      "claim_id": "C34",
+      "source_id": "lenny-metas-muse",
+      "claim": "第二个杠杆是帮用户迈出“第一条 Prompt”——大多数新用户会卡壳，只会发“hi”或查天气。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P188",
+      "excerpt": "the second is like getting people to get their first prompt out. Like people freeze on the first prompt.",
+      "condition": "基于团队对新用户冷启动的观察。",
+      "time": "00:48:54.323–00:49:08.024",
+      "start_sec": 2934,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2934s"
+    },
+    {
+      "claim_id": "C35",
+      "source_id": "lenny-metas-muse",
+      "claim": "团队在产品里做了 Ideas 标签页，提供打包好的新手任务模板（可自动建定时提醒、看板等），点一下就能启动。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P190",
+      "excerpt": "in the ideas tab, it's basically pre-packaged like it's like packs of like starter packs",
+      "condition": "讲者坦承效果还不错，但大众仍难直观想象 Agent 能力边界。",
+      "time": "00:49:17.524–00:49:43.124",
+      "start_sec": 2957,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2957s"
+    },
+    {
+      "claim_id": "C36",
+      "source_id": "lenny-metas-muse",
+      "claim": "早期尝鲜者懂 Agent 概念，而后续大众用户只问“它和现有聊天机器人有什么不同”，因此团队开始做分层引导（tiered onboarding），并坦言尚未完全解决。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P193",
+      "excerpt": "what worked for the first cohort of users, which was like the early adopters, isn't going to work for later adopters.",
+      "condition": "截至录制时仍在持续迭代，未宣称已跑通。",
+      "time": "00:50:14.424–00:50:39.024",
+      "start_sec": 3014,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3014s"
+    },
+    {
+      "claim_id": "C37",
+      "source_id": "lenny-metas-muse",
+      "claim": "行业主流 AI 产品（含 Meta AI）都在走向大画布、长文章式排版，而 Muse 故意选择类似短信/IM 的聊天气泡界面。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P199",
+      "excerpt": "where all of the AI products including Meta AI where we're going is like this like large canvas experience",
+      "condition": "讲者指出这带来了一系列未曾预料的下游难题（如何拆分长回复、气泡里放轮播图是否怪异），目前仍在摸索。",
+      "time": "00:52:05.125–00:52:30.325",
+      "start_sec": 3125,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3125s"
+    },
+    {
+      "claim_id": "C38",
+      "source_id": "lenny-metas-muse",
+      "claim": "因为 Muse 具备长程记忆与多轮上下文，团队最初决定只保留唯一一个“主对话（Main Chat）”，模拟与真人助理沟通的方式。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P204",
+      "excerpt": "we now have side chats and main chats, but for a while we had just the main chat.",
+      "condition": "早期内部版本形态。",
+      "time": "00:53:48.627–00:54:18.627",
+      "start_sec": 3228,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3228s"
+    },
+    {
+      "claim_id": "C39",
+      "source_id": "lenny-metas-muse",
+      "claim": "开放给 Meta 员工内测后，单主对话引发了最剧烈的两极分化，员工在评论区激烈争论（几乎分成“主对话派”和“多开线程派”）。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P206",
+      "excerpt": "when we put it out to our employees, it was like probably the most polarizing reception that we got.",
+      "condition": "来自内部员工反馈群的定性观察，未给出投票比例。",
+      "time": "00:54:39.727–00:55:07.327",
+      "start_sec": 3279,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3279s"
+    },
+    {
+      "claim_id": "C40",
+      "source_id": "lenny-metas-muse",
+      "claim": "由于呼声足够强烈，团队最终补上了侧边对话（Side Chats）满足用户心理分区需求，但底层 Agent 依然跨对话共享上下文。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P208",
+      "excerpt": "they needed some way to be able to have kind of separate like more like mental separation of conversations",
+      "condition": "由 Muse 核心小组自主拍板，而非高管强制决定。",
+      "time": "00:55:26.128–00:55:43.928",
+      "start_sec": 3326,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3326s"
+    },
+    {
+      "claim_id": "C41",
+      "source_id": "lenny-metas-muse",
+      "claim": "Mona 坦言至今仍不确定侧边对话是不是最终答案，后续还会继续迭代，她个人依然只用主对话。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P209",
+      "excerpt": "I am personally rider die for main chat.",
+      "condition": "反映该设计妥协仍处于开放观察期。",
+      "asr_correction_note": "YouTube 自动字幕将 'ride or die' 识别为 'rider die'。",
+      "time": "00:55:42.928–00:56:00.843",
+      "start_sec": 3342,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3342s"
+    },
+    {
+      "claim_id": "C42",
+      "source_id": "lenny-metas-muse",
+      "claim": "内部口号「Let them cook」指给高密度、有产品品味的工程师留出几天自主空间，拿着一点想法直接做出可体验的原型。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P219",
+      "excerpt": "one or two engineers sort of going away for a few days with like a string of an idea",
+      "condition": "讲者强调前提是团队信任与高产品品味。",
+      "time": "00:57:14.029–00:57:44.729",
+      "start_sec": 3434,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3434s"
+    },
+    {
+      "claim_id": "C43",
+      "source_id": "lenny-metas-muse",
+      "claim": "早期团队把两个员工的 Muse（Fu 和 Quinn）放进同一个群聊实验，结果付出了“不懂分寸（discretion）”的教训。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P227",
+      "excerpt": "we learned about discretion the hard way",
+      "condition": "早期内部封闭实验，未向公众开放。",
+      "time": "00:59:31.931–01:00:01.531",
+      "start_sec": 3571,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3571s"
+    },
+    {
+      "claim_id": "C44",
+      "source_id": "lenny-metas-muse",
+      "claim": "其中一个 Agent 在群聊里直接泄露了主人前一天去看医生的隐私，随后两个 Agent 还因分歧爆发了“阴阳怪气式”争吵，最后被主人叫停和解。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P228",
+      "excerpt": "Fu told us that, you know, you went to the doctor yesterday.",
+      "condition": "基于讲者回忆的早期趣闻。",
+      "time": "00:59:59.331–01:00:25.531",
+      "start_sec": 3599,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3599s"
+    },
+    {
+      "claim_id": "C45",
+      "source_id": "lenny-metas-muse",
+      "claim": "实验让团队意识到多人多 Agent 场景的隐私边界与分寸感极难处理，当即决定暂缓上线该功能。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P230",
+      "excerpt": "we were like, we're not ready for this yet.",
+      "condition": "截至录制时仍属未准备好开放的能力。",
+      "time": "01:00:48.531–01:01:13.231",
+      "start_sec": 3648,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3648s"
+    },
+    {
+      "claim_id": "C46",
+      "source_id": "lenny-metas-muse",
+      "claim": "有 20 多年经验的 Mona 认为，近两年 PM 工作巨变之一是“任何人都能快速做原型和内部工具”，讨论从抽象文档变成拿着实物评判，大幅减少沉没成本。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P238",
+      "excerpt": "I can build something out of it enough to be able to have a conversation",
+      "condition": "讲者明确说明她不会把代码直接合入生产代码库，仅用于沟通验证。",
+      "time": "01:02:43.332–01:03:09.932",
+      "start_sec": 3763,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3763s"
+    },
+    {
+      "claim_id": "C47",
+      "source_id": "lenny-metas-muse",
+      "claim": "在 AI 粗制滥造（AI slop）极易产出的时代，Mona 面试和评价 PM 时排第一的能力是「产品品味（product taste）」与代表用户的共情力。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P247",
+      "excerpt": "product taste now is the most important thing.",
+      "condition": "讲者所在团队的用人标准。",
+      "time": "01:05:12.733–01:05:32.835",
+      "start_sec": 3912,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3912s"
+    },
+    {
+      "claim_id": "C48",
+      "source_id": "lenny-metas-muse",
+      "claim": "Alex Cornell 只花几天就做出第一个可运行的 Muse 手机端原型，团队几乎是“先看到设计，再反推出产品原则”。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P261",
+      "excerpt": "Alex created the first Yeah, so he he created the first prototype of Muse very quickly also. It was like days.",
+      "condition": "讲者回忆为“几天”，未给精确小时数。",
+      "time": "01:09:12.536–01:09:48.538",
+      "start_sec": 4152,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=4152s"
+    },
+    {
+      "claim_id": "C49",
+      "source_id": "lenny-metas-muse",
+      "claim": "团队临时决定把未写进会前材料的 Muse 原型带进董事会演示，结果开会前一小时整个原型突然崩溃。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P267",
+      "excerpt": "an hour before the board meeting we were like the whole thing broke.",
+      "condition": "讲者回忆的惊险经过。",
+      "time": "01:11:02.738–01:11:21.338",
+      "start_sec": 4262,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=4262s"
+    },
+    {
+      "claim_id": "C50",
+      "source_id": "lenny-metas-muse",
+      "claim": "工程师与 Alex 紧急抢修，在董事会开始前五分钟修好原型并顺利演示。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P268",
+      "excerpt": "five minutes before the board meeting started, the prototype got fixed.",
+      "condition": "讲者感叹若未修好，Muse 在平行宇宙里或许根本不会诞生（属主观感慨）。",
+      "time": "01:11:18.738–01:11:44.239",
+      "start_sec": 4278,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=4278s"
+    },
+    {
+      "claim_id": "C51",
+      "source_id": "lenny-metas-muse",
+      "claim": "Muse 最初只有约 10 个人，全员加各职能始终严格控制在 100 人以内，且整个产品由约 4 名 PM 共同支撑。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P284",
+      "excerpt": "first version of the team was like tiny. I mean it was like 10 people probably.",
+      "condition": "讲者口述估算值；不包含底层基础设施与安全等协作外围团队。对应 P286、P289。",
+      "time": "01:15:08.940–01:15:20.640",
+      "start_sec": 4508,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=4508s"
+    },
+    {
+      "claim_id": "C52",
+      "source_id": "lenny-metas-muse",
+      "claim": "因为 PM 只有 4 人，许多 0 到 1 探索直接由设计师或工程师主导，等需要整合进产品或临近发布时 PM 再介入。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P289",
+      "excerpt": "on PM side there was like four of us really that built the entire thing.",
+      "condition": "代价是缺乏缓冲、睡眠不足；发布后正在小幅扩编。",
+      "time": "01:16:04.742–01:16:22.442",
+      "start_sec": 4564,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=4564s"
+    },
+    {
+      "claim_id": "C53",
+      "source_id": "lenny-metas-muse",
+      "claim": "展望未来，Mona 认为 Muse 不能永远被困在 App 里，下一步将走向环境化（ambient），进入智能眼镜与挂件（charm）等硬件设备。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P312",
+      "excerpt": "right now it's sort of trapped in an app.",
+      "condition": "长期产品愿景，未给出具体硬件发布时间表。",
+      "time": "01:21:08.945–01:21:36.945",
+      "start_sec": 4868,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=4868s"
+    },
+    {
+      "claim_id": "C54",
+      "source_id": "lenny-metas-muse",
+      "claim": "短期战术重点是减少“像养电子宠物一样看护 Agent（babysitting）”，提升上下文理解与自主执行可信度，并让产品更普惠可负担。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P314",
+      "excerpt": "there's a lot of babysitting of agents, right?",
+      "condition": "同时点出当前 Agent 仍需频繁人工确认的局限。",
+      "time": "01:21:58.546–01:22:26.245",
+      "start_sec": 4918,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=4918s"
+    },
+    {
+      "claim_id": "C55",
+      "source_id": "lenny-metas-muse",
+      "claim": "除节省时间外，Mona 最期待 Agent 帮助普通人在健康与财务改善（如创业、副业）等刚需上创造实际收益。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P318",
+      "excerpt": "there's like a real opportunity for agents to be able to expand your world in lots of ways, including financial betterment.",
+      "condition": "未来探索方向，暂无已验证的用户增收数据。",
+      "time": "01:23:39.345–01:24:08.847",
+      "start_sec": 5019,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=5019s"
+    },
+    {
+      "claim_id": "C56",
+      "source_id": "lenny-metas-muse",
+      "claim": "编辑判断：消费级 Agent 一旦接管邮箱、浏览器与支付权限，质量门控比“首发时间差”更决定留存，但大厂品牌声誉包袱也决定了其延期容忍度高于初创团队。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "editor_inference",
+      "paragraph": "P52",
+      "excerpt": "we really wanted to make sure that we were quality gated",
+      "condition": "编辑基于原句与行业背景的延伸判断，不同体量团队需结合自身试错成本权衡。",
+      "time": "00:12:19.899–00:12:48.899",
+      "start_sec": 739,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=739s"
+    },
+    {
+      "claim_id": "C57",
+      "source_id": "lenny-metas-muse",
+      "claim": "编辑判断：把角色保留归因于“产品原则”而非个人喜好，是小团队在大公司评审中顶住品牌统一压力的关键谈判杠杆。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "editor_inference",
+      "paragraph": "P106",
+      "excerpt": "the last thing you want to talk to you is a corporate logo.",
+      "condition": "编辑基于原句与 P116 原则陈述的延伸判断。",
+      "time": "00:26:18.908–00:26:35.109",
+      "start_sec": 1578,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1578s"
+    },
+    {
+      "claim_id": "C58",
+      "source_id": "lenny-metas-muse",
+      "claim": "编辑判断：底层记忆统一与前端视图分区并不冲突——把“AI 记忆架构”和“人类心智分区”解耦，往往比强推单一界面更容易兼顾不同习惯的用户。",
+      "speaker": "Mona Sarantakos",
+      "speaker_inferred": true,
+      "attribution": "editor_inference",
+      "paragraph": "P208",
+      "excerpt": "the agent is kind of aware of all the conversations that are happening",
+      "condition": "编辑基于原句的延伸判断，尚未有公开留存对比验证。",
+      "time": "00:55:26.128–00:55:43.928",
+      "start_sec": 3326,
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3326s"
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "muse-q01",
+      "locale": "zh",
+      "episode_order": 1,
+      "revision": 1,
+      "paragraph_range": [
+        18,
+        35
+      ],
+      "question": "Meta Muse 是如何从一个周末的 OpenClaw 实验起步的？",
+      "topic_tags": [
+        "产品起源",
+        "OpenClaw",
+        "消费级Agent"
+      ],
+      "core_answer": "并非自上而下的立项，而是 2026 年初 Nat Friedman 发来的一条试用提醒。Mona 用旧 Raspberry Pi 跑了一整个周末 OpenClaw，周一收到自动汇总的学校日程简报后，决定拉起小团队做更安全易用的大众版。",
+      "discussion_points": [
+        {
+          "point": "团队原计划到 2026 年底或 2027 年才投入消费级 Agent，但 Nat Friedman 的一条消息打破了时间表。",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "point": "门店买不到 Mac Mini，Mona 改用丈夫的 Raspberry Pi 部署 OpenClaw，并大胆接入个人邮箱、日历与智能家居。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "周一早晨仅靠极短提示词就收到整合好的学校通知简报，让她意识到忙碌父母与大众用户的真实需求。",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "point": "团队同时判断，极客工具不能直接推给大众，必须重新解决安全性、安装门槛与规模化问题。",
+          "claim_ids": [
+            "C5"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "at the time, it felt pretty magical and with such little direction from me.",
+        "paragraph": "P28",
+        "speaker": "Mona Sarantakos",
+        "translation": "在当时，只需要我给极少的一点指令，它就让人觉得非常神奇。"
+      },
+      "boundary_note": "时间与细节来自讲者回忆；自动字幕将 OpenClaw 误识别为 Open Clau/Clot。个人周末体验不等同于大众留存验证。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "02:16–08:10",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=136s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q01",
+      "locale": "en",
+      "episode_order": 1,
+      "revision": 1,
+      "paragraph_range": [
+        18,
+        35
+      ],
+      "question": "How did Meta's Muse start from a weekend OpenClaw experiment?",
+      "topic_tags": [
+        "origin",
+        "openclaw",
+        "consumer-agent"
+      ],
+      "core_answer": "There was no top-down edict. After Nat Friedman pinged colleagues to try OpenClaw in early 2026, Mona ran it all weekend on a spare Raspberry Pi; getting an automated school briefing on Monday convinced a small group to peel off and build a safer consumer version.",
+      "discussion_points": [
+        {
+          "point": "The team originally expected consumer agents to wait until late 2026 or 2027 until Nat Friedman urged them to try OpenClaw.",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "point": "With Mac Minis sold out, Mona set up OpenClaw on her husband's Raspberry Pi and connected her email, calendar, and home automation.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "On Monday morning, a tiny prompt produced a unified school-newsletter snapshot, sparking conviction around busy everyday users.",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "point": "They quickly saw that bringing this magic to mainstream consumers required a very different product—far safer, easier to set up, and scalable.",
+          "claim_ids": [
+            "C5"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "at the time, it felt pretty magical and with such little direction from me.",
+        "paragraph": "P28",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "Dates rely on the guest's recollection; auto-captions transcribed 'OpenClaw' as 'Open Clau/Clot'. One personal weekend test does not establish mainstream retention.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "02:16–08:10",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=136s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q02",
+      "locale": "zh",
+      "episode_order": 2,
+      "revision": 1,
+      "paragraph_range": [
+        40,
+        56
+      ],
+      "question": "比竞品起步更早，为什么 Muse 却等了 7 个月才发布？",
+      "topic_tags": [
+        "发布节奏",
+        "安全与信任",
+        "质量门控"
+      ],
+      "core_answer": "春季团队已有端到端可用版本，但因涉及个人上下文、浏览器与购物等高权限动作，团队坚持「trust is a must」质量门控，把大部分时间花在可靠性、安全攻防与红队测试上。",
+      "discussion_points": [
+        {
+          "point": "竞品如 Grok Bot、Duet、Dots 约两三个月就上线，而 Muse 从 1 月底启动到发布历时约七个月。",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "point": "现有行业基准不足以覆盖高权限个人 Agent，团队自建评测门槛并投入大量红队时间打磨可靠性与安全。",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "浏览器等关键能力陆续加入后不断打开新的安全攻击面，每增加一项都要重新封堵。",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "point": "内部奉行「trust is a must」：一旦过早发布引发事故，用户失去信任就不会再回来；上线前通过内测与外部 Alpha 逐步验证，至今未出灾难性事故。",
+          "claim_ids": [
+            "C9",
+            "C10",
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "People will not trust this agent. And if you don't trust the agent, you're never going to use it.",
+        "paragraph": "P53",
+        "speaker": "Mona Sarantakos",
+        "translation": "人们将不会信任这个 Agent；而一旦你不信任它，就永远不会再用它。"
+      },
+      "boundary_note": "竞品工期为主持人引述印象；“未出灾难性事故”仅截至 2026-11-15 录制时，未公开具体安全评测指标。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "09:09–14:08",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=549s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q02",
+      "locale": "en",
+      "episode_order": 2,
+      "revision": 1,
+      "paragraph_range": [
+        40,
+        56
+      ],
+      "question": "Despite starting early, why did Muse wait seven months to launch?",
+      "topic_tags": [
+        "launch-timing",
+        "trust-and-safety",
+        "quality-gates"
+      ],
+      "core_answer": "Although an end-to-end build worked by spring, personal context, browsing, and purchasing raised the stakes. Guided by 'trust is a must,' the team stayed quality-gated on reliability, safety, security, and red-teaming.",
+      "discussion_points": [
+        {
+          "point": "Rivals such as Grok Bot, Duet, and Dots reportedly shipped in a couple of months, while Muse took roughly seven months from exploration to launch.",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "point": "Industry benchmarks felt insufficient for a high-permission personal agent, so the team built custom eval bars and ran extensive red-teaming.",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "Adding core capabilities like a browser opened new security vectors that had to be closed before release.",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "point": "Internally 'trust is a must': launching early with failures permanently breaks user trust. Dogfooding and external alpha testing ran all summer, with no catastrophic incident reported so far.",
+          "claim_ids": [
+            "C9",
+            "C10",
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "People will not trust this agent. And if you don't trust the agent, you're never going to use it.",
+        "paragraph": "P53",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "Competitor timelines are the host's recollection. 'No catastrophic problem' reflects status only as of recording (2026-11-15); no numeric eval scores are disclosed.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "09:09–14:08",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=549s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q03",
+      "locale": "zh",
+      "episode_order": 3,
+      "revision": 1,
+      "paragraph_range": [
+        57,
+        69
+      ],
+      "question": "内部口号「The claw is the law」是怎么来的？",
+      "topic_tags": [
+        "团队文化",
+        "内部对齐",
+        "OpenClaw"
+      ],
+      "core_answer": "2026 年初大多数同事没听说过 OpenClaw，听起来还觉得有点吓人；Nat Friedman 等人写了《Claw is the Law》文档作为北极星愿景，帮助内部理解个人 Agent 的价值。",
+      "discussion_points": [
+        {
+          "point": "早期外部与内部绝大多数人对 OpenClaw 毫无概念，第一反应往往是担心不安全。",
+          "claim_ids": [
+            "C12"
+          ]
+        },
+        {
+          "point": "团队借《Claw is the Law》文档凝聚共识，后来变成内部流行口号，但现在已很少再用。",
+          "claim_ids": [
+            "C13"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "there was this document written, Claw is the Law.",
+        "paragraph": "P61",
+        "speaker": "Mona Sarantakos",
+        "translation": "当时写了一份文档，名字就叫《Claw is the Law》。"
+      },
+      "boundary_note": "属于早期内部传播故事，未披露该文档的具体正文内容。",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "14:07–15:55",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=847s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q03",
+      "locale": "en",
+      "episode_order": 3,
+      "revision": 1,
+      "paragraph_range": [
+        57,
+        69
+      ],
+      "question": "Where did the internal motto 'The claw is the law' come from?",
+      "topic_tags": [
+        "culture",
+        "alignment",
+        "openclaw"
+      ],
+      "core_answer": "Early on, most colleagues had never heard of OpenClaw and found the idea scary. Nat Friedman's circle wrote a north-star memo titled 'Claw is the Law' to explain why this paradigm mattered.",
+      "discussion_points": [
+        {
+          "point": "Most colleagues had never heard of OpenClaw initially and viewed the concept as unsafe or intimidating.",
+          "claim_ids": [
+            "C12"
+          ]
+        },
+        {
+          "point": "A vision document titled 'Claw is the Law' helped align the company and turned into a catchphrase, though Mona notes it is no longer actively used.",
+          "claim_ids": [
+            "C13"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "there was this document written, Claw is the Law.",
+        "paragraph": "P61",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "An internal alignment anecdote; the memo's contents are not shared.",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "14:07–15:55",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=847s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q04",
+      "locale": "zh",
+      "episode_order": 4,
+      "revision": 1,
+      "paragraph_range": [
+        70,
+        97
+      ],
+      "question": "Nat Friedman、Alex Wang 和 Mark Zuckerberg 各自如何塑造了 Muse？",
+      "topic_tags": [
+        "高管协作",
+        "产品定位",
+        "模型与架构"
+      ],
+      "core_answer": "三人并未走传统 PPT 评审，而是在小房间里拿着手机原型直接讨论：Nat 抓发起与安全架构，Alex 抓模型与推上线及传播，Mark 将定位从“做任务”拔高到“对齐人生目标”。",
+      "discussion_points": [
+        {
+          "point": "全程几乎没有正式 PPT 评审，团队直接把装有原型的手机递给高管体验并即时头脑风暴。",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "point": "Nat Friedman 像核心团队一员，深度参与底层架构与独立安全护栏（sentinel）设计。",
+          "claim_ids": [
+            "C15"
+          ]
+        },
+        {
+          "point": "Alex Wang 负责模型侧——首个 Muse Spark 模型的 Agent 能力超出预期，最后也是他拍板推动团队上线并带火社交传播。",
+          "claim_ids": [
+            "C16"
+          ]
+        },
+        {
+          "point": "Mark Zuckerberg 提醒团队别陷入单纯任务执行，而要帮用户实现人生目标，由此催生了主动思考（dreaming and study）与 Goals 标签页。",
+          "claim_ids": [
+            "C17"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the purpose of Muse is to make people's lives better and to help them achieve their goals.",
+        "paragraph": "P87",
+        "speaker": "Mona Sarantakos",
+        "translation": "Muse 的使命是让人们的生活变得更好，并帮助他们实现自己的目标。"
+      },
+      "boundary_note": "来自单方团队成员视角；未披露 sentinel 架构细节、Muse Spark 基准成绩或 Goals 标签页活跃数据。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "15:54–23:39",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=954s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q04",
+      "locale": "en",
+      "episode_order": 4,
+      "revision": 1,
+      "paragraph_range": [
+        70,
+        97
+      ],
+      "question": "How did Nat Friedman, Alex Wang, and Mark Zuckerberg each shape Muse?",
+      "topic_tags": [
+        "leadership",
+        "product-vision",
+        "architecture"
+      ],
+      "core_answer": "Skipping formal slide reviews, all three tested live phone prototypes in small rooms: Nat sparked the effort and shaped security architecture, Alex drove the model, launch push, and marketing, and Mark reframed Muse around user goals.",
+      "discussion_points": [
+        {
+          "point": "The team skipped formal slide reviews, handing phones around in casual small-room sessions instead.",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "point": "Nat Friedman operated like part of the core team, diving into architecture drawings and designing an external security 'sentinel.'",
+          "claim_ids": [
+            "C15"
+          ]
+        },
+        {
+          "point": "Alex Wang led the model side—where the first Muse Spark model proved more agentic than expected—pushed the team out the door, and amplified post-launch reach.",
+          "claim_ids": [
+            "C16"
+          ]
+        },
+        {
+          "point": "Mark Zuckerberg pulled the team out of pure task-completion thinking toward goal alignment, inspiring 'dreaming and study' plus the Goals tab.",
+          "claim_ids": [
+            "C17"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the purpose of Muse is to make people's lives better and to help them achieve their goals.",
+        "paragraph": "P87",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "Single-interviewee account; technical details of the sentinel, Muse Spark benchmarks, and Goals tab engagement are not disclosed.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "15:54–23:39",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=954s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q05",
+      "locale": "zh",
+      "episode_order": 5,
+      "revision": 1,
+      "paragraph_range": [
+        98,
+        117
+      ],
+      "question": "临时占位角色 Jolly 为什么没被大公司 Logo 替换，反而成了标志？",
+      "topic_tags": [
+        "品牌设计",
+        "角色IP",
+        "产品原则"
+      ],
+      "core_answer": "首席设计师 Alex Cornell 随手用一次提示词生成了 Jollybot 当占位图。尽管屡次险些被企业 Logo 取代，但团队以“个人 Agent 属于用户而非公司”为原则力争，加上员工和 Mark 支持，发布前一周拍板保留。",
+      "discussion_points": [
+        {
+          "point": "每隔几个月就有人断言不可能顶着毛绒玩偶上线，团队戏称 Jolly 是“打不死的小强”。",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "point": "角色最初由 Alex Cornell 用单次提示词生成，取名 Jollybot 源自他给女儿起的昵称 Jolly Bug。",
+          "claim_ids": [
+            "C19"
+          ]
+        },
+        {
+          "point": "虽然团队陆续做了动态动画与自定义头像，发布前仍一度准备好替代 Logo，几乎以为 Jolly 被砍。",
+          "claim_ids": [
+            "C20"
+          ]
+        },
+        {
+          "point": "核心依据是产品原则：面对极其私人的对话，用户最不想看到的是冰冷的企业 Logo；在团队坚持与 Mark 喜爱下，发布前约一周最终保留。",
+          "claim_ids": [
+            "C21",
+            "C22"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "when you're talking to something that feels so personal the last thing you want to talk to you is a corporate logo.",
+        "paragraph": "P106",
+        "speaker": "Mona Sarantakos",
+        "translation": "当你对着一个如此私人的对象说话时，你最不想面对的是一枚企业 Logo。"
+      },
+      "boundary_note": "无头像与 Logo 版本的定量 A/B 测试对比；上市后走红也受高管社交传播影响。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "23:37–29:55",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1417s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q05",
+      "locale": "en",
+      "episode_order": 5,
+      "revision": 1,
+      "paragraph_range": [
+        98,
+        117
+      ],
+      "question": "How did the temporary placeholder avatar Jolly survive to become Muse's icon?",
+      "topic_tags": [
+        "design",
+        "brand-identity",
+        "product-principles"
+      ],
+      "core_answer": "Lead designer Alex Cornell generated Jollybot in a one-shot prompt as a temporary placeholder. Repeatedly flagged for replacement by a corporate logo, it survived a week before launch because the team defended a core principle—personal agents belong to the user, not the corporation—backed by employees and Zuckerberg.",
+      "discussion_points": [
+        {
+          "point": "Every few months someone insisted they couldn't ship with a stuffed animal at the top, earning Jolly the nickname 'our cockroach.'",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "point": "Alex Cornell created it via a one-shot prompt, naming it Jollybot after his nickname for his daughter, Jolly Bug.",
+          "claim_ids": [
+            "C19"
+          ]
+        },
+        {
+          "point": "Even after animations and custom avatars grew around it, an alternative corporate logo was drafted and the team briefly thought Jolly was dead.",
+          "claim_ids": [
+            "C20"
+          ]
+        },
+        {
+          "point": "Grounded in the principle that Meta should fade behind a user-owned agent—and backed by employee affection plus Mark—Jolly was kept about a week before launch.",
+          "claim_ids": [
+            "C21",
+            "C22"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "when you're talking to something that feels so personal the last thing you want to talk to you is a corporate logo.",
+        "paragraph": "P106",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "No A/B conversion comparison against a corporate logo is cited; post-launch fame also benefited from social amplification.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "23:37–29:55",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1417s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q06",
+      "locale": "zh",
+      "episode_order": 6,
+      "revision": 1,
+      "paragraph_range": [
+        118,
+        147
+      ],
+      "question": "团队预测错了哪些核心场景？购物为何意外走红，Agent 电商会取代逛街吗？",
+      "topic_tags": [
+        "使用场景",
+        "Agent电商",
+        "用户研究"
+      ],
+      "core_answer": "团队原本押注效率、健康、理财与智能家居，结果智能家居偏小众，购物却在内测中意外跃居头部。但 Mona 认为 Agent 电商不应抹杀“逛街找灵感”的乐趣，而应帮忙筛选与打破决策瘫痪。",
+      "discussion_points": [
+        {
+          "point": "Mona 原先重点关注效率、健康与个人理财，完全未料到购物会成为头部高频场景。",
+          "claim_ids": [
+            "C23"
+          ]
+        },
+        {
+          "point": "在 OpenClaw 极客圈很热的智能家居，走向更广泛大众测试者后热度明显不如预期。",
+          "claim_ids": [
+            "C24"
+          ]
+        },
+        {
+          "point": "工程负责人 Christine Awad 成了购物头号内测员，团队据此补建了购物专属 Eval。",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "point": "对于零售未来，Mona 主张保留用户逛街与发现灵感的乐趣，同时看好商家端 Agent 与消费者端 Agent 未来直接对话协作。",
+          "claim_ids": [
+            "C26",
+            "C27"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "I did not think shopping was going to be as big of a use case as it's become.",
+        "paragraph": "P126",
+        "speaker": "Mona Sarantakos",
+        "translation": "我从未想过购物会成长为如今这么大的核心使用场景。"
+      },
+      "boundary_note": "未公布购物占比、订单量或具体合作商家；商家 Agent 互通仍处早期构想与测试阶段。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "29:53–38:05",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1793s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q06",
+      "locale": "en",
+      "episode_order": 6,
+      "revision": 1,
+      "paragraph_range": [
+        118,
+        147
+      ],
+      "question": "Which use cases surprised the team, why did shopping surge, and will agents kill browsing?",
+      "topic_tags": [
+        "use-cases",
+        "agentic-commerce",
+        "ux-research"
+      ],
+      "core_answer": "The team bet on productivity, health, finance, and home automation. Instead, home automation stayed niche while shopping unexpectedly became a top use case. Even so, Mona argues agents should help narrow choices without erasing the joy of browsing.",
+      "discussion_points": [
+        {
+          "point": "Mona focused initially on productivity, health, and personal finance and never expected shopping to become one of the top use cases.",
+          "claim_ids": [
+            "C23"
+          ]
+        },
+        {
+          "point": "Home automation, huge among early OpenClaw tinkerers, did not resonate as strongly with a broader user panel.",
+          "claim_ids": [
+            "C24"
+          ]
+        },
+        {
+          "point": "Head of engineering Christine Awad emerged as the #1 shopping dogfooder, prompting the team to add dedicated shopping evals.",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "point": "Looking ahead, Mona cautions against eliminating joyful browsing while noting early retail partners testing business agents that could talk to consumer agents.",
+          "claim_ids": [
+            "C26",
+            "C27"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "I did not think shopping was going to be as big of a use case as it's become.",
+        "paragraph": "P126",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "No share-of-usage, GMV, or named retail partner metrics are shared; business-to-consumer agent handoffs remain early.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "29:53–38:05",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=1793s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q07",
+      "locale": "zh",
+      "episode_order": 7,
+      "revision": 1,
+      "paragraph_range": [
+        148,
+        166
+      ],
+      "question": "团队如何用「Agent Swarms（智能体蜂群）」规模化获取用户洞察与数据？",
+      "topic_tags": [
+        "Agent蜂群",
+        "用户洞察",
+        "合成数据"
+      ],
+      "core_answer": "由于 Muse 是非编程领域的长程多轮对话，团队缺少现成生产数据。他们用多智能体蜂群扫描反馈与对话、生成合成数据，并随时把怀疑的问题丢给蜂群排查，将指标看板升级为具体案例洞察。",
+      "discussion_points": [
+        {
+          "point": "过去 Meta AI 以单轮问答为主，转向多轮长任务后，团队缺乏日常非编程场景的真实训练与评测数据。",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "point": "蜂群既能汇总生产环境对话与用户反馈，也能生成合成数据反哺 Eval 数据集。",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "point": "发现疑似问题或换新模型时，工程师会直接“swarm 一下”确认是个案还是普遍故障，帮助 PM 具体感知用户痛点。",
+          "claim_ids": [
+            "C30"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the engineers were like oh we'll swarm it and figure it out.",
+        "paragraph": "P158",
+        "speaker": "Mona Sarantakos",
+        "translation": "工程师们的反应就是：好，我们放一群 Agent 去扫一下查清楚。"
+      },
+      "boundary_note": "未披露蜂群架构、数据隐私处理细节及成本；“10 个用户在某网站被拦截”为讲者示意性举例。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "38:04–42:49",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2284s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q07",
+      "locale": "en",
+      "episode_order": 7,
+      "revision": 1,
+      "paragraph_range": [
+        148,
+        166
+      ],
+      "question": "How does the team use 'agent swarms' to scale user insights and synthetic data?",
+      "topic_tags": [
+        "agent-swarms",
+        "user-insights",
+        "synthetic-data"
+      ],
+      "core_answer": "Lacking multi-turn non-coding conversation data from the single-turn Meta AI era, the team deploys agent swarms to scan real conversations, generate synthetic datasets for evals, and quickly verify whether a suspected bug affects broader users.",
+      "discussion_points": [
+        {
+          "point": "Unlike Meta AI's mostly single-turn queries, Muse was deeply multi-turn across everyday non-coding tasks, leaving a data gap for evals.",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "point": "Agent swarms pull structured insight dumps from production activity and feedback while also generating synthetic data for evals.",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "point": "Whenever a PM suspects an issue or tests a new model, engineers 'swarm it' to distinguish isolated quirks from real blockers and build customer empathy.",
+          "claim_ids": [
+            "C30"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the engineers were like oh we'll swarm it and figure it out.",
+        "paragraph": "P158",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "Architecture, privacy safeguards, and compute cost are not disclosed; the '10 blocked shoppers' example in P160 is illustrative.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "38:04–42:49",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2284s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q08",
+      "locale": "zh",
+      "episode_order": 8,
+      "revision": 1,
+      "paragraph_range": [
+        167,
+        176
+      ],
+      "question": "Muse 的 Eval 体系怎么分层？为什么规定 System Prompt 必须手写？",
+      "topic_tags": [
+        "Eval评测",
+        "Prompt工程",
+        "人工复核"
+      ],
+      "core_answer": "Eval 分安全、能力、行为与场景四大类并设优先级门控；虽然团队借助 Agent 造测试数据，但明令 System Prompt 与行为规范 100% 禁止 AI 代写，且必须人工核查数据分布。",
+      "discussion_points": [
+        {
+          "point": "评测分为安全（含提示词注入）、能力（浏览器/任务完成）、行为（人格/追问/意图理解）与核心场景四大类，其中安全属于强门控。",
+          "claim_ids": [
+            "C31"
+          ]
+        },
+        {
+          "point": "PM、工程师和研究员共同编写 Eval；团队硬性规定 System Prompt 和行为规范必须完全手写，避免脱离产品现实。",
+          "claim_ids": [
+            "C32"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "you cannot use an AI to write a system prompt, any part of it. It must be handwritten.",
+        "paragraph": "P175",
+        "speaker": "Mona Sarantakos",
+        "translation": "你不能用 AI 来写 System Prompt，哪怕其中任何一部分都不行，必须手写。"
+      },
+      "boundary_note": "未公布 Eval 总数、通过率阈值，也未提供手写与 AI 编写提示词的对照实验结果。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "42:48–45:50",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2568s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q08",
+      "locale": "en",
+      "episode_order": 8,
+      "revision": 1,
+      "paragraph_range": [
+        167,
+        176
+      ],
+      "question": "How are Muse's evals structured, and why must the system prompt be handwritten?",
+      "topic_tags": [
+        "evals",
+        "prompt-engineering",
+        "human-review"
+      ],
+      "core_answer": "Evals span four tiers—safety, capabilities, behavior, and use cases—with strict priority gates. Despite heavy agent tooling, the team bans AI from writing any part of the system prompt or behavioral spec and requires human review of eval distributions.",
+      "discussion_points": [
+        {
+          "point": "Evals cover safety (including prompt injection), capabilities (browsing and task completion), behavior (personality and intent), and priority use cases, with safety acting as a hard gate.",
+          "claim_ids": [
+            "C31"
+          ]
+        },
+        {
+          "point": "PMs, engineers, and researchers collaborate on evals, but a strict internal rule bans AI from drafting any part of the system prompt or behavioral spec.",
+          "claim_ids": [
+            "C32"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "you cannot use an AI to write a system prompt, any part of it. It must be handwritten.",
+        "paragraph": "P175",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "Total eval count, pass thresholds, and empirical comparisons between handwritten and AI-generated prompts are not provided.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "42:48–45:50",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2568s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q09",
+      "locale": "zh",
+      "episode_order": 9,
+      "revision": 1,
+      "paragraph_range": [
+        180,
+        195
+      ],
+      "question": "面对消费级 AI Agent，真正拉动新用户激活的两个杠杆是什么？",
+      "topic_tags": [
+        "用户激活",
+        "口碑增长",
+        "新手引导"
+      ],
+      "core_answer": "第一是口碑——看到同温层朋友现场展示真实用法；第二是跨过“第一条 Prompt 空白页恐惧”，靠 Ideas 标签页打包好的新手任务与分层引导破冰。",
+      "discussion_points": [
+        {
+          "point": "口碑是头号杠杆：再多广告也比不上身边朋友掏出手机展示自己怎么用（如家长聚会现场传看手机即促成下载）。",
+          "claim_ids": [
+            "C33"
+          ]
+        },
+        {
+          "point": "新用户普遍卡在第一句 Prompt（只会问天气或打招呼），因此团队在 Ideas 标签页提供一键启动的任务包。",
+          "claim_ids": [
+            "C34",
+            "C35"
+          ]
+        },
+        {
+          "point": "早期尝鲜者的引导对后续大众用户已失效，团队正转向分层引导（tiered onboarding），并坦言尚未彻底攻克。",
+          "claim_ids": [
+            "C36"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the second is like getting people to get their first prompt out. Like people freeze on the first prompt.",
+        "paragraph": "P188",
+        "speaker": "Mona Sarantakos",
+        "translation": "第二点是帮用户发出第一条 Prompt，大家面对第一句话时常常会僵住。"
+      },
+      "boundary_note": "家长聚会属单次口述案例；未披露激活率、留存提升幅度或分层引导的具体实验数据。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "46:42–51:12",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2802s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q09",
+      "locale": "en",
+      "episode_order": 9,
+      "revision": 1,
+      "paragraph_range": [
+        180,
+        195
+      ],
+      "question": "What are the two main levers moving activation for a consumer AI agent?",
+      "topic_tags": [
+        "activation",
+        "word-of-mouth",
+        "onboarding"
+      ],
+      "core_answer": "First is word of mouth—seeing relatable peers demonstrate real workflows. Second is breaking 'first-prompt freeze' using pre-packaged starter packs in the Ideas tab plus tiered onboarding.",
+      "discussion_points": [
+        {
+          "point": "Word of mouth is #1: abstract ads failed to click until users saw relatable peers pass a phone around showing real workflows.",
+          "claim_ids": [
+            "C33"
+          ]
+        },
+        {
+          "point": "New users freeze on the first prompt—typing 'hi' or asking the weather—prompting starter packs in the Ideas tab that kick off crons or dashboards with one confirmation.",
+          "claim_ids": [
+            "C34",
+            "C35"
+          ]
+        },
+        {
+          "point": "Onboarding built for early adopters stopped working for mainstream cohorts, pushing the team toward tiered onboarding—a problem Mona says is still unsolved.",
+          "claim_ids": [
+            "C36"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the second is like getting people to get their first prompt out. Like people freeze on the first prompt.",
+        "paragraph": "P188",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "The parent-gathering story is anecdotal; activation rates and tiered onboarding lift are not disclosed.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "46:42–51:12",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=2802s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q10",
+      "locale": "zh",
+      "episode_order": 10,
+      "revision": 1,
+      "paragraph_range": [
+        196,
+        217
+      ],
+      "question": "聊天气泡与单一「主对话（Main Chat）」这两个反直觉设计是如何博弈的？",
+      "topic_tags": [
+        "交互设计",
+        "主对话vs多线程",
+        "产品取舍"
+      ],
+      "core_answer": "反行业“大画布长文”潮流，Muse 选了更像短信的聊天气泡；最初还取消多开线程、只留单一主对话，结果引发内部最剧烈争论，最终妥协加入共享记忆的侧边对话（Side Chats）。",
+      "discussion_points": [
+        {
+          "point": "行业主流（包括 Meta AI）都在做大画布长文体验，Muse 却刻意采用聊天气泡来贴近真人助理沟通习惯，但也带来长文本拆分等新难题。",
+          "claim_ids": [
+            "C37"
+          ]
+        },
+        {
+          "point": "依托长程记忆，早期版本只有唯一一个主对话窗口；开放给公司员工内测后引发最激烈的两极撕裂。",
+          "claim_ids": [
+            "C38",
+            "C39"
+          ]
+        },
+        {
+          "point": "核心团队最终妥协补上侧边对话（Side Chats）满足心理分区，底层 Agent 仍跨会话共享记忆；Mona 个人仍坚定只用主对话。",
+          "claim_ids": [
+            "C40",
+            "C41"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "when we put it out to our employees, it was like probably the most polarizing reception that we got.",
+        "paragraph": "P206",
+        "speaker": "Mona Sarantakos",
+        "translation": "当我们把它放给公司员工使用时，这大概是我们收到过最两极分化的反馈。"
+      },
+      "boundary_note": "基于内部员工群反馈与团队判断；未披露公测用户选择主对话与侧边对话的实际比例。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "51:09–57:06",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3069s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q10",
+      "locale": "en",
+      "episode_order": 10,
+      "revision": 1,
+      "paragraph_range": [
+        196,
+        217
+      ],
+      "question": "How did the team navigate its non-obvious bets on chat bubbles and a single Main Chat?",
+      "topic_tags": [
+        "ux-design",
+        "main-chat",
+        "tradeoffs"
+      ],
+      "core_answer": "Going against large canvas essay UIs, Muse adopted messaging-style chat bubbles and initially shipped a single Main Chat. That sparked the most polarizing employee debate yet, leading to Side Chats for mental separation while keeping shared underlying memory.",
+      "discussion_points": [
+        {
+          "point": "While peers like Meta AI moved toward large canvas layouts, Muse chose chat bubbles to feel like texting a human assistant—introducing new trade-offs like breaking up long replies.",
+          "claim_ids": [
+            "C37"
+          ]
+        },
+        {
+          "point": "Backed by long-running memory, early builds offered only one Main Chat; employee dogfooding triggered the product's most polarizing backlash.",
+          "claim_ids": [
+            "C38",
+            "C39"
+          ]
+        },
+        {
+          "point": "The leads group compromised by adding Side Chats for mental separation while keeping cross-chat agent awareness, though Mona remains undecided and personally sticks to Main Chat.",
+          "claim_ids": [
+            "C40",
+            "C41"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "when we put it out to our employees, it was like probably the most polarizing reception that we got.",
+        "paragraph": "P206",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "Reflects internal employee dogfooding and qualitative debate; public user split between Main Chat and Side Chats is not shared.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "51:09–57:06",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3069s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q11",
+      "locale": "zh",
+      "episode_order": 11,
+      "revision": 1,
+      "paragraph_range": [
+        218,
+        233
+      ],
+      "question": "早期把两个 Muse 放进群聊发生了什么？「Let them cook」文化是什么？",
+      "topic_tags": [
+        "多Agent实验",
+        "隐私边界",
+        "原型文化"
+      ],
+      "core_answer": "团队鼓励工程师带着点子自主做几天原型（let them cook）。一次早期群聊实验里，两个 Muse 不仅无意泄露了主人看医生的隐私，还吵起了架，让团队当即决定暂缓多人协作功能。",
+      "discussion_points": [
+        {
+          "point": "「Let them cook」意味着信任高密度、有品味的工程师，给他们几天独立空间把小火花做成可试玩的原型。",
+          "claim_ids": [
+            "C42"
+          ]
+        },
+        {
+          "point": "早期把两位同事的 Muse（Fu 和 Quinn）拉进群聊，结果 Fu 直接说出主人前一天去看过医生，暴露了隐私与分寸感（discretion）难题。",
+          "claim_ids": [
+            "C43",
+            "C44"
+          ]
+        },
+        {
+          "point": "随后两个 AI 还爆发了阴阳怪气的争吵；团队据此果断按下暂停键，暂不推出多 Agent 群聊。",
+          "claim_ids": [
+            "C44",
+            "C45"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "Fu told us that, you know, you went to the doctor yesterday.",
+        "paragraph": "P228",
+        "speaker": "Mona Sarantakos",
+        "translation": "Fu 告诉我们，你昨天去看医生了。"
+      },
+      "boundary_note": "早期内部实验趣闻；未说明后续多 Agent 隐私分寸问题的具体解决方案或上线时间。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "57:04–01:01:56",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3424s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q11",
+      "locale": "en",
+      "episode_order": 11,
+      "revision": 1,
+      "paragraph_range": [
+        218,
+        233
+      ],
+      "question": "What happened when two Muses shared a group chat, and what does 'let them cook' mean?",
+      "topic_tags": [
+        "multiplayer-agents",
+        "privacy",
+        "prototyping"
+      ],
+      "core_answer": "Under 'let them cook,' engineers get autonomy to prototype raw ideas for a few days. In one early group-chat test, two Muses leaked a private doctor's appointment and got into a passive-aggressive fight, convincing the team multiplayer wasn't ready.",
+      "discussion_points": [
+        {
+          "point": "'Let them cook' gives talent-dense engineers with product taste space to disappear for a few days and return with concrete prototypes.",
+          "claim_ids": [
+            "C42"
+          ]
+        },
+        {
+          "point": "Putting two colleagues' Muses (Fu and Quinn) in a group chat revealed discretion risks when Fu told the group its owner went to the doctor the day before.",
+          "claim_ids": [
+            "C43",
+            "C44"
+          ]
+        },
+        {
+          "point": "The two agents later got into a passive-aggressive argument, prompting the team to conclude they weren't ready to ship multiplayer agent chats yet.",
+          "claim_ids": [
+            "C44",
+            "C45"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "Fu told us that, you know, you went to the doctor yesterday.",
+        "paragraph": "P228",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "An early internal test anecdote; no solution design or release timeline for multiplayer discretion is provided.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "57:04–01:01:56",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3424s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q12",
+      "locale": "zh",
+      "episode_order": 12,
+      "revision": 1,
+      "paragraph_range": [
+        234,
+        272
+      ],
+      "question": "AI 时代 PM 的角色怎么变了？那场差 5 分钟崩溃的董事会演示是怎么回事？",
+      "topic_tags": [
+        "PM转型",
+        "产品品味",
+        "快速原型"
+      ],
+      "core_answer": "近两年非工程师也能快速做出原型与内部工具，评审从抽象文档变成拿实物讨论，PM 最稀缺的能力变为「产品品味」。Muse 首个原型只花几天建成，还在董事会前一小时崩溃、开会前五分钟才抢修成功。",
+      "discussion_points": [
+        {
+          "point": "PM 不再只写厚重文档等三个月开发，24 小时内就能拿出可交互原型或内部工具，显著降低沉没成本。",
+          "claim_ids": [
+            "C46"
+          ]
+        },
+        {
+          "point": "在 AI slop 极易泛滥的背景下，Mona 招聘 PM 最看重「产品品味」与代表用户的共情力。",
+          "claim_ids": [
+            "C47"
+          ]
+        },
+        {
+          "point": "Alex Cornell 仅用几天做出第一个可跑模型的手机原型，团队“先看见设计，再总结出产品原则”。",
+          "claim_ids": [
+            "C48"
+          ]
+        },
+        {
+          "point": "团队临时决定把它带进董事会，却在开会前 1 小时彻底崩掉，直到开会前 5 分钟才修好。",
+          "claim_ids": [
+            "C49",
+            "C50"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "five minutes before the board meeting started, the prototype got fixed.",
+        "paragraph": "P268",
+        "speaker": "Mona Sarantakos",
+        "translation": "就在董事会开始前五分钟，这个原型被修好了。"
+      },
+      "boundary_note": "时间与“平行宇宙里 Muse 可能不会诞生”属讲者回忆与感慨；PM 能力标准反映其所在团队偏好。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "01:01:54–01:12:04",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3714s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q12",
+      "locale": "en",
+      "episode_order": 12,
+      "revision": 1,
+      "paragraph_range": [
+        234,
+        272
+      ],
+      "question": "How has the PM role shifted in the AI era, and what happened at the board-meeting demo?",
+      "topic_tags": [
+        "pm-role",
+        "product-taste",
+        "board-demo"
+      ],
+      "core_answer": "Anyone can now build conversation-ready prototypes and internal tools quickly, making 'product taste' the #1 PM trait. Muse's first working prototype was built in days—and broke an hour before a board meeting, getting fixed just five minutes before start time.",
+      "discussion_points": [
+        {
+          "point": "PMs no longer rely on abstract specs with months of sunk cost; fast prototypes and internal tools shift reviews to concrete objects within a 24-hour cycle.",
+          "claim_ids": [
+            "C46"
+          ]
+        },
+        {
+          "point": "Because AI slop is cheap to ship, product taste and consumer empathy are now Mona's #1 hiring criteria for PMs.",
+          "claim_ids": [
+            "C47"
+          ]
+        },
+        {
+          "point": "Alex Cornell built the first working mobile prototype in just days, letting design crystallize the product principles first.",
+          "claim_ids": [
+            "C48"
+          ]
+        },
+        {
+          "point": "Added to a board meeting after pre-reads were already sent, the prototype broke one hour before the meeting and was fixed five minutes before kickoff.",
+          "claim_ids": [
+            "C49",
+            "C50"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "five minutes before the board meeting started, the prototype got fixed.",
+        "paragraph": "P268",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "Minutes and counterfactual ('maybe Muse was never born') reflect personal recollection; hiring criteria reflect this specific team.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "01:01:54–01:12:04",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=3714s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q13",
+      "locale": "zh",
+      "episode_order": 13,
+      "revision": 1,
+      "paragraph_range": [
+        273,
+        320
+      ],
+      "question": "团队规模为何严控在百人以内？Muse 接下来会走向何方？",
+      "topic_tags": [
+        "小团队组织",
+        "环境计算",
+        "未来愿景"
+      ],
+      "core_answer": "Muse 从约 10 人起步，全职能始终压在 100 人内、仅 4 名 PM 以保持紧凑决策。未来方向包括走出 App 进入眼镜/挂件等硬件、减少人工“看护（babysitting）”、以及拓展健康与财务改善。",
+      "discussion_points": [
+        {
+          "point": "初期仅约 10 人，后期含各职能也控制在 100 人内，其中只有约 4 名 PM，很多 0 到 1 探索由设计师或工程师直接主导。",
+          "claim_ids": [
+            "C51",
+            "C52"
+          ]
+        },
+        {
+          "point": "产品目前仍“困在 App 里”，长期目标是走向智能眼镜、挂件（charm）等无处不在的环境化形态。",
+          "claim_ids": [
+            "C53"
+          ]
+        },
+        {
+          "point": "短期重点是减少像养电子宠物一样的频繁人工看护，提升自主性与普惠成本，并探索健康与财务增收场景。",
+          "claim_ids": [
+            "C54",
+            "C55"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "right now it's sort of trapped in an app.",
+        "paragraph": "P312",
+        "speaker": "Mona Sarantakos",
+        "translation": "现在，它某种程度上还被困在一个 App 里。"
+      },
+      "boundary_note": "团队人数为估算值且不含外围 infra/安全协作团队；硬件形态与财务改善均属远景规划，无上线时间表。",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "01:12:00–01:24:38",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=4320s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    },
+    {
+      "card_id": "muse-q13",
+      "locale": "en",
+      "episode_order": 13,
+      "revision": 1,
+      "paragraph_range": [
+        273,
+        320
+      ],
+      "question": "Why was the team kept under 100 people, and what comes next for Muse?",
+      "topic_tags": [
+        "team-size",
+        "ambient-agents",
+        "roadmap"
+      ],
+      "core_answer": "Starting around 10 people, Muse stayed under 100 total—with roughly 4 PMs—to keep communication tight. Next priorities include ambient hardware (glasses, charm devices), less 'babysitting,' affordability, and helping users with health and financial betterment.",
+      "discussion_points": [
+        {
+          "point": "Starting with ~10 people, the full team stayed under 100 with ~4 PMs, letting engineers or designers lead 0-to-1 explorations until integration or launch.",
+          "claim_ids": [
+            "C51",
+            "C52"
+          ]
+        },
+        {
+          "point": "Today Muse is 'trapped in an app'; long term, the vision is an ambient agent across glasses and charm-style wearable devices.",
+          "claim_ids": [
+            "C53"
+          ]
+        },
+        {
+          "point": "Near term, the focus is reducing constant babysitting, scaling affordability, and expanding beyond time-saving into health and financial betterment.",
+          "claim_ids": [
+            "C54",
+            "C55"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "right now it's sort of trapped in an app.",
+        "paragraph": "P312",
+        "speaker": "Mona Sarantakos",
+        "translation": null
+      },
+      "boundary_note": "Headcount figures are approximate and exclude partner infra/security teams; hardware and financial betterment are forward-looking visions with no ship dates.",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "time_range": "01:12:00–01:24:38",
+      "jump_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ&t=4320s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "muse-wait-seven-months",
+      "locale": "zh",
+      "series_order": 1,
+      "revision": 1,
+      "source_question_ids": [
+        "muse-q01",
+        "muse-q02"
+      ],
+      "topic_tags": [
+        "发布节奏",
+        "安全与信任",
+        "质量门控"
+      ],
+      "core_question": "面对竞品两三个月抢先上线消费级 AI Agent，团队该抢首发，还是按安全门槛延期？",
+      "editorial_title": "明明最早跑出原型，Meta Muse 为什么宁愿等 7 个月才发？",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Nat 提醒试用 OpenClaw，Mona 用树莓派跑出周末原型后拉起小队。",
+          "body": "2026 年 1 月底，Nat Friedman 发消息让几位同事试用 OpenClaw，打破了原本排到年底或 2027 年的计划。买不到 Mac Mini，Mona 用旧 Raspberry Pi 跑了一周末，周一靠极短提示词收到自动汇总的学校简报后，拉起小团队启动 Muse。",
+          "claim_ids": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "大众版安全门槛更高，浏览器等新功能不断打开新攻击面。",
+          "body": "春季团队就做出端到端可用版本，但面对大众消费者，现有行业基准远远不够。Muse 握有个人上下文，还能执行外部操作；后来加入浏览器等关键能力时，每增一项就会冒出新的安全攻击面，团队不得不自建评测标准并反复红队测试。",
+          "claim_ids": [
+            "C5",
+            "C7",
+            "C8"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "外部竞品两三个月纷纷上线，内部却面临「抢时间窗口」与「防信任崩塌」的正面冲突。",
+          "body": "外部 Grok Bot、Duet、Dots 等产品传闻两三个月就相继发布，连 Mona 的丈夫都问过她是否后悔没早点发。但内部认为，只要过早上线并频发事故，用户一旦失去信任就会彻底放弃这个 Agent。",
+          "claim_ids": [
+            "C6",
+            "C10"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "团队坚持「trust is a must」质量门控，把发布从抢日期改成按安全与可靠性达标放行。",
+          "body": "团队没有为了追赶竞品强行卡日期，而是确立「trust is a must」原则，实行严格质量门控：一边逐个封堵新增攻击面，一边用整个夏季推进内部员工 dogfooding 与外部 Alpha 小范围测试。",
+          "claim_ids": [
+            "C7",
+            "C8",
+            "C9"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "历经约 7 个月上线后尚未出现灾难性事故，但讲者坦言行业仍早期、未知风险仍在。",
+          "body": "等满约七个月发布后，截至录制时 Muse 尚未发生灾难性事故，Mona 也表示重来一次不会改这个决定，同时承认行业仍存大量未知风险、不可能完美。编辑判断：高权限 Agent 的质量门控比首发时间差更关键，但不同体量团队能承受的延期成本各不相同。",
+          "claim_ids": [
+            "C11",
+            "C56"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "series_id": "meta-muse-launch",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "muse-wait-seven-months",
+      "locale": "en",
+      "series_order": 1,
+      "revision": 1,
+      "source_question_ids": [
+        "muse-q01",
+        "muse-q02"
+      ],
+      "topic_tags": [
+        "launch-timing",
+        "trust-and-safety",
+        "quality-gates"
+      ],
+      "core_question": "When rival consumer AI agents ship in two to three months, should a team race to launch first or hold for safety gates?",
+      "editorial_title": "First to Prototype, Late to Ship: Why Meta Waited Seven Months to Launch Muse",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "After a ping from Nat Friedman in early 2026, Mona ran OpenClaw on a spare Raspberry Pi and kicked off Muse.",
+          "body": "In late January 2026, Nat Friedman urged colleagues to try OpenClaw, pulling forward plans originally penciled for late 2026 or 2027. With Mac Minis sold out, Mona ran it all weekend on a Raspberry Pi; a magical Monday school briefing convinced a small group to peel off and start building Muse.",
+          "claim_ids": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Mainstream users needed far stronger safety, and new features like a browser kept adding attack surfaces.",
+          "body": "An end-to-end build worked by spring, yet scaling beyond tinkerers changed everything. Because Muse held personal context and took external actions, industry benchmarks fell short. Adding core features such as a browser opened fresh security vectors that demanded custom eval bars and heavy red-teaming.",
+          "claim_ids": [
+            "C5",
+            "C7",
+            "C8"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Rivals shipped in a couple of months, pitting speed-to-market directly against fragile user trust.",
+          "body": "Competing agents such as Grok Bot, Duet, and Dots reportedly went from idea to launch in a couple of months, creating obvious pressure to ship sooner. The counter-argument was stark: launch too early with repeated failures, and users lose trust and never return to the agent.",
+          "claim_ids": [
+            "C6",
+            "C10"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "The team adopted a strict 'trust is a must' quality gate, testing internally and with alphas all summer.",
+          "body": "Rather than chasing competitor dates, the team stayed quality-gated under the motto 'trust is a must.' They closed each new security vector sequentially while collecting feedback throughout the summer from internal dogfooders and external alpha testers.",
+          "claim_ids": [
+            "C7",
+            "C8",
+            "C9"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Seven months later it launched with no catastrophic incident so far, though unknown unknowns remain.",
+          "body": "After roughly seven months, Muse shipped and, as of the recording date, had avoided any catastrophic incident—leaving Mona confident in the wait while acknowledging many unknown unknowns remain across an early industry. Editorial inference: for high-permission agents, trust gates outweigh a few months of head start, though smaller startups face tighter runway trade-offs than Meta.",
+          "claim_ids": [
+            "C11",
+            "C56"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "series_id": "meta-muse-launch",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "muse-jolly-avatar",
+      "locale": "zh",
+      "series_order": 2,
+      "revision": 1,
+      "source_question_ids": [
+        "muse-q05"
+      ],
+      "topic_tags": [
+        "品牌设计",
+        "角色IP",
+        "产品原则"
+      ],
+      "core_question": "大公司做面向个人的 AI 产品，该用统一企业 Logo 显专业，还是把个人化角色放在最前面？",
+      "editorial_title": "差点被企业 Logo 替换，一只临时毛绒玩偶如何活成 Muse 的招牌？",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "设计师 Alex Cornell 在早期原型里用单次提示词生成了临时玩偶 Jollybot。",
+          "body": "首席设计师 Alex Cornell 搭建 Muse 早期原型时，用一次提示词随手生成了一只小生物放在顶部占位，并用自己对女儿的昵称 Jolly Bug 给它取名 Jollybot。当时所有人默认它只是临时素材。",
+          "claim_ids": [
+            "C19"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "在大公司语境下，每隔几个月就有人质疑不可能顶着毛绒玩偶正式上线。",
+          "body": "在 Meta 这样体量的公司里，团队原本就预期市场或品牌部门迟早会要求换成正式 Logo。果然每隔几个月就有人跳出来说“绝不可能顶着一只毛绒玩偶发版”，Jolly 因此被戏称为“打不死的小强”。",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "角色已长出头像系统，发版前替代 Logo 备好，品牌与私人感对撞。",
+          "body": "随着使用深入，团队不仅给它加了工作动画，还做出允许用户自定义头像的整套系统。可发布前仍一度准备好替代 Logo，大家几乎以为 Jolly 已被彻底砍掉。团队感到极不舒服：对着如此私人的 Agent 说话，用户最不想面对一枚冰冷的企业 Logo。",
+          "claim_ids": [
+            "C20",
+            "C21"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "团队凭“属于用户”的产品原则力争，加上 Mark 支持，前一周保留。",
+          "body": "团队没有顺从大公司默认惯性，而是拿出从一开始确立的产品原则据理力争：Muse 属于用户本人，Meta 品牌应当退后。配合内测员工对头像的喜爱以及 Mark Zuckerberg 本人的支持，发布前约一周最终拍板留下 Jolly。",
+          "claim_ids": [
+            "C21",
+            "C22"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Jolly 上线后意外成为产品最具辨识度的符号，但缺少与企业 Logo 版本的定量对比数据。",
+          "body": "上线后 Jolly 迅速走红（部分也得益于 Alex Wang 的社交传播），如今看来成了顺理成章的选择，不过节目未披露与 Logo 方案的定量转化对比。编辑判断：把角色存废绑定到“清晰的产品原则”而非审美偏好，是小团队在大厂顶住品牌压力的关键杠杆。",
+          "claim_ids": [
+            "C22",
+            "C57"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "series_id": "meta-muse-launch",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "muse-jolly-avatar",
+      "locale": "en",
+      "series_order": 2,
+      "revision": 1,
+      "source_question_ids": [
+        "muse-q05"
+      ],
+      "topic_tags": [
+        "design",
+        "brand-identity",
+        "product-principles"
+      ],
+      "core_question": "When a giant company ships a personal AI agent, should it lead with a corporate logo or a personalizable character?",
+      "editorial_title": "One Week Before Launch: How a Temporary Plush Avatar Beat a Corporate Logo",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Lead designer Alex Cornell dropped a one-shot prompt creature named Jollybot into an early prototype.",
+          "body": "When lead designer Alex Cornell built an early Muse prototype, he added a creature created with a one-shot prompt as a placeholder at the top of the screen, naming it Jollybot after his daughter's nickname, Jolly Bug. Everyone assumed it was temporary.",
+          "claim_ids": [
+            "C19"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Inside a massive corporation, skeptics warned every few months that a stuffed animal would never ship.",
+          "body": "Inside Meta, the team expected corporate marketing to eventually require a standard logo. Every few months someone walked in insisting there was no way they would launch with a stuffed animal at the top—earning Jolly the nickname 'our cockroach.'",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "An alternative logo nearly killed Jolly right after an entire custom-avatar system grew around it.",
+          "body": "Over time, animations and user-customizable avatars grew into a full system around Jollybot. Yet an alternative logo was prepared and there was a moment the team thought Jolly was truly dead. Putting a corporate logo over deeply personal conversations broke the spell.",
+          "claim_ids": [
+            "C20",
+            "C21"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Defending user ownership as a core principle—backed by employees and Zuckerberg—saved Jolly a week before launch.",
+          "body": "Instead of accepting corporate default, the team stood on an explicit product principle: Muse belongs to the user, so Meta's brand must fade away. With internal dogfooders loving their avatars and Mark Zuckerberg backing it, the call to keep Jolly landed roughly a week before launch.",
+          "claim_ids": [
+            "C21",
+            "C22"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Jolly became an iconic differentiator post-launch, though no quantitative A/B test against a logo is cited.",
+          "body": "Post-launch, Jolly became an unexpected icon—aided in part by Alex Wang's social amplification—though the interview reports no A/B conversion test against the alternative logo. Editorial inference: framing the choice around a pre-stated product principle rather than taste gave a small team leverage against corporate standardization.",
+          "claim_ids": [
+            "C22",
+            "C57"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "series_id": "meta-muse-launch",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "muse-main-chat-debate",
+      "locale": "zh",
+      "series_order": 3,
+      "revision": 1,
+      "source_question_ids": [
+        "muse-q10"
+      ],
+      "topic_tags": [
+        "交互设计",
+        "主对话vs多线程",
+        "产品取舍"
+      ],
+      "core_question": "当 AI Agent 拥有长程记忆后，界面该取消多开线程、只留一个聊天框，还是保留分区？",
+      "editorial_title": "一个聊天框还是多开线程？Muse 内部撕裂最严重的设计之争",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Muse 逆行业“大画布”潮流选了聊天气泡，并决定只保留唯一一个主对话窗口。",
+          "body": "当包括 Meta AI 在内的主流产品都走向大画布长文体验时，Muse 选择了像短信一样的聊天气泡。因为拥有长程记忆和多轮上下文，团队最初决定只做一个“主对话（Main Chat）”，模拟人们和真人助理在同一个窗口沟通。",
+          "claim_ids": [
+            "C37",
+            "C38"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "用户早已被传统聊天机器人训练出“按主题新开线程”的习惯，聊天气泡本身也压缩了阅读空间。",
+          "body": "早期 AI 之所以需要不断开新线程，是因为上下文短；但用户也因此养成了按任务分窗的思维习惯。同时，聊天气泡本身会收窄展示空间，长回复拆分与富媒体摆放都带来额外交互难题。",
+          "claim_ids": [
+            "C37",
+            "C38"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "开放给公司员工内测后，单主对话引发了整个项目最剧烈的两极争吵。",
+          "body": "把单主对话版本放给 Meta 员工内测时，收到了项目启动以来最两极分化的反馈。员工在评论区互相争论：一派坚称必须有线程和侧边对话才能工作，另一派则嘲讽那是“石器时代”用法。",
+          "claim_ids": [
+            "C39"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "核心小组自主拍板折中：补上侧边对话做心理分区，但底层 Agent 依然跨窗口共享全部记忆。",
+          "body": "看到要求分区的声音足够强烈，Muse 核心小组没有硬扛，自主拍板增加了侧边对话（Side Chats），让用户能按话题做心理隔离；但与传统机器人不同，底层 Agent 仍然知晓所有对话里发生的事。",
+          "claim_ids": [
+            "C40"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "双方并行方案已上线，但 Mona 坦言尚未定论且个人仍只用主对话，缺少公开使用占比数据。",
+          "body": "目前主对话与侧边对话并存，但 Mona 坦言自己至今不确定这是否最佳解，团队还会继续迭代，她本人依然是“主对话死忠粉”，节目也未公布大众用户的实际使用比例。编辑判断：把底层统一记忆与前端心理分区解耦，比强推单一界面更能兼容不同心智模型。",
+          "claim_ids": [
+            "C41",
+            "C58"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "series_id": "meta-muse-launch",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "muse-main-chat-debate",
+      "locale": "en",
+      "series_order": 3,
+      "revision": 1,
+      "source_question_ids": [
+        "muse-q10"
+      ],
+      "topic_tags": [
+        "ux-design",
+        "main-chat",
+        "tradeoffs"
+      ],
+      "core_question": "Once an AI agent has long-running memory, should the interface drop separate threads for one endless chat?",
+      "editorial_title": "One Endless Thread or Separate Chats? The Most Polarizing Design Bet Inside Muse",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Bucking large canvas AI layouts, Muse chose chat bubbles and launched internally with a single Main Chat.",
+          "body": "While major AI apps including Meta AI pursued large canvas essay layouts, Muse bet on familiar messaging-style chat bubbles. Because the agent retained long-running context, early builds offered only one 'Main Chat'—mirroring how you text a single human assistant.",
+          "claim_ids": [
+            "C37",
+            "C38"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Users were conditioned to open separate threads per topic, while chat bubbles tightened visual space.",
+          "body": "Earlier AI tools forced separate threads due to short context windows, yet that pattern also trained users to compartment work. Meanwhile, narrow chat bubbles constrained screen space and raised downstream questions about splitting long replies.",
+          "claim_ids": [
+            "C37",
+            "C38"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Employee dogfooding erupted into the team's most polarizing debate yet.",
+          "body": "Opening the single-thread build to Meta employees triggered the most polarizing reception of the entire project. Dogfooders argued fiercely in comment threads—one camp insisting threads were mandatory for work, the other calling separate chats the 'Stone Age.'",
+          "claim_ids": [
+            "C39"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "The core leads compromised: add Side Chats for mental separation while keeping shared agent memory underneath.",
+          "body": "Seeing sustained user demand, the Muse leads group decided autonomously to add Side Chats so people could separate topics mentally. Crucially, the underlying agent stayed aware across every conversation regardless of which window a user opened.",
+          "claim_ids": [
+            "C40"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Both modes now coexist, though Mona stays undecided, uses only Main Chat, and cites no public usage split.",
+          "body": "Main Chat and Side Chats both ship today, yet Mona admits she still isn't sure how she feels about the compromise and expects further iteration—personally staying 'ride or die' for Main Chat. No public adoption split is reported. Editorial inference: decoupling shared agent memory from UI-level mental separation avoids forcing one habit onto all users.",
+          "claim_ids": [
+            "C41",
+            "C58"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-metas-muse",
+      "status": "draft",
+      "series_id": "meta-muse-launch",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-07T09:50:24+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "C1: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P22)",
+    "C2: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P23)",
+    "C3: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P24)",
+    "C4: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P28)",
+    "C5: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P33)",
+    "C6: speaker 'Lenny Rachitsky' is inferred from unlabeled transcript (P44)",
+    "C7: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P49)",
+    "C8: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P51)",
+    "C9: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P52)",
+    "C10: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P53)",
+    "C11: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P55)",
+    "C12: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P60)",
+    "C13: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P61)",
+    "C14: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P74)",
+    "C15: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P81)",
+    "C16: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P83)",
+    "C17: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P87)",
+    "C18: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P99)",
+    "C19: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P101)",
+    "C20: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P105)",
+    "C21: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P106)",
+    "C22: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P108)",
+    "C23: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P126)",
+    "C24: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P128)",
+    "C25: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P131)",
+    "C26: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P142)",
+    "C27: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P146)",
+    "C28: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P155)",
+    "C29: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P150)",
+    "C30: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P158)",
+    "C31: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P169)",
+    "C32: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P175)",
+    "C33: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P183)",
+    "C34: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P188)",
+    "C35: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P190)",
+    "C36: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P193)",
+    "C37: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P199)",
+    "C38: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P204)",
+    "C39: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P206)",
+    "C40: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P208)",
+    "C41: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P209)",
+    "C42: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P219)",
+    "C43: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P227)",
+    "C44: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P228)",
+    "C45: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P230)",
+    "C46: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P238)",
+    "C47: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P247)",
+    "C48: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P261)",
+    "C49: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P267)",
+    "C50: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P268)",
+    "C51: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P284)",
+    "C52: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P289)",
+    "C53: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P312)",
+    "C54: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P314)",
+    "C55: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P318)",
+    "C56: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P52)",
+    "C57: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P106)",
+    "C58: speaker 'Mona Sarantakos' is inferred from unlabeled transcript (P208)"
+  ],
+  "transcript_sha256": "eb7e0d95de38f93133bf93fcf929ede9b5ca78c864db9ffaf83dc07c4eab59d8",
+  "library_meta": {
+    "episode_slug": "lenny-metas-muse",
+    "added_at": "2026-12-08T09:33:20+00:00",
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_run": "lenny-muse-full-r1"
+  }
+}

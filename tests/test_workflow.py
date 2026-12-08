@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 EX = ROOT / "examples" / "trade-demo"
 PODCAST = ROOT / "scripts" / "podcast.py"
 FETCH = ROOT / "scripts" / "fetch_youtube.py"
+PUBLISH = ROOT / "scripts" / "publish_to_library.py"
+SEARCH = ROOT / "scripts" / "search_library.py"
 
 
 def load_json(path: Path):
@@ -462,6 +464,117 @@ class FetchYouTubeUnitTests(unittest.TestCase):
             {}, {"zh-Hans": [{}]}, ("en", "zh-Hans"), prefer_manual=True
         )
         self.assertEqual((lang2, kind2), ("zh-Hans", "auto_captions"))
+
+
+class PublicLibraryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pub = import_module_from(PUBLISH, "publish_to_library")
+        cls.srch = import_module_from(SEARCH, "search_library")
+
+    def test_publish_search_and_remote_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            run_dir = root / "demo-full-r1"
+            lib_dir = root / "library"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(PODCAST),
+                    "render",
+                    "--source",
+                    str(EX / "source.json"),
+                    "--transcript",
+                    str(EX / "transcript.md"),
+                    "--draft",
+                    str(EX / "draft-full.json"),
+                    "--out",
+                    str(run_dir),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            # Drop a fake raw transcript next to deliverables to verify publish ignores it.
+            (run_dir / "transcript.vtt").write_text("WEBVTT\n", encoding="utf-8")
+
+            pub_res = self.pub.publish_run(
+                run_dir, lib_dir, slug="trade-ep01", reviewed_by="thuandylqw1993"
+            )
+            self.assertEqual(pub_res["review_status"], "reviewed")
+            ep_dir = lib_dir / "episodes" / "trade-ep01"
+            self.assertFalse((ep_dir / "transcript.vtt").exists())
+            self.assertTrue((ep_dir / "package.json").exists())
+            self.assertTrue((lib_dir / "index.json").exists())
+
+            # Test auto mode falling back to local_fallback when remote fails.
+            def fail_remote(_url, _timeout):
+                raise OSError("offline")
+
+            idx, used, err = self.srch.load_library_json(
+                "index.json",
+                source_mode="auto",
+                remote_base="https://example.invalid/library",
+                local_dir=lib_dir,
+                fetcher=fail_remote,
+            )
+            self.assertEqual(used, "local_fallback")
+            self.assertIsNotNone(err)
+            self.assertEqual(idx["episode_count"], 1)
+
+            # Test mixed Chinese/English search + hydration.
+            hits = self.srch.search_index(idx, "运价 freight", stage="all", limit=5)
+            self.assertTrue(hits)
+            self.assertEqual({h["card_type"] for h in hits}, {"question_unit", "narrative_story"})
+            story_hits = self.srch.search_index(idx, "英文邮件两分钟", stage="all", limit=5)
+            self.assertEqual(story_hits[0]["card_type"], "narrative_story")
+            hydrated = self.srch.hydrate_hits(hits, locale="both", source_mode="local", local_dir=lib_dir)
+            self.assertEqual(len(hydrated[0]["cards"]), 2)
+            self.assertTrue(hydrated[0]["claims"])
+
+            # Test CLI list & zero-hit fallback output.
+            cli_zero = subprocess.run(
+                [
+                    sys.executable,
+                    str(SEARCH),
+                    "search",
+                    "--source",
+                    "local",
+                    "--local-dir",
+                    str(lib_dir),
+                    "--query",
+                    "不存在的话题XYZ",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(cli_zero.returncode, 0, cli_zero.stderr)
+            self.assertIn("公共库现有话题标签", cli_zero.stdout)
+
+    def test_publish_rejects_needs_input_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            run_dir = root / "missing-r1"
+            lib_dir = root / "library"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(PODCAST),
+                    "render",
+                    "--source",
+                    str(EX / "source.json"),
+                    "--out",
+                    str(run_dir),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            with self.assertRaises(ValueError):
+                self.pub.publish_run(run_dir, lib_dir)
 
 
 if __name__ == "__main__":
