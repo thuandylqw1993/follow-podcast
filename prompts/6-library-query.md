@@ -11,16 +11,21 @@
 
 ## 执行步骤
 
-1. **查看目录（当用户问“库里有哪些播客 / 话题”）**：
+1. **查看按周整理的播客链接总表（当用户问“播客链接表格 / 库里有哪些播客”）**：
    ```bash
-   python3 $SKILL_DIR/scripts/search_library.py list
+   python3 $SKILL_DIR/scripts/search_library.py catalog
    ```
-2. **关键词检索（默认入口）**：
+2. **推荐本周播客（当用户问“推荐本周播客 / 这周更新了什么”）**：
+   ```bash
+   python3 $SKILL_DIR/scripts/search_library.py weekly --limit 2 --format markdown
+   ```
+3. **关键词检索（默认入口）**：
    ```bash
    python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limit 5 --format markdown
    ```
    （若需要基于结果进一步跨期合并或改写五段卡，改用 `--format json` 读取完整 `cards` 与 `claims`。）
-3. **零命中时的同义词二次检索**：
+4. **ChatGPT 沙盒禁网兜底**：若脚本返回 `local_fallback` 且当前客户端具备网页浏览能力，优先用网页工具读取 `https://raw.githubusercontent.com/thuandylqw1993/follow-podcast/main/library/CATALOG.md` 获取本周最新更新；若完全离线，则直接使用本地随包结果并轻注“离线随包版本”。
+5. **零命中时的同义词二次检索**：
    - 脚本未命中时会返回公共库现有的 `all_tags` 与 `episodes`。
    - 先对照 `all_tags` 找出最贴近的同义词/中英文对照词（例如用户搜“增长”可试 `"激活 口碑"`，搜“大公司品牌”可试 `"Logo 品牌设计"`），再执行一次 `search`。
    - 若二次检索仍无匹配，**如实告知公共库暂未收录该话题**，列出当前已收录播客，并提示用户可直接贴一条 YouTube 链接或逐字稿现场生成新卡（进入模式 2）。

@@ -58,28 +58,35 @@ git clone https://github.com/thuandylqw1993/follow-podcast .agents/skills/follow
 
 ## 快速上手（对话示例）
 
-### 模式 1：按关键词检索公共精选库（默认，零成本即时出卡）
-> 用 follow-podcast 搜一下公共库里关于 `Jolly` 或 `品牌设计` 的故事卡。
+### 模式 1：查看每周播客总表 / 推荐本周播客 / 关键词查卡（默认，零成本即时出卡）
+> 推荐本周播客，给我双语五段故事卡。
 
-> follow-podcast 公共库里现在有哪些播客和热门话题？
+> 给我看公共库里按周整理好的播客链接总表（详见 [library/CATALOG.md](library/CATALOG.md)）。
 
-> 用 follow-podcast 查一下 `OpenClaw` 和 `发布节奏`，给我双语五段故事卡。
+> 用 follow-podcast 搜一下公共库里关于 `Jolly` 或 `PR` 的故事卡。
 
 ### 模式 2：贴新链接现场生成两阶段卡片
-> 使用 follow-podcast 处理这期播客：`https://www.youtube.com/watch?v=VIDEO_ID`。先按原文讨论问题输出中英双语问题单元卡，并推荐适合写成五段叙事卡的话题，等我选好再写。
+> 使用 follow-podcast 处理这期播客：`https://www.youtube.com/watch?v=VIDEO_ID`。先按原文讨论问题输出中英双语问题单元卡，并给我 3 个最有张力的悬念话题让我挑一个写成五段叙事卡。
 
 ### 策展人一键更新公共库（3 步闭环）
 ```bash
-# 1. 本地跑完两阶段生成与审稿后，一键收录（只复制卡片与短摘录，绝不复制完整原始逐字稿）
-python3 scripts/publish_to_library.py --run runs/<episode>-full-r1 --slug <episode-slug> --reviewed-by thuandylqw1993
+# 1. 本地跑完两阶段生成与审稿后，一键收录（自动更新 index.json 与 CATALOG.md，绝不复制完整原始逐字稿）
+python3 scripts/publish_to_library.py \
+  --run runs/<episode>-full-r1 \
+  --slug <episode-slug> \
+  --week 2026-W50 \
+  --editor-note "一句话看点" \
+  --reviewed-by thuandylqw1993
 
 # 2. 推送到 GitHub（联网用户无需重装 Skill，立刻就能查到新期数）
 git add library/ && git commit -m "content: publish <episode-slug> to library" && git push
 ```
 
-也可以直接命令行体验公共库检索：
+也可以直接命令行体验公共库检索与自检：
 ```bash
-python3 scripts/search_library.py list
+python3 scripts/doctor.py
+python3 scripts/search_library.py catalog
+python3 scripts/search_library.py weekly --limit 2
 python3 scripts/search_library.py search --query "Jolly Logo" --format markdown
 ```
 
@@ -129,12 +136,12 @@ python3 -m unittest discover -s tests -v
 | `package.json` | 完整结构化数据，含两类卡片与 `claims` 的双向引用 |
 | `run.json` | 审读范围、SHA-256 指纹、VTT 清洗状态、计数、配置上限与校验结果 |
 
-## 🎨 自定义故事卡 UI 风格
+## 🎨 自定义故事卡 UI 风格（3 套内置预设 + 自由扩展）
 
-视觉样式与内容规则完全解耦，所有编辑窗口已用醒目注释标出（详见 [templates/README.md](templates/README.md)）：
-- **[templates/card-theme.css](templates/card-theme.css)**：配色、五段叙事专属色条（`--stage-start` ~ `--stage-development`）、字体、圆角、阴影、卡片宽度与深色模式。
-- **[templates/card-shell.html](templates/card-shell.html)**：顶部 Brand Logo、页头、切换栏与页脚署名插槽。
-- 复制到 `~/.follow-podcast/templates/` 即可在不改动仓库代码的情况下覆盖默认样式（运行 `python3 scripts/podcast.py templates` 查看生效路径）。
+视觉样式与内容规则完全解耦（详见 [templates/STYLE_PRESETS.md](templates/STYLE_PRESETS.md) 与 [templates/README.md](templates/README.md)）：
+- **3 套开箱即用的皮肤预设（`templates/themes/`）**：`warm-editorial`（暖纸编辑风，默认）、`ink-minimal`（极简报刊风）、`night-studio`（暗夜演播室风）；渲染时加 `--theme <名称>` 或在对话里直接说“换极简报刊风”即可切换。
+- **一键复制**：`cards.html` 每张卡片右上角内置「📋 复制」纯文本按钮，可直接粘贴到微信、飞书或 Notion。
+- **[templates/card-theme.css](templates/card-theme.css)** & **[templates/card-shell.html](templates/card-shell.html)**：基础布局、五段色条与 Logo/页脚插槽；复制到 `~/.follow-podcast/templates/` 即可安全覆盖，升级不丢（运行 `python3 scripts/podcast.py templates` 查看生效路径与全部主题）。
 
 ## 配置与自定义 Prompt
 

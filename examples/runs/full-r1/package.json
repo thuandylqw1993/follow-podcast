@@ -194,7 +194,7 @@
       "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=5s",
       "reviewer": null,
       "reviewed_at": null,
-      "updated_at": "2026-12-07T08:20:09+00:00"
+      "updated_at": "2026-12-08T17:53:52+00:00"
     },
     {
       "card_id": "ep01-q01",
@@ -249,7 +249,7 @@
       "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=5s",
       "reviewer": null,
       "reviewed_at": null,
-      "updated_at": "2026-12-07T08:20:09+00:00"
+      "updated_at": "2026-12-08T17:53:52+00:00"
     },
     {
       "card_id": "ep01-q02",
@@ -297,7 +297,7 @@
       "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=130s",
       "reviewer": null,
       "reviewed_at": null,
-      "updated_at": "2026-12-07T08:20:09+00:00"
+      "updated_at": "2026-12-08T17:53:52+00:00"
     },
     {
       "card_id": "ep01-q02",
@@ -345,7 +345,7 @@
       "jump_url": "https://www.youtube.com/watch?v=dEmO0000001&t=130s",
       "reviewer": null,
       "reviewed_at": null,
-      "updated_at": "2026-12-07T08:20:09+00:00"
+      "updated_at": "2026-12-08T17:53:52+00:00"
     }
   ],
   "narrative_cards": [
@@ -418,7 +418,7 @@
       "curated_tag": null,
       "reviewer": null,
       "reviewed_at": null,
-      "updated_at": "2026-12-07T08:20:09+00:00",
+      "updated_at": "2026-12-08T17:53:52+00:00",
       "audio_url": null
     },
     {
@@ -490,7 +490,7 @@
       "curated_tag": null,
       "reviewer": null,
       "reviewed_at": null,
-      "updated_at": "2026-12-07T08:20:09+00:00",
+      "updated_at": "2026-12-08T17:53:52+00:00",
       "audio_url": null
     }
   ],

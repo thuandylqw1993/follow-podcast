@@ -1,0 +1,831 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Helping Founders Go Direct in a New Era of PR &amp; Comms with Lulu Cheng Meservey | Ep. 25 · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1a1917;     /* 主文字 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片边框 */
+  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
+  --accent-soft: #eff6ff;      /* 主强调浅底 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.35rem;       /* 故事卡标题字号 */
+  --body-size: 0.96rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #121211;
+    --bg-card: #1c1b19;
+    --bg-subtle: #252420;
+    --bg-pill: #2c2a26;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b2a8;
+    --text-muted: #8e887e;
+    --border-color: #312f2a;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --pot-high-bg: #14532d;
+    --pot-high-fg: #bbf7d0;
+    --pot-medium-bg: #78350f;
+    --pot-medium-fg: #fde68a;
+    --pot-low-bg: #292524;
+    --pot-low-fg: #d6d3d1;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #121211;
+  --bg-card: #1c1b19;
+  --bg-subtle: #252420;
+  --bg-pill: #2c2a26;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b2a8;
+  --text-muted: #8e887e;
+  --border-color: #312f2a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --pot-high-bg: #14532d;
+  --pot-high-fg: #bbf7d0;
+  --pot-medium-bg: #78350f;
+  --pot-medium-fg: #fde68a;
+  --pot-low-bg: #292524;
+  --pot-low-fg: #d6d3d1;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 8px 0;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fp-section {
+  margin-bottom: 36px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: 1fr;
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"] {
+  display: none;
+}
+
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+.fp-pill--jump {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fp-card-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 4px 0 4px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+
+/* ============================================================================
+   Theme Preset: warm-editorial（暖纸编辑风 · 默认）
+   适合：深度访谈精读、人物故事、双语知识卡片
+   ============================================================================ */
+:root {
+  --bg-page: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-pill: #ece9e1;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-color: #e4e0d8;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+
+  --stage-start: #0f766e;
+  --stage-obstacle: #b45309;
+  --stage-conflict: #be123c;
+  --stage-turn: #6d28d9;
+  --stage-development: #1d4ed8;
+
+  --card-radius: 16px;
+  --inner-radius: 10px;
+}
+
+.fp-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <h1 class="fp-episode-title">
+        <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ" target="_blank" rel="noopener noreferrer">Helping Founders Go Direct in a New Era of PR &amp; Comms with Lulu Cheng Meservey | Ep. 25</a>
+      </h1>
+      <p class="fp-episode-meta">YouTube · Uncapped with Jack Altman · Jack Altman（Host, Uncapped with Jack Altman）、Lulu Cheng Meservey（Founder &amp; CEO, Rostra; former EVP Corporate Affairs &amp; CCO, Activision Blizzard; former VP Comms, Substack） · 2025-09-24 · 本次核对范围 / Reviewed range · P1–P271</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-btn-group"><button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button></div></nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (11)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · 为什么创业圈近年越来越重视传播，所谓创始人“气场（aura）”的本质是什么？
+核心回应：因为大家看到声誉最强的公司正在抢走最好的人才与最高估值；但“aura”不是刷视频或请网红，而是表达功力与以终为始的声誉大战略。
+- 创始人们通过模式识别发现，气场强、口碑好的公司在招聘与估值上都在胜出，因此传播岗位的重视度与薪酬水涨船高。
+- “aura”本质上就是沟通清晰度——如果连自己公司在做什么都磕磕绊绊说不清，很难拥有创始人气场。
+- 与其盲目抄作业拍电影感宣传片或雇网红，更应从“究竟要达成什么使命”出发，在一万件真事里挑出受众关心且助推目标的事实，甚至通过办奖学金、办比赛或主动拒绝曝光来塑形。
+“Like aura is code for how good of a communicator you are.” — Lulu Cheng Meservey (P9 · 00:01:58.079–00:02:20.959)
+结论边界：为嘉宾对硅谷传播风向的定性观察，未给出具体薪酬或转化率统计数据。
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=48s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=48s" target="_blank" rel="noopener noreferrer">▶ P5–P13 · 00:48–03:58</a><span class="fp-pill">创始人传播</span><span class="fp-pill">气场</span><span class="fp-pill">声誉战略</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么创业圈近年越来越重视传播，所谓创始人“气场（aura）”的本质是什么？</h3><p class="fp-answer"><strong>核心回应：</strong>因为大家看到声誉最强的公司正在抢走最好的人才与最高估值；但“aura”不是刷视频或请网红，而是表达功力与以终为始的声誉大战略。</p><ul class="fp-points"><li>创始人们通过模式识别发现，气场强、口碑好的公司在招聘与估值上都在胜出，因此传播岗位的重视度与薪酬水涨船高。<span class="fp-claim-tag">(C1)</span></li><li>“aura”本质上就是沟通清晰度——如果连自己公司在做什么都磕磕绊绊说不清，很难拥有创始人气场。<span class="fp-claim-tag">(C2)</span></li><li>与其盲目抄作业拍电影感宣传片或雇网红，更应从“究竟要达成什么使命”出发，在一万件真事里挑出受众关心且助推目标的事实，甚至通过办奖学金、办比赛或主动拒绝曝光来塑形。<span class="fp-claim-tag">(C3, C4, C5, C6)</span></li></ul><blockquote class="fp-quote">“Like aura is code for how good of a communicator you are.”<p class="fp-quote-trans">所谓“气场（aura）”，本质上就是你沟通能力有多强的代名词。</p><cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=118s" target="_blank" rel="noopener noreferrer">P9 · 00:01:58.079–00:02:20.959</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>为嘉宾对硅谷传播风向的定性观察，未给出具体薪酬或转化率统计数据。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · Why is founder comms having a moment right now, and what is founder &#x27;aura&#x27; really?
+Core Answer：Founders see that high-reputation peers attract top talent and win higher valuations; yet &#x27;aura&#x27; is really communication clarity backed by goal-driven grand strategy, not checklist hype.
+- Pattern recognition drives the surge: founders notice that companies with stronger reputations and cults win talent and market value.
+- &#x27;Aura&#x27; is shorthand for communication skill—you cannot stumble through explaining what your company does and still project aura.
+- Rather than blindly copying cinematic launch videos or hiring influencers, start from the concrete goal you want to achieve, select the few true facts that matter, and consider off-distribution moves like fellowships, competitions, or turning down press.
+“Like aura is code for how good of a communicator you are.” — Lulu Cheng Meservey (P9 · 00:01:58.079–00:02:20.959)
+Boundary：Reflects the guest&#x27;s qualitative read of Silicon Valley founder behavior rather than survey data.
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=48s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=48s" target="_blank" rel="noopener noreferrer">▶ P5–P13 · 00:48–03:58</a><span class="fp-pill">founder-comms</span><span class="fp-pill">aura</span><span class="fp-pill">reputation-strategy</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why is founder comms having a moment right now, and what is founder &#x27;aura&#x27; really?</h3><p class="fp-answer"><strong>Core Answer：</strong>Founders see that high-reputation peers attract top talent and win higher valuations; yet &#x27;aura&#x27; is really communication clarity backed by goal-driven grand strategy, not checklist hype.</p><ul class="fp-points"><li>Pattern recognition drives the surge: founders notice that companies with stronger reputations and cults win talent and market value.<span class="fp-claim-tag">(C1)</span></li><li>&#x27;Aura&#x27; is shorthand for communication skill—you cannot stumble through explaining what your company does and still project aura.<span class="fp-claim-tag">(C2)</span></li><li>Rather than blindly copying cinematic launch videos or hiring influencers, start from the concrete goal you want to achieve, select the few true facts that matter, and consider off-distribution moves like fellowships, competitions, or turning down press.<span class="fp-claim-tag">(C3, C4, C5, C6)</span></li></ul><blockquote class="fp-quote">“Like aura is code for how good of a communicator you are.”<cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=118s" target="_blank" rel="noopener noreferrer">P9 · 00:01:58.079–00:02:20.959</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Reflects the guest&#x27;s qualitative read of Silicon Valley founder behavior rather than survey data.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · 传播成败更取决于“说什么”“怎么说”还是“去哪说”？为什么 AI 无法替代人类做传播？
+核心回应：“说什么”和“怎么说”远比“去哪说”重要；让人从直觉上喜欢你并感受到你的纯粹信念感，才是 AI 永远拿不走的人类壁垒。
+- 创始人们常问“该上哪档播客”，却很少问“上去以后怎么让人关心”（就像没人问“沃尔多过得怎么样”），实际上 what 和 how 都比 where 更关键。
+- 直觉好感具有复利效应：当受众从心底喜欢你时，会自动在脑海里帮你圆场补全论点、想方设法助你成功。
+- 磁吸力的核心是纯粹诚实的笃定与信念感；AI 虽会在诸多智力任务上超越人类，但说服并打动其他人类这件事永远需要人类自己完成。
+“The what and the how are both more useful and important than the where.” — Lulu Cheng Meservey (P16 · 00:04:13.840–00:04:31.919)
+结论边界：关于“AI 永远无法替代人类说服人类”属嘉宾高置信度个人判断；自动字幕将 &#x27;retcon&#x27; 误识为 &#x27;reccon&#x27;。
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=209s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=209s" target="_blank" rel="noopener noreferrer">▶ P13–P25 · 03:29–06:33</a><span class="fp-pill">表达方法</span><span class="fp-pill">信念感</span><span class="fp-pill">AI边界</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">传播成败更取决于“说什么”“怎么说”还是“去哪说”？为什么 AI 无法替代人类做传播？</h3><p class="fp-answer"><strong>核心回应：</strong>“说什么”和“怎么说”远比“去哪说”重要；让人从直觉上喜欢你并感受到你的纯粹信念感，才是 AI 永远拿不走的人类壁垒。</p><ul class="fp-points"><li>创始人们常问“该上哪档播客”，却很少问“上去以后怎么让人关心”（就像没人问“沃尔多过得怎么样”），实际上 what 和 how 都比 where 更关键。<span class="fp-claim-tag">(C7)</span></li><li>直觉好感具有复利效应：当受众从心底喜欢你时，会自动在脑海里帮你圆场补全论点、想方设法助你成功。<span class="fp-claim-tag">(C8)</span></li><li>磁吸力的核心是纯粹诚实的笃定与信念感；AI 虽会在诸多智力任务上超越人类，但说服并打动其他人类这件事永远需要人类自己完成。<span class="fp-claim-tag">(C9, C10, C11)</span></li></ul><blockquote class="fp-quote">“The what and the how are both more useful and important than the where.”<p class="fp-quote-trans">“说什么”和“怎么说”，都比“去哪里说”更有用、更重要。</p><cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=253s" target="_blank" rel="noopener noreferrer">P16 · 00:04:13.840–00:04:31.919</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>关于“AI 永远无法替代人类说服人类”属嘉宾高置信度个人判断；自动字幕将 &#x27;retcon&#x27; 误识为 &#x27;reccon&#x27;。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · Does great comms depend more on what you say, how you say it, or where—and why can&#x27;t AI replace it?
+Core Answer：Both &#x27;what&#x27; and &#x27;how&#x27; outweigh &#x27;where&#x27;; gut likability and honest conviction trigger human support that AI cannot replicate.
+- Founders obsess over which podcast to book (&#x27;where&#x27;) instead of how to captivate listeners once there (&#x27;what&#x27; and &#x27;how&#x27;).
+- Gut-level likability is underrated: people who like you instinctively retcon your pitch in their own heads and try to help you win.
+- Magnetism stems from honest conviction that your mission is right and inevitable; while AI will beat humans at many cognitive tasks, persuading humans will remain uniquely human.
+“The what and the how are both more useful and important than the where.” — Lulu Cheng Meservey (P16 · 00:04:13.840–00:04:31.919)
+Boundary：The forecast that AI will never replace human persuasion is a personal conviction; auto-captions transcribed &#x27;retcon&#x27; as &#x27;reccon&#x27;.
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=209s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=209s" target="_blank" rel="noopener noreferrer">▶ P13–P25 · 03:29–06:33</a><span class="fp-pill">messaging</span><span class="fp-pill">conviction</span><span class="fp-pill">ai-limits</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Does great comms depend more on what you say, how you say it, or where—and why can&#x27;t AI replace it?</h3><p class="fp-answer"><strong>Core Answer：</strong>Both &#x27;what&#x27; and &#x27;how&#x27; outweigh &#x27;where&#x27;; gut likability and honest conviction trigger human support that AI cannot replicate.</p><ul class="fp-points"><li>Founders obsess over which podcast to book (&#x27;where&#x27;) instead of how to captivate listeners once there (&#x27;what&#x27; and &#x27;how&#x27;).<span class="fp-claim-tag">(C7)</span></li><li>Gut-level likability is underrated: people who like you instinctively retcon your pitch in their own heads and try to help you win.<span class="fp-claim-tag">(C8)</span></li><li>Magnetism stems from honest conviction that your mission is right and inevitable; while AI will beat humans at many cognitive tasks, persuading humans will remain uniquely human.<span class="fp-claim-tag">(C9, C10, C11)</span></li></ul><blockquote class="fp-quote">“The what and the how are both more useful and important than the where.”<cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=253s" target="_blank" rel="noopener noreferrer">P16 · 00:04:13.840–00:04:31.919</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The forecast that AI will never replace human persuasion is a personal conviction; auto-captions transcribed &#x27;retcon&#x27; as &#x27;reccon&#x27;.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q3 · 科技公司的好故事有什么结构规律？为什么必须管好外界觉得你处在“弧线哪一段”？
+核心回应：人类对“问题—化解”的故事闭环有本能执念；你无法取消弧线，但必须主动锚定自己正处上升拐点而非巅峰之后，并不断开启下一条 S 曲线。
+- 每个好故事都包含冲突问题与化解，没有回落或没有反攻的叙事会让人像落入“恐怖谷”般浑身不适。
+- 受众会自动补全你的后续走向：若认为你已过巅峰，就会坐等跌落；若认为你刚闯过难关、正站在起飞拐点，就会期待你走向伟大。
+- 长青公司像技术 S 曲线或股市大周期一样由嵌套的多个大小弧线构成，必须在一个张力解决后主动制造下一个叙事张力。
+“Every great story has a problem and a resolution.” — Lulu Cheng Meservey (P27 · 00:06:54.960–00:07:24.000)
+结论边界：以经典叙事学与股市/S 曲线类比解释公司预期管理，未提供具体公司案例量化数据。
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=390s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=390s" target="_blank" rel="noopener noreferrer">▶ P26–P40 · 06:30–10:01</a><span class="fp-pill">叙事弧线</span><span class="fp-pill">品牌定位</span><span class="fp-pill">预期管理</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">科技公司的好故事有什么结构规律？为什么必须管好外界觉得你处在“弧线哪一段”？</h3><p class="fp-answer"><strong>核心回应：</strong>人类对“问题—化解”的故事闭环有本能执念；你无法取消弧线，但必须主动锚定自己正处上升拐点而非巅峰之后，并不断开启下一条 S 曲线。</p><ul class="fp-points"><li>每个好故事都包含冲突问题与化解，没有回落或没有反攻的叙事会让人像落入“恐怖谷”般浑身不适。<span class="fp-claim-tag">(C12)</span></li><li>受众会自动补全你的后续走向：若认为你已过巅峰，就会坐等跌落；若认为你刚闯过难关、正站在起飞拐点，就会期待你走向伟大。<span class="fp-claim-tag">(C13)</span></li><li>长青公司像技术 S 曲线或股市大周期一样由嵌套的多个大小弧线构成，必须在一个张力解决后主动制造下一个叙事张力。<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“Every great story has a problem and a resolution.”<p class="fp-quote-trans">每一个伟大的故事，都有一个问题和它的化解。</p><cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=414s" target="_blank" rel="noopener noreferrer">P27 · 00:06:54.960–00:07:24.000</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>以经典叙事学与股市/S 曲线类比解释公司预期管理，未提供具体公司案例量化数据。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q3 · What defines a great tech narrative arc, and why does your perceived position on the arc matter?
+Core Answer：Humans crave story resolution; founders cannot opt out of having an arc, so they must place themselves on the rising inflection—not past the apex—and stack nested arcs over time.
+- Every compelling story pairs a problem with a resolution; unfinished arcs feel uncanny and unsatisfying.
+- Audiences extrapolate from where they think you sit: past the apex implies an inevitable fall, whereas emerging from struggle at the knee of the curve implies future greatness.
+- Enduring companies stack minor and major arcs like S-curves or zoomed-out stock charts, introducing new tension points before an old arc flattens.
+“Every great story has a problem and a resolution.” — Lulu Cheng Meservey (P27 · 00:06:54.960–00:07:24.000)
+Boundary：Conceptual storytelling framework using S-curve and market-chart analogies rather than empirical measurements.
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=390s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=390s" target="_blank" rel="noopener noreferrer">▶ P26–P40 · 06:30–10:01</a><span class="fp-pill">narrative-arc</span><span class="fp-pill">positioning</span><span class="fp-pill">expectations</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What defines a great tech narrative arc, and why does your perceived position on the arc matter?</h3><p class="fp-answer"><strong>Core Answer：</strong>Humans crave story resolution; founders cannot opt out of having an arc, so they must place themselves on the rising inflection—not past the apex—and stack nested arcs over time.</p><ul class="fp-points"><li>Every compelling story pairs a problem with a resolution; unfinished arcs feel uncanny and unsatisfying.<span class="fp-claim-tag">(C12)</span></li><li>Audiences extrapolate from where they think you sit: past the apex implies an inevitable fall, whereas emerging from struggle at the knee of the curve implies future greatness.<span class="fp-claim-tag">(C13)</span></li><li>Enduring companies stack minor and major arcs like S-curves or zoomed-out stock charts, introducing new tension points before an old arc flattens.<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“Every great story has a problem and a resolution.”<cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=414s" target="_blank" rel="noopener noreferrer">P27 · 00:06:54.960–00:07:24.000</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Conceptual storytelling framework using S-curve and market-chart analogies rather than empirical measurements.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q4 · 什么是声誉的“稳态设定点”？为什么“被低估”反而是优势，而高野心公司注定大起大落？
+核心回应：受众心中对你“配得上多大声誉”有一个恒定设定点：高过它会被群嘲“高估”，低于它则大家会争着替你叫好；野心越大的赌注，叙事斜率越陡。
+- 外界舆论像恒定 98.6°F 的体温一样有稳态设定点：低于它叫“被低估（underrated）”是夸奖，高于它叫“被高估（overrated）”是贬损，公众像“声誉纠察队员”一样热衷填平落差（如称赞 Google Gemini 被低估、群嘲天价 NFT）。
+- 管理设定点靠两手：一是立住具体且长期不过时的使命终点（避免空泛或过早完成），二是让市场看到你仍在通往终点的路上。
+- Opendoor 换帅头 24 小时业务未动股价却飙升，正是因为新任掌舵人瞬间拉高了市场的设定点；而头部 AI 实验室因押注极大，叙事注定比稳健消费品（如 Chick-fil-A）更剧烈波动。
+“But underrated is a compliment. Overrated is an insult.” — Lulu Cheng Meservey (P56 · 00:11:54.160–00:12:05.760)
+结论边界：Opendoor 案例为嘉宾对短期股价反应的叙事解读；自动字幕将 &#x27;Opendoor&#x27; 和 &#x27;Kaz&#x27; 识别为 &#x27;Open Doors&#x27; 与 &#x27;Cass&#x27;。
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=598s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=598s" target="_blank" rel="noopener noreferrer">▶ P41–P93 · 09:58–17:41</a><span class="fp-pill">稳态设定点</span><span class="fp-pill">被低估</span><span class="fp-pill">声誉波动</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">什么是声誉的“稳态设定点”？为什么“被低估”反而是优势，而高野心公司注定大起大落？</h3><p class="fp-answer"><strong>核心回应：</strong>受众心中对你“配得上多大声誉”有一个恒定设定点：高过它会被群嘲“高估”，低于它则大家会争着替你叫好；野心越大的赌注，叙事斜率越陡。</p><ul class="fp-points"><li>外界舆论像恒定 98.6°F 的体温一样有稳态设定点：低于它叫“被低估（underrated）”是夸奖，高于它叫“被高估（overrated）”是贬损，公众像“声誉纠察队员”一样热衷填平落差（如称赞 Google Gemini 被低估、群嘲天价 NFT）。<span class="fp-claim-tag">(C15, C16, C17)</span></li><li>管理设定点靠两手：一是立住具体且长期不过时的使命终点（避免空泛或过早完成），二是让市场看到你仍在通往终点的路上。<span class="fp-claim-tag">(C18)</span></li><li>Opendoor 换帅头 24 小时业务未动股价却飙升，正是因为新任掌舵人瞬间拉高了市场的设定点；而头部 AI 实验室因押注极大，叙事注定比稳健消费品（如 Chick-fil-A）更剧烈波动。<span class="fp-claim-tag">(C19, C20)</span></li></ul><blockquote class="fp-quote">“But underrated is a compliment. Overrated is an insult.”<p class="fp-quote-trans">“被低估”是一种赞美，“被高估”则是一种侮辱。</p><cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=714s" target="_blank" rel="noopener noreferrer">P56 · 00:11:54.160–00:12:05.760</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Opendoor 案例为嘉宾对短期股价反应的叙事解读；自动字幕将 &#x27;Opendoor&#x27; 和 &#x27;Kaz&#x27; 识别为 &#x27;Open Doors&#x27; 与 &#x27;Cass&#x27;。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q4 · How does a company&#x27;s &#x27;homeostatic set point&#x27; make being underrated an advantage—and why do ambitious firms swing harder?
+Core Answer：Audiences hold a mental set point for how much praise you deserve: overshoot it and they pull you down as &#x27;overrated&#x27;; sit below it and they champion you as &#x27;underrated,&#x27; with steeper swings for bolder bets.
+- Like body temperature at 98.6°F, reputation seeks equilibrium: &#x27;underrated&#x27; invites praise (e.g., calling Google Gemini underrated), while &#x27;overrated&#x27; triggers backlash (e.g., peak NFTs) because we act like &#x27;reputational Karens.&#x27;
+- Founders steer the gap via two levers—setting a concrete, timeless mission endpoint and framing current progress relative to it.
+- Opendoor&#x27;s stock jumped within 24 hours of a new CEO before any product changed simply because investors raised its set point; by contrast, frontier AI labs face far steeper narrative volatility than steady consumer brands like Chick-fil-A.
+“But underrated is a compliment. Overrated is an insult.” — Lulu Cheng Meservey (P56 · 00:11:54.160–00:12:05.760)
+Boundary：Opendoor&#x27;s 24-hour move is interpreted through a narrative lens; auto-captions transcribed &#x27;Opendoor&#x27;/&#x27;Kaz&#x27; as &#x27;Open Doors&#x27;/&#x27;Cass&#x27;.
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=598s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=598s" target="_blank" rel="noopener noreferrer">▶ P41–P93 · 09:58–17:41</a><span class="fp-pill">homeostatic-set-point</span><span class="fp-pill">underrated</span><span class="fp-pill">volatility</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How does a company&#x27;s &#x27;homeostatic set point&#x27; make being underrated an advantage—and why do ambitious firms swing harder?</h3><p class="fp-answer"><strong>Core Answer：</strong>Audiences hold a mental set point for how much praise you deserve: overshoot it and they pull you down as &#x27;overrated&#x27;; sit below it and they champion you as &#x27;underrated,&#x27; with steeper swings for bolder bets.</p><ul class="fp-points"><li>Like body temperature at 98.6°F, reputation seeks equilibrium: &#x27;underrated&#x27; invites praise (e.g., calling Google Gemini underrated), while &#x27;overrated&#x27; triggers backlash (e.g., peak NFTs) because we act like &#x27;reputational Karens.&#x27;<span class="fp-claim-tag">(C15, C16, C17)</span></li><li>Founders steer the gap via two levers—setting a concrete, timeless mission endpoint and framing current progress relative to it.<span class="fp-claim-tag">(C18)</span></li><li>Opendoor&#x27;s stock jumped within 24 hours of a new CEO before any product changed simply because investors raised its set point; by contrast, frontier AI labs face far steeper narrative volatility than steady consumer brands like Chick-fil-A.<span class="fp-claim-tag">(C19, C20)</span></li></ul><blockquote class="fp-quote">“But underrated is a compliment. Overrated is an insult.”<cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=714s" target="_blank" rel="noopener noreferrer">P56 · 00:11:54.160–00:12:05.760</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Opendoor&#x27;s 24-hour move is interpreted through a narrative lens; auto-captions transcribed &#x27;Opendoor&#x27;/&#x27;Kaz&#x27; as &#x27;Open Doors&#x27;/&#x27;Cass&#x27;.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q5 · 上播客前到底该挑什么讲？“三圆模型”在 AI 个人家教演练里为什么删掉了“音乐”？
+核心回应：别按“什么好听、流量大”挑素材，而要取“真实 × 当下相关 × 对业务有战略帮助”的交集——真实且热门但尚未成产品的卖点（如音乐）必须忍痛砍掉。
+- 相较勾勒长期轨迹的 flow，“存量（stock）”解决的是此刻开口说什么，坏标准是只追互动量，好标准是三圆交集。
+- 在假想 AI 家教演练里，真实圆含“一对一辅导提分”与 Jack 连续创业者/父亲身份，相关圆含“AI 落地与 AGI 时代教育焦虑”，业务帮助圆则是“叠加在传统学校之上、不必全职在家上学”。
+- Jack 懂音乐且音乐利好儿童脑神经可塑性，虽既真实又相关，却因眼下不做音乐产品而无助于转化，应直接删除；很多公司正是漏掉了这第三个圆。
+“We can layer on top of traditional schooling. You don&#x27;t have to go full homeschooling in order to use us.” — Lulu Cheng Meservey (P102 · 00:19:25.760–00:19:52.799)
+结论边界：AI 个人家教为两人现场即兴构造的假想公司，用于演示三圆筛选法。
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1034s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1034s" target="_blank" rel="noopener noreferrer">▶ P93–P106 · 17:14–20:31</a><span class="fp-pill">三圆模型</span><span class="fp-pill">信息筛选</span><span class="fp-pill">播客表达</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">上播客前到底该挑什么讲？“三圆模型”在 AI 个人家教演练里为什么删掉了“音乐”？</h3><p class="fp-answer"><strong>核心回应：</strong>别按“什么好听、流量大”挑素材，而要取“真实 × 当下相关 × 对业务有战略帮助”的交集——真实且热门但尚未成产品的卖点（如音乐）必须忍痛砍掉。</p><ul class="fp-points"><li>相较勾勒长期轨迹的 flow，“存量（stock）”解决的是此刻开口说什么，坏标准是只追互动量，好标准是三圆交集。<span class="fp-claim-tag">(C21, C22)</span></li><li>在假想 AI 家教演练里，真实圆含“一对一辅导提分”与 Jack 连续创业者/父亲身份，相关圆含“AI 落地与 AGI 时代教育焦虑”，业务帮助圆则是“叠加在传统学校之上、不必全职在家上学”。<span class="fp-claim-tag">(C23, C24)</span></li><li>Jack 懂音乐且音乐利好儿童脑神经可塑性，虽既真实又相关，却因眼下不做音乐产品而无助于转化，应直接删除；很多公司正是漏掉了这第三个圆。<span class="fp-claim-tag">(C25, C26)</span></li></ul><blockquote class="fp-quote">“We can layer on top of traditional schooling. You don&#x27;t have to go full homeschooling in order to use us.”<p class="fp-quote-trans">我们可以直接叠加在传统学校教育之上，你不必完全改成在家上学才能用我们。</p><cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1165s" target="_blank" rel="noopener noreferrer">P102 · 00:19:25.760–00:19:52.799</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>AI 个人家教为两人现场即兴构造的假想公司，用于演示三圆筛选法。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q5 · How does the Three Circles filter decide what to say on a podcast—and why cut &#x27;music&#x27; from the AI tutor pitch?
+Core Answer：Ignore what merely sounds engaging; speak only from the overlap of True, Relevant, and Strategically Helpful—cutting even true, timely points like music if you don&#x27;t sell that product yet.
+- While &#x27;flow&#x27; maps the long-term arc, &#x27;stock&#x27; governs what you say today—and optimizing purely for engagement is a bad recipe.
+- Role-playing an AI personal tutor: True covers 1-on-1 tutoring efficacy and Jack&#x27;s founder/dad credentials; Relevant covers AI use cases and AGI schooling anxiety; Helpful centers on layering atop traditional school without full homeschooling.
+- Jack&#x27;s love of music plus neuroplasticity studies fits True and Relevant but fails Helpful since no music product exists yet—highlighting the third circle many startups forget.
+“We can layer on top of traditional schooling. You don&#x27;t have to go full homeschooling in order to use us.” — Lulu Cheng Meservey (P102 · 00:19:25.760–00:19:52.799)
+Boundary：The AI personal tutor is a hypothetical company invented live on air to demonstrate the framework.
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1034s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1034s" target="_blank" rel="noopener noreferrer">▶ P93–P106 · 17:14–20:31</a><span class="fp-pill">three-circles</span><span class="fp-pill">message-selection</span><span class="fp-pill">podcast-pitch</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How does the Three Circles filter decide what to say on a podcast—and why cut &#x27;music&#x27; from the AI tutor pitch?</h3><p class="fp-answer"><strong>Core Answer：</strong>Ignore what merely sounds engaging; speak only from the overlap of True, Relevant, and Strategically Helpful—cutting even true, timely points like music if you don&#x27;t sell that product yet.</p><ul class="fp-points"><li>While &#x27;flow&#x27; maps the long-term arc, &#x27;stock&#x27; governs what you say today—and optimizing purely for engagement is a bad recipe.<span class="fp-claim-tag">(C21, C22)</span></li><li>Role-playing an AI personal tutor: True covers 1-on-1 tutoring efficacy and Jack&#x27;s founder/dad credentials; Relevant covers AI use cases and AGI schooling anxiety; Helpful centers on layering atop traditional school without full homeschooling.<span class="fp-claim-tag">(C23, C24)</span></li><li>Jack&#x27;s love of music plus neuroplasticity studies fits True and Relevant but fails Helpful since no music product exists yet—highlighting the third circle many startups forget.<span class="fp-claim-tag">(C25, C26)</span></li></ul><blockquote class="fp-quote">“We can layer on top of traditional schooling. You don&#x27;t have to go full homeschooling in order to use us.”<cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1165s" target="_blank" rel="noopener noreferrer">P102 · 00:19:25.760–00:19:52.799</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The AI personal tutor is a hypothetical company invented live on air to demonstrate the framework.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q6 · “所有曝光都是好曝光”成立吗？能不能先靠争议爆红拿流量，一年后再改叙事？
+核心回应：不成立：违背业务根基的争议分发会严重自残；商业模式可以转型，但一旦伤到“人品与信任”，一年后几乎极难洗白。
+- 为了 60 秒病毒切片丢掉“对业务有用”的第三圆，很可能在未来给自己套上沉重枷锁。
+- 以 Cluely 喊出“cheat on everything”为例：若业务只是拍吸睛视频尚可，但若要求用户开放录屏并托付隐私数据，把品牌底色贴成“作弊”便与核心业务背道而驰。
+- 业务方向能转（如 Figma 调整重心），前提是外界信任创始人 Dylan Field 的为人；若想扭转“你是什么样的人”，受众只会怀疑你善变或当初撒了谎。
+“you&#x27;ve told those millions of people that your ethos is cheating” — Lulu Cheng Meservey (P115 · 00:21:27.280–00:21:49.840)
+结论边界：Cluely 与 Figma 为嘉宾援引的公开讨论案例；自动字幕将 &#x27;Cluely&#x27; 误识为 &#x27;clue&#x27;，将 &#x27;Dylan Field&#x27; 误识为 &#x27;Dylan Fields&#x27;。
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1229s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1229s" target="_blank" rel="noopener noreferrer">▶ P107–P126 · 20:29–23:27</a><span class="fp-pill">争议营销</span><span class="fp-pill">信任资产</span><span class="fp-pill">品牌转型</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">“所有曝光都是好曝光”成立吗？能不能先靠争议爆红拿流量，一年后再改叙事？</h3><p class="fp-answer"><strong>核心回应：</strong>不成立：违背业务根基的争议分发会严重自残；商业模式可以转型，但一旦伤到“人品与信任”，一年后几乎极难洗白。</p><ul class="fp-points"><li>为了 60 秒病毒切片丢掉“对业务有用”的第三圆，很可能在未来给自己套上沉重枷锁。<span class="fp-claim-tag">(C27)</span></li><li>以 Cluely 喊出“cheat on everything”为例：若业务只是拍吸睛视频尚可，但若要求用户开放录屏并托付隐私数据，把品牌底色贴成“作弊”便与核心业务背道而驰。<span class="fp-claim-tag">(C28)</span></li><li>业务方向能转（如 Figma 调整重心），前提是外界信任创始人 Dylan Field 的为人；若想扭转“你是什么样的人”，受众只会怀疑你善变或当初撒了谎。<span class="fp-claim-tag">(C29, C30)</span></li></ul><blockquote class="fp-quote">“you&#x27;ve told those millions of people that your ethos is cheating”<p class="fp-quote-trans">你已经向那数百万人宣称，你们的企业底色就是“作弊”。</p><cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1287s" target="_blank" rel="noopener noreferrer">P115 · 00:21:27.280–00:21:49.840</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Cluely 与 Figma 为嘉宾援引的公开讨论案例；自动字幕将 &#x27;Cluely&#x27; 误识为 &#x27;clue&#x27;，将 &#x27;Dylan Field&#x27; 误识为 &#x27;Dylan Fields&#x27;。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q6 · Is &#x27;all press is good press&#x27; true—and can you grab viral distribution now and rewrite your ethos a year later?
+Core Answer：No: viral outrage that clashes with your product&#x27;s trust requirements can handicap you, and while business models can pivot, rebuilding personal character and trust is far harder.
+- Optimizing a 60-second clip purely for relevance while dropping business usefulness can severely handicap your future.
+- Cluely&#x27;s &#x27;cheat on everything&#x27; slogan buys reach, which fits viral-video stunts but clashes with asking users to let you record their screen and trust you with data.
+- Audiences accept business pivots—like Figma shifting focus—when they trust the founder&#x27;s character (Dylan Field), whereas pivoting who you are as a person makes you look fickle or dishonest.
+“you&#x27;ve told those millions of people that your ethos is cheating” — Lulu Cheng Meservey (P115 · 00:21:27.280–00:21:49.840)
+Boundary：Cluely and Figma are cited as illustrative public examples; auto-captions rendered &#x27;Cluely&#x27; as &#x27;clue&#x27; and &#x27;Dylan Field&#x27; as &#x27;Dylan Fields&#x27;.
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1229s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1229s" target="_blank" rel="noopener noreferrer">▶ P107–P126 · 20:29–23:27</a><span class="fp-pill">viral-stunts</span><span class="fp-pill">trust-equity</span><span class="fp-pill">ethos-pivot</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Is &#x27;all press is good press&#x27; true—and can you grab viral distribution now and rewrite your ethos a year later?</h3><p class="fp-answer"><strong>Core Answer：</strong>No: viral outrage that clashes with your product&#x27;s trust requirements can handicap you, and while business models can pivot, rebuilding personal character and trust is far harder.</p><ul class="fp-points"><li>Optimizing a 60-second clip purely for relevance while dropping business usefulness can severely handicap your future.<span class="fp-claim-tag">(C27)</span></li><li>Cluely&#x27;s &#x27;cheat on everything&#x27; slogan buys reach, which fits viral-video stunts but clashes with asking users to let you record their screen and trust you with data.<span class="fp-claim-tag">(C28)</span></li><li>Audiences accept business pivots—like Figma shifting focus—when they trust the founder&#x27;s character (Dylan Field), whereas pivoting who you are as a person makes you look fickle or dishonest.<span class="fp-claim-tag">(C29, C30)</span></li></ul><blockquote class="fp-quote">“you&#x27;ve told those millions of people that your ethos is cheating”<cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1287s" target="_blank" rel="noopener noreferrer">P115 · 00:21:27.280–00:21:49.840</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Cluely and Figma are cited as illustrative public examples; auto-captions rendered &#x27;Cluely&#x27; as &#x27;clue&#x27; and &#x27;Dylan Field&#x27; as &#x27;Dylan Fields&#x27;.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q7 · 传播是要包装一个新创始人人设，还是放大真实特质？为什么核心故事必须反复讲？
+核心回应：必须在真实底色内做“选片与放大”，绝不能演假人设搞招聘“货不对板”；由于外界只能看到高度压缩的缩影，创始人必须像电视主播化浓妆一样高强度重复核心叙事。
+- 遵循真实底色并借查理·芒格“逆向思考”：硬把冷峻型创始人包装成暖男管理者会陷入恐怖谷并导致招聘货不对板，顺势展示“实验室技术天才”反而吸引对的同行者。
+- 借沃尔特·李普曼的媒体压缩理论：世界信息过载，大众只会记住你被远距离压缩后的几个核心切片，因此要主动挑选真实且利好业务的特质。
+- 如同主播上镜需化浓妆、Lattice 内部讲吐了外部却仍零认知、苹果反复强化“Think Different”，核心故事必须以远超日常的频次持续重复。
+“you almost have to amplify them beyond what is normal in in this kind of a setting so that it really reaches the world.” — Lulu Cheng Meservey (P145 · 00:26:40.960–00:27:04.159)
+结论边界：自动字幕将 &#x27;Charlie Munger&#x27;、&#x27;Walter Lippmann&#x27;、&#x27;Lattice&#x27; 分别误识为 &#x27;Charlie Mer&#x27;、&#x27;Walter Lipman&#x27;、&#x27;Lattis&#x27;。
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1406s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1406s" target="_blank" rel="noopener noreferrer">▶ P127–P156 · 23:26–28:12</a><span class="fp-pill">真实人设</span><span class="fp-pill">媒体压缩</span><span class="fp-pill">重复传播</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">传播是要包装一个新创始人人设，还是放大真实特质？为什么核心故事必须反复讲？</h3><p class="fp-answer"><strong>核心回应：</strong>必须在真实底色内做“选片与放大”，绝不能演假人设搞招聘“货不对板”；由于外界只能看到高度压缩的缩影，创始人必须像电视主播化浓妆一样高强度重复核心叙事。</p><ul class="fp-points"><li>遵循真实底色并借查理·芒格“逆向思考”：硬把冷峻型创始人包装成暖男管理者会陷入恐怖谷并导致招聘货不对板，顺势展示“实验室技术天才”反而吸引对的同行者。<span class="fp-claim-tag">(C31, C32)</span></li><li>借沃尔特·李普曼的媒体压缩理论：世界信息过载，大众只会记住你被远距离压缩后的几个核心切片，因此要主动挑选真实且利好业务的特质。<span class="fp-claim-tag">(C33)</span></li><li>如同主播上镜需化浓妆、Lattice 内部讲吐了外部却仍零认知、苹果反复强化“Think Different”，核心故事必须以远超日常的频次持续重复。<span class="fp-claim-tag">(C34)</span></li></ul><blockquote class="fp-quote">“you almost have to amplify them beyond what is normal in in this kind of a setting so that it really reaches the world.”<p class="fp-quote-trans">在这种公开场合，你几乎必须把它们放大到超出日常的程度，声音才能真正传达到外界。</p><cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1600s" target="_blank" rel="noopener noreferrer">P145 · 00:26:40.960–00:27:04.159</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>自动字幕将 &#x27;Charlie Munger&#x27;、&#x27;Walter Lippmann&#x27;、&#x27;Lattice&#x27; 分别误识为 &#x27;Charlie Mer&#x27;、&#x27;Walter Lipman&#x27;、&#x27;Lattis&#x27;。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q7 · Should comms invent a founder persona or amplify authentic traits—and why repeat the same core message?
+Core Answer：Stay strictly inside what is true—never bait-and-switch hires with a fake persona—then amplify and repeat the most business-relevant traits like TV makeup so they survive media compression.
+- Invert rather than fake: forcing a remote, technical founder to play warm-and-fuzzy feels uncanny and creates a hiring bait-and-switch; leaning into &#x27;lab genius&#x27; attracts the right team.
+- Per Walter Lippmann&#x27;s compression idea, the outside world only retains a tiny distilled model of a founder, so choose which true facets to highlight.
+- Just as TV anchors wear heavy makeup and companies like Lattice or Apple (&#x27;Think Different&#x27;) must repeat core stories past internal fatigue, amplification is required to reach outsiders.
+“you almost have to amplify them beyond what is normal in in this kind of a setting so that it really reaches the world.” — Lulu Cheng Meservey (P145 · 00:26:40.960–00:27:04.159)
+Boundary：Auto-captions transcribed &#x27;Charlie Munger&#x27;, &#x27;Walter Lippmann&#x27;, and &#x27;Lattice&#x27; as &#x27;Charlie Mer&#x27;, &#x27;Walter Lipman&#x27;, and &#x27;Lattis&#x27;.
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1406s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1406s" target="_blank" rel="noopener noreferrer">▶ P127–P156 · 23:26–28:12</a><span class="fp-pill">authenticity</span><span class="fp-pill">media-compression</span><span class="fp-pill">repetition</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Should comms invent a founder persona or amplify authentic traits—and why repeat the same core message?</h3><p class="fp-answer"><strong>Core Answer：</strong>Stay strictly inside what is true—never bait-and-switch hires with a fake persona—then amplify and repeat the most business-relevant traits like TV makeup so they survive media compression.</p><ul class="fp-points"><li>Invert rather than fake: forcing a remote, technical founder to play warm-and-fuzzy feels uncanny and creates a hiring bait-and-switch; leaning into &#x27;lab genius&#x27; attracts the right team.<span class="fp-claim-tag">(C31, C32)</span></li><li>Per Walter Lippmann&#x27;s compression idea, the outside world only retains a tiny distilled model of a founder, so choose which true facets to highlight.<span class="fp-claim-tag">(C33)</span></li><li>Just as TV anchors wear heavy makeup and companies like Lattice or Apple (&#x27;Think Different&#x27;) must repeat core stories past internal fatigue, amplification is required to reach outsiders.<span class="fp-claim-tag">(C34)</span></li></ul><blockquote class="fp-quote">“you almost have to amplify them beyond what is normal in in this kind of a setting so that it really reaches the world.”<cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1600s" target="_blank" rel="noopener noreferrer">P145 · 00:26:40.960–00:27:04.159</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Auto-captions transcribed &#x27;Charlie Munger&#x27;, &#x27;Walter Lippmann&#x27;, and &#x27;Lattice&#x27; as &#x27;Charlie Mer&#x27;, &#x27;Walter Lipman&#x27;, and &#x27;Lattis&#x27;.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q8 · 措辞、隐喻与前景理论如何改变 B2B 销售叙事？为什么应该把“破独木舟与陆地”反过来？
+核心回应：高杠杆文案每个词都要承重；人类避损动力是追利的两倍，创业公司不应劝站在陆地上的客户跳进自己的破独木舟，而应揭示客户现状才是流沙、自己才是坚实陆地。
+- 广告牌、官网和五字定位里每个词都要是“承重词”，连音色质感（尖锐的 S/I 对比圆润的 O/B）和隐喻选择（把犯罪比作“野兽”还是“疾病”）都会直接左右受众想要的解法。
+- 前景理论表明人类规避损失的意愿约为追逐收益的两倍；说“换我们来拿更高收益”等于让客户离开坚实陆地、冒险跳进你摇晃的破独木舟。
+- 反转画面：指出客户沿用旧方案五年内将过时（现状才是破独木舟/流沙），用你的产品才能守住领先；同时早期应优先切入每天感到“默认死亡（default dead）”的高成长公司，而非求稳怕出错的巴克莱式巨头。
+“What you want is the image of them on a uh rickety canoe and you are on solid land” — Lulu Cheng Meservey (P182 · 00:32:12.480–00:32:24.320)
+结论边界：2 倍损失厌恶系数为嘉宾引述前景理论的经典结论；巴克莱仅作大型传统企业的假设性举例。
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1690s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1690s" target="_blank" rel="noopener noreferrer">▶ P157–P201 · 28:10–35:11</a><span class="fp-pill">前景理论</span><span class="fp-pill">销售话术</span><span class="fp-pill">隐喻设计</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">措辞、隐喻与前景理论如何改变 B2B 销售叙事？为什么应该把“破独木舟与陆地”反过来？</h3><p class="fp-answer"><strong>核心回应：</strong>高杠杆文案每个词都要承重；人类避损动力是追利的两倍，创业公司不应劝站在陆地上的客户跳进自己的破独木舟，而应揭示客户现状才是流沙、自己才是坚实陆地。</p><ul class="fp-points"><li>广告牌、官网和五字定位里每个词都要是“承重词”，连音色质感（尖锐的 S/I 对比圆润的 O/B）和隐喻选择（把犯罪比作“野兽”还是“疾病”）都会直接左右受众想要的解法。<span class="fp-claim-tag">(C35, C36)</span></li><li>前景理论表明人类规避损失的意愿约为追逐收益的两倍；说“换我们来拿更高收益”等于让客户离开坚实陆地、冒险跳进你摇晃的破独木舟。<span class="fp-claim-tag">(C37, C38)</span></li><li>反转画面：指出客户沿用旧方案五年内将过时（现状才是破独木舟/流沙），用你的产品才能守住领先；同时早期应优先切入每天感到“默认死亡（default dead）”的高成长公司，而非求稳怕出错的巴克莱式巨头。<span class="fp-claim-tag">(C39, C40)</span></li></ul><blockquote class="fp-quote">“What you want is the image of them on a uh rickety canoe and you are on solid land”<p class="fp-quote-trans">你要塑造的画面是：他们正待在摇晃的破独木舟上，而你站在坚实的陆地上。</p><cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1932s" target="_blank" rel="noopener noreferrer">P182 · 00:32:12.480–00:32:24.320</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>2 倍损失厌恶系数为嘉宾引述前景理论的经典结论；巴克莱仅作大型传统企业的假设性举例。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q8 · How do word choice, metaphors, and prospect theory flip a startup pitch from &#x27;rickety canoe&#x27; to &#x27;solid land&#x27;?
+Core Answer：Make every high-leverage word load-bearing, and align with 2x loss aversion: stop asking prospects on solid land to hop into your rickety canoe—show that their status quo is the sinking boat.
+- On billboards, websites, and 5-word taglines, every word must be load-bearing—phonetics (sharp S/I vs. rounder O/B) and metaphors (&#x27;wild beast&#x27; vs. &#x27;disease&#x27;) steer audiences toward completely different remedies.
+- Prospect theory shows people take roughly double the risk to avoid downside versus gain upside; pitching &#x27;better upside&#x27; makes an unproven startup look like a rickety canoe next to the buyer&#x27;s solid land.
+- Flip the frame so the buyer&#x27;s status quo is quicksand or a sinking canoe while your product cements their lead—and sell early to &#x27;default dead&#x27; high-growth firms rather than risk-averse giant incumbents like Barclays.
+“What you want is the image of them on a uh rickety canoe and you are on solid land” — Lulu Cheng Meservey (P182 · 00:32:12.480–00:32:24.320)
+Boundary：The 2x risk ratio cites classic prospect theory; Barclays is used purely as a hypothetical enterprise example.
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1690s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1690s" target="_blank" rel="noopener noreferrer">▶ P157–P201 · 28:10–35:11</a><span class="fp-pill">prospect-theory</span><span class="fp-pill">sales-pitch</span><span class="fp-pill">metaphors</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How do word choice, metaphors, and prospect theory flip a startup pitch from &#x27;rickety canoe&#x27; to &#x27;solid land&#x27;?</h3><p class="fp-answer"><strong>Core Answer：</strong>Make every high-leverage word load-bearing, and align with 2x loss aversion: stop asking prospects on solid land to hop into your rickety canoe—show that their status quo is the sinking boat.</p><ul class="fp-points"><li>On billboards, websites, and 5-word taglines, every word must be load-bearing—phonetics (sharp S/I vs. rounder O/B) and metaphors (&#x27;wild beast&#x27; vs. &#x27;disease&#x27;) steer audiences toward completely different remedies.<span class="fp-claim-tag">(C35, C36)</span></li><li>Prospect theory shows people take roughly double the risk to avoid downside versus gain upside; pitching &#x27;better upside&#x27; makes an unproven startup look like a rickety canoe next to the buyer&#x27;s solid land.<span class="fp-claim-tag">(C37, C38)</span></li><li>Flip the frame so the buyer&#x27;s status quo is quicksand or a sinking canoe while your product cements their lead—and sell early to &#x27;default dead&#x27; high-growth firms rather than risk-averse giant incumbents like Barclays.<span class="fp-claim-tag">(C39, C40)</span></li></ul><blockquote class="fp-quote">“What you want is the image of them on a uh rickety canoe and you are on solid land”<cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1932s" target="_blank" rel="noopener noreferrer">P182 · 00:32:12.480–00:32:24.320</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The 2x risk ratio cites classic prospect theory; Barclays is used purely as a hypothetical enterprise example.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q9 · 创始人气场如何转化为顶级招聘力？拿破仑与当代科技创始人做对了哪两件事？
+核心回应：一是把日常苦战升维成自带荣耀的宏大事业与队名，二是自己下场干前线苦活成为团队同伴；AI 时代没有永久人才护城河，团队最终会长成创始人的样子。
+- 拿破仑擅长给任务注入历史使命与炫酷命名——改名“金字塔之战”、把死伤率 100% 的守桥部队命名为“无畏之人”，让志愿兵为加入荣耀之师而自豪。
+- 他更亲手瞄准大炮赢得“小伍长”爱称、与士兵同吃同穿；当代的 Brian Chesky、Joe Gebbia 亲手画 Figma、Scott Wu 与工程师并肩写代码，都是同一套前线同伴范式。
+- 大厂与 AI 实验室都没有一劳永逸的人才护城河，必须天天重新赢取认同，而且组织文化会逐步收敛到领袖本人的原型风格。
+“there&#x27;s no like permanent moat with talent. You have to keep earning it every single day.” — Lulu Cheng Meservey (P237 · 00:42:00.400–00:42:21.680)
+结论边界：拿破仑典故为嘉宾口述历史类比；自动字幕误识了多处法语专名与硅谷人名，均已标注校对说明。
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2109s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2109s" target="_blank" rel="noopener noreferrer">▶ P202–P239 · 35:09–42:50</a><span class="fp-pill">人才招聘</span><span class="fp-pill">拿破仑案例</span><span class="fp-pill">创始人带队</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">创始人气场如何转化为顶级招聘力？拿破仑与当代科技创始人做对了哪两件事？</h3><p class="fp-answer"><strong>核心回应：</strong>一是把日常苦战升维成自带荣耀的宏大事业与队名，二是自己下场干前线苦活成为团队同伴；AI 时代没有永久人才护城河，团队最终会长成创始人的样子。</p><ul class="fp-points"><li>拿破仑擅长给任务注入历史使命与炫酷命名——改名“金字塔之战”、把死伤率 100% 的守桥部队命名为“无畏之人”，让志愿兵为加入荣耀之师而自豪。<span class="fp-claim-tag">(C41)</span></li><li>他更亲手瞄准大炮赢得“小伍长”爱称、与士兵同吃同穿；当代的 Brian Chesky、Joe Gebbia 亲手画 Figma、Scott Wu 与工程师并肩写代码，都是同一套前线同伴范式。<span class="fp-claim-tag">(C42)</span></li><li>大厂与 AI 实验室都没有一劳永逸的人才护城河，必须天天重新赢取认同，而且组织文化会逐步收敛到领袖本人的原型风格。<span class="fp-claim-tag">(C43)</span></li></ul><blockquote class="fp-quote">“there&#x27;s no like permanent moat with talent. You have to keep earning it every single day.”<p class="fp-quote-trans">在人才上不存在什么永久护城河，你必须每一天都重新赢得它。</p><cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2520s" target="_blank" rel="noopener noreferrer">P237 · 00:42:00.400–00:42:21.680</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>拿破仑典故为嘉宾口述历史类比；自动字幕误识了多处法语专名与硅谷人名，均已标注校对说明。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q9 · How does founder aura translate into recruiting—and what two moves unite Napoleon and modern founder-builders?
+Core Answer：Elevate gritty work into a glorious cause with proud branding, and stay in the trenches as a peer practitioner; there is no permanent talent moat, and teams converge on their leader&#x27;s image.
+- Napoleon reframed brutal assignments into glory—rebranding the Battle of the Pyramids and calling a 100%-casualty bridge detail &#x27;the men without fear&#x27; to draw volunteers.
+- He also aimed cannons himself (&#x27;the Little Corporal&#x27;) as a fellow soldier—mirrored today by hands-on founder-peers like Brian Chesky, Joe Gebbia designing in Figma, and Scott Wu coding at Cognition.
+- Frontier AI labs prove there is no permanent talent moat: leaders must earn alignment daily, and over time teams reshape themselves in the leader&#x27;s image.
+“there&#x27;s no like permanent moat with talent. You have to keep earning it every single day.” — Lulu Cheng Meservey (P237 · 00:42:00.400–00:42:21.680)
+Boundary：Napoleon anecdotes are retold as leadership analogies; several French terms and Silicon Valley names had ASR typos noted in claims.
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2109s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2109s" target="_blank" rel="noopener noreferrer">▶ P202–P239 · 35:09–42:50</a><span class="fp-pill">recruiting</span><span class="fp-pill">napoleon</span><span class="fp-pill">founder-in-the-trenches</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How does founder aura translate into recruiting—and what two moves unite Napoleon and modern founder-builders?</h3><p class="fp-answer"><strong>Core Answer：</strong>Elevate gritty work into a glorious cause with proud branding, and stay in the trenches as a peer practitioner; there is no permanent talent moat, and teams converge on their leader&#x27;s image.</p><ul class="fp-points"><li>Napoleon reframed brutal assignments into glory—rebranding the Battle of the Pyramids and calling a 100%-casualty bridge detail &#x27;the men without fear&#x27; to draw volunteers.<span class="fp-claim-tag">(C41)</span></li><li>He also aimed cannons himself (&#x27;the Little Corporal&#x27;) as a fellow soldier—mirrored today by hands-on founder-peers like Brian Chesky, Joe Gebbia designing in Figma, and Scott Wu coding at Cognition.<span class="fp-claim-tag">(C42)</span></li><li>Frontier AI labs prove there is no permanent talent moat: leaders must earn alignment daily, and over time teams reshape themselves in the leader&#x27;s image.<span class="fp-claim-tag">(C43)</span></li></ul><blockquote class="fp-quote">“there&#x27;s no like permanent moat with talent. You have to keep earning it every single day.”<cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2520s" target="_blank" rel="noopener noreferrer">P237 · 00:42:00.400–00:42:21.680</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Napoleon anecdotes are retold as leadership analogies; several French terms and Silicon Valley names had ASR typos noted in claims.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q10 · 为什么 Lulu 从深度驻扎公司内部转向做极小规模的外部顾问？
+核心回应：她在 Anduril、Substack、Activision Blizzard 靠全权担责练出内功，如今想跨公司提炼一套“传播通论”以提升整个行业水位，但仍坚持两人小团队、克制客户数量以保持深度。
+- 早年在 Anduril 被迫用非常规打法破局，随后在 Substack 与 Activision Blizzard 深度驻扎，全权承担成败后果是她习得传播手艺的根基。
+- 为了建立惠及全行业的“传播通论”，需要跨公司观察多元样本，但她拒绝扩编成 80 人大代理，仅与学徒 Gabby 两人把客户量压在上限一半以下并按幂律深耕。
+“I&#x27;m trying to form a general theory of comms” — Lulu Cheng Meservey (P244 · 00:43:49.839–00:44:13.920)
+结论边界：为嘉宾个人职业选择与公司经营策略陈述；自动字幕将 &#x27;Anduril&#x27;、&#x27;Activision Blizzard&#x27; 识别为 &#x27;Andre&#x27;、&#x27;Activision&#x27;s Blazer&#x27;。
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2568s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q10 · ZH</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2568s" target="_blank" rel="noopener noreferrer">▶ P240–P252 · 42:48–45:50</a><span class="fp-pill">传播通论</span><span class="fp-pill">顾问模式</span><span class="fp-pill">职业路径</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么 Lulu 从深度驻扎公司内部转向做极小规模的外部顾问？</h3><p class="fp-answer"><strong>核心回应：</strong>她在 Anduril、Substack、Activision Blizzard 靠全权担责练出内功，如今想跨公司提炼一套“传播通论”以提升整个行业水位，但仍坚持两人小团队、克制客户数量以保持深度。</p><ul class="fp-points"><li>早年在 Anduril 被迫用非常规打法破局，随后在 Substack 与 Activision Blizzard 深度驻扎，全权承担成败后果是她习得传播手艺的根基。<span class="fp-claim-tag">(C44)</span></li><li>为了建立惠及全行业的“传播通论”，需要跨公司观察多元样本，但她拒绝扩编成 80 人大代理，仅与学徒 Gabby 两人把客户量压在上限一半以下并按幂律深耕。<span class="fp-claim-tag">(C44)</span></li></ul><blockquote class="fp-quote">“I&#x27;m trying to form a general theory of comms”<p class="fp-quote-trans">我正试图构建一套“传播通论”。</p><cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2629s" target="_blank" rel="noopener noreferrer">P244 · 00:43:49.839–00:44:13.920</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>为嘉宾个人职业选择与公司经营策略陈述；自动字幕将 &#x27;Anduril&#x27;、&#x27;Activision Blizzard&#x27; 识别为 &#x27;Andre&#x27;、&#x27;Activision&#x27;s Blazer&#x27;。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q10 · Why did Lulu move from deep in-house comms roles to a tiny, concentrated advisory practice?
+Core Answer：After mastering full ownership inside Anduril, Substack, and Activision Blizzard, she wants cross-industry breadth to build a &#x27;general theory of comms&#x27; while keeping a two-person, power-law-focused roster.
+- She learned comms by going all-in—forced into unconventional plays at Anduril, then living and breathing Substack and Activision Blizzard with full accountability.
+- Building a general theory that lifts the whole industry requires broader pattern recognition, yet she avoids agency bloat—running lean with apprentice Gabby at under half capacity.
+“I&#x27;m trying to form a general theory of comms” — Lulu Cheng Meservey (P244 · 00:43:49.839–00:44:13.920)
+Boundary：Personal career rationale; auto-captions transcribed &#x27;Anduril&#x27; as &#x27;Andre&#x27; and &#x27;Activision Blizzard&#x27; as &#x27;Activision&#x27;s Blazer&#x27;.
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2568s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q10 · EN</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2568s" target="_blank" rel="noopener noreferrer">▶ P240–P252 · 42:48–45:50</a><span class="fp-pill">general-theory-of-comms</span><span class="fp-pill">advisory-model</span><span class="fp-pill">career</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why did Lulu move from deep in-house comms roles to a tiny, concentrated advisory practice?</h3><p class="fp-answer"><strong>Core Answer：</strong>After mastering full ownership inside Anduril, Substack, and Activision Blizzard, she wants cross-industry breadth to build a &#x27;general theory of comms&#x27; while keeping a two-person, power-law-focused roster.</p><ul class="fp-points"><li>She learned comms by going all-in—forced into unconventional plays at Anduril, then living and breathing Substack and Activision Blizzard with full accountability.<span class="fp-claim-tag">(C44)</span></li><li>Building a general theory that lifts the whole industry requires broader pattern recognition, yet she avoids agency bloat—running lean with apprentice Gabby at under half capacity.<span class="fp-claim-tag">(C44)</span></li></ul><blockquote class="fp-quote">“I&#x27;m trying to form a general theory of comms”<cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2629s" target="_blank" rel="noopener noreferrer">P244 · 00:43:49.839–00:44:13.920</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Personal career rationale; auto-captions transcribed &#x27;Anduril&#x27; as &#x27;Andre&#x27; and &#x27;Activision Blizzard&#x27; as &#x27;Activision&#x27;s Blazer&#x27;.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q11 · 展望未来十年，传播中什么永远不变、什么会迅速变尬？“直接触达”与传统媒体将走向何方？
+核心回应：永恒不变的是“人类说服人类”与对叙事闭环的渴望；载体形式会因跟风饱和迅速变尬，必须跑赢旧招；“直接触达”不是抵制媒体，AI 搜索时代双方正走向新的协作均衡。
+- 未来 10 到 50 年，最不变的是传播作为人类最后堡垒的地位与人类对故事闭环的本能，最不确定的是具体形式（视频/推文/播客）。
+- 任何奏效的新形式一旦被同行照抄到饱和（如照搬 Cognition 发布长帖或 Cluely 炫酷短片）就会立刻变尬，创始人必须跑赢自己的旧创意以守住“叙事阿尔法”。
+- Going Direct 的真意是摆脱依赖、实现自给自足而非抵制媒体；如今用户越来越多通过 ChatGPT 和 Claude 了解公司，权威媒体报道反而在 AI 时代重新变得重要，双方正迎来新平衡。
+“going direct does not mean that you have to boycott the media. It means that you can&#x27;t uh be dependent on others.” — Lulu Cheng Meservey (P265 · 00:49:05.760–00:49:24.400)
+结论边界：关于 AI 问答引用媒体报道的效果与未来 10–50 年趋势属嘉宾前瞻性判断；自动字幕将 &#x27;Cluely&#x27;、&#x27;nadir&#x27;、&#x27;ChatGPT&#x27; 分别误识为 &#x27;Culy&#x27;、&#x27;nayir&#x27;、&#x27;Chachi BT&#x27;。
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2748s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q11 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2748s" target="_blank" rel="noopener noreferrer">▶ P253–P268 · 45:48–50:11</a><span class="fp-pill">叙事阿尔法</span><span class="fp-pill">直接触达</span><span class="fp-pill">AI搜索与媒体</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">展望未来十年，传播中什么永远不变、什么会迅速变尬？“直接触达”与传统媒体将走向何方？</h3><p class="fp-answer"><strong>核心回应：</strong>永恒不变的是“人类说服人类”与对叙事闭环的渴望；载体形式会因跟风饱和迅速变尬，必须跑赢旧招；“直接触达”不是抵制媒体，AI 搜索时代双方正走向新的协作均衡。</p><ul class="fp-points"><li>未来 10 到 50 年，最不变的是传播作为人类最后堡垒的地位与人类对故事闭环的本能，最不确定的是具体形式（视频/推文/播客）。<span class="fp-claim-tag">(C11, C45)</span></li><li>任何奏效的新形式一旦被同行照抄到饱和（如照搬 Cognition 发布长帖或 Cluely 炫酷短片）就会立刻变尬，创始人必须跑赢自己的旧创意以守住“叙事阿尔法”。<span class="fp-claim-tag">(C45)</span></li><li>Going Direct 的真意是摆脱依赖、实现自给自足而非抵制媒体；如今用户越来越多通过 ChatGPT 和 Claude 了解公司，权威媒体报道反而在 AI 时代重新变得重要，双方正迎来新平衡。<span class="fp-claim-tag">(C46)</span></li></ul><blockquote class="fp-quote">“going direct does not mean that you have to boycott the media. It means that you can&#x27;t uh be dependent on others.”<p class="fp-quote-trans">“直接触达”并不意味着你必须抵制媒体，它意味着你不能依赖别人。</p><cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2945s" target="_blank" rel="noopener noreferrer">P265 · 00:49:05.760–00:49:24.400</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>关于 AI 问答引用媒体报道的效果与未来 10–50 年趋势属嘉宾前瞻性判断；自动字幕将 &#x27;Cluely&#x27;、&#x27;nadir&#x27;、&#x27;ChatGPT&#x27; 分别误识为 &#x27;Culy&#x27;、&#x27;nayir&#x27;、&#x27;Chachi BT&#x27;。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q11 · Looking 10 years ahead, what is permanent in comms, what turns cringe fast, and where is &#x27;going direct&#x27; vs. media headed?
+Core Answer：Human persuasion and narrative completion endure, while form factors turn cringe once copied to saturation; &#x27;going direct&#x27; means self-sufficiency—not boycotting media—and AI search is restoring a collaborative equilibrium.
+- Highest conviction: persuading humans and craving story resolution will stay uniquely human; lowest conviction: any single format like video, podcasts, or tweet templates.
+- Once a breakout tactic is copied word-for-word to saturation (like Cognition launch threads or Cluely-style hype reels), it becomes cringe—you must outrun your own ideas to keep &#x27;narrative alpha.&#x27;
+- Going direct means building self-sufficiency so you can collaborate by choice; as people look up companies via ChatGPT and Claude, credible press articles solidify online reputation better than anonymous tweets.
+“going direct does not mean that you have to boycott the media. It means that you can&#x27;t uh be dependent on others.” — Lulu Cheng Meservey (P265 · 00:49:05.760–00:49:24.400)
+Boundary：Forward-looking 10-to-50-year outlook; auto-captions rendered &#x27;Cluely&#x27;, &#x27;nadir&#x27;, and &#x27;ChatGPT&#x27; as &#x27;Culy&#x27;, &#x27;nayir&#x27;, and &#x27;Chachi BT&#x27;.
+Source: https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2748s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q11 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2748s" target="_blank" rel="noopener noreferrer">▶ P253–P268 · 45:48–50:11</a><span class="fp-pill">narrative-alpha</span><span class="fp-pill">going-direct</span><span class="fp-pill">ai-search-media</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Looking 10 years ahead, what is permanent in comms, what turns cringe fast, and where is &#x27;going direct&#x27; vs. media headed?</h3><p class="fp-answer"><strong>Core Answer：</strong>Human persuasion and narrative completion endure, while form factors turn cringe once copied to saturation; &#x27;going direct&#x27; means self-sufficiency—not boycotting media—and AI search is restoring a collaborative equilibrium.</p><ul class="fp-points"><li>Highest conviction: persuading humans and craving story resolution will stay uniquely human; lowest conviction: any single format like video, podcasts, or tweet templates.<span class="fp-claim-tag">(C11, C45)</span></li><li>Once a breakout tactic is copied word-for-word to saturation (like Cognition launch threads or Cluely-style hype reels), it becomes cringe—you must outrun your own ideas to keep &#x27;narrative alpha.&#x27;<span class="fp-claim-tag">(C45)</span></li><li>Going direct means building self-sufficiency so you can collaborate by choice; as people look up companies via ChatGPT and Claude, credible press articles solidify online reputation better than anonymous tweets.<span class="fp-claim-tag">(C46)</span></li></ul><blockquote class="fp-quote">“going direct does not mean that you have to boycott the media. It means that you can&#x27;t uh be dependent on others.”<cite class="fp-quote-cite">— Lulu Cheng Meservey (<a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2945s" target="_blank" rel="noopener noreferrer">P265 · 00:49:05.760–00:49:24.400</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Forward-looking 10-to-50-year outlook; auto-captions rendered &#x27;Cluely&#x27;, &#x27;nadir&#x27;, and &#x27;ChatGPT&#x27; as &#x27;Culy&#x27;, &#x27;nayir&#x27;, and &#x27;Chachi BT&#x27;.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="AI 家教播客开场白：为什么要忍痛删掉“音乐与脑神经可塑性”？
+上播客介绍一家 AI 个人家教公司时，为什么“音乐提升儿童脑力”既真实又热门，却必须删掉？
+
+【起点】聊完长期叙事弧线（flow）后，Jack 请 Lulu 拆解“此时此刻该讲什么”（stock）。两人当场假设联手创办一家 AI 一对一家教公司，准备在播客上向家长与大众做首次亮相。
+【阻力】Lulu 先否定了“挑最顺耳或最容易拿流量的话题”这一坏配方。演练中她顺口问起 Jack 的个人爱好，Jack 答是音乐——而且确实有研究表明音乐有助于提升年幼儿童的神经可塑性、让大脑更强健。
+【冲突】矛盾立刻浮现：聊音乐既有创始人个人色彩，又踩中科学育儿热点，换作普通团队大概率会兴奋地放进开场白。但公司目前并没有音乐教学产品，提前替一个还没落地的方向打广告，既不促成试用，还会稀释主打卖点。
+【转折】Lulu 祭出三圆过滤器：只在“真实、当下相关、对业务有战略帮助”三重重叠区里取材。果断删掉音乐后，真正留下的王牌信息清晰利落——一对一辅导效果有据可查、回应 AGI 时代 K-12 教育焦虑，且产品易用、能直接叠加在传统学校教育之上，家长不必全职在家上学。
+【发展】虽然 AI 家教只是现场即兴演练、并无真实转化数据，但 Lulu 点出当下大量科技公司传播失效的根源正是漏掉了“是否对业务有战略帮助”这第三个圆。编辑判断：克制地删掉“好听却不促转化”的真故事，往往比多讲十个金句更有传播效率。
+
+Source: Helping Founders Go Direct in a New Era of PR &amp; Comms with Lulu Cheng Meservey | Ep. 25 (https://www.youtube.com/watch?v=GRoU1T4E9rQ)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">创始人亲自下场做 PR：Lulu Cheng Meservey 传播实战课</span><span class="fp-pill fp-pill--mono">← lulu-q05</span><span class="fp-pill">三圆模型</span><span class="fp-pill">播客开场白</span><span class="fp-pill">信息减法</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">AI 家教播客开场白：为什么要忍痛删掉“音乐与脑神经可塑性”？</h3><p class="fp-core-q">上播客介绍一家 AI 个人家教公司时，为什么“音乐提升儿童脑力”既真实又热门，却必须删掉？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 两人用假想“AI 家教”现场演练播客开场白怎么说。</p><p class="fp-preview-row"><strong>阻力</strong> 团队易按“好听、高流量”选题；Jack 爱音乐，且有脑科学背书。</p><p class="fp-preview-row"><strong>冲突</strong> 音乐既真实又热门，但公司眼下并无音乐产品，讲出去反而偏离转化。</p><p class="fp-preview-row"><strong>转折</strong> 用“真实×相关×有用”三圆做减法：砍掉音乐，聚焦“叠加在传统学校之上”。</p><p class="fp-preview-row"><strong>发展</strong> 这套减法照出了创业公司通病：只顾真与热，漏掉了决定成败的第三圆。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C21, C23</span><p class="fp-stage-body">聊完长期叙事弧线（flow）后，Jack 请 Lulu 拆解“此时此刻该讲什么”（stock）。两人当场假设联手创办一家 AI 一对一家教公司，准备在播客上向家长与大众做首次亮相。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C22, C25</span><p class="fp-stage-body">Lulu 先否定了“挑最顺耳或最容易拿流量的话题”这一坏配方。演练中她顺口问起 Jack 的个人爱好，Jack 答是音乐——而且确实有研究表明音乐有助于提升年幼儿童的神经可塑性、让大脑更强健。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C25, C26</span><p class="fp-stage-body">矛盾立刻浮现：聊音乐既有创始人个人色彩，又踩中科学育儿热点，换作普通团队大概率会兴奋地放进开场白。但公司目前并没有音乐教学产品，提前替一个还没落地的方向打广告，既不促成试用，还会稀释主打卖点。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C22, C23, C24, C25</span><p class="fp-stage-body">Lulu 祭出三圆过滤器：只在“真实、当下相关、对业务有战略帮助”三重重叠区里取材。果断删掉音乐后，真正留下的王牌信息清晰利落——一对一辅导效果有据可查、回应 AGI 时代 K-12 教育焦虑，且产品易用、能直接叠加在传统学校教育之上，家长不必全职在家上学。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C25, C26</span><p class="fp-stage-body">虽然 AI 家教只是现场即兴演练、并无真实转化数据，但 Lulu 点出当下大量科技公司传播失效的根源正是漏掉了“是否对业务有战略帮助”这第三个圆。编辑判断：克制地删掉“好听却不促转化”的真故事，往往比多讲十个金句更有传播效率。</p></div></div><details class="fp-sources"><summary>查看原文溯源（6 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C21</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1062s" target="_blank" rel="noopener noreferrer">P95 · 00:17:42.720–00:18:12.000</a> · Lulu Cheng Meservey（推断） — “flow is more like a trajectory of where are you going and and drawing out the long arc for people”</li><li><code>C23</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1104s" target="_blank" rel="noopener noreferrer">P98 · 00:18:24.640–00:18:51.280</a> · Lulu Cheng Meservey（推断） — “we have discovered that one-on-one tutoring u immediately puts you in the 99th percentile of student results”</li><li><code>C22</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1062s" target="_blank" rel="noopener noreferrer">P95 · 00:17:42.720–00:18:12.000</a> · Lulu Cheng Meservey（推断） — “a bad recipe for this is what sounds good what&#x27;s going to get the most engagement”</li><li><code>C25</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1199s" target="_blank" rel="noopener noreferrer">P105 · 00:19:59.440–00:20:29.520</a> · Lulu Cheng Meservey（推断） — “music helps with neuroplasticity in in young children and helps to form a stronger brain, but we&#x27;re not ready to offer that product yet.”</li><li><code>C26</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1199s" target="_blank" rel="noopener noreferrer">P105 · 00:19:59.440–00:20:29.520</a> · Lulu Cheng Meservey（推断） — “There are companies today that have left out the third circle”</li><li><code>C24</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1165s" target="_blank" rel="noopener noreferrer">P102 · 00:19:25.760–00:19:52.799</a> · Lulu Cheng Meservey（推断） — “We partner well with schools. We can layer on top of traditional schooling. You don&#x27;t have to go full homeschooling in order to use us.”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="The AI Tutor Pitch: Why Cut Music Even When It&#x27;s True and Timely?
+When pitching an AI personal tutor on a podcast, why cut a true, timely story about music and kids&#x27; neuroplasticity?
+
+【Start】Moving from long-term narrative &#x27;flow&#x27; to moment-in-time &#x27;stock,&#x27; Jack asks Lulu to walk through her circles framework. They role-play launching an AI one-on-one personal tutor and preparing Jack&#x27;s podcast pitch.
+【Obstacle】Lulu warns that picking whatever sounds good or maximizes engagement is a bad recipe. Asking for Jack&#x27;s real hobby, she gets &#x27;music&#x27;—which even connects to studies showing music boosts neuroplasticity and stronger brains in young children.
+【Conflict】Here lies the trap: music passes both authenticity and relevance, so most teams would happily keep it in the pitch. Yet because they are not ready to offer a music product, highlighting it creates distraction instead of helping parents adopt what actually ships.
+【Turn】Lulu insists on speaking strictly from the three-circle overlap—true, relevant today, and strategically helpful. Cutting music sharpens the pitch onto what moves the needle: proven 1-on-1 tutoring gains, K–12 anxiety in an AGI world, and an easy product that layers atop traditional schools so families don&#x27;t have to homeschool.
+【Development】The AI tutor is purely hypothetical with no live conversion metrics, yet Lulu notes many real startups run into trouble precisely by leaving out the third circle of strategic usefulness. Editorial inference: disciplined subtraction of true-but-unhelpful talking points beats chasing applause.
+
+Source: Helping Founders Go Direct in a New Era of PR &amp; Comms with Lulu Cheng Meservey | Ep. 25 (https://www.youtube.com/watch?v=GRoU1T4E9rQ)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">创始人亲自下场做 PR：Lulu Cheng Meservey 传播实战课</span><span class="fp-pill fp-pill--mono">← lulu-q05</span><span class="fp-pill">three-circles</span><span class="fp-pill">podcast-pitch</span><span class="fp-pill">message-discipline</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">The AI Tutor Pitch: Why Cut Music Even When It&#x27;s True and Timely?</h3><p class="fp-core-q">When pitching an AI personal tutor on a podcast, why cut a true, timely story about music and kids&#x27; neuroplasticity?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Jack and Lulu invent a hypothetical AI personal tutor live on air to test what a founder should actually say on a podcast.</p><p class="fp-preview-row"><strong>Obstacle</strong> Teams default to whatever sounds engaging; Jack genuinely loves music, backed by real neuroplasticity studies.</p><p class="fp-preview-row"><strong>Conflict</strong> Music is both true and timely, yet the company doesn&#x27;t sell a music product—advertising it won&#x27;t help the business today.</p><p class="fp-preview-row"><strong>Turn</strong> Filter through True × Relevant × Helpful: drop music and anchor on layering atop traditional schooling without homeschooling.</p><p class="fp-preview-row"><strong>Development</strong> Though a live thought experiment, the exercise exposes why many startups fail by dropping the third circle.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C21, C23</span><p class="fp-stage-body">Moving from long-term narrative &#x27;flow&#x27; to moment-in-time &#x27;stock,&#x27; Jack asks Lulu to walk through her circles framework. They role-play launching an AI one-on-one personal tutor and preparing Jack&#x27;s podcast pitch.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C22, C25</span><p class="fp-stage-body">Lulu warns that picking whatever sounds good or maximizes engagement is a bad recipe. Asking for Jack&#x27;s real hobby, she gets &#x27;music&#x27;—which even connects to studies showing music boosts neuroplasticity and stronger brains in young children.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C25, C26</span><p class="fp-stage-body">Here lies the trap: music passes both authenticity and relevance, so most teams would happily keep it in the pitch. Yet because they are not ready to offer a music product, highlighting it creates distraction instead of helping parents adopt what actually ships.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C22, C23, C24, C25</span><p class="fp-stage-body">Lulu insists on speaking strictly from the three-circle overlap—true, relevant today, and strategically helpful. Cutting music sharpens the pitch onto what moves the needle: proven 1-on-1 tutoring gains, K–12 anxiety in an AGI world, and an easy product that layers atop traditional schools so families don&#x27;t have to homeschool.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C25, C26</span><p class="fp-stage-body">The AI tutor is purely hypothetical with no live conversion metrics, yet Lulu notes many real startups run into trouble precisely by leaving out the third circle of strategic usefulness. Editorial inference: disciplined subtraction of true-but-unhelpful talking points beats chasing applause.</p></div></div><details class="fp-sources"><summary>Trace evidence (6 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C21</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1062s" target="_blank" rel="noopener noreferrer">P95 · 00:17:42.720–00:18:12.000</a> · Lulu Cheng Meservey（推断） — “flow is more like a trajectory of where are you going and and drawing out the long arc for people”</li><li><code>C23</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1104s" target="_blank" rel="noopener noreferrer">P98 · 00:18:24.640–00:18:51.280</a> · Lulu Cheng Meservey（推断） — “we have discovered that one-on-one tutoring u immediately puts you in the 99th percentile of student results”</li><li><code>C22</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1062s" target="_blank" rel="noopener noreferrer">P95 · 00:17:42.720–00:18:12.000</a> · Lulu Cheng Meservey（推断） — “a bad recipe for this is what sounds good what&#x27;s going to get the most engagement”</li><li><code>C25</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1199s" target="_blank" rel="noopener noreferrer">P105 · 00:19:59.440–00:20:29.520</a> · Lulu Cheng Meservey（推断） — “music helps with neuroplasticity in in young children and helps to form a stronger brain, but we&#x27;re not ready to offer that product yet.”</li><li><code>C26</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1199s" target="_blank" rel="noopener noreferrer">P105 · 00:19:59.440–00:20:29.520</a> · Lulu Cheng Meservey（推断） — “There are companies today that have left out the third circle”</li><li><code>C24</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1165s" target="_blank" rel="noopener noreferrer">P102 · 00:19:25.760–00:19:52.799</a> · Lulu Cheng Meservey（推断） — “We partner well with schools. We can layer on top of traditional schooling. You don&#x27;t have to go full homeschooling in order to use us.”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="60 秒爆红短片值不值得？“先靠争议拿流量，一年后再改叙事”的代价
+靠一句出格口号先拿百万流量，一年后再改叙事行得通吗？
+
+【起点】紧接着“三圆模型”，Jack 追问硅谷经久不衰的命题——“是不是所有曝光都是好曝光”？如果创始人故意把“相关性”拉满、抛下其他考量，靠一句惊人言论让 60 秒短视频全网刷屏，到底划不划算？
+【阻力】短期看，这种做法极具诱惑力。Lulu 提到备受争议的 Cluely 案例：一句“cheat on everything（在一切事情上作弊）”瞬间引爆讨论，确实让产品迅速触达数百万人。
+【冲突】一旦放回业务本身检验，裂缝立刻显现。Lulu 反问：如果你的生意只是不计后果拍吸睛短片，这句口号很有用；但如果你的真实生意是“让我们录下你的屏幕、把你的数据交给我们信任托管”，提前向几百万人宣称企业底色是“作弊”，未来可能会严重束缚甚至反噬自己。
+【转折】Jack 试探性地问：能否先靠争议攒下庞大分发，一年后再换一套匹配信任的新故事？Lulu 用 Figma 与 Dylan Field 给出清晰边界——外界能接受公司调整业务重心，是因为大家始终信任 Dylan 的为人与对客户的担当；但若要改写外界对你“是什么样的人”的判断，成本极高。
+【发展】Lulu 总结，成年人强行逆转人设只会带来两种解读：要么你反复无常，要么你之前说的不是真话（节目未披露 Cluely 后续留存或企业签约数据）。编辑判断：借争议透支信任去换早期流量，相当于给需要高信任门槛的产品埋下高息债。
+
+Source: Helping Founders Go Direct in a New Era of PR &amp; Comms with Lulu Cheng Meservey | Ep. 25 (https://www.youtube.com/watch?v=GRoU1T4E9rQ)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · ZH · r1</span><span class="fp-pill">创始人亲自下场做 PR：Lulu Cheng Meservey 传播实战课</span><span class="fp-pill fp-pill--mono">← lulu-q06</span><span class="fp-pill">爆红短片</span><span class="fp-pill">信任成本</span><span class="fp-pill">品牌底色</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">60 秒爆红短片值不值得？“先靠争议拿流量，一年后再改叙事”的代价</h3><p class="fp-core-q">靠一句出格口号先拿百万流量，一年后再改叙事行得通吗？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> Jack 抛出创业圈诱惑：靠一句狠话让 60 秒切片全网疯传值不值？</p><p class="fp-preview-row"><strong>阻力</strong> 争议确实能换百万声量，如 Cluely 凭“在一切事情上作弊”迅速出圈。</p><p class="fp-preview-row"><strong>冲突</strong> 流量到手却撞上业务根基：谁愿把录屏与隐私数据交给“作弊者”？</p><p class="fp-preview-row"><strong>转折</strong> Lulu 划出红线：商业模式可以转型，但人品与信任几乎无法重启。</p><p class="fp-preview-row"><strong>发展</strong> 硬改人设只会显得善变或曾撒谎；信任资产从第一天就该与业务同向。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C27</span><p class="fp-stage-body">紧接着“三圆模型”，Jack 追问硅谷经久不衰的命题——“是不是所有曝光都是好曝光”？如果创始人故意把“相关性”拉满、抛下其他考量，靠一句惊人言论让 60 秒短视频全网刷屏，到底划不划算？</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C28</span><p class="fp-stage-body">短期看，这种做法极具诱惑力。Lulu 提到备受争议的 Cluely 案例：一句“cheat on everything（在一切事情上作弊）”瞬间引爆讨论，确实让产品迅速触达数百万人。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C27, C28</span><p class="fp-stage-body">一旦放回业务本身检验，裂缝立刻显现。Lulu 反问：如果你的生意只是不计后果拍吸睛短片，这句口号很有用；但如果你的真实生意是“让我们录下你的屏幕、把你的数据交给我们信任托管”，提前向几百万人宣称企业底色是“作弊”，未来可能会严重束缚甚至反噬自己。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C29, C30</span><p class="fp-stage-body">Jack 试探性地问：能否先靠争议攒下庞大分发，一年后再换一套匹配信任的新故事？Lulu 用 Figma 与 Dylan Field 给出清晰边界——外界能接受公司调整业务重心，是因为大家始终信任 Dylan 的为人与对客户的担当；但若要改写外界对你“是什么样的人”的判断，成本极高。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C29, C30</span><p class="fp-stage-body">Lulu 总结，成年人强行逆转人设只会带来两种解读：要么你反复无常，要么你之前说的不是真话（节目未披露 Cluely 后续留存或企业签约数据）。编辑判断：借争议透支信任去换早期流量，相当于给需要高信任门槛的产品埋下高息债。</p></div></div><details class="fp-sources"><summary>查看原文溯源（4 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C27</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1267s" target="_blank" rel="noopener noreferrer">P114 · 00:21:07.919–00:21:28.640</a> · Lulu Cheng Meservey（推断） — “You could potentially super handicap yourself in the future.”</li><li><code>C28</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1287s" target="_blank" rel="noopener noreferrer">P115 · 00:21:27.280–00:21:49.840</a> · Lulu Cheng Meservey（推断） — “you&#x27;ve told those millions of people that your ethos is cheating”</li><li><code>C29</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1333s" target="_blank" rel="noopener noreferrer">P119 · 00:22:13.120–00:22:36.159</a> · Lulu Cheng Meservey（推断） — “I think anything is doable, but it is hard, especially if it&#x27;s something that accrves to personality and trust.”</li><li><code>C30</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1389s" target="_blank" rel="noopener noreferrer">P124 · 00:23:09.919–00:23:21.200</a> · Lulu Cheng Meservey（推断） — “it&#x27;s harder to pivot who people think you are as a person”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Is a 60-Second Viral Stunt Worth It? The Hidden Cost of Pivoting Your Ethos Later
+Can a startup grab massive distribution with an edgy viral slogan and simply rewrite its story a year later?
+
+【Start】Right after the Three Circles framework, Jack challenges Lulu on &#x27;all press is good press.&#x27; What if a founder cranks relevance to the max—ignoring every other variable—just to make one 60-second clip dominate the feed?
+【Obstacle】The shortcut clearly delivers eyeballs. Lulu points to the debate around Cluely declaring &#x27;cheat on everything&#x27;—a stunt that reached millions quickly and generated intense discussion.
+【Conflict】Test the slogan against the actual business and the snag appears. If the business were simply making sizzly viral videos, &#x27;cheating&#x27; might work. If the business is &#x27;let us record your screen and trust us with your data,&#x27; telling millions your ethos is cheating can severely handicap your future.
+【Turn】Jack asks if you can bank the distribution now and debut a trustworthy story a year later. Lulu contrasts Cluely with Figma: audiences happily accepted Figma pivoting its product focus because they deeply trusted Dylan Field as a steward of customers—whereas pivoting who you are as a person is vastly harder.
+【Development】As Lulu explains, an abrupt character pivot leaves audiences concluding either that you are fickle or that your earlier story wasn&#x27;t true (no retention or enterprise-sales numbers for Cluely are cited). Editorial inference: trading trust equity for early shock reach creates high-interest debt for any data-sensitive product.
+
+Source: Helping Founders Go Direct in a New Era of PR &amp; Comms with Lulu Cheng Meservey | Ep. 25 (https://www.youtube.com/watch?v=GRoU1T4E9rQ)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · EN · r1</span><span class="fp-pill">创始人亲自下场做 PR：Lulu Cheng Meservey 传播实战课</span><span class="fp-pill fp-pill--mono">← lulu-q06</span><span class="fp-pill">viral-clip</span><span class="fp-pill">trust-cost</span><span class="fp-pill">brand-ethos</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Is a 60-Second Viral Stunt Worth It? The Hidden Cost of Pivoting Your Ethos Later</h3><p class="fp-core-q">Can a startup grab massive distribution with an edgy viral slogan and simply rewrite its story a year later?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Jack tests Silicon Valley&#x27;s favorite temptation: say something wild to make a 60-second clip go viral and worry about the rest later.</p><p class="fp-preview-row"><strong>Obstacle</strong> Controversy really does buy massive reach, as seen with Cluely&#x27;s &#x27;cheat on everything&#x27; campaign.</p><p class="fp-preview-row"><strong>Conflict</strong> Reach collides head-on with the product: why hand screen recordings and private data to a brand whose ethos is &#x27;cheating&#x27;?</p><p class="fp-preview-row"><strong>Turn</strong> On the gamble to pivot a year later, Lulu draws a sharp line: business models can pivot, personal character and trust rarely can.</p><p class="fp-preview-row"><strong>Development</strong> Trying to rewrite personal ethos makes you look fickle or dishonest; trust must align with the business from day one.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C27</span><p class="fp-stage-body">Right after the Three Circles framework, Jack challenges Lulu on &#x27;all press is good press.&#x27; What if a founder cranks relevance to the max—ignoring every other variable—just to make one 60-second clip dominate the feed?</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C28</span><p class="fp-stage-body">The shortcut clearly delivers eyeballs. Lulu points to the debate around Cluely declaring &#x27;cheat on everything&#x27;—a stunt that reached millions quickly and generated intense discussion.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C27, C28</span><p class="fp-stage-body">Test the slogan against the actual business and the snag appears. If the business were simply making sizzly viral videos, &#x27;cheating&#x27; might work. If the business is &#x27;let us record your screen and trust us with your data,&#x27; telling millions your ethos is cheating can severely handicap your future.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C29, C30</span><p class="fp-stage-body">Jack asks if you can bank the distribution now and debut a trustworthy story a year later. Lulu contrasts Cluely with Figma: audiences happily accepted Figma pivoting its product focus because they deeply trusted Dylan Field as a steward of customers—whereas pivoting who you are as a person is vastly harder.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C29, C30</span><p class="fp-stage-body">As Lulu explains, an abrupt character pivot leaves audiences concluding either that you are fickle or that your earlier story wasn&#x27;t true (no retention or enterprise-sales numbers for Cluely are cited). Editorial inference: trading trust equity for early shock reach creates high-interest debt for any data-sensitive product.</p></div></div><details class="fp-sources"><summary>Trace evidence (4 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C27</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1267s" target="_blank" rel="noopener noreferrer">P114 · 00:21:07.919–00:21:28.640</a> · Lulu Cheng Meservey（推断） — “You could potentially super handicap yourself in the future.”</li><li><code>C28</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1287s" target="_blank" rel="noopener noreferrer">P115 · 00:21:27.280–00:21:49.840</a> · Lulu Cheng Meservey（推断） — “you&#x27;ve told those millions of people that your ethos is cheating”</li><li><code>C29</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1333s" target="_blank" rel="noopener noreferrer">P119 · 00:22:13.120–00:22:36.159</a> · Lulu Cheng Meservey（推断） — “I think anything is doable, but it is hard, especially if it&#x27;s something that accrves to personality and trust.”</li><li><code>C30</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1389s" target="_blank" rel="noopener noreferrer">P124 · 00:23:09.919–00:23:21.200</a> · Lulu Cheng Meservey（推断） — “it&#x27;s harder to pivot who people think you are as a person”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="为什么客户总不愿换你的新产品？把“破独木舟与坚实陆地”反过来讲
+为什么创业公司喊“我们的产品好得多”，客户却依然不愿切换？该怎么反转销售叙事？
+
+【起点】谈到文案与心理学的交叉点时，Lulu 指出无数创业公司面对客户的标准开场白都是卖增量：告诉对方你现在用的工具一般般，如果换成我们的新方案，效率会大幅提升。
+【阻力】问题在于这直接违背了行为经济学里的前景理论：人们对风险天然厌恶，规避下行损失的动力大约是争取上行收益的两倍——在牌桌上，可能输 5 美元的风险往往需要至少赢 10 美元的回报才愿下注。
+【冲突】按“换我能更好”的讲法，客户觉得自己稳稳站在坚实陆地上，而名不见经传的初创公司像划着一条摇摇晃晃的破独木舟喊他跳上船，他心里只会嘀咕“万一翻船淹死怎么办”。放到巴克莱这类大机构里更难——普通员工感觉现状安稳，个人诉求只是别做蠢事丢工作。
+【转折】Lulu 给出的反转极清晰：让客户意识到自己正待在破独木舟或流沙里——“按现状走，你手上的方案五年内就会过时，竞争对手已经在向坚实陆地转移”，而你的产品是帮他们保住并巩固领先地位的陆地。与此同时，早期更应先切入每天都能感受到“默认死亡（default dead）”紧迫感的新锐公司，成交速度远胜传统巨头。
+【发展】Lulu 还指出，拿下十家高成长新锐的时间往往只需啃下一家大机构的一份工夫，且对方本身增长贝塔极高，会反过来让你的产品显得更亮眼（节目未提供具体转化率对比实验）。编辑判断：早期 B2B 定位既要靠“现状风险化”顺应损失厌恶，更要选对真正有求生紧迫感的买家。
+
+Source: Helping Founders Go Direct in a New Era of PR &amp; Comms with Lulu Cheng Meservey | Ep. 25 (https://www.youtube.com/watch?v=GRoU1T4E9rQ)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · ZH · r1</span><span class="fp-pill">创始人亲自下场做 PR：Lulu Cheng Meservey 传播实战课</span><span class="fp-pill fp-pill--mono">← lulu-q08</span><span class="fp-pill">前景理论</span><span class="fp-pill">销售叙事</span><span class="fp-pill">客户选择</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么客户总不愿换你的新产品？把“破独木舟与坚实陆地”反过来讲</h3><p class="fp-core-q">为什么创业公司喊“我们的产品好得多”，客户却依然不愿切换？该怎么反转销售叙事？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 初创公司惯常卖增量：“旧方案很平庸，换我们来能好得多。”</p><p class="fp-preview-row"><strong>阻力</strong> 前景理论显示人类避损动力是追利两倍，这种话术恰恰逆着人性。</p><p class="fp-preview-row"><strong>冲突</strong> 旧话术让客户觉得自己踩在陆地、你是破独木舟；大企业员工更求稳。</p><p class="fp-preview-row"><strong>转折</strong> 反转画面：点出客户现状才是流沙与破船，并优先切入高紧迫感新锐。</p><p class="fp-preview-row"><strong>发展</strong> 转向“帮决策者躲开下行风险”，同时借高成长客户复利加速成交。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C38</span><p class="fp-stage-body">谈到文案与心理学的交叉点时，Lulu 指出无数创业公司面对客户的标准开场白都是卖增量：告诉对方你现在用的工具一般般，如果换成我们的新方案，效率会大幅提升。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C37</span><p class="fp-stage-body">问题在于这直接违背了行为经济学里的前景理论：人们对风险天然厌恶，规避下行损失的动力大约是争取上行收益的两倍——在牌桌上，可能输 5 美元的风险往往需要至少赢 10 美元的回报才愿下注。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C38, C40</span><p class="fp-stage-body">按“换我能更好”的讲法，客户觉得自己稳稳站在坚实陆地上，而名不见经传的初创公司像划着一条摇摇晃晃的破独木舟喊他跳上船，他心里只会嘀咕“万一翻船淹死怎么办”。放到巴克莱这类大机构里更难——普通员工感觉现状安稳，个人诉求只是别做蠢事丢工作。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C39, C40</span><p class="fp-stage-body">Lulu 给出的反转极清晰：让客户意识到自己正待在破独木舟或流沙里——“按现状走，你手上的方案五年内就会过时，竞争对手已经在向坚实陆地转移”，而你的产品是帮他们保住并巩固领先地位的陆地。与此同时，早期更应先切入每天都能感受到“默认死亡（default dead）”紧迫感的新锐公司，成交速度远胜传统巨头。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C39, C40</span><p class="fp-stage-body">Lulu 还指出，拿下十家高成长新锐的时间往往只需啃下一家大机构的一份工夫，且对方本身增长贝塔极高，会反过来让你的产品显得更亮眼（节目未提供具体转化率对比实验）。编辑判断：早期 B2B 定位既要靠“现状风险化”顺应损失厌恶，更要选对真正有求生紧迫感的买家。</p></div></div><details class="fp-sources"><summary>查看原文溯源（4 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C38</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1922s" target="_blank" rel="noopener noreferrer">P180 · 00:32:02.960–00:32:12.159</a> · Lulu Cheng Meservey（推断） — “they&#x27;re standing on solid land and you&#x27;re rowing by in this rickety canoe”</li><li><code>C37</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1859s" target="_blank" rel="noopener noreferrer">P174 · 00:30:59.919–00:31:29.679</a> · Lulu Cheng Meservey（推断） — “the willingness to take a risk is basically double if we&#x27;re trying to avoid downside”</li><li><code>C40</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2024s" target="_blank" rel="noopener noreferrer">P192 · 00:33:44.720–00:34:05.840</a> · Lulu Cheng Meservey（推断） — “it is hard to sell to those big groups because they feel stable.”</li><li><code>C39</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1932s" target="_blank" rel="noopener noreferrer">P182 · 00:32:12.480–00:32:24.320</a> · Lulu Cheng Meservey（推断） — “What you want is the image of them on a uh rickety canoe and you are on solid land”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Why Prospects Won&#x27;t Switch: Flipping the &#x27;Rickety Canoe&#x27; Sales Pitch
+Why do prospects resist switching to a &#x27;much better&#x27; startup—and how do you flip the pitch?
+
+【Start】Turning from word choice to human psychology, Lulu points out how startups typically pitch prospects: telling them their current setup is mediocre and promising big upside if they switch to the new product.
+【Obstacle】That standard pitch runs straight against prospect theory. Humans are loss-averse: our willingness to take risk is roughly double when avoiding a loss compared to capturing a new gain (needing $10 of upside to stomach $5 of downside at a poker table).
+【Conflict】When you pitch unproven upside, buyers picture themselves standing on solid land while you row past in a rickety canoe inviting them aboard—making them think, &#x27;I could drown.&#x27; At large incumbents like Barclays, it&#x27;s even harder: employees feel stable and mainly want to avoid doing something stupid that costs their job.
+【Turn】Lulu flips the frame to go with the grain of psychology: show that the buyer&#x27;s status quo is the rickety canoe or quicksand—their current stack will be obsolete within five years as rivals move to firm ground—while your product cements their lead. Even better, sell early to up-and-coming companies that feel &#x27;default dead&#x27; every day.
+【Development】In the time it takes to close one slow incumbent, a startup can close ten fast-moving companies whose high baseline growth amplifies your visible impact (no controlled conversion figures are cited). Editorial inference: pairing loss-aversion framing with high-urgency buyer selection turns messaging into sales velocity.
+
+Source: Helping Founders Go Direct in a New Era of PR &amp; Comms with Lulu Cheng Meservey | Ep. 25 (https://www.youtube.com/watch?v=GRoU1T4E9rQ)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · EN · r1</span><span class="fp-pill">创始人亲自下场做 PR：Lulu Cheng Meservey 传播实战课</span><span class="fp-pill fp-pill--mono">← lulu-q08</span><span class="fp-pill">prospect-theory</span><span class="fp-pill">sales-framing</span><span class="fp-pill">customer-selection</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why Prospects Won&#x27;t Switch: Flipping the &#x27;Rickety Canoe&#x27; Sales Pitch</h3><p class="fp-core-q">Why do prospects resist switching to a &#x27;much better&#x27; startup—and how do you flip the pitch?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Most startups pitch buyers on upside: &#x27;What you have is mid—switch to us for something much better.&#x27;</p><p class="fp-preview-row"><strong>Obstacle</strong> Prospect theory shows people take roughly 2x the risk to avoid downside versus chasing upside—so upside pitches fight human nature.</p><p class="fp-preview-row"><strong>Conflict</strong> Upside pitches put buyers on solid land while you row by in a rickety canoe—and giant-incumbent staff mostly want not to get fired.</p><p class="fp-preview-row"><strong>Turn</strong> Reverse the image: frame the buyer&#x27;s status quo as the sinking canoe or quicksand, and target &#x27;default dead&#x27; fast-movers first.</p><p class="fp-preview-row"><strong>Development</strong> Selling downside protection to urgent high-beta buyers closes faster and compounds your case-study impact.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C38</span><p class="fp-stage-body">Turning from word choice to human psychology, Lulu points out how startups typically pitch prospects: telling them their current setup is mediocre and promising big upside if they switch to the new product.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C37</span><p class="fp-stage-body">That standard pitch runs straight against prospect theory. Humans are loss-averse: our willingness to take risk is roughly double when avoiding a loss compared to capturing a new gain (needing $10 of upside to stomach $5 of downside at a poker table).</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C38, C40</span><p class="fp-stage-body">When you pitch unproven upside, buyers picture themselves standing on solid land while you row past in a rickety canoe inviting them aboard—making them think, &#x27;I could drown.&#x27; At large incumbents like Barclays, it&#x27;s even harder: employees feel stable and mainly want to avoid doing something stupid that costs their job.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C39, C40</span><p class="fp-stage-body">Lulu flips the frame to go with the grain of psychology: show that the buyer&#x27;s status quo is the rickety canoe or quicksand—their current stack will be obsolete within five years as rivals move to firm ground—while your product cements their lead. Even better, sell early to up-and-coming companies that feel &#x27;default dead&#x27; every day.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C39, C40</span><p class="fp-stage-body">In the time it takes to close one slow incumbent, a startup can close ten fast-moving companies whose high baseline growth amplifies your visible impact (no controlled conversion figures are cited). Editorial inference: pairing loss-aversion framing with high-urgency buyer selection turns messaging into sales velocity.</p></div></div><details class="fp-sources"><summary>Trace evidence (4 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C38</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1922s" target="_blank" rel="noopener noreferrer">P180 · 00:32:02.960–00:32:12.159</a> · Lulu Cheng Meservey（推断） — “they&#x27;re standing on solid land and you&#x27;re rowing by in this rickety canoe”</li><li><code>C37</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1859s" target="_blank" rel="noopener noreferrer">P174 · 00:30:59.919–00:31:29.679</a> · Lulu Cheng Meservey（推断） — “the willingness to take a risk is basically double if we&#x27;re trying to avoid downside”</li><li><code>C40</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=2024s" target="_blank" rel="noopener noreferrer">P192 · 00:33:44.720–00:34:05.840</a> · Lulu Cheng Meservey（推断） — “it is hard to sell to those big groups because they feel stable.”</li><li><code>C39</code> · <a href="https://www.youtube.com/watch?v=GRoU1T4E9rQ&amp;t=1932s" target="_blank" rel="noopener noreferrer">P182 · 00:32:12.480–00:32:24.320</a> · Lulu Cheng Meservey（推断） — “What you want is the image of them on a uh rickety canoe and you are on solid land”</li></ul></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = "复制失败";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

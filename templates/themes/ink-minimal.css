@@ -1,0 +1,40 @@
+/* ============================================================================
+   Theme Preset: ink-minimal（极简报刊风）
+   适合：高信息密度研报、打印/PDF 导出、黑白高对比截图
+   ============================================================================ */
+:root {
+  --bg-page: #ffffff;
+  --bg-card: #ffffff;
+  --bg-subtle: #f7f7f7;
+  --bg-pill: #f0f0f0;
+  --text-primary: #111111;
+  --text-secondary: #404040;
+  --text-muted: #6b6b6b;
+  --border-color: #1a1a1a;
+  --accent: #111111;
+  --accent-soft: #ebebeb;
+
+  --stage-start: #111111;
+  --stage-obstacle: #404040;
+  --stage-conflict: #991b1b;
+  --stage-turn: #111111;
+  --stage-development: #1e3a8a;
+
+  --card-radius: 4px;
+  --inner-radius: 2px;
+  --card-shadow: none;
+}
+
+.fp-header,
+.fp-card {
+  border-width: 1.5px;
+}
+
+.fp-card-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.fp-quote {
+  border-left-width: 2px;
+}

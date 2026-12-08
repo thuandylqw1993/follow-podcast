@@ -460,16 +460,119 @@ def format_list_markdown(index_doc: dict[str, Any], source_used: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def format_catalog_markdown(index_doc: dict[str, Any], source_used: str) -> str:
+    lines = [
+        "# Follow Podcast · 每周播客链接总表 / Weekly Podcast Catalog",
+        f"数据来源：`{source_used}` · 最新周次：`{index_doc.get('latest_week') or '-'}` · "
+        f"共 **{index_doc.get('episode_count', 0)}** 期播客 · "
+        f"**{index_doc.get('total_question_cards', 0)}** 组问题卡 · **{index_doc.get('total_narrative_cards', 0)}** 组五段故事卡",
+        "",
+    ]
+    episodes = index_doc.get("episodes") or []
+    by_week: dict[str, list[dict[str, Any]]] = {}
+    for ep in episodes:
+        by_week.setdefault(ep.get("week") or "Unscheduled", []).append(ep)
+    for wk in sorted(by_week.keys(), reverse=True):
+        lines.append(f"## {wk}")
+        lines.append("")
+        lines.append("| 期数 (`slug`) | 播客标题与原链接 | 嘉宾 | 一句话看点 | 卡片数 |")
+        lines.append("|---|---|---|---|---|")
+        for ep in by_week[wk]:
+            title = (ep.get("original_title") or ep["episode_slug"]).replace("|", "｜")
+            tcol = f"[{title}]({ep['source_url']})" if ep.get("source_url") else title
+            guests = "、".join(ep.get("participants") or [])
+            note = (ep.get("editor_note") or ep.get("series_title") or "—").replace("|", "｜")
+            lines.append(
+                f"| `{ep['episode_slug']}` | {tcol} | {guests} | {note} | {ep.get('story_count', 0)} 叙事 / {ep.get('question_count', 0)} 问答 |"
+            )
+        lines.append("")
+    tags = ", ".join(f"`{t}`" for t in (index_doc.get("all_tags") or [])[:24])
+    if tags:
+        lines.extend(["### 热门关键词 / Top Tags", tags])
+    return "\n".join(lines) + "\n"
+
+
+def select_weekly_hits(
+    index_doc: dict[str, Any],
+    *,
+    week: str | None = None,
+    limit: int = 3,
+) -> tuple[str | None, list[dict[str, Any]], list[dict[str, Any]]]:
+    """Select featured narrative cards (falling back to high-potential Q&A) for the target/latest week."""
+    episodes = index_doc.get("episodes") or []
+    if not episodes:
+        return None, [], []
+    weeks = sorted({e.get("week") for e in episodes if e.get("week")}, reverse=True)
+    target_week = week.strip().upper() if week else (index_doc.get("latest_week") or (weeks[0] if weeks else None))
+    selected_eps = [e for e in episodes if e.get("week") == target_week] if target_week else episodes[:2]
+    if not selected_eps and episodes:
+        # Requested week has no entries yet; fall back cleanly to latest week.
+        target_week = weeks[0] if weeks else None
+        selected_eps = [e for e in episodes if e.get("week") == target_week] if target_week else episodes[:1]
+
+    hits: list[dict[str, Any]] = []
+    # Pick top Stage B narrative stories round-robin across episodes so every weekly episode gets represented!
+    max_stories = max((len(e.get("story_summaries") or []) for e in selected_eps), default=0)
+    for idx in range(max_stories):
+        for ep in selected_eps:
+            stories = ep.get("story_summaries") or []
+            if idx < len(stories) and len(hits) < limit:
+                st = stories[idx]
+                hits.append(
+                    {
+                        "score": 100.0 - len(hits),
+                        "matched_terms": [target_week or "latest"],
+                        "card_type": "narrative_story",
+                        "stage": "b",
+                        "episode_slug": ep["episode_slug"],
+                        "episode_title": ep.get("original_title"),
+                        "source_url": ep.get("source_url"),
+                        "published_at": ep.get("published_at"),
+                        "review_status": ep.get("review_status"),
+                        "story_id": st["story_id"],
+                        "package_rel": (ep.get("files") or {}).get("package"),
+                        "summary": st,
+                    }
+                )
+    if len(hits) < limit:
+        for ep in selected_eps:
+            for q in ep.get("question_summaries") or []:
+                if len(hits) >= limit:
+                    break
+                if q.get("narrative_potential") == "high":
+                    hits.append(
+                        {
+                            "score": 80.0 - len(hits),
+                            "matched_terms": [target_week or "latest"],
+                            "card_type": "question_unit",
+                            "stage": "a",
+                            "episode_slug": ep["episode_slug"],
+                            "episode_title": ep.get("original_title"),
+                            "source_url": ep.get("source_url"),
+                            "published_at": ep.get("published_at"),
+                            "review_status": ep.get("review_status"),
+                            "card_id": q["card_id"],
+                            "package_rel": (ep.get("files") or {}).get("package"),
+                            "summary": q,
+                        }
+                    )
+    return target_week, selected_eps, hits
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
 
-    for name in ("list", "search", "get"):
+    for name in ("list", "catalog", "weekly", "search", "get"):
         p = sub.add_parser(name)
         p.add_argument("--source", choices=("auto", "remote", "local"), help="Index source mode")
         p.add_argument("--remote-base", help="Override GitHub raw library base URL")
         p.add_argument("--local-dir", default=str(DEFAULT_LIBRARY_DIR), help="Local library directory")
         p.add_argument("--format", choices=("markdown", "json"), default="markdown", help="Output format")
+        if name == "weekly":
+            p.add_argument("--week", help="Optional ISO week (e.g. 2026-W50); defaults to latest week in library")
+            p.add_argument("--locale", choices=("both", "zh", "en"), default="both", help="Card language filter")
+            p.add_argument("--limit", type=int, default=2, help="Max featured story cards to output")
         if name == "search":
             p.add_argument("--query", required=True, help="Keywords in Chinese and/or English")
             p.add_argument("--stage", choices=("all", "a", "b"), default="all", help="Filter Stage A / Stage B")
@@ -498,7 +601,7 @@ def main(argv: list[str] | None = None) -> int:
             timeout=timeout,
         )
 
-        if args.mode == "list":
+        if args.mode in ("list", "catalog"):
             if args.format == "json":
                 print(
                     json.dumps(
@@ -507,8 +610,63 @@ def main(argv: list[str] | None = None) -> int:
                         indent=2,
                     )
                 )
+            elif args.mode == "catalog":
+                print(format_catalog_markdown(index_doc, source_used), end="")
             else:
                 print(format_list_markdown(index_doc, source_used), end="")
+            return 0
+
+        if args.mode == "weekly":
+            target_week, selected_eps, hits = select_weekly_hits(
+                index_doc,
+                week=args.week,
+                limit=max(1, args.limit),
+            )
+            hydrated = hydrate_hits(
+                hits,
+                locale=args.locale,
+                source_mode="remote" if source_used == "remote" else "local",
+                remote_base=index_doc.get("raw_base") or remote_base,
+                local_dir=local_dir,
+                timeout=timeout,
+            )
+            if args.format == "json":
+                print(
+                    json.dumps(
+                        {
+                            "week": target_week,
+                            "source_used": source_used,
+                            "remote_error": remote_err,
+                            "episodes": [
+                                {
+                                    "slug": e["episode_slug"],
+                                    "title": e.get("original_title"),
+                                    "source_url": e.get("source_url"),
+                                    "editor_note": e.get("editor_note"),
+                                }
+                                for e in selected_eps
+                            ],
+                            "results": hydrated,
+                        },
+                        ensure_ascii=False,
+                        indent=2,
+                    )
+                )
+            else:
+                ep_lines = "\n".join(
+                    f"- **[{e.get('original_title')}]({e.get('source_url')})** (`{e['episode_slug']}`)"
+                    + (f" — {e['editor_note']}" if e.get("editor_note") else "")
+                    for e in selected_eps
+                )
+                header = (
+                    f"# 本周精选播客故事卡（{target_week or '最新'}）\n\n"
+                    f"数据来源：`{source_used}`\n\n"
+                    f"### 本周收录单集\n{ep_lines or '（暂无）'}\n\n"
+                )
+                body = format_hits_markdown(target_week or "weekly", hydrated, source_used, index_doc)
+                # Drop duplicate H1 from format_hits_markdown
+                body_rest = "\n".join(body.splitlines()[1:]).lstrip()
+                print(header + body_rest + "\n", end="")
             return 0
 
         if args.mode == "search":

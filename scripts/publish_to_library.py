@@ -29,11 +29,25 @@ SKILL_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_LIBRARY_DIR = SKILL_ROOT / "library"
 DEFAULT_REPO = "thuandylqw1993/follow-podcast"
 ALLOWED_FILES = ("package.json", "units.md", "stories.md", "cards.html", "review.md")
-SCHEMA_VERSION = "3.0"
+SCHEMA_VERSION = "3.1"
 
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def current_iso_week() -> str:
+    iso = datetime.now(timezone.utc).isocalendar()
+    return f"{iso[0]}-W{iso[1]:02d}"
+
+
+def normalize_week(raw: str | None) -> str:
+    if not raw:
+        return current_iso_week()
+    cleaned = raw.strip().upper()
+    if not re.fullmatch(r"\d{4}-W\d{2}", cleaned):
+        raise ValueError(f"week must match YYYY-Www (e.g. 2026-W50), got: {raw!r}")
+    return cleaned
 
 
 def load_json(path: Path) -> Any:
@@ -62,7 +76,7 @@ def summarize_episode(
     slug: str,
     ep_dir: Path,
     pkg: dict[str, Any],
-    existing_added_at: str | None = None,
+    existing_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     sources = pkg.get("sources") or []
     if not sources or not isinstance(sources[0], dict):
@@ -142,7 +156,13 @@ def summarize_episode(
             files_map[key] = f"episodes/{slug}/{fname}"
 
     pub_meta = pkg.get("library_meta") or {}
+    old = existing_meta or {}
     review_status = pub_meta.get("review_status") or "draft"
+    added_at = pub_meta.get("added_at") or old.get("added_at") or utc_now()
+    week = pub_meta.get("week") or old.get("week") or current_iso_week()
+    editor_note = pub_meta.get("editor_note")
+    if editor_note is None:
+        editor_note = old.get("editor_note")
 
     return {
         "episode_slug": slug,
@@ -151,7 +171,9 @@ def summarize_episode(
         "platform": src.get("platform"),
         "source_url": src.get("source_url"),
         "published_at": src.get("source_published_at"),
-        "added_at": pub_meta.get("added_at") or existing_added_at or utc_now(),
+        "added_at": added_at,
+        "week": week,
+        "editor_note": editor_note,
         "review_status": review_status,
         "reviewed_by": pub_meta.get("reviewed_by"),
         "participants": [p["name"] for p in (src.get("participants") or []) if isinstance(p, dict) and p.get("name")],
@@ -165,6 +187,59 @@ def summarize_episode(
     }
 
 
+def render_catalog_md(index_doc: dict[str, Any]) -> str:
+    """Render a human- and web-tool-readable weekly podcast catalog table."""
+    lines = [
+        "# Follow Podcast · 公共精选播客总表 / Curated Podcast Catalog",
+        "",
+        f"> 更新时间：`{index_doc['updated_at']}` · 共 **{index_doc['episode_count']}** 期播客 · "
+        f"**{index_doc['total_question_cards']}** 组双语问题卡 · **{index_doc['total_narrative_cards']}** 组五段叙事卡",
+        ">",
+        "> 本文件由 `scripts/publish_to_library.py` 自动生成，请勿手工编辑。公共库仅保留双语故事卡与简短逐字摘录，不含第三方完整逐字稿。",
+        "",
+    ]
+    episodes = index_doc.get("episodes") or []
+    if not episodes:
+        lines.append("（公共库暂无已收录播客）")
+        return "\n".join(lines) + "\n"
+
+    by_week: dict[str, list[dict[str, Any]]] = {}
+    for ep in episodes:
+        by_week.setdefault(ep.get("week") or "Unscheduled", []).append(ep)
+
+    for wk in sorted(by_week.keys(), reverse=True):
+        lines.append(f"## {wk}")
+        lines.append("")
+        lines.append("| 播客与原链接 | 节目 / 嘉宾 | 一句话看点 | 热门标签 | 故事卡直达 | 状态 |")
+        lines.append("|---|---|---|---|---|---|")
+        for ep in by_week[wk]:
+            title = (ep.get("original_title") or ep["episode_slug"]).replace("|", "｜")
+            url = ep.get("source_url") or ""
+            title_col = f"[{title}]({url})" if url else title
+            guests = "、".join(ep.get("participants") or [])
+            plat = (ep.get("platform") or "").replace("|", "｜")
+            show_col = f"{plat}<br/>{guests}" if guests else plat
+            note = (ep.get("editor_note") or ep.get("series_title") or "—").replace("|", "｜")
+            tags = " ".join(f"`{t}`" for t in (ep.get("topic_tags") or [])[:4])
+            files = ep.get("files") or {}
+            links = []
+            if files.get("stories"):
+                links.append(f"[五段卡({ep['story_count']})]({files['stories']})")
+            if files.get("units"):
+                links.append(f"[问题卡({ep['question_count']})]({files['units']})")
+            if files.get("cards_html"):
+                links.append(f"[HTML]({files['cards_html']})")
+            lines.append(
+                f"| {title_col} | {show_col} | {note} | {tags} | {' · '.join(links)} | `{ep.get('review_status')}` |"
+            )
+        lines.append("")
+
+    top_tags = ", ".join(f"`{t}`" for t in (index_doc.get("all_tags") or [])[:32])
+    if top_tags:
+        lines.extend(["## 全库热门关键词 / Top Tags", "", top_tags, ""])
+    return "\n".join(lines)
+
+
 def rebuild_index(
     library_dir: Path,
     repo: str = DEFAULT_REPO,
@@ -173,14 +248,14 @@ def rebuild_index(
     episodes_root = library_dir / "episodes"
     episodes_root.mkdir(parents=True, exist_ok=True)
 
-    existing_added: dict[str, str] = {}
+    existing_by_slug: dict[str, dict[str, Any]] = {}
     index_path = library_dir / "index.json"
     if index_path.exists():
         try:
             old = load_json(index_path)
             for ep in old.get("episodes") or []:
-                if ep.get("episode_slug") and ep.get("added_at"):
-                    existing_added[ep["episode_slug"]] = ep["added_at"]
+                if ep.get("episode_slug"):
+                    existing_by_slug[ep["episode_slug"]] = ep
         except Exception:
             pass
 
@@ -191,20 +266,22 @@ def rebuild_index(
             continue
         pkg = load_json(pkg_path)
         entries.append(
-            summarize_episode(ep_dir.name, ep_dir, pkg, existing_added_at=existing_added.get(ep_dir.name))
+            summarize_episode(ep_dir.name, ep_dir, pkg, existing_meta=existing_by_slug.get(ep_dir.name))
         )
 
-    # Sort newest episode published_at (then added_at) first.
     entries.sort(
-        key=lambda e: (e.get("published_at") or "", e.get("added_at") or "", e["episode_slug"]),
+        key=lambda e: (e.get("week") or "", e.get("published_at") or "", e.get("added_at") or "", e["episode_slug"]),
         reverse=True,
     )
+    weeks = sorted({e["week"] for e in entries if e.get("week")}, reverse=True)
 
     index_doc = {
         "schema_version": SCHEMA_VERSION,
         "updated_at": utc_now(),
         "repo": repo,
         "raw_base": f"https://raw.githubusercontent.com/{repo}/{branch}/library",
+        "latest_week": weeks[0] if weeks else None,
+        "weeks": weeks,
         "episode_count": len(entries),
         "total_question_cards": sum(e["question_count"] for e in entries),
         "total_narrative_cards": sum(e["story_count"] for e in entries),
@@ -212,6 +289,7 @@ def rebuild_index(
         "episodes": entries,
     }
     index_path.write_text(json.dumps(index_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (library_dir / "CATALOG.md").write_text(render_catalog_md(index_doc), encoding="utf-8")
     return index_doc
 
 
@@ -220,6 +298,8 @@ def publish_run(
     library_dir: Path,
     slug: str | None = None,
     reviewed_by: str | None = None,
+    week: str | None = None,
+    editor_note: str | None = None,
     repo: str = DEFAULT_REPO,
     branch: str = "main",
 ) -> dict[str, Any]:
@@ -239,6 +319,7 @@ def publish_run(
 
     src_id = (pkg.get("sources") or [{}])[0].get("source_id") or run_dir.name
     ep_slug = slugify(slug or src_id)
+    wk = normalize_week(week)
     dest_dir = library_dir / "episodes" / ep_slug
     dest_dir.mkdir(parents=True, exist_ok=True)
 
@@ -248,6 +329,8 @@ def publish_run(
     pkg_copy["library_meta"] = {
         "episode_slug": ep_slug,
         "added_at": now,
+        "week": wk,
+        "editor_note": editor_note.strip() if isinstance(editor_note, str) and editor_note.strip() else None,
         "review_status": review_status,
         "reviewed_by": reviewed_by,
         "reviewed_at": now if reviewed_by else None,
@@ -281,12 +364,14 @@ def publish_run(
     return {
         "status": "published",
         "episode_slug": ep_slug,
+        "week": wk,
         "review_status": review_status,
         "dest_dir": str(dest_dir),
         "files_copied": copied,
         "index_path": str(library_dir / "index.json"),
+        "catalog_path": str(library_dir / "CATALOG.md"),
         "episode_count": index_doc["episode_count"],
-        "next_step": f'git add library/ && git commit -m "content: publish {ep_slug} to library" && git push',
+        "next_step": f'git add library/ && git commit -m "content({wk}): publish {ep_slug}" && git push',
     }
 
 
@@ -294,6 +379,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", help="Path to a validated render output directory (e.g. runs/ep1-full-r1)")
     parser.add_argument("--slug", help="Optional URL-safe episode folder name (defaults to source_id)")
+    parser.add_argument("--week", help="ISO week label YYYY-Www (defaults to current week)")
+    parser.add_argument("--editor-note", help="Short curator highlight shown in library/CATALOG.md")
     parser.add_argument("--reviewed-by", help="Reviewer name/handle to mark cards as human-reviewed")
     parser.add_argument("--library", default=str(DEFAULT_LIBRARY_DIR), help="Path to library/ directory")
     parser.add_argument("--repo", default=DEFAULT_REPO, help="GitHub owner/repo for raw_base URL")
@@ -326,6 +413,8 @@ def main(argv: list[str] | None = None) -> int:
             lib_dir,
             slug=args.slug,
             reviewed_by=args.reviewed_by,
+            week=args.week,
+            editor_note=args.editor_note,
             repo=args.repo,
             branch=args.branch,
         )

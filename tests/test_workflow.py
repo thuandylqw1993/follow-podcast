@@ -577,5 +577,166 @@ class PublicLibraryTests(unittest.TestCase):
                 self.pub.publish_run(run_dir, lib_dir)
 
 
+class V04ExperienceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pub = import_module_from(PUBLISH, "publish_to_library")
+        cls.srch = import_module_from(SEARCH, "search_library")
+
+    def test_themes_and_copy_button_in_html(self):
+        proc_tpl = subprocess.run(
+            [sys.executable, str(PODCAST), "templates"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        self.assertEqual(proc_tpl.returncode, 0, proc_tpl.stderr)
+        tpl_info = json.loads(proc_tpl.stdout)
+        theme_names = {t["name"] for t in tpl_info.get("themes", [])}
+        self.assertTrue({"warm-editorial", "ink-minimal", "night-studio"} <= theme_names)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for theme, marker in (("night-studio", "#0d1016"), ("ink-minimal", "Theme Preset: ink-minimal")):
+                run_dir = Path(tmp) / f"run-{theme}"
+                proc = subprocess.run(
+                    [
+                        sys.executable,
+                        str(PODCAST),
+                        "render",
+                        "--theme",
+                        theme,
+                        "--source",
+                        str(EX / "source.json"),
+                        "--transcript",
+                        str(EX / "transcript.md"),
+                        "--draft",
+                        str(EX / "draft-full.json"),
+                        "--out",
+                        str(run_dir),
+                    ],
+                    capture_output=True,
+                    text=True,
+                    timeout=10,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                html = (run_dir / "cards.html").read_text(encoding="utf-8")
+                self.assertIn(marker, html)
+                self.assertIn("data-copy-card", html)
+                self.assertIn("data-copy-text=", html)
+
+    def test_doctor_reports_themes_and_local_library(self):
+        doctor_script = ROOT / "scripts" / "doctor.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = subprocess.run(
+                [sys.executable, str(doctor_script), "--user-dir", tmp],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            report = json.loads(proc.stdout)
+            self.assertTrue(report["first_run"])
+            self.assertIn("warm-editorial", report["available_themes"])
+            self.assertIn("ink-minimal", report["available_themes"])
+            self.assertIn("night-studio", report["available_themes"])
+            local_info = report["mode_1_public_library"]["local"]
+            self.assertTrue(local_info["available"])
+            self.assertTrue(local_info["catalog_exists"])
+            self.assertGreaterEqual(local_info["episode_count"], 2)
+
+    def test_catalog_and_weekly_recommendations_round_robin_and_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            run_a = root / "run-a"
+            lib_dir = root / "library"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(PODCAST),
+                    "render",
+                    "--source",
+                    str(EX / "source.json"),
+                    "--transcript",
+                    str(EX / "transcript.md"),
+                    "--draft",
+                    str(EX / "draft-full.json"),
+                    "--out",
+                    str(run_a),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+
+            res1 = self.pub.publish_run(
+                run_a,
+                lib_dir,
+                slug="demo-ep01",
+                week="2026-W50",
+                editor_note="第一期看点：海运涨价与工厂报价实战。",
+            )
+            res2 = self.pub.publish_run(
+                run_a,
+                lib_dir,
+                slug="demo-ep02",
+                week="2026-W50",
+                editor_note="第二期看点：同样模板验证双集轮转推荐。",
+            )
+            self.assertEqual(res1["week"], "2026-W50")
+            self.assertEqual(res2["episode_count"], 2)
+
+            catalog_md = (lib_dir / "CATALOG.md").read_text(encoding="utf-8")
+            self.assertIn("## 2026-W50", catalog_md)
+            self.assertIn("第一期看点：海运涨价与工厂报价实战。", catalog_md)
+            self.assertIn("第二期看点：同样模板验证双集轮转推荐。", catalog_md)
+
+            idx = json.loads((lib_dir / "index.json").read_text(encoding="utf-8"))
+            self.assertEqual(idx["schema_version"], "3.1")
+            self.assertEqual(idx["latest_week"], "2026-W50")
+            self.assertEqual(idx["weeks"], ["2026-W50"])
+
+            # Round-robin across both episodes in weekly recommendations
+            actual_week, eps, hits = self.srch.select_weekly_hits(idx, week="2026-W50", limit=2)
+            self.assertEqual(actual_week, "2026-W50")
+            self.assertEqual(len(eps), 2)
+            self.assertEqual({h["episode_slug"] for h in hits}, {"demo-ep01", "demo-ep02"})
+
+            # Fallback to latest_week when requested week does not exist
+            fb_week, _, fb_hits = self.srch.select_weekly_hits(idx, week="2099-W01", limit=1)
+            self.assertEqual(fb_week, "2026-W50")
+            self.assertEqual(len(fb_hits), 1)
+
+            # CLI smoke test for catalog & weekly
+            cli_cat = subprocess.run(
+                [sys.executable, str(SEARCH), "catalog", "--source", "local", "--local-dir", str(lib_dir)],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(cli_cat.returncode, 0, cli_cat.stderr)
+            self.assertIn("demo-ep01", cli_cat.stdout)
+            self.assertIn("demo-ep02", cli_cat.stdout)
+
+            cli_wk = subprocess.run(
+                [
+                    sys.executable,
+                    str(SEARCH),
+                    "weekly",
+                    "--source",
+                    "local",
+                    "--local-dir",
+                    str(lib_dir),
+                    "--limit",
+                    "2",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(cli_wk.returncode, 0, cli_wk.stderr)
+            self.assertIn("本周精选播客故事卡（2026-W50）", cli_wk.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

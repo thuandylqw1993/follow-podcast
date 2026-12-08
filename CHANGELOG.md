@@ -2,6 +2,14 @@
 
 记录 prompt、数据契约与脚本的每次变更，方便使用者评估对输出的影响。
 
+## [0.4.0] - 2026-12-09
+
+### 新增
+- **每周播客链接总表 `library/CATALOG.md` 与周次推荐**：`publish_to_library.py` 新增 `--week` 与 `--editor-note`，每次入库自动生成人眼与 ChatGPT 网页工具均可直读的 `library/CATALOG.md`；`search_library.py` 新增 `weekly` 与 `catalog` 子命令。
+- **公共库第 2 期**：收录 *Uncapped with Jack Altman · Ep. 25*（Lulu Cheng Meservey 聊 PR & Comms，`GRoU1T4E9rQ`）完整两阶段双语故事卡（仅卡片与短摘录，不含完整原字幕），支持跨期关键词检索。
+- **3 套开源卡片主题预设（`templates/themes/`）+ 一键复制**：内置 `warm-editorial`（默认）、`ink-minimal`、`night-studio` 与 `templates/STYLE_PRESETS.md`；`podcast.py render` 支持 `--theme`；`cards.html` 每张卡新增纯前端「📋 复制」纯文本按钮。
+- **Onboarding、对话即配置与 7 大场景排雷**：新增静默自检脚本 `scripts/doctor.py`，升级 `SKILL.md` 加入“先给糖再问偏好”迎新流程、自然语言改配置映射表、ChatGPT 网页工具读取 `CATALOG.md` 兜底与 7 大真实场景 Gotchas。
+
 ## [0.3.0] - 2026-12-08
 
 ### 新增

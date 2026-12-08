@@ -104,6 +104,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     },
     "output": {
         "render_html": True,
+        "theme": "warm-editorial",
         "include_attribution": True,
         "attribution_text": "Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)",
         "include_jump_links": True,
@@ -209,12 +210,50 @@ def resolve_templates(user_dir: Path | None = None) -> list[dict[str, Any]]:
     return resolved
 
 
+def resolve_themes(user_dir: Path | None = None) -> list[dict[str, Any]]:
+    udir = user_dir if user_dir is not None else USER_DIR
+    found: dict[str, dict[str, Any]] = {}
+    default_dir = SKILL_ROOT / "templates" / "themes"
+    if default_dir.exists():
+        for f in sorted(default_dir.glob("*.css")):
+            found[f.stem] = {
+                "name": f.stem,
+                "source": "skill_default",
+                "path": str(f),
+            }
+    user_themes = udir / "templates" / "themes"
+    if user_themes.exists():
+        for f in sorted(user_themes.glob("*.css")):
+            found[f.stem] = {
+                "name": f.stem,
+                "source": "user_override",
+                "path": str(f),
+            }
+    return [found[k] for k in sorted(found.keys())]
+
+
 def _read_template(filename: str, user_dir: Path | None = None) -> str | None:
     udir = user_dir if user_dir is not None else USER_DIR
     for candidate in (udir / "templates" / filename, SKILL_ROOT / "templates" / filename):
         if candidate.exists():
             return candidate.read_text(encoding="utf-8")
     return None
+
+
+def _read_theme_css(theme_name: str | None, user_dir: Path | None = None) -> str:
+    if not theme_name:
+        return ""
+    safe = re.sub(r"[^A-Za-z0-9_-]", "", theme_name.strip())
+    if not safe:
+        return ""
+    udir = user_dir if user_dir is not None else USER_DIR
+    for candidate in (
+        udir / "templates" / "themes" / f"{safe}.css",
+        SKILL_ROOT / "templates" / "themes" / f"{safe}.css",
+    ):
+        if candidate.exists():
+            return "\n\n" + candidate.read_text(encoding="utf-8")
+    return ""
 
 
 def stamp() -> str:
@@ -954,9 +993,11 @@ def render_cards_html(
     user_dir: Path | None = None,
 ) -> str | None:
     shell = _read_template("card-shell.html", user_dir=user_dir)
-    css = _read_template("card-theme.css", user_dir=user_dir)
-    if shell is None or css is None:
+    base_css = _read_template("card-theme.css", user_dir=user_dir)
+    if shell is None or base_css is None:
         return None
+    theme_name = cfg.get("output", {}).get("theme") or "warm-editorial"
+    css = base_css + _read_theme_css(theme_name, user_dir=user_dir)
 
     source = package["sources"][0]
     q_cards = package.get("question_cards") or []
@@ -1062,12 +1103,22 @@ def render_cards_html(
                     )
                     ans_lbl = "核心回应" if c["locale"] == "zh" else "Core Answer"
                     bnd_lbl = "结论边界" if c["locale"] == "zh" else "Boundary"
+                    copy_lbl = "📋 复制" if c["locale"] == "zh" else "📋 Copy"
+                    copy_lines = [
+                        f"Q{c['episode_order']} · {c['question']}",
+                        f"{ans_lbl}：{c['core_answer']}",
+                        *[f"- {pt['point']}" for pt in c["discussion_points"]],
+                        f"“{kq['excerpt']}” — {kq['speaker']} ({kq_loc})",
+                        f"{bnd_lbl}：{c['boundary_note']}",
+                        f"Source: {c.get('jump_url') or source.get('source_url') or ''}",
+                    ]
                     cards_html.append(
-                        f'<article class="fp-card" data-locale="{_esc(c["locale"])}">'
+                        f'<article class="fp-card" data-locale="{_esc(c["locale"])}" data-copy-text="{_esc(chr(10).join(copy_lines))}">'
                         f'<div class="fp-card-top">'
                         f'<span class="fp-pill fp-pill--mono">Q{c["episode_order"]} · {_esc(c["locale"].upper())}</span>'
                         f'<span class="fp-pill fp-pill--{_esc(pot)}">potential: {_esc(pot)}</span>'
-                        f"{loc_pill}{tags_html}"
+                        f'{loc_pill}{tags_html}'
+                        f'<button class="fp-copy-btn" type="button" data-copy-card>{copy_lbl}</button>'
                         f"</div>"
                         f'<h3 class="fp-card-title">{_esc(c["question"])}</h3>'
                         f'<p class="fp-answer"><strong>{ans_lbl}：</strong>{_esc(c["core_answer"])}</p>'
@@ -1140,9 +1191,18 @@ def render_cards_html(
                         if loc == "zh"
                         else f"Trace evidence ({len(used_ids)} claims)"
                     )
+                    copy_lbl = "📋 复制" if loc == "zh" else "📋 Copy"
+                    copy_lines = [
+                        s["editorial_title"],
+                        s["core_question"],
+                        "",
+                        *[f"【{lbl}】{part['body']}" for lbl, part in zip(LABELS[loc], s["stages"])],
+                        "",
+                        f"Source: {source.get('original_title')} ({source.get('source_url')})",
+                    ]
                     cards_html.append(
-                        f'<article class="fp-card" data-locale="{_esc(loc)}">'
-                        f'<div class="fp-card-top">{"".join(pills)}</div>'
+                        f'<article class="fp-card" data-locale="{_esc(loc)}" data-copy-text="{_esc(chr(10).join(copy_lines))}">'
+                        f'<div class="fp-card-top">{"".join(pills)}<button class="fp-copy-btn" type="button" data-copy-card>{copy_lbl}</button></div>'
                         f'<h3 class="fp-card-title">{_esc(s["editorial_title"])}</h3>'
                         f'<p class="fp-core-q">{_esc(s["core_question"])}</p>'
                         f'<div class="fp-preview-box">{prev_rows}</div>'
@@ -1606,6 +1666,7 @@ def main(argv: list[str] | None = None) -> int:
         if command == "render":
             p.add_argument("--draft", help="Path to Agent-authored draft.json")
             p.add_argument("--out", required=True, help="New output revision directory")
+            p.add_argument("--theme", help="Card HTML theme preset (warm-editorial, ink-minimal, night-studio, or custom)")
             p.add_argument("--no-html", action="store_true", help="Skip generating cards.html preview")
             p.add_argument("--user-dir", help="Override ~/.follow-podcast directory for config/templates")
 
@@ -1634,7 +1695,13 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.mode == "templates":
             udir = Path(args.user_dir).expanduser() if args.user_dir else None
-            print(json.dumps({"templates": resolve_templates(udir)}, ensure_ascii=False, indent=2))
+            print(
+                json.dumps(
+                    {"templates": resolve_templates(udir), "themes": resolve_themes(udir)},
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
             return 0
         if args.mode == "config":
             udir = Path(args.user_dir).expanduser() if args.user_dir else None
@@ -1645,6 +1712,8 @@ def main(argv: list[str] | None = None) -> int:
         cfg = load_config(args.config, user_dir=udir)
         if getattr(args, "no_html", False):
             cfg.setdefault("output", {})["render_html"] = False
+        if getattr(args, "theme", None):
+            cfg.setdefault("output", {})["theme"] = args.theme
         merge_mode = args.merge_vtt or cfg.get("youtube", {}).get("merge_vtt", "auto")
         chapters = load_json(args.chapters) if args.chapters else None
         prep = prepare(load_json(args.source), args.transcript, chapters=chapters, merge_vtt=merge_mode)

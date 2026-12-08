@@ -41,15 +41,17 @@ git clone https://github.com/thuandylqw1993/follow-podcast ~/.claude/skills/foll
 git clone https://github.com/thuandylqw1993/follow-podcast .agents/skills/follow-podcast
 ```
 
-Search the curated library from CLI or chat:
+Search the curated library (see [library/CATALOG.md](library/CATALOG.md)) from CLI or chat:
 ```bash
-python3 scripts/search_library.py list
+python3 scripts/doctor.py
+python3 scripts/search_library.py catalog
+python3 scripts/search_library.py weekly --limit 2
 python3 scripts/search_library.py search --query "Jolly logo" --format markdown
 ```
 
-Publish a new curated episode (never copies raw transcripts):
+Publish a new curated episode (updates `index.json` + `CATALOG.md`, never copies raw transcripts):
 ```bash
-python3 scripts/publish_to_library.py --run runs/<ep>-full-r1 --slug <slug> --reviewed-by thuandylqw1993
+python3 scripts/publish_to_library.py --run runs/<ep>-full-r1 --slug <slug> --week 2026-W50 --editor-note "One-line takeaway" --reviewed-by thuandylqw1993
 ```
 
 Optional local transcript fetcher (pick one; core `podcast.py` needs only Python 3.9+):

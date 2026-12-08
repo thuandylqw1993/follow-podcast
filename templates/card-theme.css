@@ -291,6 +291,29 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
   font-weight: 600;
 }
 
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
 .fp-card-title {
   margin: 0;
   font-size: var(--title-size);
@@ -441,7 +464,8 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
 
 /* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
 @media print {
-  .fp-toolbar { display: none !important; }
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
   body { background: #ffffff; }
   .fp-card { break-inside: avoid; box-shadow: none; }
 }

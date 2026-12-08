@@ -4,6 +4,7 @@
 
 | 你想改什么 | 打开哪个文件 | 找哪个标记 |
 |---|---|---|
+| 一键切换 3 套预设皮肤（暖纸 / 报刊 / 暗夜） | `templates/STYLE_PRESETS.md`、`templates/themes/*.css` | `--theme` 或 `config.output.theme` |
 | 配色、字体、字号、圆角、阴影、卡片宽度、深色模式 | `templates/card-theme.css` | `[窗口 1]` ~ `[窗口 7]` |
 | 五段叙事专属色条（起点/阻力/冲突/转折/发展） | `templates/card-theme.css` | `--stage-start` ~ `--stage-development` |
 | 顶部 Brand Logo、头部布局、页脚署名/二维码 | `templates/card-shell.html` | `[插槽 A]` ~ `[插槽 D]` |

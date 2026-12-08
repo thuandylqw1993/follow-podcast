@@ -5,13 +5,18 @@
 ## 1. CLI 命令
 
 ```bash
+# 静默自检（环境、公共库期数、抓取工具与可用主题）
+python3 scripts/doctor.py [--check-remote]
+
 # 公共精选库检索（0 Token 过滤，远端 GitHub Raw 优先 + 本地随包兜底）
+python3 scripts/search_library.py catalog
+python3 scripts/search_library.py weekly [--week 2026-W50] --limit 2
 python3 scripts/search_library.py list
 python3 scripts/search_library.py search --query "OpenClaw 安全" --stage all --locale both --limit 5 --format markdown
 python3 scripts/search_library.py get --episode lenny-metas-muse --story-id muse-jolly-avatar --format markdown
 
-# 策展人一键入库（仅复制卡片与短摘录，绝不复制原始完整逐字稿，并自动重建 library/index.json）
-python3 scripts/publish_to_library.py --run runs/ep1-full-r1 --slug ep1-slug [--reviewed-by thuandylqw1993]
+# 策展人一键入库（仅复制卡片与短摘录，自动重建 library/index.json 与 library/CATALOG.md）
+python3 scripts/publish_to_library.py --run runs/ep1-full-r1 --slug ep1-slug [--week 2026-W50] [--editor-note "一句话看点"] [--reviewed-by thuandylqw1993]
 
 # 查看生效配置、Prompt 与 UI 模板路径（用户目录 ~/.follow-podcast/ 优先于内置默认）
 python3 scripts/podcast.py config

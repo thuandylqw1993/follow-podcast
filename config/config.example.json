@@ -32,6 +32,7 @@
   },
   "output": {
     "render_html": true,
+    "theme": "warm-editorial",
     "include_attribution": true,
     "attribution_text": "Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)",
     "include_jump_links": true,

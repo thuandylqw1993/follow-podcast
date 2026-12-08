@@ -1,11 +1,15 @@
 {
-  "schema_version": "3.0",
-  "updated_at": "2026-12-08T09:34:59+00:00",
+  "schema_version": "3.1",
+  "updated_at": "2026-12-08T17:52:30+00:00",
   "repo": "thuandylqw1993/follow-podcast",
   "raw_base": "https://raw.githubusercontent.com/thuandylqw1993/follow-podcast/main/library",
-  "episode_count": 1,
-  "total_question_cards": 13,
-  "total_narrative_cards": 3,
+  "latest_week": "2026-W50",
+  "weeks": [
+    "2026-W50"
+  ],
+  "episode_count": 2,
+  "total_question_cards": 24,
+  "total_narrative_cards": 6,
   "all_tags": [
     "产品起源",
     "OpenClaw",
@@ -81,7 +85,86 @@
     "未来愿景",
     "team-size",
     "ambient-agents",
-    "roadmap"
+    "roadmap",
+    "创始人传播",
+    "气场",
+    "声誉战略",
+    "founder-comms",
+    "aura",
+    "reputation-strategy",
+    "表达方法",
+    "信念感",
+    "AI边界",
+    "messaging",
+    "conviction",
+    "ai-limits",
+    "叙事弧线",
+    "品牌定位",
+    "预期管理",
+    "narrative-arc",
+    "positioning",
+    "expectations",
+    "稳态设定点",
+    "被低估",
+    "声誉波动",
+    "homeostatic-set-point",
+    "underrated",
+    "volatility",
+    "三圆模型",
+    "信息筛选",
+    "播客表达",
+    "three-circles",
+    "message-selection",
+    "podcast-pitch",
+    "争议营销",
+    "信任资产",
+    "品牌转型",
+    "viral-stunts",
+    "trust-equity",
+    "ethos-pivot",
+    "真实人设",
+    "媒体压缩",
+    "重复传播",
+    "authenticity",
+    "media-compression",
+    "repetition",
+    "前景理论",
+    "销售话术",
+    "隐喻设计",
+    "prospect-theory",
+    "sales-pitch",
+    "metaphors",
+    "人才招聘",
+    "拿破仑案例",
+    "创始人带队",
+    "recruiting",
+    "napoleon",
+    "founder-in-the-trenches",
+    "传播通论",
+    "顾问模式",
+    "职业路径",
+    "general-theory-of-comms",
+    "advisory-model",
+    "career",
+    "叙事阿尔法",
+    "直接触达",
+    "AI搜索与媒体",
+    "narrative-alpha",
+    "going-direct",
+    "ai-search-media",
+    "播客开场白",
+    "信息减法",
+    "message-discipline",
+    "爆红短片",
+    "信任成本",
+    "品牌底色",
+    "viral-clip",
+    "trust-cost",
+    "brand-ethos",
+    "销售叙事",
+    "客户选择",
+    "sales-framing",
+    "customer-selection"
   ],
   "episodes": [
     {
@@ -91,7 +174,9 @@
       "platform": "YouTube · Lenny's Podcast",
       "source_url": "https://www.youtube.com/watch?v=WY0cdD4gNoQ",
       "published_at": "2026-11-15",
-      "added_at": "2026-12-08T09:33:20+00:00",
+      "added_at": "2026-12-08T17:52:30+00:00",
+      "week": "2026-W50",
+      "editor_note": "Meta Muse 为何憋了 7 个月才发、临时玩偶 Jolly 如何打败企业 Logo、单主对话内战与 Agent 蜂群实战。",
       "review_status": "draft",
       "reviewed_by": null,
       "participants": [
@@ -547,6 +632,434 @@
           ],
           "source_question_ids": [
             "muse-q10"
+          ]
+        }
+      ]
+    },
+    {
+      "episode_slug": "uncapped-25-lulu",
+      "source_id": "uncapped-25-lulu",
+      "original_title": "Helping Founders Go Direct in a New Era of PR & Comms with Lulu Cheng Meservey | Ep. 25",
+      "platform": "YouTube · Uncapped with Jack Altman",
+      "source_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ",
+      "published_at": "2025-09-24",
+      "added_at": "2026-12-08T17:52:30+00:00",
+      "week": "2026-W50",
+      "editor_note": "创始人亲自下场做 PR 与传播：AI 家教开场白三圆减法、爆红短片的信任代价与如何把“破独木舟”销售叙事反过来讲。",
+      "review_status": "draft",
+      "reviewed_by": null,
+      "participants": [
+        "Jack Altman",
+        "Lulu Cheng Meservey"
+      ],
+      "series_title": "创始人亲自下场做 PR：Lulu Cheng Meservey 传播实战课",
+      "topic_tags": [
+        "创始人传播",
+        "气场",
+        "声誉战略",
+        "founder-comms",
+        "aura",
+        "reputation-strategy",
+        "表达方法",
+        "信念感",
+        "AI边界",
+        "messaging",
+        "conviction",
+        "ai-limits",
+        "叙事弧线",
+        "品牌定位",
+        "预期管理",
+        "narrative-arc",
+        "positioning",
+        "expectations",
+        "稳态设定点",
+        "被低估",
+        "声誉波动",
+        "homeostatic-set-point",
+        "underrated",
+        "volatility",
+        "三圆模型",
+        "信息筛选",
+        "播客表达",
+        "three-circles",
+        "message-selection",
+        "podcast-pitch",
+        "争议营销",
+        "信任资产",
+        "品牌转型",
+        "viral-stunts",
+        "trust-equity",
+        "ethos-pivot",
+        "真实人设",
+        "媒体压缩",
+        "重复传播",
+        "authenticity",
+        "media-compression",
+        "repetition",
+        "前景理论",
+        "销售话术",
+        "隐喻设计",
+        "prospect-theory",
+        "sales-pitch",
+        "metaphors",
+        "人才招聘",
+        "拿破仑案例",
+        "创始人带队",
+        "recruiting",
+        "napoleon",
+        "founder-in-the-trenches",
+        "传播通论",
+        "顾问模式",
+        "职业路径",
+        "general-theory-of-comms",
+        "advisory-model",
+        "career",
+        "叙事阿尔法",
+        "直接触达",
+        "AI搜索与媒体",
+        "narrative-alpha",
+        "going-direct",
+        "ai-search-media",
+        "播客开场白",
+        "信息减法",
+        "message-discipline",
+        "爆红短片",
+        "信任成本",
+        "品牌底色",
+        "viral-clip",
+        "trust-cost",
+        "brand-ethos",
+        "销售叙事",
+        "客户选择",
+        "sales-framing",
+        "customer-selection"
+      ],
+      "question_count": 11,
+      "story_count": 3,
+      "files": {
+        "package": "episodes/uncapped-25-lulu/package.json",
+        "units": "episodes/uncapped-25-lulu/units.md",
+        "stories": "episodes/uncapped-25-lulu/stories.md",
+        "cards_html": "episodes/uncapped-25-lulu/cards.html",
+        "review": "episodes/uncapped-25-lulu/review.md"
+      },
+      "question_summaries": [
+        {
+          "card_id": "lulu-q01",
+          "episode_order": 1,
+          "narrative_potential": "medium",
+          "question_zh": "为什么创业圈近年越来越重视传播，所谓创始人“气场（aura）”的本质是什么？",
+          "question_en": "Why is founder comms having a moment right now, and what is founder 'aura' really?",
+          "core_answer_zh": "因为大家看到声誉最强的公司正在抢走最好的人才与最高估值；但“aura”不是刷视频或请网红，而是表达功力与以终为始的声誉大战略。",
+          "core_answer_en": "Founders see that high-reputation peers attract top talent and win higher valuations; yet 'aura' is really communication clarity backed by goal-driven grand strategy, not checklist hype.",
+          "tags": [
+            "创始人传播",
+            "气场",
+            "声誉战略",
+            "founder-comms",
+            "aura",
+            "reputation-strategy"
+          ],
+          "paragraph_range": [
+            5,
+            13
+          ],
+          "time_range": "00:48–03:58",
+          "jump_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ&t=48s"
+        },
+        {
+          "card_id": "lulu-q02",
+          "episode_order": 2,
+          "narrative_potential": "medium",
+          "question_zh": "传播成败更取决于“说什么”“怎么说”还是“去哪说”？为什么 AI 无法替代人类做传播？",
+          "question_en": "Does great comms depend more on what you say, how you say it, or where—and why can't AI replace it?",
+          "core_answer_zh": "“说什么”和“怎么说”远比“去哪说”重要；让人从直觉上喜欢你并感受到你的纯粹信念感，才是 AI 永远拿不走的人类壁垒。",
+          "core_answer_en": "Both 'what' and 'how' outweigh 'where'; gut likability and honest conviction trigger human support that AI cannot replicate.",
+          "tags": [
+            "表达方法",
+            "信念感",
+            "AI边界",
+            "messaging",
+            "conviction",
+            "ai-limits"
+          ],
+          "paragraph_range": [
+            13,
+            25
+          ],
+          "time_range": "03:29–06:33",
+          "jump_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ&t=209s"
+        },
+        {
+          "card_id": "lulu-q03",
+          "episode_order": 3,
+          "narrative_potential": "medium",
+          "question_zh": "科技公司的好故事有什么结构规律？为什么必须管好外界觉得你处在“弧线哪一段”？",
+          "question_en": "What defines a great tech narrative arc, and why does your perceived position on the arc matter?",
+          "core_answer_zh": "人类对“问题—化解”的故事闭环有本能执念；你无法取消弧线，但必须主动锚定自己正处上升拐点而非巅峰之后，并不断开启下一条 S 曲线。",
+          "core_answer_en": "Humans crave story resolution; founders cannot opt out of having an arc, so they must place themselves on the rising inflection—not past the apex—and stack nested arcs over time.",
+          "tags": [
+            "叙事弧线",
+            "品牌定位",
+            "预期管理",
+            "narrative-arc",
+            "positioning",
+            "expectations"
+          ],
+          "paragraph_range": [
+            26,
+            40
+          ],
+          "time_range": "06:30–10:01",
+          "jump_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ&t=390s"
+        },
+        {
+          "card_id": "lulu-q04",
+          "episode_order": 4,
+          "narrative_potential": "high",
+          "question_zh": "什么是声誉的“稳态设定点”？为什么“被低估”反而是优势，而高野心公司注定大起大落？",
+          "question_en": "How does a company's 'homeostatic set point' make being underrated an advantage—and why do ambitious firms swing harder?",
+          "core_answer_zh": "受众心中对你“配得上多大声誉”有一个恒定设定点：高过它会被群嘲“高估”，低于它则大家会争着替你叫好；野心越大的赌注，叙事斜率越陡。",
+          "core_answer_en": "Audiences hold a mental set point for how much praise you deserve: overshoot it and they pull you down as 'overrated'; sit below it and they champion you as 'underrated,' with steeper swings for bolder bets.",
+          "tags": [
+            "稳态设定点",
+            "被低估",
+            "声誉波动",
+            "homeostatic-set-point",
+            "underrated",
+            "volatility"
+          ],
+          "paragraph_range": [
+            41,
+            93
+          ],
+          "time_range": "09:58–17:41",
+          "jump_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ&t=598s"
+        },
+        {
+          "card_id": "lulu-q05",
+          "episode_order": 5,
+          "narrative_potential": "high",
+          "question_zh": "上播客前到底该挑什么讲？“三圆模型”在 AI 个人家教演练里为什么删掉了“音乐”？",
+          "question_en": "How does the Three Circles filter decide what to say on a podcast—and why cut 'music' from the AI tutor pitch?",
+          "core_answer_zh": "别按“什么好听、流量大”挑素材，而要取“真实 × 当下相关 × 对业务有战略帮助”的交集——真实且热门但尚未成产品的卖点（如音乐）必须忍痛砍掉。",
+          "core_answer_en": "Ignore what merely sounds engaging; speak only from the overlap of True, Relevant, and Strategically Helpful—cutting even true, timely points like music if you don't sell that product yet.",
+          "tags": [
+            "三圆模型",
+            "信息筛选",
+            "播客表达",
+            "three-circles",
+            "message-selection",
+            "podcast-pitch"
+          ],
+          "paragraph_range": [
+            93,
+            106
+          ],
+          "time_range": "17:14–20:31",
+          "jump_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ&t=1034s"
+        },
+        {
+          "card_id": "lulu-q06",
+          "episode_order": 6,
+          "narrative_potential": "high",
+          "question_zh": "“所有曝光都是好曝光”成立吗？能不能先靠争议爆红拿流量，一年后再改叙事？",
+          "question_en": "Is 'all press is good press' true—and can you grab viral distribution now and rewrite your ethos a year later?",
+          "core_answer_zh": "不成立：违背业务根基的争议分发会严重自残；商业模式可以转型，但一旦伤到“人品与信任”，一年后几乎极难洗白。",
+          "core_answer_en": "No: viral outrage that clashes with your product's trust requirements can handicap you, and while business models can pivot, rebuilding personal character and trust is far harder.",
+          "tags": [
+            "争议营销",
+            "信任资产",
+            "品牌转型",
+            "viral-stunts",
+            "trust-equity",
+            "ethos-pivot"
+          ],
+          "paragraph_range": [
+            107,
+            126
+          ],
+          "time_range": "20:29–23:27",
+          "jump_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ&t=1229s"
+        },
+        {
+          "card_id": "lulu-q07",
+          "episode_order": 7,
+          "narrative_potential": "medium",
+          "question_zh": "传播是要包装一个新创始人人设，还是放大真实特质？为什么核心故事必须反复讲？",
+          "question_en": "Should comms invent a founder persona or amplify authentic traits—and why repeat the same core message?",
+          "core_answer_zh": "必须在真实底色内做“选片与放大”，绝不能演假人设搞招聘“货不对板”；由于外界只能看到高度压缩的缩影，创始人必须像电视主播化浓妆一样高强度重复核心叙事。",
+          "core_answer_en": "Stay strictly inside what is true—never bait-and-switch hires with a fake persona—then amplify and repeat the most business-relevant traits like TV makeup so they survive media compression.",
+          "tags": [
+            "真实人设",
+            "媒体压缩",
+            "重复传播",
+            "authenticity",
+            "media-compression",
+            "repetition"
+          ],
+          "paragraph_range": [
+            127,
+            156
+          ],
+          "time_range": "23:26–28:12",
+          "jump_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ&t=1406s"
+        },
+        {
+          "card_id": "lulu-q08",
+          "episode_order": 8,
+          "narrative_potential": "high",
+          "question_zh": "措辞、隐喻与前景理论如何改变 B2B 销售叙事？为什么应该把“破独木舟与陆地”反过来？",
+          "question_en": "How do word choice, metaphors, and prospect theory flip a startup pitch from 'rickety canoe' to 'solid land'?",
+          "core_answer_zh": "高杠杆文案每个词都要承重；人类避损动力是追利的两倍，创业公司不应劝站在陆地上的客户跳进自己的破独木舟，而应揭示客户现状才是流沙、自己才是坚实陆地。",
+          "core_answer_en": "Make every high-leverage word load-bearing, and align with 2x loss aversion: stop asking prospects on solid land to hop into your rickety canoe—show that their status quo is the sinking boat.",
+          "tags": [
+            "前景理论",
+            "销售话术",
+            "隐喻设计",
+            "prospect-theory",
+            "sales-pitch",
+            "metaphors"
+          ],
+          "paragraph_range": [
+            157,
+            201
+          ],
+          "time_range": "28:10–35:11",
+          "jump_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ&t=1690s"
+        },
+        {
+          "card_id": "lulu-q09",
+          "episode_order": 9,
+          "narrative_potential": "medium",
+          "question_zh": "创始人气场如何转化为顶级招聘力？拿破仑与当代科技创始人做对了哪两件事？",
+          "question_en": "How does founder aura translate into recruiting—and what two moves unite Napoleon and modern founder-builders?",
+          "core_answer_zh": "一是把日常苦战升维成自带荣耀的宏大事业与队名，二是自己下场干前线苦活成为团队同伴；AI 时代没有永久人才护城河，团队最终会长成创始人的样子。",
+          "core_answer_en": "Elevate gritty work into a glorious cause with proud branding, and stay in the trenches as a peer practitioner; there is no permanent talent moat, and teams converge on their leader's image.",
+          "tags": [
+            "人才招聘",
+            "拿破仑案例",
+            "创始人带队",
+            "recruiting",
+            "napoleon",
+            "founder-in-the-trenches"
+          ],
+          "paragraph_range": [
+            202,
+            239
+          ],
+          "time_range": "35:09–42:50",
+          "jump_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ&t=2109s"
+        },
+        {
+          "card_id": "lulu-q10",
+          "episode_order": 10,
+          "narrative_potential": "low",
+          "question_zh": "为什么 Lulu 从深度驻扎公司内部转向做极小规模的外部顾问？",
+          "question_en": "Why did Lulu move from deep in-house comms roles to a tiny, concentrated advisory practice?",
+          "core_answer_zh": "她在 Anduril、Substack、Activision Blizzard 靠全权担责练出内功，如今想跨公司提炼一套“传播通论”以提升整个行业水位，但仍坚持两人小团队、克制客户数量以保持深度。",
+          "core_answer_en": "After mastering full ownership inside Anduril, Substack, and Activision Blizzard, she wants cross-industry breadth to build a 'general theory of comms' while keeping a two-person, power-law-focused roster.",
+          "tags": [
+            "传播通论",
+            "顾问模式",
+            "职业路径",
+            "general-theory-of-comms",
+            "advisory-model",
+            "career"
+          ],
+          "paragraph_range": [
+            240,
+            252
+          ],
+          "time_range": "42:48–45:50",
+          "jump_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ&t=2568s"
+        },
+        {
+          "card_id": "lulu-q11",
+          "episode_order": 11,
+          "narrative_potential": "high",
+          "question_zh": "展望未来十年，传播中什么永远不变、什么会迅速变尬？“直接触达”与传统媒体将走向何方？",
+          "question_en": "Looking 10 years ahead, what is permanent in comms, what turns cringe fast, and where is 'going direct' vs. media headed?",
+          "core_answer_zh": "永恒不变的是“人类说服人类”与对叙事闭环的渴望；载体形式会因跟风饱和迅速变尬，必须跑赢旧招；“直接触达”不是抵制媒体，AI 搜索时代双方正走向新的协作均衡。",
+          "core_answer_en": "Human persuasion and narrative completion endure, while form factors turn cringe once copied to saturation; 'going direct' means self-sufficiency—not boycotting media—and AI search is restoring a collaborative equilibrium.",
+          "tags": [
+            "叙事阿尔法",
+            "直接触达",
+            "AI搜索与媒体",
+            "narrative-alpha",
+            "going-direct",
+            "ai-search-media"
+          ],
+          "paragraph_range": [
+            253,
+            268
+          ],
+          "time_range": "45:48–50:11",
+          "jump_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ&t=2748s"
+        }
+      ],
+      "story_summaries": [
+        {
+          "story_id": "lulu-ai-tutor-circles",
+          "series_order": 1,
+          "title_zh": "AI 家教播客开场白：为什么要忍痛删掉“音乐与脑神经可塑性”？",
+          "title_en": "The AI Tutor Pitch: Why Cut Music Even When It's True and Timely?",
+          "core_question_zh": "上播客介绍一家 AI 个人家教公司时，为什么“音乐提升儿童脑力”既真实又热门，却必须删掉？",
+          "core_question_en": "When pitching an AI personal tutor on a podcast, why cut a true, timely story about music and kids' neuroplasticity?",
+          "preview_zh": "两人用假想“AI 家教”现场演练播客开场白怎么说。 团队易按“好听、高流量”选题；Jack 爱音乐，且有脑科学背书。 音乐既真实又热门，但公司眼下并无音乐产品，讲出去反而偏离转化。 用“真实×相关×有用”三圆做减法：砍掉音乐，聚焦“叠加在传统学校之上”。 这套减法照出了创业公司通病：只顾真与热，漏掉了决定成败的第三圆。",
+          "preview_en": "Jack and Lulu invent a hypothetical AI personal tutor live on air to test what a founder should actually say on a podcast. Teams default to whatever sounds engaging; Jack genuinely loves music, backed by real neuroplasticity studies. Music is both true and timely, yet the company doesn't sell a music product—advertising it won't help the business today. Filter through True × Relevant × Helpful: drop music and anchor on layering atop traditional schooling without homeschooling. Though a live thought experiment, the exercise exposes why many startups fail by dropping the third circle.",
+          "tags": [
+            "三圆模型",
+            "播客开场白",
+            "信息减法",
+            "three-circles",
+            "podcast-pitch",
+            "message-discipline"
+          ],
+          "source_question_ids": [
+            "lulu-q05"
+          ]
+        },
+        {
+          "story_id": "lulu-viral-stunt-trust",
+          "series_order": 2,
+          "title_zh": "60 秒爆红短片值不值得？“先靠争议拿流量，一年后再改叙事”的代价",
+          "title_en": "Is a 60-Second Viral Stunt Worth It? The Hidden Cost of Pivoting Your Ethos Later",
+          "core_question_zh": "靠一句出格口号先拿百万流量，一年后再改叙事行得通吗？",
+          "core_question_en": "Can a startup grab massive distribution with an edgy viral slogan and simply rewrite its story a year later?",
+          "preview_zh": "Jack 抛出创业圈诱惑：靠一句狠话让 60 秒切片全网疯传值不值？ 争议确实能换百万声量，如 Cluely 凭“在一切事情上作弊”迅速出圈。 流量到手却撞上业务根基：谁愿把录屏与隐私数据交给“作弊者”？ Lulu 划出红线：商业模式可以转型，但人品与信任几乎无法重启。 硬改人设只会显得善变或曾撒谎；信任资产从第一天就该与业务同向。",
+          "preview_en": "Jack tests Silicon Valley's favorite temptation: say something wild to make a 60-second clip go viral and worry about the rest later. Controversy really does buy massive reach, as seen with Cluely's 'cheat on everything' campaign. Reach collides head-on with the product: why hand screen recordings and private data to a brand whose ethos is 'cheating'? On the gamble to pivot a year later, Lulu draws a sharp line: business models can pivot, personal character and trust rarely can. Trying to rewrite personal ethos makes you look fickle or dishonest; trust must align with the business from day one.",
+          "tags": [
+            "爆红短片",
+            "信任成本",
+            "品牌底色",
+            "viral-clip",
+            "trust-cost",
+            "brand-ethos"
+          ],
+          "source_question_ids": [
+            "lulu-q06"
+          ]
+        },
+        {
+          "story_id": "lulu-rickety-canoe-pitch",
+          "series_order": 3,
+          "title_zh": "为什么客户总不愿换你的新产品？把“破独木舟与坚实陆地”反过来讲",
+          "title_en": "Why Prospects Won't Switch: Flipping the 'Rickety Canoe' Sales Pitch",
+          "core_question_zh": "为什么创业公司喊“我们的产品好得多”，客户却依然不愿切换？该怎么反转销售叙事？",
+          "core_question_en": "Why do prospects resist switching to a 'much better' startup—and how do you flip the pitch?",
+          "preview_zh": "初创公司惯常卖增量：“旧方案很平庸，换我们来能好得多。” 前景理论显示人类避损动力是追利两倍，这种话术恰恰逆着人性。 旧话术让客户觉得自己踩在陆地、你是破独木舟；大企业员工更求稳。 反转画面：点出客户现状才是流沙与破船，并优先切入高紧迫感新锐。 转向“帮决策者躲开下行风险”，同时借高成长客户复利加速成交。",
+          "preview_en": "Most startups pitch buyers on upside: 'What you have is mid—switch to us for something much better.' Prospect theory shows people take roughly 2x the risk to avoid downside versus chasing upside—so upside pitches fight human nature. Upside pitches put buyers on solid land while you row by in a rickety canoe—and giant-incumbent staff mostly want not to get fired. Reverse the image: frame the buyer's status quo as the sinking canoe or quicksand, and target 'default dead' fast-movers first. Selling downside protection to urgent high-beta buyers closes faster and compounds your case-study impact.",
+          "tags": [
+            "前景理论",
+            "销售叙事",
+            "客户选择",
+            "prospect-theory",
+            "sales-framing",
+            "customer-selection"
+          ],
+          "source_question_ids": [
+            "lulu-q08"
           ]
         }
       ]
