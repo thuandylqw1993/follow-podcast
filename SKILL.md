@@ -103,10 +103,10 @@ python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limi
    ```bash
    # 方式 A：直接从 YouTube 频道按统一规则抓进 7 列简化 CSV
    python3 $SKILL_DIR/scripts/fetch_youtube.py list \
-     --channels-file ~/.follow-podcast/channels.json --since 2026-10-01 --out-csv work/imports/urls.csv
+     --channels-file ~/.follow-podcast/channels.json --since 2025-01-01 --out-csv work/imports/urls.csv
 
-   # 方式 B：将简化 CSV（或任意导出 CSV）导入，自动同步更新 watchlist.json + catalog.csv + CATALOG.md
-   python3 $SKILL_DIR/scripts/ingest_csv.py import work/imports/*.csv --since 2026-10-01 --limit-per-feed 20
+   # 方式 B：将简化 CSV（或任意导出 CSV）导入，自动同步更新 watchlist.json + catalog.csv + CATALOG.md（近两年有效 YouTube 链接不截断）
+   python3 $SKILL_DIR/scripts/ingest_csv.py import work/imports/*.csv --since 2025-01-01
    ```
 2. **挑 1–2 期做深度双语故事卡（可选，按需精读）**：
    ```bash

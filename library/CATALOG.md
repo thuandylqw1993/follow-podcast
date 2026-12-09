@@ -1,6 +1,6 @@
 # Follow Podcast · 公共精选播客总表 / Curated Podcast Catalog
 
-> 更新时间：`2026-12-09T12:39:01+00:00` · 现货双语故事卡 **4** 期（**42** 组问题卡 · **11** 组五段叙事卡） · 可点播生成池 **32** 期
+> 更新时间：`2026-12-09T12:39:01+00:00` · 现货双语故事卡 **4** 期（**42** 组问题卡 · **11** 组五段叙事卡） · 可点播生成池 **156** 期
 >
 > 同步表格：[catalog.csv](catalog.csv)（7 列标准结构：`date, channel, title, url, note, status, cards`，与下表字段 1:1 对应；由脚本自动生成，请勿手工修改）。公共库仅保留核验故事卡与公开片单索引，不含第三方完整逐字稿。
 
@@ -13,7 +13,7 @@
 | 2026-11-15 | Lenny's Podcast | [Meta’s Muse: Inside the launch of the most successful consumer product this year ｜ Mona Sarantakos](https://www.youtube.com/watch?v=WY0cdD4gNoQ) | Meta Muse 为何憋了 7 个月才发、临时玩偶 Jolly 如何打败企业 Logo、单主对话内战与 Agent 蜂群实战。 | ✅ 已出故事卡 | [五段卡(3)](episodes/lenny-metas-muse/stories.md) · [问题卡(13)](episodes/lenny-metas-muse/units.md) · [HTML](episodes/lenny-metas-muse/cards.html) |
 | 2025-09-24 | Uncapped with Jack Altman | [Helping Founders Go Direct in a New Era of PR & Comms with Lulu Cheng Meservey ｜ Ep. 25](https://www.youtube.com/watch?v=GRoU1T4E9rQ) | 创始人亲自下场做 PR 与传播：AI 家教开场白三圆减法、爆红短片的信任代价与如何把“破独木舟”销售叙事反过来讲。 | ✅ 已出故事卡 | [五段卡(3)](episodes/uncapped-25-lulu/stories.md) · [问题卡(11)](episodes/uncapped-25-lulu/units.md) · [HTML](episodes/uncapped-25-lulu/cards.html) |
 
-## 可点播生成池 / On-Demand Story-Card Pool (32)
+## 可点播生成池 / On-Demand Story-Card Pool (156)
 
 > 供用户推荐与关键词搜索触发生成故事卡的精选原版播客池（仅含公开元信息；用户在对话中搜到或选中任意一期后，Agent 自动拉取原字幕现场生成双语故事卡；策展人正式入库后自动移入上方「✅ 已出故事卡」并同步 `catalog.csv`）。
 
@@ -42,15 +42,139 @@
 | 2026-11-17 | Firing Line with Margaret Hoover ｜ PBS | [Geoffrey Hinton ｜ Full Episode 11.13.26 ｜ Firing Line with Margaret Hoover ｜ PBS](https://www.youtube.com/watch?v=-NTpJs_coXo) | [AI教父Hinton警告：超级智能逼近，现有监管形同虚设](https://www.bilibili.com/video/BV14asr6fEDk) | ⚡ 可点播生成 | — |
 | 2026-11-17 | Dr Brian Keating | [AI Is the New Tower of Babel (And Its Builders Know It)](https://www.youtube.com/watch?v=1hsn0F-09is) | [AI 是新的巴别塔：当技术领导者被神化，我们让渡了多少思维主权？](https://www.bilibili.com/video/BV1Tesu6MEC9) | ⚡ 可点播生成 | — |
 | 2026-11-16 | AI Engineer | [All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI](https://www.youtube.com/watch?v=O_zcc6Xl12g) | [每月11,000个PR与0.5%回滚率：Lauren Tan谈AI代理的软件工厂模式](https://www.bilibili.com/video/BV1hJsN6wE2Y) | ⚡ 可点播生成 | — |
+| 2026-11-15 | Latent Space | [⚡️ The 2026 Software Factory Standard — Zach Lloyd, Warp.dev](https://www.youtube.com/watch?v=LL0YmIyBKSU) | [AI软件工厂，不靠买agent](https://www.bilibili.com/video/BV1ZNsj6gE6a) | ⚡ 可点播生成 | — |
+| 2026-11-13 | Practical AI | [Abundant Intelligence at the Midwest AI Summit Part 2](https://www.youtube.com/watch?v=7UTjPnNkf2A) | [先立规矩的人反而走得远](https://www.bilibili.com/video/BV1SuWi6LE8S) | ⚡ 可点播生成 | — |
 | 2026-11-10 | Silicon Valley Girl | [AI’s Next Trillion-Dollar Market Isn’t Software ｜ Max Jaderberg, President of Isomorphic Labs](https://www.youtube.com/watch?v=yIFhTVMOH98) | — | ⚡ 可点播生成 | — |
+| 2026-11-05 | The Information Bottleneck | [Why Video Games Still Don’t Use Modern AI ｜ Julian Togelius (NYU)](https://www.youtube.com/watch?v=0dnCFOBXpUY) | [游戏是AI最宽的考场](https://www.bilibili.com/video/BV1Ubxf6mEv6) | ⚡ 可点播生成 | — |
+| 2026-11-05 | SAIR | [Terence Tao: Math 2.0](https://www.youtube.com/watch?v=aHpPoNNTOKY) | [AI 会做题了，数学怎么办](https://www.bilibili.com/video/BV1RLxf64EjC) | ⚡ 可点播生成 | — |
+| 2026-11-05 | Ryan Peterman | [Microsoft Distinguished Eng: Why And How To Port Your Entire Codebase to Rust ｜ Stephen Toub](https://www.youtube.com/watch?v=PLMOVlZC4eU) | [AI把四十万行代码重写了](https://www.bilibili.com/video/BV11vxf6CEpe) | ⚡ 可点播生成 | — |
+| 2026-11-05 | The Builders with Walter Isaacson and Kaleidoscope | [Garry Tan: AI Agents Will Change Everything in 2 Years, and Most People Aren't Ready](https://www.youtube.com/watch?v=aq1H71h-gYE) | [谁握着你的那个Agent](https://www.bilibili.com/video/BV1Taxf62EEj) | ⚡ 可点播生成 | — |
 | 2026-11-05 | Silicon Valley Girl | [From Google’s 16th Employee to YouTube CEO: Susan Wojcicki’s Family Shares Her Story](https://www.youtube.com/watch?v=lrIVD2eyPb8) | — | ⚡ 可点播生成 | — |
+| 2026-11-05 | Sources Podcast and Alex Heath | [A quiet investor’s $10 billion bet on AI, chips, and defense](https://www.youtube.com/watch?v=dLPbh4Bm_lo) | [广撒网的时代过去了](https://www.bilibili.com/video/BV1jaxZ6oEEw) | ⚡ 可点播生成 | — |
+| 2026-11-04 | SAIR | [Yu Deng: Mathematicians in the time of AI](https://www.youtube.com/watch?v=fIjT6d5c19E) | [数学家说，别把方向交给AI](https://www.bilibili.com/video/BV1texS6WEzZ) | ⚡ 可点播生成 | — |
+| 2026-11-04 | The Pragmatic Engineer | [Uber’s AI infra, from the inside](https://www.youtube.com/watch?v=MDUYSMJmi8A) | [AI 写代码的瓶颈，在你家地基里](https://www.bilibili.com/video/BV1EMxm6YEGS) | ⚡ 可点播生成 | — |
+| 2026-11-04 | 0xSero | [I Used Claude Code for a Year: 138 Billion Tokens Later](https://www.youtube.com/watch?v=FxD69bH10WU) | [让AI自己转起来的人](https://www.bilibili.com/video/BV11Rx26GEF1) | ⚡ 可点播生成 | — |
+| 2026-11-03 | a16z | [Why AI Could Turn Small Law Firms Into Billion-Dollar Businesses](https://www.youtube.com/watch?v=iRMmPjunm3Q) | [AI 把法律服务的价格打下来](https://www.bilibili.com/video/BV1VExm6dEu1) | ⚡ 可点播生成 | — |
 | 2026-11-03 | Silicon Valley Girl | [Wharton’s Top AI Professor: Stop Starting Software Companies — The Real AI Money Is Here](https://www.youtube.com/watch?v=sHHYVvG_C4Q) | — | ⚡ 可点播生成 | — |
+| 2026-11-03 | Y Combinator | [The New Full-Stack Designer](https://www.youtube.com/watch?v=eojywvxqoLc) | [AI 抬高了上限，但不知道什么是好看](https://www.bilibili.com/video/BV1UC4T6gEYj) | ⚡ 可点播生成 | — |
+| 2026-11-02 | 0xSero | [We Gave Away 2 DGX Sparks at Gannon University ｜ Running AI Locally](https://www.youtube.com/watch?v=uE_qBWauKXw) | [AI 的个人电脑时刻](https://www.bilibili.com/video/BV1sE4F65ELs) | ⚡ 可点播生成 | — |
+| 2026-11-02 | Latent Space | [Using Agents for Long-Horizon Financial Work — Aman Singh, Arca](https://www.youtube.com/watch?v=KM3VQZKjpiY) | [AI不再当工具，它自己就是机构](https://www.bilibili.com/video/BV1Kc4A6WEYK) | ⚡ 可点播生成 | — |
+| 2026-11-02 | The Daily FM | [Supabase’s Plan for a Billion AI-Built Apps](https://www.youtube.com/watch?v=7EQySPmtUp4) | [数据库的护城河是「已经在了」](https://www.bilibili.com/video/BV1cT4c6rE7L) | ⚡ 可点播生成 | — |
+| 2026-10-31 | Y Combinator | [What Happens When Everyone Can Build Software](https://www.youtube.com/watch?v=vl7HiMdGfjo) | [AI时代，最赚钱的创业方式是不融资](https://www.bilibili.com/video/BV16cx168EMy) | ⚡ 可点播生成 | — |
 | 2026-10-30 | Silicon Valley Girl | [Harvard AI Professor: The People Most at Risk From AI Aren’t Who You Think](https://www.youtube.com/watch?v=vFOnDsy58NU) | — | ⚡ 可点播生成 | — |
 | 2026-10-23 | Silicon Valley Girl | [Top UCSF Doctor: AI is Coming for Every Medical Specialty](https://www.youtube.com/watch?v=iJfF_VC10tI) | — | ⚡ 可点播生成 | — |
 | 2026-10-20 | Silicon Valley Girl | [Claude Engineering Lead: "Stop Using Claude Like It’s 2024"](https://www.youtube.com/watch?v=D-SVFneJ_Nk) | — | ⚡ 可点播生成 | — |
 | 2026-10-13 | Silicon Valley Girl | [Top Google Exec: AI Moves Fast, Jobs Move Slow. Use the Gap](https://www.youtube.com/watch?v=Jijc0XokSpQ) | — | ⚡ 可点播生成 | — |
 | 2026-10-06 | Silicon Valley Girl | [Nobel Economist: Where He Sees the Real Money in AI](https://www.youtube.com/watch?v=0lsasYuzhL4) | — | ⚡ 可点播生成 | — |
 | 2026-10-01 | Silicon Valley Girl | [Brian Chesky: People Who Know What to Build With AI Will Pull Ahead](https://www.youtube.com/watch?v=iJlyNupMOzA) | — | ⚡ 可点播生成 | — |
+| 2026-09-30 | Silicon Valley Girl | [OpenAI Co-Founder: Start Building With AI Before You Feel Ready ｜ Greg Brockman](https://www.youtube.com/watch?v=qy8Gr27yLMk) | — | ⚡ 可点播生成 | — |
+| 2026-09-25 | Silicon Valley Girl | [Stanford Doctor: Never Tell AI What You Think Is Wrong With You](https://www.youtube.com/watch?v=oOpF0ZXSXuk) | — | ⚡ 可点播生成 | — |
+| 2026-09-22 | Silicon Valley Girl | [$13B Lovable Co-Founder: Build a Profitable AI Product From Scratch in 30 Minutes](https://www.youtube.com/watch?v=KEAYPqQG2-M) | — | ⚡ 可点播生成 | — |
+| 2026-09-18 | Silicon Valley Girl | [TOP 10 Highest-Paying Jobs for the next 10 years (and 5 jobs that have NO future)](https://www.youtube.com/watch?v=ael24TrS0ws) | — | ⚡ 可点播生成 | — |
+| 2026-09-11 | Silicon Valley Girl | [The Biggest AI Opportunities Are Hiding in Boring Businesses](https://www.youtube.com/watch?v=cVGHg4Vd9uM) | — | ⚡ 可点播生成 | — |
+| 2026-09-08 | Silicon Valley Girl | [Superhuman CEO: How to Position Yourself Now Before the Next AI Phase (2026–2027)](https://www.youtube.com/watch?v=JEZVl3BkSLk) | — | ⚡ 可点播生成 | — |
+| 2026-09-04 | Silicon Valley Girl | [Top 1% Career Strategy: How to Get Hired in the AI Era](https://www.youtube.com/watch?v=213rSCulKUQ) | — | ⚡ 可点播生成 | — |
+| 2026-08-28 | Silicon Valley Girl | [Andrew Ng: The Biggest Opportunities in AI Aren't Where You Think](https://www.youtube.com/watch?v=o-wv_szZ0V0) | — | ⚡ 可点播生成 | — |
+| 2026-08-18 | Silicon Valley Girl | [The AI Workflow That Puts You in the Top 1% ｜ Practical Steps to Level Up](https://www.youtube.com/watch?v=Y854KRfONAU) | — | ⚡ 可点播生成 | — |
+| 2026-08-11 | Silicon Valley Girl | [$22B Kalshi Co-Founder: How Life Changes in the Next 12 Months](https://www.youtube.com/watch?v=xiJsfvaxzRY) | — | ⚡ 可点播生成 | — |
+| 2026-08-04 | Silicon Valley Girl | [The Real AI Opportunity  ｜ The Ultimate Guide to Become Visible in AI](https://www.youtube.com/watch?v=2NFQ4-6MzuU) | — | ⚡ 可点播生成 | — |
+| 2026-07-28 | Silicon Valley Girl | [Stop Disease 5 Years Early: AI + DNA Playbook With 23andMe's Founder  Anne Wojcicki](https://www.youtube.com/watch?v=VF2FwZ_PXhw) | — | ⚡ 可点播生成 | — |
+| 2026-07-21 | Silicon Valley Girl | [Stanford's Top AI Economist: The Next 10 Years Will Be the Best AND the Worst in History](https://www.youtube.com/watch?v=72duHF7iZiU) | — | ⚡ 可点播生成 | — |
+| 2026-07-17 | Silicon Valley Girl | [The 3-Year AI Deadline: How to Stay Relevant (2026-2028)](https://www.youtube.com/watch?v=HMvTSaaO9sU) | — | ⚡ 可点播生成 | — |
+| 2026-07-14 | Silicon Valley Girl | [Khan Academy CEO: The Real AI Opportunity Is in Boring Industries ｜ Sal Khan](https://www.youtube.com/watch?v=s-Iz-lLAhdg) | — | ⚡ 可点播生成 | — |
+| 2026-07-07 | Silicon Valley Girl | [The Next 3 Years of AI: Lessons from Elon Musk’s First Investor](https://www.youtube.com/watch?v=fxIVCIoLOys) | — | ⚡ 可点播生成 | — |
+| 2026-06-26 | Silicon Valley Girl | [Why You Need to Rethink Your Career Now ｜ Richard Socher](https://www.youtube.com/watch?v=2j9yjRSpMSo) | — | ⚡ 可点播生成 | — |
+| 2026-06-19 | Silicon Valley Girl | [Godmother of AI: In 10 Years There Will Be Only 2 Kinds of Workers ｜ Fei-Fei Li](https://www.youtube.com/watch?v=subu-xHrp1w) | — | ⚡ 可点播生成 | — |
+| 2026-06-16 | Silicon Valley Girl | [AI-First Playbook: Do a Team's Work With AI (2026) ｜ Peter Yang](https://www.youtube.com/watch?v=Yu0z7-KMHpo) | — | ⚡ 可点播生成 | — |
+| 2026-06-12 | Silicon Valley Girl | [$2.1B AI CEO: The Beginner's Playbook to a Profitable AI Startup in 2026 ｜ Grant Lee, CEO Gamma](https://www.youtube.com/watch?v=LAEaSbZ2IR8) | — | ⚡ 可点播生成 | — |
+| 2026-06-09 | Silicon Valley Girl | [She Raised a YouTube CEO and a Billion-Dollar Founder ｜ Esther Wojcicki, Godmother of Silicon Valley](https://www.youtube.com/watch?v=qNt5TNn9D9Y) | — | ⚡ 可点播生成 | — |
+| 2026-05-29 | Silicon Valley Girl | [$1.5B AI Founder: The Mindset Shift That Separates Winners in 2026](https://www.youtube.com/watch?v=U7apPfqHgvg) | — | ⚡ 可点播生成 | — |
+| 2026-05-27 | Silicon Valley Girl | [Airtable CEO: This Is What the Top 1% Do With AI ｜ Howie Liu](https://www.youtube.com/watch?v=bzfklNb1wjc) | — | ⚡ 可点播生成 | — |
+| 2026-05-22 | Silicon Valley Girl | [Head of ChatGPT & Codex: agents for normal people are HERE](https://www.youtube.com/watch?v=DPe_srf0GlI) | — | ⚡ 可点播生成 | — |
+| 2026-05-21 | Silicon Valley Girl | [Head of Gemini: You're Using 5% of What Gemini Can Actually Do ｜ Josh Woodward](https://www.youtube.com/watch?v=ZW87Peh3tWM) | — | ⚡ 可点播生成 | — |
+| 2026-05-15 | Silicon Valley Girl | [$4B Founder: The Next 3 Years Will Make 100 New Founders Rich](https://www.youtube.com/watch?v=ExgNR94SrfI) | — | ⚡ 可点播生成 | — |
+| 2026-05-12 | Silicon Valley Girl | [Build a Self-Running AI Company in 16 Minutes (Move 75% Faster)](https://www.youtube.com/watch?v=Baa71rPgxvA) | — | ⚡ 可点播生成 | — |
+| 2026-05-08 | Silicon Valley Girl | [AI Schools Are Here: How kids learn 2h/day and become top 1% nationally ｜ MacKenzie Price](https://www.youtube.com/watch?v=WOmRB6jNiSU) | — | ⚡ 可点播生成 | — |
+| 2026-05-01 | Silicon Valley Girl | [6 Profitable AI business ideas for 2026](https://www.youtube.com/watch?v=gwsaC3WiCqs) | — | ⚡ 可点播生成 | — |
+| 2026-04-27 | Silicon Valley Girl | [Double Your Income With AI in 3 Months (Here's the Stack)](https://www.youtube.com/watch?v=zL2PIa72gJ4) | — | ⚡ 可点播生成 | — |
+| 2026-04-23 | Silicon Valley Girl | [Start a $10K/Month AI Business in 90 Days — No Code, No Funding, No Team](https://www.youtube.com/watch?v=ZK-TCkETAFw) | — | ⚡ 可点播生成 | — |
+| 2026-04-17 | Silicon Valley Girl | [AI Safety Expert: No One Is Ready for What's Coming in 2 Years ｜ Roman Yampolskiy](https://www.youtube.com/watch?v=00RHph_eok4) | — | ⚡ 可点播生成 | — |
+| 2026-04-10 | Silicon Valley Girl | [Duolingo CEO: What I Tell Every Employee About Surviving AI](https://www.youtube.com/watch?v=GDeEATJcbJo) | — | ⚡ 可点播生成 | — |
+| 2026-04-08 | Silicon Valley Girl | [Nobel Prize Winner: Nobody Sees What's Coming After AI](https://www.youtube.com/watch?v=vZLY2YGUk4o) | — | ⚡ 可点播生成 | — |
+| 2026-04-03 | Silicon Valley Girl | [Ex-Amazon AI Leader: In 1 Year, the Gap Between AI Users and Everyone Else Will Be Irreversible](https://www.youtube.com/watch?v=YfRkj9kmQf0) | — | ⚡ 可点播生成 | — |
+| 2026-03-31 | Silicon Valley Girl | [Ex-Google Exec: How to Position Yourself Now Before the Next AI Phase (2026–2027) ｜ Mo Gawdat](https://www.youtube.com/watch?v=E0Q96IKXx6Q) | — | ⚡ 可点播生成 | — |
+| 2026-03-27 | Silicon Valley Girl | [Gary Vee: The AI Opportunity Is Real — You're Just Looking at It Wrong](https://www.youtube.com/watch?v=4vIIeCqHYXA) | — | ⚡ 可点播生成 | — |
+| 2026-03-24 | Silicon Valley Girl | [Google VP: The AI Shift Is Done and the Gap Between People Is Growing.Here's How to Stay Ahead](https://www.youtube.com/watch?v=PTZ5iN9nDkY) | — | ⚡ 可点播生成 | — |
+| 2026-03-20 | Silicon Valley Girl | [MIT Professor: The One Skill AI Can't Replace — Most People Are Losing It Right Now ｜ Max Tegmark](https://www.youtube.com/watch?v=KF_uNAxPFFA) | — | ⚡ 可点播生成 | — |
+| 2026-03-16 | Silicon Valley Girl | [Job Market 2026: Why Everyone Is Getting Laid Off—And How to Be the Exception](https://www.youtube.com/watch?v=Dp6u0pel-Rs) | — | ⚡ 可点播生成 | — |
+| 2026-03-12 | Silicon Valley Girl | [$8B Investor: The Only Career Move AI Can't Replace ｜ Bill Gurley](https://www.youtube.com/watch?v=nBM3_AzNYU8) | — | ⚡ 可点播生成 | — |
+| 2026-03-05 | Silicon Valley Girl | [Stanford AI Expert: 71% of People Won't Survive the AI Shift — Here's the 30-Minute Fix](https://www.youtube.com/watch?v=Gk0n0FjeKj8) | — | ⚡ 可点播生成 | — |
+| 2026-03-03 | Silicon Valley Girl | [$1.3B AI CEO: "You ONLY Need 2 People and 90 Days to Build a $1M Business" ｜ Higgsfield Founder](https://www.youtube.com/watch?v=czItVEAINqw) | — | ⚡ 可点播生成 | — |
+| 2026-02-24 | Silicon Valley Girl | [LinkedIn Founder: Double Your Income With AI Before It's Too Late ｜ Reid Hoffman](https://www.youtube.com/watch?v=S0h5oUVv0BY) | — | ⚡ 可点播生成 | — |
+| 2026-02-20 | Silicon Valley Girl | [LinkedIn CEO: These 3 Jobs Will Explode in the Next 5 Years ｜ Ryan Roslansky](https://www.youtube.com/watch?v=ktpNFfpJ5rw) | — | ⚡ 可点播生成 | — |
+| 2026-02-16 | Silicon Valley Girl | [Godfather of AI: The next 5 years Will Change Humanity Forever ｜ Yoshua Bengio](https://www.youtube.com/watch?v=0fXGtQoJgNo) | — | ⚡ 可点播生成 | — |
+| 2026-02-12 | Silicon Valley Girl | [Top AI Scientist: High-Paying Jobs AI Can't Replace in 2026 (And How to Get Them) ｜ Daniela Rus](https://www.youtube.com/watch?v=JFilKfL7_9A) | — | ⚡ 可点播生成 | — |
+| 2026-02-05 | Silicon Valley Girl | [Chief AI Architect: How to Make AI Your Strategic Partner in 40 Minutes ｜ Conor Grennan](https://www.youtube.com/watch?v=_aUKWYHLKfE) | — | ⚡ 可点播生成 | — |
+| 2026-01-30 | Silicon Valley Girl | [$11B CEO: The Great Career Reset in the Age of AI ｜ Yamini Rangan, HubSpot CEO](https://www.youtube.com/watch?v=lVV0HInr0ZY) | — | ⚡ 可点播生成 | — |
+| 2026-01-26 | Silicon Valley Girl | [7 Founders Told Me What Separates Winners From Everyone Else](https://www.youtube.com/watch?v=rxR83MF6LF0) | — | ⚡ 可点播生成 | — |
+| 2026-01-15 | Silicon Valley Girl | [The Fastest Way To Build A One-Person Business (2026 Beginner Guide)](https://www.youtube.com/watch?v=CL1OfPj3ePo) | — | ⚡ 可点播生成 | — |
+| 2026-01-09 | Silicon Valley Girl | [The 2026 Business Playbook: Leverage AI Before Your Competitors Do ｜ Epidemic Sound CEO](https://www.youtube.com/watch?v=-Epp6VmpezI) | — | ⚡ 可点播生成 | — |
+| 2026-01-05 | Silicon Valley Girl | [Mel Robbins: The Best Window for a Career Change Is Now — Don't Miss It](https://www.youtube.com/watch?v=6es0HhfpQlQ) | — | ⚡ 可点播生成 | — |
+| 2025-12-29 | Silicon Valley Girl | [$215M AI CEO: How I’d Build a Profitable AI Startup in 30 Days (2026 Playbook)](https://www.youtube.com/watch?v=HQ3eVt2jgAY) | — | ⚡ 可点播生成 | — |
+| 2025-12-23 | Silicon Valley Girl | [I Spent $10K Testing 100+ AI Tools — These 11 Are the Only Ones You Need](https://www.youtube.com/watch?v=8W5A7fIuA-A) | — | ⚡ 可点播生成 | — |
+| 2025-12-15 | Silicon Valley Girl | [If I need to start over in 2026, I’d learn these 7 skills first](https://www.youtube.com/watch?v=9pfbGnuMNhk) | — | ⚡ 可点播生成 | — |
+| 2025-12-11 | Silicon Valley Girl | [$18B AI CEO: How to Build a Million-Dollar Business in the Age of AI](https://www.youtube.com/watch?v=RvYv90ftf2M) | — | ⚡ 可点播生成 | — |
+| 2025-12-05 | Silicon Valley Girl | [Future of Education: How to Get Ahead before AI Changes Everything](https://www.youtube.com/watch?v=eaZ2R1K-SjQ) | — | ⚡ 可点播生成 | — |
+| 2025-11-28 | Silicon Valley Girl | [Future of Work 2026: The Only Jobs That Will Survive the AI Era](https://www.youtube.com/watch?v=l6d_0PB0Pbg) | — | ⚡ 可点播生成 | — |
+| 2025-11-21 | Silicon Valley Girl | [GM CEO Reveals the Truth About AI Cars & the Future of Driving](https://www.youtube.com/watch?v=EuaVTPB8dxc) | — | ⚡ 可点播生成 | — |
+| 2025-11-18 | Silicon Valley Girl | [Launch a $1M AI Business Solo — No Employees, No Investment, No Code](https://www.youtube.com/watch?v=dM5T0Oj9-90) | — | ⚡ 可点播生成 | — |
+| 2025-11-14 | Silicon Valley Girl | [CEO of Microsoft AI:The Next 10 Years Will Change Humanity Forever](https://www.youtube.com/watch?v=SP76PvgMzVU) | — | ⚡ 可点播生成 | — |
+| 2025-11-07 | Silicon Valley Girl | [How AI Is Breaking the Rules of Biology ｜ Dr. Priscilla Chan, Chan Zuckerberg Initiative](https://www.youtube.com/watch?v=nlOmBneT-oM) | — | ⚡ 可点播生成 | — |
+| 2025-10-30 | Silicon Valley Girl | [Google’s AI Search Expert: How to Get Ahead Before AI Changes Everything](https://www.youtube.com/watch?v=NPiKEwTSwn4) | — | ⚡ 可点播生成 | — |
+| 2025-10-23 | Silicon Valley Girl | [Why Working HARD will Keep You Poor (unless you do this)](https://www.youtube.com/watch?v=APTVFZSYtiE) | — | ⚡ 可点播生成 | — |
+| 2025-10-17 | Silicon Valley Girl | [$10M CEO: How to Get Ahead while Others Get Replaced ｜ Daniel Priestley](https://www.youtube.com/watch?v=tSrN8eRMEAE) | — | ⚡ 可点播生成 | — |
+| 2025-10-10 | Silicon Valley Girl | [7 Habits That Turn You Into an AI-Native Professional](https://www.youtube.com/watch?v=SQReIhBKFlw) | — | ⚡ 可点播生成 | — |
+| 2025-10-04 | Silicon Valley Girl | [$6.6B AI CEO: How to Make Your First $10,000 with AI](https://www.youtube.com/watch?v=EUrkIpq838c) | — | ⚡ 可点播生成 | — |
+| 2025-10-01 | Silicon Valley Girl | [5 BEST AI Businesses To Start before 2026 (For Beginners)](https://www.youtube.com/watch?v=L1EmhDYc11g) | — | ⚡ 可点播生成 | — |
+| 2025-09-26 | Silicon Valley Girl | [$20B AI CEO: The ONLY trait for success in the AI era ｜ Aravind Srinivas, Co-founder of Perplexity](https://www.youtube.com/watch?v=U7PcyE0p54s) | — | ⚡ 可点播生成 | — |
+| 2025-09-19 | Silicon Valley Girl | [Anthropic CPO: How AI Will Build the Next $100M Companies ｜ Mike Krieger](https://www.youtube.com/watch?v=Q66gsBJnKKQ) | — | ⚡ 可点播生成 | — |
+| 2025-09-12 | Silicon Valley Girl | [$1.5B AI Founder: This Is Your Golden Age to Build With AI](https://www.youtube.com/watch?v=UJo_MiMA7qE) | — | ⚡ 可点播生成 | — |
+| 2025-09-05 | Silicon Valley Girl | [9 AI Skills That Will Make You Rich in 2026](https://www.youtube.com/watch?v=ELuBhd-PgDg) | — | ⚡ 可点播生成 | — |
+| 2025-08-29 | Silicon Valley Girl | [AI CEO: How to build a $1B Company in 2 days ｜ Amjad Masad @replit](https://www.youtube.com/watch?v=3FgPLbfs_oY) | — | ⚡ 可点播生成 | — |
+| 2025-08-26 | Silicon Valley Girl | [The Most Overlooked Business Asset of 2025 (I Regret Ignoring It)](https://www.youtube.com/watch?v=zCWfnfFDr90) | — | ⚡ 可点播生成 | — |
+| 2025-08-19 | Silicon Valley Girl | [Ex-Rocket Scientist: The Secret to Millionaires' Investment Portfolios](https://www.youtube.com/watch?v=S9xrvZhMLMI) | — | ⚡ 可点播生成 | — |
+| 2025-08-15 | Silicon Valley Girl | [Become an Entrepreneur Today – AI stack to build your company in 2025](https://www.youtube.com/watch?v=8DuxOlkHdy4) | — | ⚡ 可点播生成 | — |
+| 2025-08-11 | Silicon Valley Girl | [AI Agents EXPLAINED in 14 minutes and TOOLS for building one](https://www.youtube.com/watch?v=1gm__VUG2m8) | — | ⚡ 可点播生成 | — |
+| 2025-07-24 | Silicon Valley Girl | [The Future of Work: High-Paying Careers That AI Won't Replace](https://www.youtube.com/watch?v=3cs09XQ6cb0) | — | ⚡ 可点播生成 | — |
+| 2025-07-18 | Silicon Valley Girl | [Big Job Disruption in 5 Years — Hugging Face Co-Founder on How to Stay Ahead](https://www.youtube.com/watch?v=9XM8yDN-AEA) | — | ⚡ 可点播生成 | — |
+| 2025-07-11 | Silicon Valley Girl | [How to Build a Profitable Personal Brand with AI (In Just 30 Days)](https://www.youtube.com/watch?v=KfoenLbhOTI) | — | ⚡ 可点播生成 | — |
+| 2025-07-04 | Silicon Valley Girl | [How to Build a Viral Brand Online ft. @blogilates](https://www.youtube.com/watch?v=4jqrK-hUicQ) | — | ⚡ 可点播生成 | — |
+| 2025-06-27 | Silicon Valley Girl | [GitHub CEO: Why Now Is the BEST Time to Be a Developer ｜ Thomas Dohmke](https://www.youtube.com/watch?v=PR__eFQsnhg) | — | ⚡ 可点播生成 | — |
+| 2025-06-20 | Silicon Valley Girl | [Marie Forleo: Progress Way Faster than 99% of people](https://www.youtube.com/watch?v=IdN-b2Y_foo) | — | ⚡ 可点播生成 | — |
+| 2025-06-14 | Silicon Valley Girl | [High-income AI business ideas for 2025 (no coding, no budget)](https://www.youtube.com/watch?v=Ab1FyDL4HEY) | — | ⚡ 可点播生成 | — |
+| 2025-06-11 | Silicon Valley Girl | [How to Use AI to Go VIRAL on Social Media (full guide)](https://www.youtube.com/watch?v=jVD8pCZeLww) | — | ⚡ 可点播生成 | — |
+| 2025-06-05 | Silicon Valley Girl | [Don’t Let AI Take Your Job: Master These 7 Skills Now](https://www.youtube.com/watch?v=4BrBrwAXCXo) | — | ⚡ 可点播生成 | — |
+| 2025-05-31 | Silicon Valley Girl | [Win the AI Race in 2025 with These 9 Game-Changing Tools](https://www.youtube.com/watch?v=Hg-iFwW5vBo) | — | ⚡ 可点播生成 | — |
+| 2025-05-28 | Silicon Valley Girl | [How I Launched My Merch Store in 7 Minutes Using AI Tools](https://www.youtube.com/watch?v=ZYT81iUfBK4) | — | ⚡ 可点播生成 | — |
+| 2025-05-24 | Silicon Valley Girl | [AI Instead of a Degree: How to Build a $1B Company](https://www.youtube.com/watch?v=s5r4wdOWLjk) | — | ⚡ 可点播生成 | — |
+| 2025-05-20 | Silicon Valley Girl | [Must Have AI Skills to Save your Career in 2026](https://www.youtube.com/watch?v=qkGuzV50JWI) | — | ⚡ 可点播生成 | — |
+| 2025-05-15 | Silicon Valley Girl | [Life-Changing Lessons I Learned From The Top 1%](https://www.youtube.com/watch?v=gW51vYIJgUs) | — | ⚡ 可点播生成 | — |
+| 2025-05-13 | Silicon Valley Girl | [What It Really Takes to Build a $3 Billion Business](https://www.youtube.com/watch?v=mtfB8GtJAWM) | — | ⚡ 可点播生成 | — |
+| 2025-04-28 | Silicon Valley Girl | [From $0 to $9M: How an Immigrant Turned Failure Into Fortune ｜ Jenny Lei, Freja](https://www.youtube.com/watch?v=_tQUyvTLaSM) | — | ⚡ 可点播生成 | — |
+| 2025-04-25 | Silicon Valley Girl | [Pay Rent, Get Rich? Indian-American Built a $3.1B Startup From That Idea ｜ Ankur Jain, Bilt](https://www.youtube.com/watch?v=PmpaFWBFy_c) | — | ⚡ 可点播生成 | — |
+| 2025-04-18 | Silicon Valley Girl | [TOP MODEL on the Body Image, Pressure of Industry and How She is Dealing with Hate ｜ Coco Rocha](https://www.youtube.com/watch?v=B8v4wWeWqJ8) | — | ⚡ 可点播生成 | — |
+| 2025-04-10 | Silicon Valley Girl | [What No One Tells You About Building a Startup With Your Spouse (Our Story)](https://www.youtube.com/watch?v=KnWKFp472GI) | — | ⚡ 可点播生成 | — |
+| 2025-04-04 | Silicon Valley Girl | [Steal These Money Habits — They Built My 7-Figure Wealth](https://www.youtube.com/watch?v=xuN4jZpaPho) | — | ⚡ 可点播生成 | — |
+| 2025-03-21 | Silicon Valley Girl | [Started from Zero at 33 — Now He’s Building a $1B Airline ｜ Blake Scholl](https://www.youtube.com/watch?v=NX5-bXM1NQg) | — | ⚡ 可点播生成 | — |
+| 2025-03-13 | Silicon Valley Girl | [I'm 35. If you're in your 20s, watch this](https://www.youtube.com/watch?v=QvwI0TTVcwo) | — | ⚡ 可点播生成 | — |
+| 2025-03-06 | Silicon Valley Girl | [My 19 sources of income at age 34](https://www.youtube.com/watch?v=d_Dp1vpDCrk) | — | ⚡ 可点播生成 | — |
+| 2025-02-27 | Silicon Valley Girl | [LinkedIn founder: how to get ahead while others lose their jobs ｜ Reid Hoffman @reidhoffman](https://www.youtube.com/watch?v=ZE1AjTnsubI) | — | ⚡ 可点播生成 | — |
+| 2025-02-21 | Silicon Valley Girl | [TOP 17 Highest Paying Jobs for the next 5 years (and jobs that have NO future)](https://www.youtube.com/watch?v=GOqARrckaR8) | — | ⚡ 可点播生成 | — |
+| 2025-02-13 | Silicon Valley Girl | [TOP-8 profitable online business ideas you can start in 2025](https://www.youtube.com/watch?v=FZm2vVlPX9w) | — | ⚡ 可点播生成 | — |
+| 2025-02-11 | Silicon Valley Girl | [7 steps to start your business from ZERO in 2025](https://www.youtube.com/watch?v=pqf9uL4j9GU) | — | ⚡ 可点播生成 | — |
+| 2025-02-04 | Silicon Valley Girl | [Former Financial Advisor: “Do Not Buy A House!” Do THIS Instead! @humphrey](https://www.youtube.com/watch?v=pUITF0uGa6U) | — | ⚡ 可点播生成 | — |
+| 2025-01-23 | Silicon Valley Girl | [34-year-old millionaire explains: 13 habits keeping you poor](https://www.youtube.com/watch?v=qrzRg0JUBj0) | — | ⚡ 可点播生成 | — |
+| 2025-01-09 | Silicon Valley Girl | [How I built a $34M business at 34 on Youtube](https://www.youtube.com/watch?v=t6UbvaOGIEI) | — | ⚡ 可点播生成 | — |
 
 ## 全库热门关键词 / Top Tags
 

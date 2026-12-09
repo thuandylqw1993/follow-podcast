@@ -74,8 +74,8 @@ git clone https://github.com/thuandylqw1993/follow-podcast .agents/skills/follow
 
 ```bash
 # 1. 从关注频道直接抓成 7 列简化 CSV（或直接往 work/imports/urls.csv 贴链接，旧多列 CSV 亦可免转换直喂）
-python3 scripts/fetch_youtube.py list --channels-file ~/.follow-podcast/channels.json --since 2026-10-01 --out-csv work/imports/urls.csv
-python3 scripts/ingest_csv.py import work/imports/*.csv --since 2026-10-01 --limit-per-feed 20
+python3 scripts/fetch_youtube.py list --channels-file ~/.follow-podcast/channels.json --since 2025-01-01 --out-csv work/imports/urls.csv
+python3 scripts/ingest_csv.py import work/imports/*.csv --since 2025-01-01
 
 # 2. （可选）从待精读片单挑 1–2 期出双语故事卡；入库自动移入「✅ 已出故事卡」并同步 catalog.csv & CATALOG.md
 python3 scripts/ingest_csv.py pick --limit 2

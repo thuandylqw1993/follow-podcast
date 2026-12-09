@@ -51,8 +51,8 @@ python3 scripts/search_library.py search --query "Jolly logo" --format markdown
 
 Unified 7-column URL CSV (`date,channel,title,url,note,status,cards`, template at [templates/urls.template.csv](templates/urls.template.csv)) stays 1:1 synced with `library/catalog.csv` and `library/CATALOG.md` under shared filtering rules (`scripts/catalog_rules.py` — skips Shorts, `<3` min clips, earnings calls, and unverified rows automatically):
 ```bash
-python3 scripts/fetch_youtube.py list --channels-file ~/.follow-podcast/channels.json --since 2026-10-01 --out-csv work/imports/urls.csv
-python3 scripts/ingest_csv.py import work/imports/*.csv --since 2026-10-01 --limit-per-feed 20
+python3 scripts/fetch_youtube.py list --channels-file ~/.follow-podcast/channels.json --since 2025-01-01 --out-csv work/imports/urls.csv
+python3 scripts/ingest_csv.py import work/imports/*.csv --since 2025-01-01
 python3 scripts/ingest_csv.py pick --limit 2
 python3 scripts/publish_to_library.py --run runs/<ep>-full-r1 --slug <slug> --week 2026-W50 --editor-note "One-line takeaway" --reviewed-by thuandylqw1993
 ```
