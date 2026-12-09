@@ -902,7 +902,7 @@ def main(argv: list[str] | None = None) -> int:
                                 "title": v.get("title") or "",
                                 "url": canon_url or "",
                                 "note": "",
-                                "status": "queued",
+                                "status": "on_demand",
                                 "cards": "",
                             }
                         )

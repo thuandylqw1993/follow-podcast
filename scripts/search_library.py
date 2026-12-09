@@ -410,9 +410,83 @@ def search_watchlist(
                     matched.append(t)
         if not matched:
             continue
-        scored.append({"score": round(score, 2), "matched_terms": matched, **it})
+        yt = it.get("youtube_url") or it.get("url") or ""
+        slug = it.get("suggested_slug") or f"ep-{(it.get('video_id') or 'x')[:6]}"
+        scored.append(
+            {
+                "score": round(score, 2),
+                "matched_terms": matched,
+                **it,
+                "slug": slug,
+                "fetch_cmd": f'python3 scripts/fetch_youtube.py episode --url "{yt}" --out work/{slug} --source-id {slug}' if yt else "",
+            }
+        )
     scored.sort(key=lambda x: (x["score"], x.get("published_at") or ""), reverse=True)
     return scored[:limit]
+
+
+def select_on_demand_recommendations(
+    watchlist_doc: dict[str, Any] | None,
+    *,
+    query: str | None = None,
+    limit: int = 4,
+) -> list[dict[str, Any]]:
+    """Select numbered on-demand podcast candidates (matched by query or round-robin across feeds)."""
+    if not watchlist_doc:
+        return []
+    if query and query.strip():
+        return search_watchlist(watchlist_doc, query, limit=limit)
+    pool = [
+        it
+        for it in (watchlist_doc.get("items") or [])
+        if it.get("status") != "published" and (it.get("youtube_url") or it.get("url"))
+    ]
+    by_feed: dict[str, list[dict[str, Any]]] = {}
+    for it in pool:
+        by_feed.setdefault(it.get("source_feed") or it.get("channel") or "other", []).append(it)
+    picked: list[dict[str, Any]] = []
+    keys = list(by_feed.keys())
+    idx = 0
+    while len(picked) < limit and any(by_feed.values()):
+        k = keys[idx % len(keys)]
+        if by_feed[k]:
+            it = by_feed[k].pop(0)
+            yt = it.get("youtube_url") or it.get("url") or ""
+            slug = it.get("suggested_slug") or f"ep-{(it.get('video_id') or 'x')[:6]}"
+            picked.append(
+                {
+                    **it,
+                    "slug": slug,
+                    "fetch_cmd": f'python3 scripts/fetch_youtube.py episode --url "{yt}" --out work/{slug} --source-id {slug}',
+                }
+            )
+        idx += 1
+    return picked
+
+
+def format_on_demand_section(
+    items: list[dict[str, Any]],
+    *,
+    heading: str = "### ⚡ 可点播生成故事卡（命中精选池）",
+) -> str:
+    if not items:
+        return ""
+    rows = []
+    for idx, w in enumerate(items, 1):
+        title = w.get("title") or w.get("note") or w.get("title_zh") or "—"
+        yt = w.get("youtube_url") or w.get("url") or ""
+        link = f"[{title}]({yt})" if yt else title
+        note = w.get("note") or w.get("title_zh") or ""
+        zh = f" · {note}" if note and note != title else ""
+        ch = w.get("channel") or "—"
+        rows.append(f"{idx}. `{w.get('published_at') or '-'}` · {link}{zh}（{ch} · `⚡ 可点播生成`）")
+    return (
+        f"\n{heading}\n"
+        "> 以下精选播客已核对原版链接、尚未预生成故事卡（绝不凭标题脑补）。\n"
+        "> 💡 **直接回复编号（如「生成 #1」或「把第 1 期做成故事卡」）**，即可自动拉取原版字幕并现场生成可回溯原视频秒数的双语故事卡。\n\n"
+        + "\n".join(rows)
+        + "\n"
+    )
 
 
 def format_hits_markdown(
@@ -422,23 +496,7 @@ def format_hits_markdown(
     index_doc: dict[str, Any],
     watchlist_hits: list[dict[str, Any]] | None = None,
 ) -> str:
-    wl_section = ""
-    if watchlist_hits:
-        wl_rows = []
-        for w in watchlist_hits:
-            title = w.get("title") or w.get("title_zh") or "—"
-            yt = w.get("youtube_url") or ""
-            link = f"[{title}]({yt})" if yt else title
-            zh = f" · {w['title_zh']}" if w.get("title_zh") and w.get("title_zh") != title else ""
-            wl_rows.append(
-                f"- `{w.get('published_at') or '-'}` · {link}{zh}（{w.get('channel')} · `⏳ 待精读`）"
-            )
-        wl_section = (
-            "\n### 📌 频道待精读片单命中（尚未生成故事卡）\n"
-            "> 以下播客已收录进频道片单，但尚未抓取完整字幕做逐字核验；如需立刻生成双语故事卡，直接贴出对应链接即可。\n\n"
-            + "\n".join(wl_rows)
-            + "\n"
-        )
+    wl_section = format_on_demand_section(watchlist_hits or [])
 
     if not results:
         tags = ", ".join(f"`{t}`" for t in (index_doc.get("all_tags") or [])[:24])
@@ -447,11 +505,11 @@ def format_hits_markdown(
             for e in (index_doc.get("episodes") or [])
         )
         return (
-            f"# 未在已发布故事卡中命中关键词：`{query}`\n\n"
-            f"数据来源：`{source_used}`（当前已出故事卡 {index_doc.get('episode_count', 0)} 期播客）\n"
+            f"# 未在现货故事卡中命中关键词：`{query}`\n\n"
+            f"数据来源：`{source_used}`（当前现货故事卡 {index_doc.get('episode_count', 0)} 期）\n"
             f"{wl_section}\n"
             f"### 公共库现有话题标签\n{tags or '（暂无）'}\n\n"
-            f"### 已收录播客\n{eps or '（暂无）'}\n"
+            f"### 已出现货故事卡播客\n{eps or '（暂无）'}\n"
         )
 
     blocks = [
@@ -549,7 +607,7 @@ def format_catalog_markdown(
 ) -> str:
     wl_items = (watchlist or {}).get("items") or []
     wl_queued = [it for it in wl_items if it.get("status") != "published"]
-    wl_note = f" · 频道待精读片单 **{len(wl_queued)}** 期" if wl_items else ""
+    wl_note = f" · 可点播生成池 **{len(wl_queued)}** 期" if wl_items else ""
     lines = [
         "# Follow Podcast · 每周播客链接总表 / Weekly Podcast Catalog",
         f"数据来源：`{source_used}` · 最新周次：`{index_doc.get('latest_week') or '-'}` · "
@@ -579,7 +637,7 @@ def format_catalog_markdown(
     if wl_queued:
         lines.extend(
             [
-                f"## 待精读片单（展示前 10 / 共 {len(wl_queued)} 期）",
+                f"## 可点播生成池（展示前 10 / 共 {len(wl_queued)} 期）",
                 "",
                 "| 发布日期 | 频道 | 标题与原链接 | 看点 / 中文标题 | 状态 |",
                 "|---|---|---|---|---|",
@@ -591,7 +649,7 @@ def format_catalog_markdown(
             tcol = f"[{t}]({yt})" if yt else t
             ch = (it.get("channel") or "—").replace("|", "｜")
             note = (it.get("note") or it.get("title_zh") or "—").replace("|", "｜")
-            lines.append(f"| {it.get('published_at') or '-'} | {ch} | {tcol} | {note} | ⏳ 待精读 |")
+            lines.append(f"| {it.get('published_at') or '-'} | {ch} | {tcol} | {note} | ⚡ 可点播生成 |")
         lines.append("")
     tags = ", ".join(f"`{t}`" for t in (index_doc.get("all_tags") or [])[:24])
     if tags:
@@ -670,7 +728,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
 
-    for name in ("list", "catalog", "weekly", "search", "get"):
+    for name in ("list", "catalog", "weekly", "recommend", "search", "get"):
         p = sub.add_parser(name)
         p.add_argument("--source", choices=("auto", "remote", "local"), help="Index source mode")
         p.add_argument("--remote-base", help="Override GitHub raw library base URL")
@@ -680,6 +738,11 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--week", help="Optional ISO week (e.g. 2026-W50); defaults to latest week in library")
             p.add_argument("--locale", choices=("both", "zh", "en"), default="both", help="Card language filter")
             p.add_argument("--limit", type=int, default=2, help="Max featured story cards to output")
+            p.add_argument("--on-demand-limit", type=int, default=4, help="Max on-demand picks appended to weekly recommendations")
+        if name == "recommend":
+            p.add_argument("--query", help="Optional topic/guest filter for personalized recommendations")
+            p.add_argument("--locale", choices=("both", "zh", "en"), default="both", help="Card language filter")
+            p.add_argument("--limit", type=int, default=4, help="Max on-demand recommendations to show")
         if name == "search":
             p.add_argument("--query", required=True, help="Keywords in Chinese and/or English")
             p.add_argument("--stage", choices=("all", "a", "b"), default="all", help="Filter Stage A / Stage B")
@@ -743,6 +806,13 @@ def main(argv: list[str] | None = None) -> int:
                 local_dir=local_dir,
                 timeout=timeout,
             )
+            wl_doc = load_optional_watchlist(
+                source_mode="remote" if source_used == "remote" else "local",
+                remote_base=index_doc.get("raw_base") or remote_base,
+                local_dir=local_dir,
+                timeout=timeout,
+            )
+            on_demand_picks = select_on_demand_recommendations(wl_doc, limit=max(0, args.on_demand_limit))
             if args.format == "json":
                 print(
                     json.dumps(
@@ -760,6 +830,7 @@ def main(argv: list[str] | None = None) -> int:
                                 for e in selected_eps
                             ],
                             "results": hydrated,
+                            "on_demand_recommendations": on_demand_picks,
                         },
                         ensure_ascii=False,
                         indent=2,
@@ -774,12 +845,63 @@ def main(argv: list[str] | None = None) -> int:
                 header = (
                     f"# 本周精选播客故事卡（{target_week or '最新'}）\n\n"
                     f"数据来源：`{source_used}`\n\n"
-                    f"### 本周收录单集\n{ep_lines or '（暂无）'}\n\n"
+                    f"### 现货双语故事卡（即点即看）\n{ep_lines or '（暂无）'}\n\n"
                 )
                 body = format_hits_markdown(target_week or "weekly", hydrated, source_used, index_doc)
-                # Drop duplicate H1 from format_hits_markdown
                 body_rest = "\n".join(body.splitlines()[1:]).lstrip()
-                print(header + body_rest + "\n", end="")
+                od_md = format_on_demand_section(
+                    on_demand_picks,
+                    heading="### 🔥 本周可点播推荐（选 1 期即刻生成双语故事卡）",
+                )
+                print(header + body_rest + od_md + "\n", end="")
+            return 0
+
+        if args.mode == "recommend":
+            wl_doc = load_optional_watchlist(
+                source_mode="remote" if source_used == "remote" else "local",
+                remote_base=index_doc.get("raw_base") or remote_base,
+                local_dir=local_dir,
+                timeout=timeout,
+            )
+            ready_hits = (
+                search_index(index_doc, args.query, stage="all", limit=2)
+                if args.query
+                else select_weekly_hits(index_doc, limit=2)[2]
+            )
+            hydrated = hydrate_hits(
+                ready_hits,
+                locale=args.locale,
+                source_mode="remote" if source_used == "remote" else "local",
+                remote_base=index_doc.get("raw_base") or remote_base,
+                local_dir=local_dir,
+                timeout=timeout,
+            )
+            on_demand_picks = select_on_demand_recommendations(wl_doc, query=args.query, limit=max(1, args.limit))
+            if args.format == "json":
+                print(
+                    json.dumps(
+                        {
+                            "query": args.query,
+                            "source_used": source_used,
+                            "remote_error": remote_err,
+                            "ready_story_cards": hydrated,
+                            "on_demand_recommendations": on_demand_picks,
+                        },
+                        ensure_ascii=False,
+                        indent=2,
+                    )
+                )
+            else:
+                title_line = f"# 播客推荐：`{args.query}`" if args.query else "# 播客推荐（现货故事卡 + 可点播生成）"
+                ready_lines = "\n".join(
+                    f"- **[{h['source'].get('original_title')}]({h['source'].get('source_url')})** (`{h['episode_slug']}` · `✅ 现货故事卡`)"
+                    for h in hydrated
+                ) or "（当前主题暂无现货故事卡，可从下方精选池直接点播生成）"
+                od_md = format_on_demand_section(
+                    on_demand_picks,
+                    heading="### ⚡ 推荐点播生成（回复编号即刻拉字幕出卡）",
+                )
+                print(f"{title_line}\n\n数据来源：`{source_used}`\n\n### ✅ 现货双语故事卡（即点即看）\n{ready_lines}\n{od_md}", end="")
             return 0
 
         if args.mode == "search":

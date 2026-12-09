@@ -819,7 +819,7 @@ class V05CsvWatchlistTests(unittest.TestCase):
             cat_text = (lib_dir / "CATALOG.md").read_text(encoding="utf-8")
             self.assertIn("VID11111111", cat_text)
             self.assertIn("VID33333333", cat_text)
-            self.assertIn("⏳ 待精读", cat_text)
+            self.assertIn("⚡ 可点播生成", cat_text)
 
             # 2) Test `pick` returns ready-to-run fetch_youtube command
             pick_proc = subprocess.run(
@@ -851,8 +851,33 @@ class V05CsvWatchlistTests(unittest.TestCase):
                 timeout=10,
             )
             self.assertEqual(srch_proc.returncode, 0, srch_proc.stderr)
-            self.assertIn("频道待精读片单命中（尚未生成故事卡）", srch_proc.stdout)
+            self.assertIn("可点播生成故事卡（命中精选池）", srch_proc.stdout)
             self.assertIn("Quantum Computing Breakthrough", srch_proc.stdout)
+            self.assertIn("生成 #1", srch_proc.stdout)
+
+            # 3b) Test `recommend` command surfaces numbered on-demand recommendations with fetch_cmd in JSON
+            rec_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SEARCH),
+                    "recommend",
+                    "--source",
+                    "local",
+                    "--local-dir",
+                    str(lib_dir),
+                    "--query",
+                    "Quantum",
+                    "--format",
+                    "json",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(rec_proc.returncode, 0, rec_proc.stderr)
+            rec_data = json.loads(rec_proc.stdout)
+            self.assertEqual(len(rec_data["on_demand_recommendations"]), 1)
+            self.assertIn("fetch_youtube.py episode", rec_data["on_demand_recommendations"][0]["fetch_cmd"])
 
             # 4) Publish a run matching VID11111111 and verify automatic queued -> published flip
             src_mod = json.loads((EX / "source.json").read_text(encoding="utf-8"))
@@ -891,13 +916,13 @@ class V05CsvWatchlistTests(unittest.TestCase):
             after_by_id = {it["video_id"]: it for it in wl_after["items"]}
             self.assertEqual(after_by_id["VID11111111"]["status"], "published")
             self.assertEqual(after_by_id["VID11111111"]["episode_slug"], "demo-vid1")
-            self.assertEqual(after_by_id["VID33333333"]["status"], "queued")
+            self.assertEqual(after_by_id["VID33333333"]["status"], "on_demand")
 
             cat_after = (lib_dir / "CATALOG.md").read_text(encoding="utf-8")
             self.assertIn("✅ 已出故事卡", cat_after)
             self.assertIn("episodes/demo-vid1/stories.md", cat_after)
-            # Published item is promoted out of the Queued table (no duplicate row)
-            self.assertIn("## 待精读片单 / Queued Watchlist (1)", cat_after)
+            # Published item is promoted out of the On-Demand pool table (no duplicate row)
+            self.assertIn("## 可点播生成池 / On-Demand Story-Card Pool (1)", cat_after)
             # catalog.csv stays 1:1 synced with CATALOG.md in canonical 7-column format
             csv_path = lib_dir / "catalog.csv"
             self.assertTrue(csv_path.exists())
@@ -913,7 +938,7 @@ class V05CsvWatchlistTests(unittest.TestCase):
             by_url = {r["url"]: r for r in csv_rows}
             self.assertEqual(by_url["https://www.youtube.com/watch?v=VID11111111"]["status"], "published")
             self.assertEqual(by_url["https://www.youtube.com/watch?v=VID11111111"]["cards"], "episodes/demo-vid1/stories.md")
-            self.assertEqual(by_url["https://www.youtube.com/watch?v=VID33333333"]["status"], "queued")
+            self.assertEqual(by_url["https://www.youtube.com/watch?v=VID33333333"]["status"], "on_demand")
             self.assertEqual(by_url["https://www.youtube.com/watch?v=VID33333333"]["cards"], "")
 
     def test_v06_canonical_roundtrip_minimal_url_csv_and_unified_rules(self):

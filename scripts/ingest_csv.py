@@ -325,7 +325,7 @@ def merge_items(
                 "published_at": it.get("published_at") or "",
                 "bilibili_url": it.get("bilibili_url"),
                 "suggested_slug": it.get("suggested_slug") or make_slug(it.get("channel") or "", it.get("title") or "", vid),
-                "status": "published" if is_pub else "queued",
+                "status": "published" if is_pub else "on_demand",
                 "episode_slug": slug,
             }
         )
@@ -440,7 +440,7 @@ def normalize_csvs(
             "title": it.get("title") or "",
             "url": it.get("youtube_url") or "",
             "note": it.get("note") or "",
-            "status": "queued",
+            "status": "on_demand",
             "cards": "",
         }
         for it in merged
@@ -463,7 +463,7 @@ def pick_next(library_dir: Path, limit: int = 3, feed: str | None = None) -> lis
     queued = [
         it
         for it in wl.get("items", [])
-        if it.get("status") == "queued"
+        if it.get("status") in ("on_demand", "queued")
         and it.get("youtube_url")
         and (
             not feed

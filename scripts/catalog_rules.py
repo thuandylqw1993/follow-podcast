@@ -241,7 +241,7 @@ def build_catalog_rows(
                 "title": (it.get("title") or note or "—").strip(),
                 "url": url or "",
                 "note": note,
-                "status": "queued",
+                "status": "on_demand",
                 "cards": "",
                 # Extra rendering metadata (ignored when writing CSV)
                 "_source_feed": (it.get("source_feed") or it.get("channel") or "其他").strip(),

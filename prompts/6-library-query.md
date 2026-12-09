@@ -19,16 +19,24 @@
    ```bash
    python3 $SKILL_DIR/scripts/search_library.py weekly --limit 2 --format markdown
    ```
-3. **关键词检索（默认入口）**：
+   （第一屏展示现货双语故事卡，同时附上本周 4 期「⚡ 可点播生成」热门推荐供用户一键点选。）
+3. **按主题推荐可点播播客（当用户问“推荐几期关于 <主题> 的播客”）**：
+   ```bash
+   python3 $SKILL_DIR/scripts/search_library.py recommend --query "<主题>" --limit 4 --format markdown
+   ```
+4. **关键词检索（默认入口）**：
    ```bash
    python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limit 5 --format markdown
    ```
-   （若需要基于结果进一步跨期合并或改写五段卡，改用 `--format json` 读取完整 `cards` 与 `claims`。）
-4. **ChatGPT 沙盒禁网兜底**：若脚本返回 `local_fallback` 且当前客户端具备网页浏览能力，优先用网页工具读取 `https://raw.githubusercontent.com/thuandylqw1993/follow-podcast/main/library/CATALOG.md` 获取本周最新更新；若完全离线，则直接使用本地随包结果并轻注“离线随包版本”。
-5. **零命中时的同义词二次检索**：
+   （同时检索现货双语故事卡与可点播生成池；如需跨期重组或读取每条候选的 `fetch_cmd` / `claims`，改用 `--format json`。）
+5. **点播一键生成故事卡（Search / Recommend → Mode 2 自动衔接）**：
+   - 当用户搜索或要推荐命中「⚡ 可点播生成」池中的播客时，**禁止凭标题或中文备注脑补故事卡**，应把带编号的候选清晰呈现，并提示用户「回复编号（如“生成 #1”）即可自动拉取原版字幕并现场生成双语故事卡」。
+   - **一旦用户回复编号或点名要生成其中某期**（如“生成 #1”、“把马斯克那期做成故事卡”），**直接取出该条目的 `youtube_url` 与 `slug` 自动进入模式 2**（运行 `fetch_youtube.py episode` → `podcast.py prepare` → 两阶段双语故事卡生成与 `render` + `preview`），全程无需用户再手动找链接。
+6. **ChatGPT 沙盒禁网兜底**：若脚本返回 `local_fallback` 且当前客户端具备网页浏览能力，优先用网页工具读取 `https://raw.githubusercontent.com/thuandylqw1993/follow-podcast/main/library/CATALOG.md` 获取本周最新更新；若完全离线，则直接使用本地随包结果并轻注“离线随包版本”。
+7. **零命中时的同义词二次检索**：
    - 脚本未命中时会返回公共库现有的 `all_tags` 与 `episodes`。
    - 先对照 `all_tags` 找出最贴近的同义词/中英文对照词（例如用户搜“增长”可试 `"激活 口碑"`，搜“大公司品牌”可试 `"Logo 品牌设计"`），再执行一次 `search`。
-   - 若二次检索仍无匹配，**如实告知公共库暂未收录该话题**，列出当前已收录播客，并提示用户可直接贴一条 YouTube 链接或逐字稿现场生成新卡（进入模式 2）。
+   - 若现货卡与可点播池均无匹配，**如实告知公共库暂未收录该话题**，列出当前已收录播客，并提示用户可直接贴一条 YouTube 链接或逐字稿现场生成新卡（进入模式 2）。
 
 ## 展示与防编造规则
 

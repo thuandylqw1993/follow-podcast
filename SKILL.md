@@ -45,13 +45,16 @@ description: Curated bilingual (zh/en) podcast story-card library & generator. M
 当用户问「推荐本周播客」「看你整理的播客链接表」或输入关键词/话题/嘉宾名时，先读 [prompts/6-library-query.md](prompts/6-library-query.md) 并按需调用：
 
 ```bash
-# 1. 推荐本周最新播客故事卡（默认输出最新周次五段叙事卡，极省 Token）
+# 1. 推荐本周最新播客（展示现货双语五段卡 + 本周可点播推荐，极省 Token）
 python3 $SKILL_DIR/scripts/search_library.py weekly --limit 2
 
-# 2. 查看按周归档的播客链接总表
+# 2. 按主题推荐播客（现货 + 可点播池联合推荐，回复编号即刻生成故事卡）
+python3 $SKILL_DIR/scripts/search_library.py recommend --query "<可选主题>" --limit 4
+
+# 3. 查看统一 7 列总表（现货故事卡 + 可点播生成池）
 python3 $SKILL_DIR/scripts/search_library.py catalog
 
-# 3. 关键词零 Token 检索（先算分过滤，只把命中卡片喂给模型）
+# 4. 关键词零 Token 检索（同时搜现货故事卡与可点播池，命中可点播条目支持回复编号一键生成）
 python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limit 5 --format markdown
 ```
 
@@ -152,7 +155,7 @@ python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limi
 | 4 | **Substack 等网站付费墙** | **严禁绕过付费墙**。优先检查公开页头部是否有官方免费 YouTube 链接并询问用户改抓免费版，或由用户自行粘贴已购文本。 |
 | 5 | **无字幕纯音频（小宇宙 / Podcast / B 站）** | 给出 2 条 \$0 路径：① 飞书妙记 / 通义听悟导出带说话人的 `.srt`/`.txt`（最省审稿）；② 本机用免费 `mlx-whisper` 转 `.vtt` 后接入 `podcast.py prepare`。 |
 | 6 | **长播客在 Token 吃紧客户端爆额** | 模式 1 始终走 `search_library.py` 只加载命中 1–3 张卡（≤ 2,000 tokens）；模式 2 若 `prepare` 超过 150 段，主动询问“先挑 1–2 个章节试跑，还是分块全跑”，不硬塞爆上下文。 |
-| 7 | **关键词 0 命中 / 命中待精读片单 / 本周未更新** | 0 命中先对照 `all_tags` 做 1 次同义词重试；若仅命中频道待精读片单（`watchlist.json`），**严禁凭标题脑补故事卡**，如实列出片单条目并邀请用户确认后拉字幕走模式 2。本周尚无新期时，`weekly` 自动展示最近一期并标明周次。 |
+| 7 | **关键词 0 命中 / 命中可点播推荐池 / 本周未更新** | 0 命中先对照 `all_tags` 做 1 次同义词重试；若命中「⚡ 可点播生成」池，**严禁凭标题脑补故事卡**，带编号呈现推荐并提示“回复编号（如生成 #1）立即拉字幕出卡”，用户确认后直接用对应 `youtube_url` 自动跑模式 2。本周尚无新期时，`weekly` 自动展示最近一期并标明周次。 |
 
 ---
 

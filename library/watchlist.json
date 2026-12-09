@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "updated_at": "2026-12-09T14:23:31+00:00",
+  "updated_at": "2026-12-09T14:40:05+00:00",
   "total_items": 34,
   "published_count": 2,
   "queued_count": 32,
@@ -20,7 +20,7 @@
       "published_at": "2026-12-09",
       "bilibili_url": "https://www.bilibili.com/video/BV1ErCezsE9X",
       "suggested_slug": "tim-pool-show-more-jtqp",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -48,7 +48,7 @@
       "published_at": "2026-12-01",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-linkedin-iihr",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -62,7 +62,7 @@
       "published_at": "2026-11-26",
       "bilibili_url": "https://www.bilibili.com/video/BV1c8ymzPEy2",
       "suggested_slug": "0xsero-local-models-finally-q-ue",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -90,7 +90,7 @@
       "published_at": "2026-11-24",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-robinhood-drrm",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -104,7 +104,7 @@
       "published_at": "2026-11-24",
       "bilibili_url": "https://www.bilibili.com/video/BV1QAyozkEmr",
       "suggested_slug": "cnbc-television-president-trump-kwrb",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -118,7 +118,7 @@
       "published_at": "2026-11-24",
       "bilibili_url": "https://www.bilibili.com/video/BV1WCyZzNEtC",
       "suggested_slug": "dr-brian-keating-max-z9da",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -132,7 +132,7 @@
       "published_at": "2026-11-24",
       "bilibili_url": "https://www.bilibili.com/video/BV1dFyfzpEAk",
       "suggested_slug": "dr-brian-keating-ai-hkx3",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -146,7 +146,7 @@
       "published_at": "2026-11-23",
       "bilibili_url": "https://www.bilibili.com/video/BV1Joyjz5E8X",
       "suggested_slug": "daily-fm-deep-dive-qt21",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -160,7 +160,7 @@
       "published_at": "2026-11-22",
       "bilibili_url": "https://www.bilibili.com/video/BV1h4yGzEEJC",
       "suggested_slug": "abralin-it-would-actually-46ir",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -174,7 +174,7 @@
       "published_at": "2026-11-22",
       "bilibili_url": "https://www.bilibili.com/video/BV1zGy5ziEJe",
       "suggested_slug": "latent-space-frontier-labs-v5ij",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -188,7 +188,7 @@
       "published_at": "2026-11-22",
       "bilibili_url": "https://www.bilibili.com/video/BV12Ry3zgE8b",
       "suggested_slug": "sources-podcast-alex-heath-1c_m",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -202,7 +202,7 @@
       "published_at": "2026-11-21",
       "bilibili_url": "https://www.bilibili.com/video/BV1RTybzKEqc",
       "suggested_slug": "zhou-zal-agent-era-6u8f",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -216,7 +216,7 @@
       "published_at": "2026-11-21",
       "bilibili_url": "https://www.bilibili.com/video/BV1hPyezCEwh",
       "suggested_slug": "cognitive-revolution-ai-changes-wueu",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -230,7 +230,7 @@
       "published_at": "2026-11-18",
       "bilibili_url": "https://www.bilibili.com/video/BV1rYs26YEsx",
       "suggested_slug": "information-bottleneck-post-training-tzqi",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -244,7 +244,7 @@
       "published_at": "2026-11-18",
       "bilibili_url": "https://www.bilibili.com/video/BV1ovsk61EAk",
       "suggested_slug": "ai-engineer-gateways-all-cd6r",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -258,7 +258,7 @@
       "published_at": "2026-11-18",
       "bilibili_url": "https://www.bilibili.com/video/BV1xPsm6GEWu",
       "suggested_slug": "all-in-podcast-databricks-1br0",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -272,7 +272,7 @@
       "published_at": "2026-11-18",
       "bilibili_url": "https://www.bilibili.com/video/BV133s26UEy9",
       "suggested_slug": "emergent-garden-can-ai-t7_z",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -286,7 +286,7 @@
       "published_at": "2026-11-18",
       "bilibili_url": "https://www.bilibili.com/video/BV1HKsC6sEmq",
       "suggested_slug": "10baggers-anthropic-ipo-roadshow-mniy",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -300,7 +300,7 @@
       "published_at": "2026-11-18",
       "bilibili_url": "https://www.bilibili.com/video/BV1sfsk6FEE2",
       "suggested_slug": "h8ku-anthropic-ipo-roadshow-sqcz",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -314,7 +314,7 @@
       "published_at": "2026-11-17",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-head-cn8c",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -328,7 +328,7 @@
       "published_at": "2026-11-17",
       "bilibili_url": "https://www.bilibili.com/video/BV14asr6fEDk",
       "suggested_slug": "firing-line-margaret-hoover--ntp",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -342,7 +342,7 @@
       "published_at": "2026-11-17",
       "bilibili_url": "https://www.bilibili.com/video/BV1Tesu6MEC9",
       "suggested_slug": "dr-brian-keating-ai-1hsn",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -356,7 +356,7 @@
       "published_at": "2026-11-16",
       "bilibili_url": "https://www.bilibili.com/video/BV1hJsN6wE2Y",
       "suggested_slug": "ai-engineer-all-code-o_zc",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -370,7 +370,7 @@
       "published_at": "2026-11-10",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-ai-yifh",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -384,7 +384,7 @@
       "published_at": "2026-11-05",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-google-lriv",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -398,7 +398,7 @@
       "published_at": "2026-11-03",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-wharton-shhy",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -412,7 +412,7 @@
       "published_at": "2026-10-30",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-harvard-vfon",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -426,7 +426,7 @@
       "published_at": "2026-10-23",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-top-ijff",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -440,7 +440,7 @@
       "published_at": "2026-10-20",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-claude-d-sv",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -454,7 +454,7 @@
       "published_at": "2026-10-13",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-top-jijc",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -468,7 +468,7 @@
       "published_at": "2026-10-06",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-nobel-0lsa",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     },
     {
@@ -482,7 +482,7 @@
       "published_at": "2026-10-01",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-brian-ijly",
-      "status": "queued",
+      "status": "on_demand",
       "episode_slug": null
     }
   ]

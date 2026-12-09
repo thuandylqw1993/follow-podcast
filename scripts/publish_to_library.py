@@ -225,7 +225,7 @@ def _sync_watchlist(library_dir: Path, episodes: list[dict[str, Any]]) -> dict[s
     for it in items:
         vid = it.get("video_id") or _extract_yt_vid(it.get("youtube_url"))
         slug = vid_to_slug.get(vid) if vid else None
-        new_status = "published" if slug else "queued"
+        new_status = "published" if slug else "on_demand"
         if it.get("status") != new_status or it.get("episode_slug") != slug:
             it["status"] = new_status
             it["episode_slug"] = slug
@@ -244,12 +244,12 @@ def _sync_watchlist(library_dir: Path, episodes: list[dict[str, Any]]) -> dict[s
 def render_catalog_md(index_doc: dict[str, Any], watchlist: dict[str, Any] | None = None) -> str:
     """Render library/CATALOG.md with unified columns 1:1 synced with library/catalog.csv."""
     pub_rows, queued_rows = RULES.build_catalog_rows(index_doc, watchlist=watchlist)
-    wl_summary = f" · 待精读片单 **{len(queued_rows)}** 期" if queued_rows else ""
+    wl_summary = f" · 可点播生成池 **{len(queued_rows)}** 期" if queued_rows else ""
 
     lines = [
         "# Follow Podcast · 公共精选播客总表 / Curated Podcast Catalog",
         "",
-        f"> 更新时间：`{index_doc.get('updated_at', '')}` · 已出双语故事卡 **{len(pub_rows)}** 期（"
+        f"> 更新时间：`{index_doc.get('updated_at', '')}` · 现货双语故事卡 **{len(pub_rows)}** 期（"
         f"**{index_doc.get('total_question_cards', 0)}** 组问题卡 · **{index_doc.get('total_narrative_cards', 0)}** 组五段叙事卡）{wl_summary}",
         ">",
         "> 同步表格：[catalog.csv](catalog.csv)（7 列标准结构：`date, channel, title, url, note, status, cards`，与下表字段 1:1 对应；由脚本自动生成，请勿手工修改）。公共库仅保留核验故事卡与公开片单索引，不含第三方完整逐字稿。",
@@ -295,9 +295,9 @@ def render_catalog_md(index_doc: dict[str, Any], watchlist: dict[str, Any] | Non
     if queued_rows:
         lines.extend(
             [
-                f"## 待精读片单 / Queued Watchlist ({len(queued_rows)})",
+                f"## 可点播生成池 / On-Demand Story-Card Pool ({len(queued_rows)})",
                 "",
-                "> 统一抓取规则过滤去重后的原版播客雷达（仅公开元信息，未生成故事卡；出卡入库后自动移入上方「✅ 已出故事卡」并同步更新 `catalog.csv`）。",
+                "> 供用户推荐与关键词搜索触发生成故事卡的精选原版播客池（仅含公开元信息；用户在对话中搜到或选中任意一期后，Agent 自动拉取原字幕现场生成双语故事卡；策展人正式入库后自动移入上方「✅ 已出故事卡」并同步 `catalog.csv`）。",
                 "",
                 *table_header,
             ]
@@ -318,7 +318,7 @@ def render_catalog_md(index_doc: dict[str, Any], watchlist: dict[str, Any] | Non
                 note_col = f"[中文参考]({b_url})"
             else:
                 note_col = "—"
-            lines.append(f"| {dt} | {ch} | {title_col} | {note_col} | ⏳ 待精读 | — |")
+            lines.append(f"| {dt} | {ch} | {title_col} | {note_col} | ⚡ 可点播生成 | — |")
         lines.append("")
 
     top_tags = ", ".join(f"`{t}`" for t in (index_doc.get("all_tags") or [])[:32])
