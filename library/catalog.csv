@@ -1,4 +1,9 @@
 ﻿date,channel,title,url,note,status,cards
+2026-12-09,晚点聊 LateTalk,《晚点聊》Anthropic 招股书解读与 AI 产业趋势分析（含 SpaceX S-1 附段）,,张璐深读 Anthropic S-1（NRR 900%、开源冲击、5亿美元账单）与 SpaceX 星舰 V3 三大板块,published,episodes/wandian-zhanglu-anthropic-s1/stories.md
+2026-12-09,Harvard Business School Talk,TALK: How to Talk Gooder in Business and Life — 哈佛商学院沟通课程核心框架,,哈佛商学院 Alison Wood Brooks 详解 TALK 四步框架、倾听三步法、话题金字塔与应对打断/贬损话术,published,episodes/hbs-brooks-talk-framework/stories.md
+2026-12-09,出海 AI 访谈录,Ep. 64 中国公司怎么在美国卖 Token？（Gavin · Sunrise）,,Gavin 拆解中国 AI 赴美卖 Token：中部 SMB 蓝海、美式 Premium、Kimi 翻车教训与 3 个月破冰手册,published,episodes/gavin-sunrise-sell-tokens-us/stories.md
+2026-12-09,不会就问,付鹏：AI 产业周期、投资逻辑与财富本质（《不会就问》）,,付鹏拆解 AI CapEx 见顶与英伟达 CDS 裂痕、AI 漫剧亏损背后的旧生产关系与财富三阶段,published,episodes/fupeng-ai-cycle-wealth/stories.md
+2026-12-09,AWS 生命科学专题分享,AI 在生命科学与企业应用中的演进与实践（线下专题分享与 Q&A）,,AWS 生命科学于老师实战：业务买单、本体论双知识库、黑灯实验室 Physical AI 与“经验没有压缩算法”,published,episodes/aws-yu-ai-life-sciences/stories.md
 2026-12-08,Silicon Valley Girl,Google's Head of Research: AI Makes These 2 Skills Worth More,https://www.youtube.com/watch?v=W4TATlqBD0A,"Google Research 负责人 Yossi Matias：AI 时代最值钱的 2 项人类能力、3 天复现几年科研假设的 Co-Scientist、16,000 篇论文实测 Deep Review 与用 Gemini 攻克城市山洪。",published,episodes/svg-yossi-matias/stories.md
 2026-11-25,Lenny's Podcast,"Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini)",https://www.youtube.com/watch?v=qGf2Yvan4Wg,Gemini 产品负责人 Tulsee Doshi：AI 时代为何 PM 突然更值钱、60/20/20 前瞻构建法则、5–20 条 mini eval 入门与防 AI slop 的「人给洞察、AI 给数据」原则。,published,episodes/lenny-tulsee-doshi/stories.md
 2026-11-15,Lenny's Podcast,Meta’s Muse: Inside the launch of the most successful consumer product this year | Mona Sarantakos,https://www.youtube.com/watch?v=WY0cdD4gNoQ,Meta Muse 为何憋了 7 个月才发、临时玩偶 Jolly 如何打败企业 Logo、单主对话内战与 Agent 蜂群实战。,published,episodes/lenny-metas-muse/stories.md

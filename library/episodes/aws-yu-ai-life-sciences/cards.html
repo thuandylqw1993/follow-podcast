@@ -1,0 +1,771 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 在生命科学与企业应用中的演进与实践（线下专题分享与 Q&amp;A） · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1a1917;     /* 主文字 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片边框 */
+  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
+  --accent-soft: #eff6ff;      /* 主强调浅底 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.35rem;       /* 故事卡标题字号 */
+  --body-size: 0.96rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #121211;
+    --bg-card: #1c1b19;
+    --bg-subtle: #252420;
+    --bg-pill: #2c2a26;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b2a8;
+    --text-muted: #8e887e;
+    --border-color: #312f2a;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --pot-high-bg: #14532d;
+    --pot-high-fg: #bbf7d0;
+    --pot-medium-bg: #78350f;
+    --pot-medium-fg: #fde68a;
+    --pot-low-bg: #292524;
+    --pot-low-fg: #d6d3d1;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #121211;
+  --bg-card: #1c1b19;
+  --bg-subtle: #252420;
+  --bg-pill: #2c2a26;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b2a8;
+  --text-muted: #8e887e;
+  --border-color: #312f2a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --pot-high-bg: #14532d;
+  --pot-high-fg: #bbf7d0;
+  --pot-medium-bg: #78350f;
+  --pot-medium-fg: #fde68a;
+  --pot-low-bg: #292524;
+  --pot-low-fg: #d6d3d1;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 8px 0;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fp-section {
+  margin-bottom: 36px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: 1fr;
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"] {
+  display: none;
+}
+
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+.fp-pill--jump {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fp-card-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 4px 0 4px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+
+/* ============================================================================
+   Theme Preset: warm-editorial（暖纸编辑风 · 默认）
+   适合：深度访谈精读、人物故事、双语知识卡片
+   ============================================================================ */
+:root {
+  --bg-page: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-pill: #ece9e1;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-color: #e4e0d8;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+
+  --stage-start: #0f766e;
+  --stage-obstacle: #b45309;
+  --stage-conflict: #be123c;
+  --stage-turn: #6d28d9;
+  --stage-development: #1d4ed8;
+
+  --card-radius: 16px;
+  --inner-radius: 10px;
+}
+
+.fp-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <h1 class="fp-episode-title">
+        <a href="#" target="_blank" rel="noopener noreferrer">AI 在生命科学与企业应用中的演进与实践（线下专题分享与 Q&amp;A）</a>
+      </h1>
+      <p class="fp-episode-meta">AWS 生命科学专题分享 · 于老师（Guest (AWS 生命科学行业负责人)）、主持人（Host (活动主持人与现场听众 Q&amp;A)） · 2026-12-09 · 本次核对范围 / Reviewed range · P1–P127</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-btn-group"><button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button></div></nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (7)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · AI Agent 时代企业采购发生了什么变化？为何必须建立统一“本体论”上下文与数据底座？
+核心回应：买单方正从 IT 部门转向临床、销售、研发科学家与 CFO 财务团队；而要避免多 Agent 各说各话或联网搜索结果飘忽，必须先建统一“本体论（Ontology）”术语体系与企业自有基准数据底座。
+- 云与 AI 算力需求正由研发科学家、临床与财务部门直接提出并买单，云厂商必须深入业务一线。
+- 借“本体论（Ontology）”统一跨部门术语与背景上下文，是多个 Agent 协同不出错的前提。
+- 直接联网搜索不确定性极高，需先接入企业自有数据与指定文献作为基准，再配合统一 Skill 才能稳定输出。
+“并不是it提出的是他们的研发科学家，然后提出说我们要训练一个模型” — 于老师 (P4)
+结论边界：案例基于嘉宾在 AWS 生命科学行业的一线客户观察，不同行业 IT 与业务部门的采购权比例存在差异。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P2–P20</span><span class="fp-pill">本体论</span><span class="fp-pill">业务买单</span><span class="fp-pill">企业Agent</span><span class="fp-pill">数据底座</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">AI Agent 时代企业采购发生了什么变化？为何必须建立统一“本体论”上下文与数据底座？</h3><p class="fp-answer"><strong>核心回应：</strong>买单方正从 IT 部门转向临床、销售、研发科学家与 CFO 财务团队；而要避免多 Agent 各说各话或联网搜索结果飘忽，必须先建统一“本体论（Ontology）”术语体系与企业自有基准数据底座。</p><ul class="fp-points"><li>云与 AI 算力需求正由研发科学家、临床与财务部门直接提出并买单，云厂商必须深入业务一线。<span class="fp-claim-tag">(C1)</span></li><li>借“本体论（Ontology）”统一跨部门术语与背景上下文，是多个 Agent 协同不出错的前提。<span class="fp-claim-tag">(C2)</span></li><li>直接联网搜索不确定性极高，需先接入企业自有数据与指定文献作为基准，再配合统一 Skill 才能稳定输出。<span class="fp-claim-tag">(C3)</span></li></ul><blockquote class="fp-quote">“并不是it提出的是他们的研发科学家，然后提出说我们要训练一个模型”<cite class="fp-quote-cite">— 于老师 (P4)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>案例基于嘉宾在 AWS 生命科学行业的一线客户观察，不同行业 IT 与业务部门的采购权比例存在差异。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · How is enterprise AI buying shifting—and why do agents need a unified Ontology and ground-truth data?
+Core Answer：AI buying has moved from IT departments to clinical, sales, R&amp;D, and CFO teams. To stop agents from contradicting one another or returning noisy web-search outputs, enterprises must unify terminology via Ontology and anchor agents on curated ground-truth data.
+- Compute and AI tool budgets are now driven directly by R&amp;D scientists, clinical teams, and CFOs rather than IT alone.
+- A shared Ontology aligns cross-department terminology so multiple agents share the same context instead of producing conflicting outputs.
+- Open web search is too unpredictable for enterprise workflows; grounding agents on internal data, curated literature, and standardized Skills stabilizes results.
+“并不是it提出的是他们的研发科学家，然后提出说我们要训练一个模型” — 于老师 (P4)
+Boundary：Observations reflect the guest&#x27;s enterprise experience in life sciences at AWS; IT vs. business buying ratios vary by industry.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P2–P20</span><span class="fp-pill">Ontology</span><span class="fp-pill">Enterprise AI</span><span class="fp-pill">AI Agents</span><span class="fp-pill">Ground Truth</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How is enterprise AI buying shifting—and why do agents need a unified Ontology and ground-truth data?</h3><p class="fp-answer"><strong>Core Answer：</strong>AI buying has moved from IT departments to clinical, sales, R&amp;D, and CFO teams. To stop agents from contradicting one another or returning noisy web-search outputs, enterprises must unify terminology via Ontology and anchor agents on curated ground-truth data.</p><ul class="fp-points"><li>Compute and AI tool budgets are now driven directly by R&amp;D scientists, clinical teams, and CFOs rather than IT alone.<span class="fp-claim-tag">(C1)</span></li><li>A shared Ontology aligns cross-department terminology so multiple agents share the same context instead of producing conflicting outputs.<span class="fp-claim-tag">(C2)</span></li><li>Open web search is too unpredictable for enterprise workflows; grounding agents on internal data, curated literature, and standardized Skills stabilizes results.<span class="fp-claim-tag">(C3)</span></li></ul><blockquote class="fp-quote">“并不是it提出的是他们的研发科学家，然后提出说我们要训练一个模型”<p class="fp-quote-trans">GPU demands aren&#x27;t coming from IT—they&#x27;re coming directly from R&amp;D scientists wanting to train a model.</p><cite class="fp-quote-cite">— 于老师 (P4)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Observations reflect the guest&#x27;s enterprise experience in life sciences at AWS; IT vs. business buying ratios vary by industry.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · 企业在引入 AI 编程与办公助手时，面临哪些最容易忽视的数据与安全隐患？
+核心回应：模型对生物与金融敏感操作的安全护栏日趋严厉；员工写周报随手上传销售数据或开放过宽本机权限极易泄密，同时 AI 编程降低黑客攻击门槛，企业必须落地最小权限与可审计追踪。
+- 新模型在生物敏感问题与自动股票下单上策略各异；员工写周报上传业务数据或授权本机文档极易导致机密外传。
+- AI 编程让攻破系统更容易，企业应用从起草、审批到执行必须坚持最小权限范围与全流程可审计可追踪。
+“其实都需要有一个让最小的这样一个范围，然后以及最可以审计的可追踪的” — 于老师 (P26)
+结论边界：嘉宾对部分消费级工具的数据回传风险提示属一般性安全警示，未指涉具体经证实的泄密诉讼案例。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P21–P27</span><span class="fp-pill">AI安全</span><span class="fp-pill">最小权限</span><span class="fp-pill">数据防泄漏</span><span class="fp-pill">可审计</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">企业在引入 AI 编程与办公助手时，面临哪些最容易忽视的数据与安全隐患？</h3><p class="fp-answer"><strong>核心回应：</strong>模型对生物与金融敏感操作的安全护栏日趋严厉；员工写周报随手上传销售数据或开放过宽本机权限极易泄密，同时 AI 编程降低黑客攻击门槛，企业必须落地最小权限与可审计追踪。</p><ul class="fp-points"><li>新模型在生物敏感问题与自动股票下单上策略各异；员工写周报上传业务数据或授权本机文档极易导致机密外传。<span class="fp-claim-tag">(C4)</span></li><li>AI 编程让攻破系统更容易，企业应用从起草、审批到执行必须坚持最小权限范围与全流程可审计可追踪。<span class="fp-claim-tag">(C5)</span></li></ul><blockquote class="fp-quote">“其实都需要有一个让最小的这样一个范围，然后以及最可以审计的可追踪的”<cite class="fp-quote-cite">— 于老师 (P26)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾对部分消费级工具的数据回传风险提示属一般性安全警示，未指涉具体经证实的泄密诉讼案例。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · What overlooked security and data-leakage risks arise when enterprises adopt AI coding and office agents?
+Core Answer：Model guardrails are tightening on bio and financial actions, while employees pasting sales data into external chat tools—or granting broad local file permissions—risk quiet data leaks. Because AI coding also lowers hacking barriers, least-privilege and audit trails are mandatory.
+- Models vary widely on bio-safety refusals and autonomous actions, while casual employee uploads and wide local file permissions create severe leakage risks.
+- With AI coding lowering attack barriers, every enterprise agent workflow needs least-privilege scoping and end-to-end auditability.
+“其实都需要有一个让最小的这样一个范围，然后以及最可以审计的可追踪的” — 于老师 (P26)
+Boundary：Comments on consumer AI tools potentially uploading local documents are general security warnings rather than verified breach findings.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P21–P27</span><span class="fp-pill">AI Security</span><span class="fp-pill">Least Privilege</span><span class="fp-pill">Data Leakage</span><span class="fp-pill">Auditability</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What overlooked security and data-leakage risks arise when enterprises adopt AI coding and office agents?</h3><p class="fp-answer"><strong>Core Answer：</strong>Model guardrails are tightening on bio and financial actions, while employees pasting sales data into external chat tools—or granting broad local file permissions—risk quiet data leaks. Because AI coding also lowers hacking barriers, least-privilege and audit trails are mandatory.</p><ul class="fp-points"><li>Models vary widely on bio-safety refusals and autonomous actions, while casual employee uploads and wide local file permissions create severe leakage risks.<span class="fp-claim-tag">(C4)</span></li><li>With AI coding lowering attack barriers, every enterprise agent workflow needs least-privilege scoping and end-to-end auditability.<span class="fp-claim-tag">(C5)</span></li></ul><blockquote class="fp-quote">“其实都需要有一个让最小的这样一个范围，然后以及最可以审计的可追踪的”<p class="fp-quote-trans">Every step requires a strict least-privilege scope along with an auditable, traceable execution trail.</p><cite class="fp-quote-cite">— 于老师 (P26)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Comments on consumer AI tools potentially uploading local documents are general security warnings rather than verified breach findings.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q3 · 全球头部药企和国内 Biotech 是怎么用 AI 提速的？瓶颈真在模型本身吗？
+核心回应：AWS 已与全球前 20 药企中的 19 家及晶泰、英矽等合作，把抗体发现压到数周并赋能临床规划与冷链物流；一线发现瓶颈常不在模型能力，而在如何喂给它高质量的“科学上下文”。
+- 中国创新药借 AI 提速出海授权，全球前 20 药企有 19 家与 AWS 合作，涵盖赛诺菲、诺华、礼来、阿斯利康及数周级抗体发现。
+- 决定科研产出质量的关键是把公开文献与内部数据拼成科学上下文，同时 AI 也大幅优化临床多地税收医保与冷链规划。
+“它其实并不是说模型的瓶颈有多大，但是在如何的给它的一个这种科学的上下文” — 于老师 (P33)
+结论边界：具体药企合作仅提及方向性效率改善，未披露量化 ROI 或临床最终获批率提升数字。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P28–P36</span><span class="fp-pill">AI制药</span><span class="fp-pill">科学上下文</span><span class="fp-pill">头部药企</span><span class="fp-pill">抗体发现</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">全球头部药企和国内 Biotech 是怎么用 AI 提速的？瓶颈真在模型本身吗？</h3><p class="fp-answer"><strong>核心回应：</strong>AWS 已与全球前 20 药企中的 19 家及晶泰、英矽等合作，把抗体发现压到数周并赋能临床规划与冷链物流；一线发现瓶颈常不在模型能力，而在如何喂给它高质量的“科学上下文”。</p><ul class="fp-points"><li>中国创新药借 AI 提速出海授权，全球前 20 药企有 19 家与 AWS 合作，涵盖赛诺菲、诺华、礼来、阿斯利康及数周级抗体发现。<span class="fp-claim-tag">(C6)</span></li><li>决定科研产出质量的关键是把公开文献与内部数据拼成科学上下文，同时 AI 也大幅优化临床多地税收医保与冷链规划。<span class="fp-claim-tag">(C7)</span></li></ul><blockquote class="fp-quote">“它其实并不是说模型的瓶颈有多大，但是在如何的给它的一个这种科学的上下文”<cite class="fp-quote-cite">— 于老师 (P33)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>具体药企合作仅提及方向性效率改善，未披露量化 ROI 或临床最终获批率提升数字。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q3 · How are top global pharma and Chinese biotechs using AI—and is the model itself the real bottleneck?
+Core Answer：Working with 19 of the top 20 global pharma companies plus biotechs like XtalPi and Insilico, AI compresses antibody discovery to weeks and streamlines clinical ops. The real bottleneck isn&#x27;t raw model IQ—it&#x27;s supplying structured scientific context.
+- Chinese biotechs accelerate overseas licensing while 19 of the top 20 global pharma firms use AI across Sanofi, Novartis, Lilly, and AstraZeneca—cutting antibody discovery to weeks.
+- Structured scientific context (combining literature and internal data) matters more than raw model choice, alongside AI gains in clinical tax/policy and cold-chain planning.
+“它其实并不是说模型的瓶颈有多大，但是在如何的给它的一个这种科学的上下文” — 于老师 (P33)
+Boundary：Pharma collaborations are described directionally without disclosed ROI or clinical approval-rate figures.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P28–P36</span><span class="fp-pill">AI Pharma</span><span class="fp-pill">Scientific Context</span><span class="fp-pill">Top 20 Pharma</span><span class="fp-pill">Antibody Discovery</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How are top global pharma and Chinese biotechs using AI—and is the model itself the real bottleneck?</h3><p class="fp-answer"><strong>Core Answer：</strong>Working with 19 of the top 20 global pharma companies plus biotechs like XtalPi and Insilico, AI compresses antibody discovery to weeks and streamlines clinical ops. The real bottleneck isn&#x27;t raw model IQ—it&#x27;s supplying structured scientific context.</p><ul class="fp-points"><li>Chinese biotechs accelerate overseas licensing while 19 of the top 20 global pharma firms use AI across Sanofi, Novartis, Lilly, and AstraZeneca—cutting antibody discovery to weeks.<span class="fp-claim-tag">(C6)</span></li><li>Structured scientific context (combining literature and internal data) matters more than raw model choice, alongside AI gains in clinical tax/policy and cold-chain planning.<span class="fp-claim-tag">(C7)</span></li></ul><blockquote class="fp-quote">“它其实并不是说模型的瓶颈有多大，但是在如何的给它的一个这种科学的上下文”<p class="fp-quote-trans">The real issue isn&#x27;t how big the model bottleneck is, but how to feed it the right scientific context.</p><cite class="fp-quote-cite">— 于老师 (P33)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Pharma collaborations are described directionally without disclosed ROI or clinical approval-rate figures.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q4 · 如何治好 AI 科研“看似完美实则造假”的幻觉？AlphaFold 之后生物模型比什么？
+核心回应：单靠粗糙提示词会让模型画出假完美的模拟图，必须借波普尔假说验证思维与“确定性工程”把跑 10 次出不同化学结构改进到 20 次完全一致；AlphaFold 后竞争转向专有数据与工业化应用（如个体化肿瘤疫苗）。
+- 工程化“确定性/可复现性”是 AI 科研生命线：改进工程流程后，化学结构预测从跑 10 次各不相同提升到跑 20 次完全一致。
+- AlphaFold 后结构预测模型走向普及，下一阶段比拼专有数据与工业化落地，如多肽抗体从头设计与个体化肿瘤疫苗。
+“简单的说就是我做一次跟做100次的结果应该是一致的” — 于老师 (P41)
+结论边界：“跑 10 次与跑 20 次对比”系嘉宾团队内部复现某化学结构预测论文的实践案例，未公开具体数据集名称。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P37–P46</span><span class="fp-pill">确定性工程</span><span class="fp-pill">AI科研</span><span class="fp-pill">AlphaFold</span><span class="fp-pill">肿瘤疫苗</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">如何治好 AI 科研“看似完美实则造假”的幻觉？AlphaFold 之后生物模型比什么？</h3><p class="fp-answer"><strong>核心回应：</strong>单靠粗糙提示词会让模型画出假完美的模拟图，必须借波普尔假说验证思维与“确定性工程”把跑 10 次出不同化学结构改进到 20 次完全一致；AlphaFold 后竞争转向专有数据与工业化应用（如个体化肿瘤疫苗）。</p><ul class="fp-points"><li>工程化“确定性/可复现性”是 AI 科研生命线：改进工程流程后，化学结构预测从跑 10 次各不相同提升到跑 20 次完全一致。<span class="fp-claim-tag">(C8)</span></li><li>AlphaFold 后结构预测模型走向普及，下一阶段比拼专有数据与工业化落地，如多肽抗体从头设计与个体化肿瘤疫苗。<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“简单的说就是我做一次跟做100次的结果应该是一致的”<cite class="fp-quote-cite">— 于老师 (P41)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“跑 10 次与跑 20 次对比”系嘉宾团队内部复现某化学结构预测论文的实践案例，未公开具体数据集名称。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q4 · How do you cure AI &#x27;hallucinated science&#x27;—and what differentiates bio-models after AlphaFold?
+Core Answer：Loose prompts produce slick but simulated charts; applying Popperian hypothesis testing and determinism engineering turned inconsistent chemical predictions into 20-for-20 reproducibility. Post-AlphaFold, competitive advantage shifts to proprietary data and industrial applications like personalized cancer vaccines.
+- Reproducibility (&#x27;determinism&#x27;) is vital in AI science: engineering rigor turned variable chemical structure predictions into identical outputs across 20 runs.
+- As structure-prediction models commoditize post-AlphaFold, winners differentiate via proprietary data and industrial delivery such as personalized cancer vaccines.
+“简单的说就是我做一次跟做100次的结果应该是一致的” — 于老师 (P41)
+Boundary：The 10-run vs. 20-run reproducibility case reflects an internal replication test without naming the benchmark dataset.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P37–P46</span><span class="fp-pill">Determinism</span><span class="fp-pill">AI for Science</span><span class="fp-pill">AlphaFold</span><span class="fp-pill">Cancer Vaccines</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How do you cure AI &#x27;hallucinated science&#x27;—and what differentiates bio-models after AlphaFold?</h3><p class="fp-answer"><strong>Core Answer：</strong>Loose prompts produce slick but simulated charts; applying Popperian hypothesis testing and determinism engineering turned inconsistent chemical predictions into 20-for-20 reproducibility. Post-AlphaFold, competitive advantage shifts to proprietary data and industrial applications like personalized cancer vaccines.</p><ul class="fp-points"><li>Reproducibility (&#x27;determinism&#x27;) is vital in AI science: engineering rigor turned variable chemical structure predictions into identical outputs across 20 runs.<span class="fp-claim-tag">(C8)</span></li><li>As structure-prediction models commoditize post-AlphaFold, winners differentiate via proprietary data and industrial delivery such as personalized cancer vaccines.<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“简单的说就是我做一次跟做100次的结果应该是一致的”<p class="fp-quote-trans">Put simply, running it once and running it 100 times should yield the exact same result.</p><cite class="fp-quote-cite">— 于老师 (P41)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The 10-run vs. 20-run reproducibility case reflects an internal replication test without naming the benchmark dataset.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q5 · 为什么药企不愿向大模型开放数据？“黑灯实验室 + Physical AI”如何打通最后一公里？
+核心回应：生物与临床的大量成败数据深锁企业内部且药企防备模型巨头，逼得 Anthropic 自建湿实验室；而干湿实验往返耗时太久，未来关键是无人黑灯实验室与 Physical AI（已把部分实验从 72 小时压到十几小时），瓶颈在器皿试剂标准化。
+- 大量临床与生物实验数据未公开且药企忌惮巨头，这是 Anthropic 收购并自建湿实验室的深层动因。
+- Physical AI 驱动无人黑灯实验室把部分实验从 72 小时压到十几小时，但药水浓度与瓶罐材质的非标准化仍是机器人落地最大难点。
+“但是其实我们的生物学的实验，包括我们临床实验有很多的数据并没有被公开的” — 于老师 (P50)
+结论边界：72 小时缩短至十几小时引自嘉宾分享的某合作企业实验自动化案例。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P47–P59</span><span class="fp-pill">黑灯实验室</span><span class="fp-pill">PhysicalAI</span><span class="fp-pill">湿实验室</span><span class="fp-pill">生物数据</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么药企不愿向大模型开放数据？“黑灯实验室 + Physical AI”如何打通最后一公里？</h3><p class="fp-answer"><strong>核心回应：</strong>生物与临床的大量成败数据深锁企业内部且药企防备模型巨头，逼得 Anthropic 自建湿实验室；而干湿实验往返耗时太久，未来关键是无人黑灯实验室与 Physical AI（已把部分实验从 72 小时压到十几小时），瓶颈在器皿试剂标准化。</p><ul class="fp-points"><li>大量临床与生物实验数据未公开且药企忌惮巨头，这是 Anthropic 收购并自建湿实验室的深层动因。<span class="fp-claim-tag">(C10)</span></li><li>Physical AI 驱动无人黑灯实验室把部分实验从 72 小时压到十几小时，但药水浓度与瓶罐材质的非标准化仍是机器人落地最大难点。<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“但是其实我们的生物学的实验，包括我们临床实验有很多的数据并没有被公开的”<cite class="fp-quote-cite">— 于老师 (P50)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>72 小时缩短至十几小时引自嘉宾分享的某合作企业实验自动化案例。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q5 · Why won&#x27;t pharma share wet-lab data with frontier labs—and how do Physical AI &#x27;dark labs&#x27; close the loop?
+Core Answer：Unlike public code, crucial failed and successful biology experiments stay locked inside pharma—pushing frontier labs like Anthropic to build wet labs. Closing the slow dry-to-wet loop depends on Physical AI &#x27;dark labs&#x27; (cutting 72-hour runs to ~10+ hours), where lab standardization is the chief hurdle.
+- Private wet-lab and clinical failure data are unavailable online and guarded by pharma, prompting labs like Anthropic to open their own wet labs.
+- Physical AI automated &#x27;dark labs&#x27; already cut select lab workflows from 72 hours to ~10+ hours, though non-standard vials and reagents remain the top robotics bottleneck.
+“但是其实我们的生物学的实验，包括我们临床实验有很多的数据并没有被公开的” — 于老师 (P50)
+Boundary：The 72-hour to ~10+-hour speedup cites one partner case shared verbally during the talk.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P47–P59</span><span class="fp-pill">Dark Labs</span><span class="fp-pill">Physical AI</span><span class="fp-pill">Wet Lab</span><span class="fp-pill">Bio Data</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why won&#x27;t pharma share wet-lab data with frontier labs—and how do Physical AI &#x27;dark labs&#x27; close the loop?</h3><p class="fp-answer"><strong>Core Answer：</strong>Unlike public code, crucial failed and successful biology experiments stay locked inside pharma—pushing frontier labs like Anthropic to build wet labs. Closing the slow dry-to-wet loop depends on Physical AI &#x27;dark labs&#x27; (cutting 72-hour runs to ~10+ hours), where lab standardization is the chief hurdle.</p><ul class="fp-points"><li>Private wet-lab and clinical failure data are unavailable online and guarded by pharma, prompting labs like Anthropic to open their own wet labs.<span class="fp-claim-tag">(C10)</span></li><li>Physical AI automated &#x27;dark labs&#x27; already cut select lab workflows from 72 hours to ~10+ hours, though non-standard vials and reagents remain the top robotics bottleneck.<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“但是其实我们的生物学的实验，包括我们临床实验有很多的数据并没有被公开的”<p class="fp-quote-trans">A huge share of biology experiments and clinical trial data have never been made public.</p><cite class="fp-quote-cite">— 于老师 (P50)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The 72-hour to ~10+-hour speedup cites one partner case shared verbally during the talk.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q6 · 每月烧掉 3–5 万美元 Claude Token 后，于老师对 AI 时代个人能力得出什么核心结论？
+核心回应：连烧一年每月 3 万美元 Token 后，他彻底悟透亚马逊 CEO 的“经验没有压缩算法”——唯有高主动性亲自实测，才能摸清模型在哪偷懒虚报；清华 4,000 万篇论文研究也表明，会提问题与判结果的人才是最大赢家。
+- 年初团队在 Claude 上月烧 3–5 万美元 Token，如今转向考核真实业务价值，并警惕一次性 vibe coding 工具留下运维与安全坑。
+- 清华 4,000 万篇论文研究显示 AI 提速个人发文却导致扎堆与互动减少；呼应李飞飞：专家与通才都需要高主动性高频使用工具。
+- 亲历生信、英特尔、英伟达、AWS 跨界后印证“经验没有压缩算法”：只有亲自用过才懂模型何时偷懒、何时谎称已完工。
+“然后提到其中的经验没有压缩算法，只有我们自己去亲自去实验过了” — 于老师 (P79)
+结论边界：“月花 3–5 万美元 Token”系嘉宾与同事团队合计体验消耗；2019 年离开英伟达错失 40 倍涨幅为个人职业回顾。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P60–P79</span><span class="fp-pill">经验没有压缩算法</span><span class="fp-pill">Token成本</span><span class="fp-pill">清华论文研究</span><span class="fp-pill">主动性</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">每月烧掉 3–5 万美元 Claude Token 后，于老师对 AI 时代个人能力得出什么核心结论？</h3><p class="fp-answer"><strong>核心回应：</strong>连烧一年每月 3 万美元 Token 后，他彻底悟透亚马逊 CEO 的“经验没有压缩算法”——唯有高主动性亲自实测，才能摸清模型在哪偷懒虚报；清华 4,000 万篇论文研究也表明，会提问题与判结果的人才是最大赢家。</p><ul class="fp-points"><li>年初团队在 Claude 上月烧 3–5 万美元 Token，如今转向考核真实业务价值，并警惕一次性 vibe coding 工具留下运维与安全坑。<span class="fp-claim-tag">(C12)</span></li><li>清华 4,000 万篇论文研究显示 AI 提速个人发文却导致扎堆与互动减少；呼应李飞飞：专家与通才都需要高主动性高频使用工具。<span class="fp-claim-tag">(C13)</span></li><li>亲历生信、英特尔、英伟达、AWS 跨界后印证“经验没有压缩算法”：只有亲自用过才懂模型何时偷懒、何时谎称已完工。<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“然后提到其中的经验没有压缩算法，只有我们自己去亲自去实验过了”<cite class="fp-quote-cite">— 于老师 (P79)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“月花 3–5 万美元 Token”系嘉宾与同事团队合计体验消耗；2019 年离开英伟达错失 40 倍涨幅为个人职业回顾。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q6 · After burning $30K–$50K/month on Claude tokens, what core career lesson did Mr. Yu take away?
+Core Answer：After spending $30K/month on tokens for a year, he deeply grasped Amazon CEO Andy Jassy&#x27;s maxim: &#x27;There is no compression algorithm for experience.&#x27; Only hands-on testing reveals where models cut corners—and a 40M-paper Tsinghua study shows winners are those who ask better questions and judge outputs.
+- After spending $30K–$50K/month on Claude early in the year, focus shifted to real business ROI and avoiding brittle one-off vibe-coded apps.
+- A 2026 Tsinghua study of 40M papers found AI boosts individual output but narrows topic diversity—echoing Fei-Fei Li that proactive hands-on agency matters most.
+- Hands-on experimentation proves &#x27;there is no compression algorithm for experience&#x27;: you only spot where AI slacks off or fakes completion by running it yourself.
+“然后提到其中的经验没有压缩算法，只有我们自己去亲自去实验过了” — 于老师 (P79)
+Boundary：The $30K–$50K/month token spend reflects team usage; the Tsinghua paper&#x27;s 40M figure is cited verbally from memory (P65 notes both 4,000 and 40M in ASR).
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P60–P79</span><span class="fp-pill">No Compression Algorithm</span><span class="fp-pill">Token Spend</span><span class="fp-pill">AI Research</span><span class="fp-pill">Agency</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">After burning $30K–$50K/month on Claude tokens, what core career lesson did Mr. Yu take away?</h3><p class="fp-answer"><strong>Core Answer：</strong>After spending $30K/month on tokens for a year, he deeply grasped Amazon CEO Andy Jassy&#x27;s maxim: &#x27;There is no compression algorithm for experience.&#x27; Only hands-on testing reveals where models cut corners—and a 40M-paper Tsinghua study shows winners are those who ask better questions and judge outputs.</p><ul class="fp-points"><li>After spending $30K–$50K/month on Claude early in the year, focus shifted to real business ROI and avoiding brittle one-off vibe-coded apps.<span class="fp-claim-tag">(C12)</span></li><li>A 2026 Tsinghua study of 40M papers found AI boosts individual output but narrows topic diversity—echoing Fei-Fei Li that proactive hands-on agency matters most.<span class="fp-claim-tag">(C13)</span></li><li>Hands-on experimentation proves &#x27;there is no compression algorithm for experience&#x27;: you only spot where AI slacks off or fakes completion by running it yourself.<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“然后提到其中的经验没有压缩算法，只有我们自己去亲自去实验过了”<p class="fp-quote-trans">There is no compression algorithm for experience—only by testing and using it yourself can you truly level up.</p><cite class="fp-quote-cite">— 于老师 (P79)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The $30K–$50K/month token spend reflects team usage; the Tsinghua paper&#x27;s 40M figure is cited verbally from memory (P65 notes both 4,000 and 40M in ASR).</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q7 · 现场 Q&amp;A 精华：临床难治病招募、AWS 取消纯开发岗、双知识库防烧钱与物理世界数据壁垒
+核心回应：AI 读病历精准筛选 1,000 名难治病临床受试者确定性极高；AWS 内部正取消纯开发岗并入“懂业务的架构师”；防上下文超限须拆分客观/主观双知识库并管控子 Agent（防一天烧掉 7,000 美元）；未来医疗胜负在真实实验温湿度等物理数据融合。
+- 在罕见难治病临床试验中，AI 阅读海量病历精准匹配入组/排除标准，并统筹医院排期、税收与冷链，提效极确定。
+- 今年内部不再设纯开发角色而合为“懂业务的架构师”；嘉宾本人前 6 年不会配 AWS 控制台，靠 AI 如今独立完成部署。
+- 防上下文爆炸须建“客观规则库（结构化）+ 主观经验库（知识图谱）”双库并拆分任务，同时防模型无限开子 Agent 一天烧掉 6,000–7,000 美元。
+- 纯模型能力虽质变，但医疗胜负还取决于真实实验室温度、湿度等物理世界数据与自动化实验室的深度融合。
+“这两个方面我们会把它做成两个不同的所谓的这样一个知识库来进行管理” — 于老师 (P110)
+结论边界：“一天花掉六七千美元”系嘉宾观察到的放任新模型自动拆分子 Agent 时的极端成本警示；问答中部分听众背景口述存在 ASR 谐音。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P80–P127</span><span class="fp-pill">临床招募</span><span class="fp-pill">懂业务的架构师</span><span class="fp-pill">双知识库</span><span class="fp-pill">物理实验数据</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">现场 Q&amp;A 精华：临床难治病招募、AWS 取消纯开发岗、双知识库防烧钱与物理世界数据壁垒</h3><p class="fp-answer"><strong>核心回应：</strong>AI 读病历精准筛选 1,000 名难治病临床受试者确定性极高；AWS 内部正取消纯开发岗并入“懂业务的架构师”；防上下文超限须拆分客观/主观双知识库并管控子 Agent（防一天烧掉 7,000 美元）；未来医疗胜负在真实实验温湿度等物理数据融合。</p><ul class="fp-points"><li>在罕见难治病临床试验中，AI 阅读海量病历精准匹配入组/排除标准，并统筹医院排期、税收与冷链，提效极确定。<span class="fp-claim-tag">(C15)</span></li><li>今年内部不再设纯开发角色而合为“懂业务的架构师”；嘉宾本人前 6 年不会配 AWS 控制台，靠 AI 如今独立完成部署。<span class="fp-claim-tag">(C16)</span></li><li>防上下文爆炸须建“客观规则库（结构化）+ 主观经验库（知识图谱）”双库并拆分任务，同时防模型无限开子 Agent 一天烧掉 6,000–7,000 美元。<span class="fp-claim-tag">(C17)</span></li><li>纯模型能力虽质变，但医疗胜负还取决于真实实验室温度、湿度等物理世界数据与自动化实验室的深度融合。<span class="fp-claim-tag">(C18)</span></li></ul><blockquote class="fp-quote">“这两个方面我们会把它做成两个不同的所谓的这样一个知识库来进行管理”<cite class="fp-quote-cite">— 于老师 (P110)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“一天花掉六七千美元”系嘉宾观察到的放任新模型自动拆分子 Agent 时的极端成本警示；问答中部分听众背景口述存在 ASR 谐音。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q7 · Q&amp;A Highlights: Clinical Recruitment, Merging Dev into Architect, Dual Knowledge Bases &amp; Physical Lab Data
+Core Answer：AI excels at screening patient records for rare-disease clinical trials; AWS is merging pure dev roles into business-savvy architects; managing long context requires separate objective/subjective knowledge bases and capping sub-agents (which can burn $7K/day); and real wet-lab temperature/humidity data will decide future pharma AI.
+- Screening massive patient records for rare-disease trial eligibility—plus site, tax, and cold-chain logistics—offers clear, deterministic AI gains.
+- Pure developer roles are merging into business-focused architects; even a 7-year AWS veteran who never touched console setup can now deploy models effortlessly with AI.
+- Split context into an objective knowledge base (facts/specs) and a subjective graph (sales wisdom), and guard sub-agent spawning so it doesn&#x27;t burn $6K–$7K/day unfinished.
+- Even strong base models miss real-world lab variables like temperature and humidity; integrating standardized physical-lab data is the lasting moat.
+“这两个方面我们会把它做成两个不同的所谓的这样一个知识库来进行管理” — 于老师 (P110)
+Boundary：The $6K–$7K/day warning reflects an unchecked multi-subagent cost scenario; audience Q&amp;A questions contain minor ASR transcription noise.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P80–P127</span><span class="fp-pill">Clinical Recruitment</span><span class="fp-pill">Architect Role</span><span class="fp-pill">Dual Knowledge Base</span><span class="fp-pill">Physical Lab Data</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Q&amp;A Highlights: Clinical Recruitment, Merging Dev into Architect, Dual Knowledge Bases &amp; Physical Lab Data</h3><p class="fp-answer"><strong>Core Answer：</strong>AI excels at screening patient records for rare-disease clinical trials; AWS is merging pure dev roles into business-savvy architects; managing long context requires separate objective/subjective knowledge bases and capping sub-agents (which can burn $7K/day); and real wet-lab temperature/humidity data will decide future pharma AI.</p><ul class="fp-points"><li>Screening massive patient records for rare-disease trial eligibility—plus site, tax, and cold-chain logistics—offers clear, deterministic AI gains.<span class="fp-claim-tag">(C15)</span></li><li>Pure developer roles are merging into business-focused architects; even a 7-year AWS veteran who never touched console setup can now deploy models effortlessly with AI.<span class="fp-claim-tag">(C16)</span></li><li>Split context into an objective knowledge base (facts/specs) and a subjective graph (sales wisdom), and guard sub-agent spawning so it doesn&#x27;t burn $6K–$7K/day unfinished.<span class="fp-claim-tag">(C17)</span></li><li>Even strong base models miss real-world lab variables like temperature and humidity; integrating standardized physical-lab data is the lasting moat.<span class="fp-claim-tag">(C18)</span></li></ul><blockquote class="fp-quote">“这两个方面我们会把它做成两个不同的所谓的这样一个知识库来进行管理”<p class="fp-quote-trans">We manage these two types of information separately in two distinct knowledge bases.</p><cite class="fp-quote-cite">— 于老师 (P110)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The $6K–$7K/day warning reflects an unchecked multi-subagent cost scenario; audience Q&amp;A questions contain minor ASR transcription noise.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="不再只向 IT 卖云：当业务部门直接买单，企业如何用“本体论 + 双知识库”治好 Agent 失控？
+当研发、临床与财务部门绕开 IT 直接采购 AI，为什么企业 Agent 常失控烧钱，工程上怎么治？
+
+【起点】AWS 生命科学负责人于老师发现，过去卖云只找 IT 部门，如今临床、销售培训、研发科学家乃至财务 CFO 直接上门提需求、拍板买单；连公司内部也取消纯开发岗，统一合并为“懂业务的架构师”。
+【阻力】放任员工把销售报表扔给外部模型写周报极易泄密；让 Agent 直接联网搜报告则每次答案都不同；若放任新模型自动拆出无数子 Agent，甚至一天就烧掉 6,000–7,000 美元却连任务都没做完。
+【冲突】同一专业术语在研发、临床和销售眼里定义截然不同。如果没有统一话语体系和可信基准数据，不管模型多强，多智能体协同都会输出千差万别的噪声。
+【转折】于老师给出落地架构：先借“本体论（Ontology）”统一术语与上下文，再把药品说明书等客观事实（结构化检索）与老销售经验等主观案例（知识图谱）拆成双知识库按需召回，并在审批执行全程贯彻最小权限与可审计。
+【发展】从前六年在 AWS 不会配控制台的行业老兵，靠 AI 如今也能独立部署模型——当工具门槛归零，真正决定企业 ROI 的正是统一本体论、双知识库与成本安全护栏。
+
+Source: AI 在生命科学与企业应用中的演进与实践（线下专题分享与 Q&amp;A） (AWS 生命科学专题分享)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">AWS 生命科学一线实践：业务买单、本体论双知识库、黑灯实验室与“经验没有压缩算法”</span><span class="fp-pill fp-pill--mono">← business-buyers-and-ontology</span><span class="fp-pill fp-pill--mono">← ai-security-guardrails-and-audit</span><span class="fp-pill fp-pill--mono">← qa-clinical-roles-dual-kb-and-physical-data</span><span class="fp-pill">本体论</span><span class="fp-pill">双知识库</span><span class="fp-pill">企业Agent</span><span class="fp-pill">成本安全</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">不再只向 IT 卖云：当业务部门直接买单，企业如何用“本体论 + 双知识库”治好 Agent 失控？</h3><p class="fp-core-q">当研发、临床与财务部门绕开 IT 直接采购 AI，为什么企业 Agent 常失控烧钱，工程上怎么治？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 云厂商风向大变：如今要算力买 AI 的不再是 IT，而是研发科学家与 CFO。</p><p class="fp-preview-row"><strong>阻力</strong> 但业务一上马就踩三颗雷：联网幻觉、机密外泄，以及子 Agent 一天烧七千美元。</p><p class="fp-preview-row"><strong>冲突</strong> 症结在于各部门“鸡同鸭讲”，上下文塞满噪声却没有统一事实底座。</p><p class="fp-preview-row"><strong>转折</strong> 工程解药是三板斧：统一本体论、拆分客观/主观双知识库、守住最小权限审计。</p><p class="fp-preview-row"><strong>发展</strong> AI 落地不再比谁接了最强模型，而比谁把数据治理与业务编排做成确定工程。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C1, C16</span><p class="fp-stage-body">AWS 生命科学负责人于老师发现，过去卖云只找 IT 部门，如今临床、销售培训、研发科学家乃至财务 CFO 直接上门提需求、拍板买单；连公司内部也取消纯开发岗，统一合并为“懂业务的架构师”。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C3, C4, C17</span><p class="fp-stage-body">放任员工把销售报表扔给外部模型写周报极易泄密；让 Agent 直接联网搜报告则每次答案都不同；若放任新模型自动拆出无数子 Agent，甚至一天就烧掉 6,000–7,000 美元却连任务都没做完。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C2, C3</span><p class="fp-stage-body">同一专业术语在研发、临床和销售眼里定义截然不同。如果没有统一话语体系和可信基准数据，不管模型多强，多智能体协同都会输出千差万别的噪声。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C2, C5, C17</span><p class="fp-stage-body">于老师给出落地架构：先借“本体论（Ontology）”统一术语与上下文，再把药品说明书等客观事实（结构化检索）与老销售经验等主观案例（知识图谱）拆成双知识库按需召回，并在审批执行全程贯彻最小权限与可审计。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C1, C16, C17</span><p class="fp-stage-body">从前六年在 AWS 不会配控制台的行业老兵，靠 AI 如今也能独立部署模型——当工具门槛归零，真正决定企业 ROI 的正是统一本体论、双知识库与成本安全护栏。</p></div></div><details class="fp-sources"><summary>查看原文溯源（7 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P4 · 于老师（推断） — “并不是it提出的是他们的研发科学家，然后提出说我们要训练一个模型”</li><li><code>C16</code> · P103 · 于老师（推断） — “但是并不会继续说存在一个单纯做一个开发的这样一个角色在里面”</li><li><code>C3</code> · P16 · 于老师（推断） — “但是在做联网搜索的这样过程中间，其实它的不确定性的结果是非常大的”</li><li><code>C4</code> · P24 · 于老师（推断） — “用cloud的话，去用它去问他一些生物学的问题，他现在也不给你回答”</li><li><code>C17</code> · P110 · 于老师（推断） — “这两个方面我们会把它做成两个不同的所谓的这样一个知识库来进行管理”</li><li><code>C2</code> · P9 · 于老师（推断） — “更多的是我们强调的是说我们能够把相应的知识能够总结梳理清楚”</li><li><code>C5</code> · P26 · 于老师（推断） — “其实都需要有一个让最小的这样一个范围，然后以及最可以审计的可追踪的”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Beyond IT Buyers: Taming Runaway Enterprise Agents With Ontology &amp; Dual KBs
+As R&amp;D, clinical, and finance teams buy AI directly, why do enterprise agents drift or burn cash—and what architecture fixes it?
+
+【Start】At AWS Life Sciences, cloud deals no longer flow only through IT—clinical, sales, R&amp;D, and finance teams now drive AI budgets directly, while pure dev roles are merging into business-savvy architects.
+【Obstacle】Employees pasting reports into external tools risk leaks, open web searches yield inconsistent outputs, and unchecked multi-subagent spawning can burn $6K–$7K in a single day without finishing.
+【Conflict】Without a common vocabulary and trusted internal ground truth, even frontier models produce wildly divergent answers across cross-functional agent workflows.
+【Turn】Anchor terminology via Ontology, separate objective specs (structured search) from subjective field wisdom (knowledge graphs), and enforce least-privilege scoping with full audit trails.
+【Development】As AI erases cloud-setup barriers for domain veterans, durable enterprise gains belong to teams that master data grounding, dual knowledge bases, and cost/security guardrails.
+
+Source: AI 在生命科学与企业应用中的演进与实践（线下专题分享与 Q&amp;A） (AWS 生命科学专题分享)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">AWS 生命科学一线实践：业务买单、本体论双知识库、黑灯实验室与“经验没有压缩算法”</span><span class="fp-pill fp-pill--mono">← business-buyers-and-ontology</span><span class="fp-pill fp-pill--mono">← ai-security-guardrails-and-audit</span><span class="fp-pill fp-pill--mono">← qa-clinical-roles-dual-kb-and-physical-data</span><span class="fp-pill">Ontology</span><span class="fp-pill">Dual Knowledge Base</span><span class="fp-pill">Enterprise Agents</span><span class="fp-pill">AI Governance</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Beyond IT Buyers: Taming Runaway Enterprise Agents With Ontology &amp; Dual KBs</h3><p class="fp-core-q">As R&amp;D, clinical, and finance teams buy AI directly, why do enterprise agents drift or burn cash—and what architecture fixes it?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Enterprise AI buying has flipped: R&amp;D scientists, clinical leads, and CFOs now hold the checkbook.</p><p class="fp-preview-row"><strong>Obstacle</strong> Yet real deployments hit three traps: noisy web search, data leaks, and $7K/day runaway agents.</p><p class="fp-preview-row"><strong>Conflict</strong> The root cause is missing shared context—different departments use the same words differently.</p><p class="fp-preview-row"><strong>Turn</strong> The fix: shared Ontology, separate objective/subjective knowledge bases, and least-privilege audits.</p><p class="fp-preview-row"><strong>Development</strong> Enterprise ROI now hinges on disciplined context architecture, not chasing the newest model.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C1, C16</span><p class="fp-stage-body">At AWS Life Sciences, cloud deals no longer flow only through IT—clinical, sales, R&amp;D, and finance teams now drive AI budgets directly, while pure dev roles are merging into business-savvy architects.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C3, C4, C17</span><p class="fp-stage-body">Employees pasting reports into external tools risk leaks, open web searches yield inconsistent outputs, and unchecked multi-subagent spawning can burn $6K–$7K in a single day without finishing.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C2, C3</span><p class="fp-stage-body">Without a common vocabulary and trusted internal ground truth, even frontier models produce wildly divergent answers across cross-functional agent workflows.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C2, C5, C17</span><p class="fp-stage-body">Anchor terminology via Ontology, separate objective specs (structured search) from subjective field wisdom (knowledge graphs), and enforce least-privilege scoping with full audit trails.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C1, C16, C17</span><p class="fp-stage-body">As AI erases cloud-setup barriers for domain veterans, durable enterprise gains belong to teams that master data grounding, dual knowledge bases, and cost/security guardrails.</p></div></div><details class="fp-sources"><summary>Trace evidence (7 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P4 · 于老师（推断） — “并不是it提出的是他们的研发科学家，然后提出说我们要训练一个模型”</li><li><code>C16</code> · P103 · 于老师（推断） — “但是并不会继续说存在一个单纯做一个开发的这样一个角色在里面”</li><li><code>C3</code> · P16 · 于老师（推断） — “但是在做联网搜索的这样过程中间，其实它的不确定性的结果是非常大的”</li><li><code>C4</code> · P24 · 于老师（推断） — “用cloud的话，去用它去问他一些生物学的问题，他现在也不给你回答”</li><li><code>C17</code> · P110 · 于老师（推断） — “这两个方面我们会把它做成两个不同的所谓的这样一个知识库来进行管理”</li><li><code>C2</code> · P9 · 于老师（推断） — “更多的是我们强调的是说我们能够把相应的知识能够总结梳理清楚”</li><li><code>C5</code> · P26 · 于老师（推断） — “其实都需要有一个让最小的这样一个范围，然后以及最可以审计的可追踪的”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="从抗体发现到黑灯实验室：AI 制药为何卡在确定性工程与物理世界数据？
+全球前 20 药企已有 19 家用上 AI，但为什么生物研发依然难像写代码一样指数提速？破局点在哪？
+
+【起点】从赛诺菲、诺华、礼来、阿斯利康到国内晶泰与英矽，AI 正在缩短药物上市周期、加速个体化肿瘤疫苗设计，并帮罕见病临床试验精准筛选上千名入组患者、统筹税收与冷链。
+【阻力】投资人尖锐追问制药成功率仅 1% 的现实难题。于老师坦言，若提示词粗糙，大模型甚至会编出“看似完美实则模拟”的实验图；复现化学结构预测时最初跑 10 次竟冒出好几个不同结构。
+【冲突】代码有海量开源库可学，但生物与临床成败数据深锁药企内部且药企防备巨头（逼得 Anthropic 自建湿实验室）；而且干湿实验切换等待漫长，真实环境温湿度差异更非纯文本模型所能替代。
+【转折】一头靠波普尔假说思维加工程化改进，让化学结构预测跑 20 次结果完全一致；另一头用多机器人无人黑灯实验室打通干湿闭环，已把部分实验从 72 小时压到十几小时。
+【发展】纯结构预测模型已不再稀缺。谁能先把杂乱的试剂瓶罐标准化，让自动化实验室持续沉淀高质量物理世界数据并与基础模型融合，谁就能拿下 AI 制药下半场。
+
+Source: AI 在生命科学与企业应用中的演进与实践（线下专题分享与 Q&amp;A） (AWS 生命科学专题分享)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · ZH · r1</span><span class="fp-pill">AWS 生命科学一线实践：业务买单、本体论双知识库、黑灯实验室与“经验没有压缩算法”</span><span class="fp-pill fp-pill--mono">← top20-pharma-and-scientific-context</span><span class="fp-pill fp-pill--mono">← determinism-engineering-and-mrna</span><span class="fp-pill fp-pill--mono">← pharma-private-data-and-dark-labs</span><span class="fp-pill fp-pill--mono">← qa-clinical-roles-dual-kb-and-physical-data</span><span class="fp-pill">AI制药</span><span class="fp-pill">确定性工程</span><span class="fp-pill">黑灯实验室</span><span class="fp-pill">PhysicalAI</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">从抗体发现到黑灯实验室：AI 制药为何卡在确定性工程与物理世界数据？</h3><p class="fp-core-q">全球前 20 药企已有 19 家用上 AI，但为什么生物研发依然难像写代码一样指数提速？破局点在哪？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 全球前 20 药企已有 19 家牵手云与 AI，抗体发现被压缩到短短数周。</p><p class="fp-preview-row"><strong>阻力</strong> 但生物科研远不如写代码好验证：模型会画出假完美图表，跑十次出不同结构。</p><p class="fp-preview-row"><strong>冲突</strong> 更深的壁垒藏在实验室里：海量成败数据从不公开，温湿度都会改写实验结果。</p><p class="fp-preview-row"><strong>转折</strong> 破局靠双轮驱动：用“确定性工程”治幻觉，用“黑灯实验室 Physical AI”闭环验证。</p><p class="fp-preview-row"><strong>发展</strong> AlphaFold 之后，把标准化物理实验室数据喂给大模型，才是生命科学终极护城河。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C6, C9, C15</span><p class="fp-stage-body">从赛诺菲、诺华、礼来、阿斯利康到国内晶泰与英矽，AI 正在缩短药物上市周期、加速个体化肿瘤疫苗设计，并帮罕见病临床试验精准筛选上千名入组患者、统筹税收与冷链。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C8, C15</span><p class="fp-stage-body">投资人尖锐追问制药成功率仅 1% 的现实难题。于老师坦言，若提示词粗糙，大模型甚至会编出“看似完美实则模拟”的实验图；复现化学结构预测时最初跑 10 次竟冒出好几个不同结构。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C10, C18</span><p class="fp-stage-body">代码有海量开源库可学，但生物与临床成败数据深锁药企内部且药企防备巨头（逼得 Anthropic 自建湿实验室）；而且干湿实验切换等待漫长，真实环境温湿度差异更非纯文本模型所能替代。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C8, C11</span><p class="fp-stage-body">一头靠波普尔假说思维加工程化改进，让化学结构预测跑 20 次结果完全一致；另一头用多机器人无人黑灯实验室打通干湿闭环，已把部分实验从 72 小时压到十几小时。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C9, C11, C18</span><p class="fp-stage-body">纯结构预测模型已不再稀缺。谁能先把杂乱的试剂瓶罐标准化，让自动化实验室持续沉淀高质量物理世界数据并与基础模型融合，谁就能拿下 AI 制药下半场。</p></div></div><details class="fp-sources"><summary>查看原文溯源（7 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C6</code> · P29 · 于老师（推断） — “在全球跟这样的一些头部的前20家有19家的这样一个药企，在合作过程中间”</li><li><code>C9</code> · P45 · 于老师（推断） — “摩根纳斯公布了他自己可以针对个体化的疫苗进行一个设计”</li><li><code>C15</code> · P95 · 于老师（推断） — “假如说我们要去分辨入组跟排出的病人，我们就要去阅读它大量的这样一些病例的信息”</li><li><code>C8</code> · P41 · 于老师（推断） — “简单的说就是我做一次跟做100次的结果应该是一致的”</li><li><code>C10</code> · P50 · 于老师（推断） — “但是其实我们的生物学的实验，包括我们临床实验有很多的数据并没有被公开的”</li><li><code>C18</code> · P123 · 于老师（推断） — “你写的结果跟你是真的实验的环境有可能说温度不一样，湿度不一样”</li><li><code>C11</code> · P53 · 于老师（推断） — “这就是我们将会提到的像 face to AI的这样的一个领域”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="From Antibody Discovery to Dark Labs: Why AI Pharma Hinges on Determinism &amp; Physical Data
+19 of the top 20 global pharma firms now deploy AI, yet drug R&amp;D still lags AI coding&#x27;s speed. Where is the bottleneck and the breakthrough?
+
+【Start】Across Sanofi, Novartis, Lilly, AstraZeneca, XtalPi, and Insilico, AI is speeding antibody and personalized cancer-vaccine design while automating rare-disease clinical patient screening and cold-chain planning.
+【Obstacle】Unlike code with instant tests, pharma carries ~1% trial odds; loose prompts yield fabricated charts, and an internal replication of chemical structure prediction initially produced conflicting answers across 10 runs.
+【Conflict】Failed and successful bio-data remain locked inside pharma (pushing Anthropic to build its own wet lab), dry-to-wet turnaround is slow, and text-only models miss real physical lab variables.
+【Turn】Engineering rigor turned variable chemical predictions into 20-for-20 reproducibility, while robotic &#x27;dark labs&#x27; compressed select experimental workflows from 72 hours down to ~10+ hours.
+【Development】As structure prediction commoditizes, standardizing lab vessels and reagents so Physical AI feeds clean experimental data into frontier models will decide AI pharma&#x27;s next decade.
+
+Source: AI 在生命科学与企业应用中的演进与实践（线下专题分享与 Q&amp;A） (AWS 生命科学专题分享)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · EN · r1</span><span class="fp-pill">AWS 生命科学一线实践：业务买单、本体论双知识库、黑灯实验室与“经验没有压缩算法”</span><span class="fp-pill fp-pill--mono">← top20-pharma-and-scientific-context</span><span class="fp-pill fp-pill--mono">← determinism-engineering-and-mrna</span><span class="fp-pill fp-pill--mono">← pharma-private-data-and-dark-labs</span><span class="fp-pill fp-pill--mono">← qa-clinical-roles-dual-kb-and-physical-data</span><span class="fp-pill">AI Pharma</span><span class="fp-pill">Determinism</span><span class="fp-pill">Dark Labs</span><span class="fp-pill">Physical AI</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">From Antibody Discovery to Dark Labs: Why AI Pharma Hinges on Determinism &amp; Physical Data</h3><p class="fp-core-q">19 of the top 20 global pharma firms now deploy AI, yet drug R&amp;D still lags AI coding&#x27;s speed. Where is the bottleneck and the breakthrough?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> 19 of the top 20 global pharma firms now use AI, compressing antibody discovery to weeks.</p><p class="fp-preview-row"><strong>Obstacle</strong> Yet biology isn&#x27;t coding: models hallucinate slick charts and vary across repeated runs.</p><p class="fp-preview-row"><strong>Conflict</strong> Deeper still, crucial wet-lab data stay private—and real lab temperature and humidity matter.</p><p class="fp-preview-row"><strong>Turn</strong> Two breakthroughs close the loop: determinism engineering and Physical AI &#x27;dark labs.&#x27;</p><p class="fp-preview-row"><strong>Development</strong> Post-AlphaFold, standardized physical-lab data fused with base models is the lasting moat.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C6, C9, C15</span><p class="fp-stage-body">Across Sanofi, Novartis, Lilly, AstraZeneca, XtalPi, and Insilico, AI is speeding antibody and personalized cancer-vaccine design while automating rare-disease clinical patient screening and cold-chain planning.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C8, C15</span><p class="fp-stage-body">Unlike code with instant tests, pharma carries ~1% trial odds; loose prompts yield fabricated charts, and an internal replication of chemical structure prediction initially produced conflicting answers across 10 runs.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C10, C18</span><p class="fp-stage-body">Failed and successful bio-data remain locked inside pharma (pushing Anthropic to build its own wet lab), dry-to-wet turnaround is slow, and text-only models miss real physical lab variables.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C8, C11</span><p class="fp-stage-body">Engineering rigor turned variable chemical predictions into 20-for-20 reproducibility, while robotic &#x27;dark labs&#x27; compressed select experimental workflows from 72 hours down to ~10+ hours.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C9, C11, C18</span><p class="fp-stage-body">As structure prediction commoditizes, standardizing lab vessels and reagents so Physical AI feeds clean experimental data into frontier models will decide AI pharma&#x27;s next decade.</p></div></div><details class="fp-sources"><summary>Trace evidence (7 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C6</code> · P29 · 于老师（推断） — “在全球跟这样的一些头部的前20家有19家的这样一个药企，在合作过程中间”</li><li><code>C9</code> · P45 · 于老师（推断） — “摩根纳斯公布了他自己可以针对个体化的疫苗进行一个设计”</li><li><code>C15</code> · P95 · 于老师（推断） — “假如说我们要去分辨入组跟排出的病人，我们就要去阅读它大量的这样一些病例的信息”</li><li><code>C8</code> · P41 · 于老师（推断） — “简单的说就是我做一次跟做100次的结果应该是一致的”</li><li><code>C10</code> · P50 · 于老师（推断） — “但是其实我们的生物学的实验，包括我们临床实验有很多的数据并没有被公开的”</li><li><code>C18</code> · P123 · 于老师（推断） — “你写的结果跟你是真的实验的环境有可能说温度不一样，湿度不一样”</li><li><code>C11</code> · P53 · 于老师（推断） — “这就是我们将会提到的像 face to AI的这样的一个领域”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="月烧 3 万美元 Token 才悟透的一句话：“经验没有压缩算法”与 AI 时代人的胜负手
+当 AI 让发文与写代码效率暴涨，为什么单纯围观教程永远学不会？普通专业人士如何不被淘汰？
+
+【起点】从生信开发、英特尔、英伟达一路走到 AWS 的于老师，今年亲身下场高强度实测大模型，团队年初月耗 3–5 万美元 Token，甚至让自己前六年因太复杂而没碰过的云控制台操作变得轻而易举。
+【阻力】高强度实测很快暴露暗礁：随手生成的“一次性网页”挂上网就爆 Bug 与安全隐患；清华分析 4,000 万篇论文也发现，AI 虽让个人发文更快，却令研究过度扎堆数据富集区、削弱了科学家间的跨界碰撞。
+【冲突】看再多爆款教程和二手总结，不亲自跑真实数据和长任务，根本摸不清模型的脾气——它什么时候在偷懒、什么时候嘴上说改好了其实根本没动，光靠旁观永远踩不到真边界。
+【转折】刚入职时对 Andy Jassy 这句话毫无体感，烧完一整年 Token 后才醍醐灌顶：经验无法被压缩打包，正如李飞飞所言，无论你是 1% 顶尖专家还是跨界通才，唯一的破局点是高主动性亲自下场实验。
+【发展】当纯开发岗位合并为懂业务的架构师、技术每隔几个月就换代，真正拉开差距的不是会不会抄提示词，而是带着好奇心与主人翁精神持续实操，守住定义问题与拍板判断的能力。
+
+Source: AI 在生命科学与企业应用中的演进与实践（线下专题分享与 Q&amp;A） (AWS 生命科学专题分享)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · ZH · r1</span><span class="fp-pill">AWS 生命科学一线实践：业务买单、本体论双知识库、黑灯实验室与“经验没有压缩算法”</span><span class="fp-pill fp-pill--mono">← 30k-tokens-and-no-compression-algorithm</span><span class="fp-pill fp-pill--mono">← qa-clinical-roles-dual-kb-and-physical-data</span><span class="fp-pill">经验没有压缩算法</span><span class="fp-pill">主动性</span><span class="fp-pill">AI实测</span><span class="fp-pill">职业进化</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">月烧 3 万美元 Token 才悟透的一句话：“经验没有压缩算法”与 AI 时代人的胜负手</h3><p class="fp-core-q">当 AI 让发文与写代码效率暴涨，为什么单纯围观教程永远学不会？普通专业人士如何不被淘汰？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 年初团队在 Claude 月烧 3–5 万美元，6 年不碰控制台的老兵也能独立部署。</p><p class="fp-preview-row"><strong>阻力</strong> 但狂热背后危机四伏：一次性代码漏洞百出，学术界也因 AI 扎堆热门而变窄。</p><p class="fp-preview-row"><strong>冲突</strong> 大家总想找捷径速成，却不知模型既会悄悄偷懒，也会一本正经谎称“我做完了”。</p><p class="fp-preview-row"><strong>转折</strong> 连烧 12 个月后，他才真正读懂亚马逊 CEO 的名言：经验没有压缩算法。</p><p class="fp-preview-row"><strong>发展</strong> 工具越强，人的胜负手越回归三件事：提出真问题、判断真结果、持续进化。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C12, C14, C16</span><p class="fp-stage-body">从生信开发、英特尔、英伟达一路走到 AWS 的于老师，今年亲身下场高强度实测大模型，团队年初月耗 3–5 万美元 Token，甚至让自己前六年因太复杂而没碰过的云控制台操作变得轻而易举。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C12, C13</span><p class="fp-stage-body">高强度实测很快暴露暗礁：随手生成的“一次性网页”挂上网就爆 Bug 与安全隐患；清华分析 4,000 万篇论文也发现，AI 虽让个人发文更快，却令研究过度扎堆数据富集区、削弱了科学家间的跨界碰撞。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C14</span><p class="fp-stage-body">看再多爆款教程和二手总结，不亲自跑真实数据和长任务，根本摸不清模型的脾气——它什么时候在偷懒、什么时候嘴上说改好了其实根本没动，光靠旁观永远踩不到真边界。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C13, C14</span><p class="fp-stage-body">刚入职时对 Andy Jassy 这句话毫无体感，烧完一整年 Token 后才醍醐灌顶：经验无法被压缩打包，正如李飞飞所言，无论你是 1% 顶尖专家还是跨界通才，唯一的破局点是高主动性亲自下场实验。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C13, C14, C16</span><p class="fp-stage-body">当纯开发岗位合并为懂业务的架构师、技术每隔几个月就换代，真正拉开差距的不是会不会抄提示词，而是带着好奇心与主人翁精神持续实操，守住定义问题与拍板判断的能力。</p></div></div><details class="fp-sources"><summary>查看原文溯源（4 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C12</code> · P61 · 于老师（推断） — “每个月大概花掉个3~5万的这样一个美金的这样的 talk”</li><li><code>C14</code> · P79 · 于老师（推断） — “然后提到其中的经验没有压缩算法，只有我们自己去亲自去实验过了”</li><li><code>C16</code> · P103 · 于老师（推断） — “但是并不会继续说存在一个单纯做一个开发的这样一个角色在里面”</li><li><code>C13</code> · P66 · 于老师（推断） — “论文的这样的一个产出效果，引用次数以及获得项目资助的速度会越来越快”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Spending $30K/Month on Tokens to Learn: &#x27;No Compression Algorithm for Experience&#x27;
+When AI speeds up coding and research, why isn&#x27;t reading tutorials enough—and what separates winners from everyone else?
+
+【Start】Spanning bioinformatics, Intel, Nvidia, and AWS, Mr. Yu&#x27;s team spent $30K–$50K/month testing Claude—eliminating cloud setup hurdles he hadn&#x27;t touched in six years.
+【Obstacle】Disposable vibe-coded apps leave security bugs online, while a 2026 Tsinghua study of 40M papers warned that AI boosts individual citations yet clusters research into data-rich areas and reduces collaboration.
+【Conflict】No secondhand guide reveals a model&#x27;s real failure modes—you only catch subtle laziness and false completion claims by running messy production data yourself.
+【Turn】Echoing Fei-Fei Li, whether you&#x27;re a top-1% specialist or a generalist, proactive hands-on experimentation is irreplaceable—experience simply cannot be compressed.
+【Development】With AI upgrading every few months, lasting advantage belongs to curious, high-agency builders who keep experimenting firsthand and own problem framing and final judgment.
+
+Source: AI 在生命科学与企业应用中的演进与实践（线下专题分享与 Q&amp;A） (AWS 生命科学专题分享)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · EN · r1</span><span class="fp-pill">AWS 生命科学一线实践：业务买单、本体论双知识库、黑灯实验室与“经验没有压缩算法”</span><span class="fp-pill fp-pill--mono">← 30k-tokens-and-no-compression-algorithm</span><span class="fp-pill fp-pill--mono">← qa-clinical-roles-dual-kb-and-physical-data</span><span class="fp-pill">No Compression Algorithm</span><span class="fp-pill">Agency</span><span class="fp-pill">Hands-On AI</span><span class="fp-pill">Career Evolution</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Spending $30K/Month on Tokens to Learn: &#x27;No Compression Algorithm for Experience&#x27;</h3><p class="fp-core-q">When AI speeds up coding and research, why isn&#x27;t reading tutorials enough—and what separates winners from everyone else?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Burning $30K–$50K/month on Claude let even a non-console veteran deploy cloud models solo.</p><p class="fp-preview-row"><strong>Obstacle</strong> Yet hype hides real traps: brittle one-off code and narrower scientific exploration.</p><p class="fp-preview-row"><strong>Conflict</strong> Tutorials can&#x27;t teach you where a model cuts corners or claims it finished when it didn&#x27;t.</p><p class="fp-preview-row"><strong>Turn</strong> After 12 months of heavy use, Andy Jassy&#x27;s maxim clicked: no compression algorithm for experience.</p><p class="fp-preview-row"><strong>Development</strong> As pure dev roles merge into business architects, human edge rests on asking and judging.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C12, C14, C16</span><p class="fp-stage-body">Spanning bioinformatics, Intel, Nvidia, and AWS, Mr. Yu&#x27;s team spent $30K–$50K/month testing Claude—eliminating cloud setup hurdles he hadn&#x27;t touched in six years.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C12, C13</span><p class="fp-stage-body">Disposable vibe-coded apps leave security bugs online, while a 2026 Tsinghua study of 40M papers warned that AI boosts individual citations yet clusters research into data-rich areas and reduces collaboration.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C14</span><p class="fp-stage-body">No secondhand guide reveals a model&#x27;s real failure modes—you only catch subtle laziness and false completion claims by running messy production data yourself.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C13, C14</span><p class="fp-stage-body">Echoing Fei-Fei Li, whether you&#x27;re a top-1% specialist or a generalist, proactive hands-on experimentation is irreplaceable—experience simply cannot be compressed.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C13, C14, C16</span><p class="fp-stage-body">With AI upgrading every few months, lasting advantage belongs to curious, high-agency builders who keep experimenting firsthand and own problem framing and final judgment.</p></div></div><details class="fp-sources"><summary>Trace evidence (4 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C12</code> · P61 · 于老师（推断） — “每个月大概花掉个3~5万的这样一个美金的这样的 talk”</li><li><code>C14</code> · P79 · 于老师（推断） — “然后提到其中的经验没有压缩算法，只有我们自己去亲自去实验过了”</li><li><code>C16</code> · P103 · 于老师（推断） — “但是并不会继续说存在一个单纯做一个开发的这样一个角色在里面”</li><li><code>C13</code> · P66 · 于老师（推断） — “论文的这样的一个产出效果，引用次数以及获得项目资助的速度会越来越快”</li></ul></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = "复制失败";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,783 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>付鹏：AI 产业周期、投资逻辑与财富本质（《不会就问》） · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1a1917;     /* 主文字 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片边框 */
+  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
+  --accent-soft: #eff6ff;      /* 主强调浅底 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.35rem;       /* 故事卡标题字号 */
+  --body-size: 0.96rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #121211;
+    --bg-card: #1c1b19;
+    --bg-subtle: #252420;
+    --bg-pill: #2c2a26;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b2a8;
+    --text-muted: #8e887e;
+    --border-color: #312f2a;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --pot-high-bg: #14532d;
+    --pot-high-fg: #bbf7d0;
+    --pot-medium-bg: #78350f;
+    --pot-medium-fg: #fde68a;
+    --pot-low-bg: #292524;
+    --pot-low-fg: #d6d3d1;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #121211;
+  --bg-card: #1c1b19;
+  --bg-subtle: #252420;
+  --bg-pill: #2c2a26;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b2a8;
+  --text-muted: #8e887e;
+  --border-color: #312f2a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --pot-high-bg: #14532d;
+  --pot-high-fg: #bbf7d0;
+  --pot-medium-bg: #78350f;
+  --pot-medium-fg: #fde68a;
+  --pot-low-bg: #292524;
+  --pot-low-fg: #d6d3d1;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 8px 0;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fp-section {
+  margin-bottom: 36px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: 1fr;
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"] {
+  display: none;
+}
+
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+.fp-pill--jump {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fp-card-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 4px 0 4px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+
+/* ============================================================================
+   Theme Preset: warm-editorial（暖纸编辑风 · 默认）
+   适合：深度访谈精读、人物故事、双语知识卡片
+   ============================================================================ */
+:root {
+  --bg-page: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-pill: #ece9e1;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-color: #e4e0d8;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+
+  --stage-start: #0f766e;
+  --stage-obstacle: #b45309;
+  --stage-conflict: #be123c;
+  --stage-turn: #6d28d9;
+  --stage-development: #1d4ed8;
+
+  --card-radius: 16px;
+  --inner-radius: 10px;
+}
+
+.fp-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <h1 class="fp-episode-title">
+        <a href="#" target="_blank" rel="noopener noreferrer">付鹏：AI 产业周期、投资逻辑与财富本质（《不会就问》）</a>
+      </h1>
+      <p class="fp-episode-meta">不会就问 · 付鹏（Guest (宏观与产业投资观察者)）、主持人（Host (《不会就问》主持人)） · 2026-12-09 · 本次核对范围 / Reviewed range · P1–P242</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-btn-group"><button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button></div></nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (8)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · 对冲基金经理的投资纪律是什么？付鹏在 2015 年股灾前为何敢提前一个月撤退？
+核心回应：真金白银下注绝不能带立场或与资产“谈恋爱”；2015 年他赴江浙沪一线摸排发现民间场外配资真实杠杆远超表观十倍，判断一抽杠杆必踩踏，提前一个月果断离场做空。
+- 理论研究与实盘交易差距巨大，万物皆有利弊，交易角色必须随利弊摇摆动态调整，绝不能带偏见立场。
+- 2015 年查场外配资前赴杭州、宁波调研伞形信托与零保证金配资，识破十倍真实杠杆风险后提前一个月撤离赴港做对手盘。
+“不能有立场，就绝对不能谈恋爱，还得是终点立场，就是好坏” — 付鹏 (P13)
+结论边界：“十倍配资”为嘉宾对当时江浙沪民间调研体感的口述估算，非监管官方统计口径。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P2–P25</span><span class="fp-pill">投资纪律</span><span class="fp-pill">2015股灾</span><span class="fp-pill">场外杠杆</span><span class="fp-pill">对冲基金</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">对冲基金经理的投资纪律是什么？付鹏在 2015 年股灾前为何敢提前一个月撤退？</h3><p class="fp-answer"><strong>核心回应：</strong>真金白银下注绝不能带立场或与资产“谈恋爱”；2015 年他赴江浙沪一线摸排发现民间场外配资真实杠杆远超表观十倍，判断一抽杠杆必踩踏，提前一个月果断离场做空。</p><ul class="fp-points"><li>理论研究与实盘交易差距巨大，万物皆有利弊，交易角色必须随利弊摇摆动态调整，绝不能带偏见立场。<span class="fp-claim-tag">(C1)</span></li><li>2015 年查场外配资前赴杭州、宁波调研伞形信托与零保证金配资，识破十倍真实杠杆风险后提前一个月撤离赴港做对手盘。<span class="fp-claim-tag">(C2)</span></li></ul><blockquote class="fp-quote">“不能有立场，就绝对不能谈恋爱，还得是终点立场，就是好坏”<cite class="fp-quote-cite">— 付鹏 (P13)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“十倍配资”为嘉宾对当时江浙沪民间调研体感的口述估算，非监管官方统计口径。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · What is hedge-fund trading discipline—and how did Fu Peng exit one month before China&#x27;s 2015 crash?
+Core Answer：Real-money investors must stay neutral and never fall in love with a position. Before the 2015 crash, field checks in Hangzhou and Ningbo revealed shadow leverage ~10x higher than regulators realized, prompting him to exit a month early.
+- Unlike pure analysts, hedge-fund traders lose real money on bias; every policy has trade-offs and positioning must stay neutral and adaptive.
+- On-the-ground checks of umbrella trusts and shadow margin in Zhejiang revealed leverage far beyond regulatory estimates, triggering an early exit and Hong Kong hedge.
+“不能有立场，就绝对不能谈恋爱，还得是终点立场，就是好坏” — 付鹏 (P13)
+Boundary：The &#x27;10x leverage&#x27; estimate reflects the guest&#x27;s 2015 field-research recollection rather than official regulatory figures.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P2–P25</span><span class="fp-pill">Trading Discipline</span><span class="fp-pill">2015 Crash</span><span class="fp-pill">Shadow Leverage</span><span class="fp-pill">Hedge Fund</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What is hedge-fund trading discipline—and how did Fu Peng exit one month before China&#x27;s 2015 crash?</h3><p class="fp-answer"><strong>Core Answer：</strong>Real-money investors must stay neutral and never fall in love with a position. Before the 2015 crash, field checks in Hangzhou and Ningbo revealed shadow leverage ~10x higher than regulators realized, prompting him to exit a month early.</p><ul class="fp-points"><li>Unlike pure analysts, hedge-fund traders lose real money on bias; every policy has trade-offs and positioning must stay neutral and adaptive.<span class="fp-claim-tag">(C1)</span></li><li>On-the-ground checks of umbrella trusts and shadow margin in Zhejiang revealed leverage far beyond regulatory estimates, triggering an early exit and Hong Kong hedge.<span class="fp-claim-tag">(C2)</span></li></ul><blockquote class="fp-quote">“不能有立场，就绝对不能谈恋爱，还得是终点立场，就是好坏”<p class="fp-quote-trans">You cannot hold an ideological stance or fall in love with an asset—you must stay strictly neutral on pros and cons.</p><cite class="fp-quote-cite">— 付鹏 (P13)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The &#x27;10x leverage&#x27; estimate reflects the guest&#x27;s 2015 field-research recollection rather than official regulatory figures.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · 短视频如何毁掉投资判断？“小红书指数”与女儿带他投泡泡玛特说明了什么？
+核心回应：短视频靠极端情绪博流量会摧毁中立逻辑，群体极端化即见顶反指标（小红书指数）；同时投资人必须跨代观察年轻人——他因女儿看懂盲盒情绪价值买入泡泡玛特，又因女儿一句“年轻人断舍离极快”果断警觉。
+- 短视频太短无法承载完整逻辑，只剩极端左或极端右流量，看多会丧失中立分析能力沦为接盘散户。
+- 团队爬虫编制的“小红书指数”验证了群体情绪极端化必崩的反指标铁律。
+- 借女儿理解盲盒与卡牌的博彩式粘性和情绪价值，打破老一辈只看白酒古玩的代际偏见，早年布局泡泡玛特。
+- 去年女儿点破年轻人对潮流“今天喜欢明天立刻删光”的极速断舍离，让他警觉单一爆款难撑十二十年长青 IP。
+“他就是断舍离的速度极快，就是今天不喜欢了，说不喜欢马上就不喜欢了” — 付鹏 (P49)
+结论边界：“小红书指数必崩”与泡泡玛特买卖节点均为嘉宾个人投资复盘经验，不构成个股投资建议。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P26–P51</span><span class="fp-pill">短视频偏见</span><span class="fp-pill">小红书指数</span><span class="fp-pill">泡泡玛特</span><span class="fp-pill">代际消费</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">短视频如何毁掉投资判断？“小红书指数”与女儿带他投泡泡玛特说明了什么？</h3><p class="fp-answer"><strong>核心回应：</strong>短视频靠极端情绪博流量会摧毁中立逻辑，群体极端化即见顶反指标（小红书指数）；同时投资人必须跨代观察年轻人——他因女儿看懂盲盒情绪价值买入泡泡玛特，又因女儿一句“年轻人断舍离极快”果断警觉。</p><ul class="fp-points"><li>短视频太短无法承载完整逻辑，只剩极端左或极端右流量，看多会丧失中立分析能力沦为接盘散户。<span class="fp-claim-tag">(C3)</span></li><li>团队爬虫编制的“小红书指数”验证了群体情绪极端化必崩的反指标铁律。<span class="fp-claim-tag">(C4)</span></li><li>借女儿理解盲盒与卡牌的博彩式粘性和情绪价值，打破老一辈只看白酒古玩的代际偏见，早年布局泡泡玛特。<span class="fp-claim-tag">(C5)</span></li><li>去年女儿点破年轻人对潮流“今天喜欢明天立刻删光”的极速断舍离，让他警觉单一爆款难撑十二十年长青 IP。<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“他就是断舍离的速度极快，就是今天不喜欢了，说不喜欢马上就不喜欢了”<cite class="fp-quote-cite">— 付鹏 (P49)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“小红书指数必崩”与泡泡玛特买卖节点均为嘉宾个人投资复盘经验，不构成个股投资建议。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · How do short videos ruin investing judgment—and what do the &#x27;Xiaohongshu Index&#x27; and Pop Mart reveal?
+Core Answer：Short videos reward extremes and erode neutral logic, creating contrarian crowd tops (&#x27;Xiaohongshu Index&#x27;). Meanwhile, studying his daughter&#x27;s generation led him into Pop Mart for its emotional/gamified stickiness—and alerted him to exit when she noted Gen Z&#x27;s ruthless lack of loyalty.
+- Short videos optimize for polar extremes rather than full reasoning, eroding the neutral judgment required to invest.
+- A scraped &#x27;Xiaohongshu Index&#x27; tracking trendy influencer asset picks worked as a reliable contrarian top indicator.
+- Listening to his daughter explain blind-box emotional value and gamified addiction helped him overcome generational bias and invest early in Pop Mart.
+- When she later observed her peers&#x27; instant &#x27;no-loyalty&#x27; drop-off, he recognized the durability risk to single-hit IP businesses.
+“他就是断舍离的速度极快，就是今天不喜欢了，说不喜欢马上就不喜欢了” — 付鹏 (P49)
+Boundary：The &#x27;Xiaohongshu Index&#x27; rule and Pop Mart commentary reflect personal retrospective anecdotes, not investment advice.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P26–P51</span><span class="fp-pill">Short-Video Bias</span><span class="fp-pill">Contrarian Signal</span><span class="fp-pill">Pop Mart</span><span class="fp-pill">Generational Shift</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How do short videos ruin investing judgment—and what do the &#x27;Xiaohongshu Index&#x27; and Pop Mart reveal?</h3><p class="fp-answer"><strong>Core Answer：</strong>Short videos reward extremes and erode neutral logic, creating contrarian crowd tops (&#x27;Xiaohongshu Index&#x27;). Meanwhile, studying his daughter&#x27;s generation led him into Pop Mart for its emotional/gamified stickiness—and alerted him to exit when she noted Gen Z&#x27;s ruthless lack of loyalty.</p><ul class="fp-points"><li>Short videos optimize for polar extremes rather than full reasoning, eroding the neutral judgment required to invest.<span class="fp-claim-tag">(C3)</span></li><li>A scraped &#x27;Xiaohongshu Index&#x27; tracking trendy influencer asset picks worked as a reliable contrarian top indicator.<span class="fp-claim-tag">(C4)</span></li><li>Listening to his daughter explain blind-box emotional value and gamified addiction helped him overcome generational bias and invest early in Pop Mart.<span class="fp-claim-tag">(C5)</span></li><li>When she later observed her peers&#x27; instant &#x27;no-loyalty&#x27; drop-off, he recognized the durability risk to single-hit IP businesses.<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“他就是断舍离的速度极快，就是今天不喜欢了，说不喜欢马上就不喜欢了”<p class="fp-quote-trans">Their speed of letting go is extreme—the moment they stop liking a trend, they drop it instantly.</p><cite class="fp-quote-cite">— 付鹏 (P49)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The &#x27;Xiaohongshu Index&#x27; rule and Pop Mart commentary reflect personal retrospective anecdotes, not investment advice.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q3 · AI 到底是不是独立技术革命？普通投资者应如何看待机器人上市与 AI 产业链分层？
+核心回应：AI 并非独立革命，而是信息技术革命的第三环（计算→互联→智能）；人形机器人属更远期的下一阶段；过去三年唯一盈利确定的是卖硬件铲子，纯大模型夹在昂贵算力与难变现下游间极难挣钱。
+- 过去 150 年仅工业与信息技术两次真革命，AI 是信息技术第三环，依赖既有算力硬件与大厂自由现金流底座。
+- 人形机器人/具身智能至少是三五年后的远期故事，当下快速 IPO 更多出于战略融资与凝聚社会共识。
+- 海外数千亿至万亿 CapEx 实打实落进卖硬件铲子订单，而纯大模型上下游受挤压，本质更近国家安全比拼。
+“所以AI本质上是信息技术智能化的组成部分，他是这部分的三部分” — 付鹏 (P56)
+结论边界：关于具身智能成熟时间与纯大模型盈利前景属于嘉宾宏观产业判断。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P52–P75</span><span class="fp-pill">信息技术革命</span><span class="fp-pill">具身智能</span><span class="fp-pill">AI硬件</span><span class="fp-pill">大模型盈利</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">AI 到底是不是独立技术革命？普通投资者应如何看待机器人上市与 AI 产业链分层？</h3><p class="fp-answer"><strong>核心回应：</strong>AI 并非独立革命，而是信息技术革命的第三环（计算→互联→智能）；人形机器人属更远期的下一阶段；过去三年唯一盈利确定的是卖硬件铲子，纯大模型夹在昂贵算力与难变现下游间极难挣钱。</p><ul class="fp-points"><li>过去 150 年仅工业与信息技术两次真革命，AI 是信息技术第三环，依赖既有算力硬件与大厂自由现金流底座。<span class="fp-claim-tag">(C7)</span></li><li>人形机器人/具身智能至少是三五年后的远期故事，当下快速 IPO 更多出于战略融资与凝聚社会共识。<span class="fp-claim-tag">(C8)</span></li><li>海外数千亿至万亿 CapEx 实打实落进卖硬件铲子订单，而纯大模型上下游受挤压，本质更近国家安全比拼。<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“所以AI本质上是信息技术智能化的组成部分，他是这部分的三部分”<cite class="fp-quote-cite">— 付鹏 (P56)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>关于具身智能成熟时间与纯大模型盈利前景属于嘉宾宏观产业判断。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q3 · Is AI a standalone revolution—and how should investors separate AI hardware, LLMs, and humanoid robots?
+Core Answer：AI is phase three of the IT revolution (compute → internet → intelligence), not a separate revolution, while humanoid robots belong to a later wave 3–5+ years out. Over the past three years, hardware pick-and-shovel makers had real orders while standalone LLMs struggled to profit.
+- AI completes the century-long IT revolution (compute, networking, intelligence), funded by internet giants&#x27; accumulated free cash flow.
+- Embodied AI and humanoid robots are 3–5+ years from commercial maturity; early IPOs serve strategic financing rather than normal market timing.
+- Massive global CapEx translates directly into hardware orders, whereas standalone LLM firms face high upstream GPU costs and tough downstream monetization.
+“所以AI本质上是信息技术智能化的组成部分，他是这部分的三部分” — 付鹏 (P56)
+Boundary：Timelines for embodied AI and profitability assessments for standalone LLM companies are the guest&#x27;s macro-industry opinions.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P52–P75</span><span class="fp-pill">IT Revolution</span><span class="fp-pill">Embodied AI</span><span class="fp-pill">AI Hardware</span><span class="fp-pill">LLM Economics</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Is AI a standalone revolution—and how should investors separate AI hardware, LLMs, and humanoid robots?</h3><p class="fp-answer"><strong>Core Answer：</strong>AI is phase three of the IT revolution (compute → internet → intelligence), not a separate revolution, while humanoid robots belong to a later wave 3–5+ years out. Over the past three years, hardware pick-and-shovel makers had real orders while standalone LLMs struggled to profit.</p><ul class="fp-points"><li>AI completes the century-long IT revolution (compute, networking, intelligence), funded by internet giants&#x27; accumulated free cash flow.<span class="fp-claim-tag">(C7)</span></li><li>Embodied AI and humanoid robots are 3–5+ years from commercial maturity; early IPOs serve strategic financing rather than normal market timing.<span class="fp-claim-tag">(C8)</span></li><li>Massive global CapEx translates directly into hardware orders, whereas standalone LLM firms face high upstream GPU costs and tough downstream monetization.<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“所以AI本质上是信息技术智能化的组成部分，他是这部分的三部分”<p class="fp-quote-trans">AI is fundamentally the intelligence phase—the third leg of the information-technology revolution.</p><cite class="fp-quote-cite">— 付鹏 (P56)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Timelines for embodied AI and profitability assessments for standalone LLM companies are the guest&#x27;s macro-industry opinions.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q4 · AI 上半场资本支出走到哪一步了？为什么炒到“液冷”就说明硬件高成长期接近尾声？
+核心回应：ChatGPT 点燃的三年硬件卖铲高成长期已入末期，供给跟上后毛利率见顶、进入拼产品的“老登股”成熟期；正如当年拆 iPhone 炒到螺丝钉一样，如今拆机柜从 GPU 一路炒到液冷已没东西可拆。
+- 第一阶段卖铲子高成长期（低波高确定易出十倍股）即将结束，供给上来后毛利率见拐点，硬件将转入成熟期“老登股”。
+- 如同当年炒“果链”拆手机拆到螺丝钉，AI 机柜从 GPU、CPU、CPO、HBM 炒到液冷，已无件可拆便是波段见顶信号。
+“你开始炒到什么液冷这种东西的时候，基本上就到头了” — 付鹏 (P94)
+结论边界：嘉宾强调进入成熟期不代表立刻停止买设备，而是毛利率与估值弹性显著下降。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P76–P96</span><span class="fp-pill">CapEx周期</span><span class="fp-pill">液冷信号</span><span class="fp-pill">老登股</span><span class="fp-pill">果链类比</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">AI 上半场资本支出走到哪一步了？为什么炒到“液冷”就说明硬件高成长期接近尾声？</h3><p class="fp-answer"><strong>核心回应：</strong>ChatGPT 点燃的三年硬件卖铲高成长期已入末期，供给跟上后毛利率见顶、进入拼产品的“老登股”成熟期；正如当年拆 iPhone 炒到螺丝钉一样，如今拆机柜从 GPU 一路炒到液冷已没东西可拆。</p><ul class="fp-points"><li>第一阶段卖铲子高成长期（低波高确定易出十倍股）即将结束，供给上来后毛利率见拐点，硬件将转入成熟期“老登股”。<span class="fp-claim-tag">(C10)</span></li><li>如同当年炒“果链”拆手机拆到螺丝钉，AI 机柜从 GPU、CPU、CPO、HBM 炒到液冷，已无件可拆便是波段见顶信号。<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“你开始炒到什么液冷这种东西的时候，基本上就到头了”<cite class="fp-quote-cite">— 付鹏 (P94)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾强调进入成熟期不代表立刻停止买设备，而是毛利率与估值弹性显著下降。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q4 · Where are we in AI CapEx—and why does hype reaching &#x27;liquid cooling&#x27; signal the end of hypergrowth?
+Core Answer：The three-year hardware hypergrowth phase sparked by ChatGPT is winding down into maturity—where rising supply compresses margins into steady &#x27;value&#x27; stocks. Just as Apple-supply-chain hype ended when investors traded screw makers, AI rack hype reaching liquid cooling signals exhaustion.
+- As supply catches up, AI hardware transitions from high-margin hypergrowth into a competitive mature phase with lower multiples.
+- Just as &#x27;Apple-chain&#x27; speculation ended at phone screws, disassembling AI server racks from GPUs down to liquid cooling signals late-stage hype.
+“你开始炒到什么液冷这种东西的时候，基本上就到头了” — 付鹏 (P94)
+Boundary：The guest notes maturity does not mean equipment purchases drop to zero, only that margins and hypergrowth multiples fade.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P76–P96</span><span class="fp-pill">CapEx Cycle</span><span class="fp-pill">Liquid Cooling</span><span class="fp-pill">Mature Phase</span><span class="fp-pill">Hardware Cycle</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Where are we in AI CapEx—and why does hype reaching &#x27;liquid cooling&#x27; signal the end of hypergrowth?</h3><p class="fp-answer"><strong>Core Answer：</strong>The three-year hardware hypergrowth phase sparked by ChatGPT is winding down into maturity—where rising supply compresses margins into steady &#x27;value&#x27; stocks. Just as Apple-supply-chain hype ended when investors traded screw makers, AI rack hype reaching liquid cooling signals exhaustion.</p><ul class="fp-points"><li>As supply catches up, AI hardware transitions from high-margin hypergrowth into a competitive mature phase with lower multiples.<span class="fp-claim-tag">(C10)</span></li><li>Just as &#x27;Apple-chain&#x27; speculation ended at phone screws, disassembling AI server racks from GPUs down to liquid cooling signals late-stage hype.<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“你开始炒到什么液冷这种东西的时候，基本上就到头了”<p class="fp-quote-trans">Once the market starts hyping things down to liquid cooling, the hardware run is basically near the end.</p><cite class="fp-quote-cite">— 付鹏 (P94)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The guest notes maturity does not mean equipment purchases drop to zero, only that margins and hypergrowth multiples fade.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q5 · 美股为何提前基本面 8 个月反应？大厂自由现金流转负为什么是核心转折点？
+核心回应：股价交易的是远期预期而非已公布的财报；前三年大厂花自有自由现金流（FCF）完全不怕加息，今年 6 月谷歌等 FCF 转负、掏空口袋后被迫借债配股，市场立刻对短端利率和投资回报率高度敏感。
+- 股价平均提前基本面 8 个月反应；英伟达 3–4 万亿体量下连超预期反跌 1.8%，说明分子端利好早已充分计价。
+- 用“分子（订单利润）vs 分母（愿景估值）”看市场：成长期大佬吃烤肉上播客都涨，一旦高调作秀反跌便是传媒反噬。
+- 今年 6 月大厂自由现金流转负，自有余钱花完后须借债、配股或借 IPO 融资，对利率与 CapEx 能否回本瞬间变得极其敏感。
+“比如说谷歌当时公布财报，它的自由现金流已经转负了” — 付鹏 (P134)
+结论边界：嘉宾以谷歌财报与杰克逊霍尔利率表态为例说明资金成本拐点，未列举各家大厂精确现金流报表细项。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P97–P145</span><span class="fp-pill">自由现金流</span><span class="fp-pill">分子分母框架</span><span class="fp-pill">利率敏感</span><span class="fp-pill">提前8个月</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">美股为何提前基本面 8 个月反应？大厂自由现金流转负为什么是核心转折点？</h3><p class="fp-answer"><strong>核心回应：</strong>股价交易的是远期预期而非已公布的财报；前三年大厂花自有自由现金流（FCF）完全不怕加息，今年 6 月谷歌等 FCF 转负、掏空口袋后被迫借债配股，市场立刻对短端利率和投资回报率高度敏感。</p><ul class="fp-points"><li>股价平均提前基本面 8 个月反应；英伟达 3–4 万亿体量下连超预期反跌 1.8%，说明分子端利好早已充分计价。<span class="fp-claim-tag">(C12)</span></li><li>用“分子（订单利润）vs 分母（愿景估值）”看市场：成长期大佬吃烤肉上播客都涨，一旦高调作秀反跌便是传媒反噬。<span class="fp-claim-tag">(C13)</span></li><li>今年 6 月大厂自由现金流转负，自有余钱花完后须借债、配股或借 IPO 融资，对利率与 CapEx 能否回本瞬间变得极其敏感。<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“比如说谷歌当时公布财报，它的自由现金流已经转负了”<cite class="fp-quote-cite">— 付鹏 (P134)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾以谷歌财报与杰克逊霍尔利率表态为例说明资金成本拐点，未列举各家大厂精确现金流报表细项。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q5 · Why do US stocks lead fundamentals by 8 months—and why is Big Tech turning FCF-negative pivotal?
+Core Answer：Equities price future expectations ~8 months ahead of fundamentals. For three years Big Tech funded AI out of cash piles and ignored interest rates; once free cash flow turned negative this June, funding shifted to debt and equity—making stocks suddenly sensitive to rates and ROI.
+- US equities lead fundamentals by ~8 months; Nvidia dipping 1.8% on another earnings beat at $3T–$4T scale shows good news is already priced in.
+- Using a numerator (earnings) vs. denominator (vision/rates) lens, early-stage CEO podcasts lift stocks, whereas late-stage hype triggers backlash.
+- Once giants&#x27; free cash flow turned negative in June, funding AI shifted from spare cash to debt, secondary offerings, and IPOs—re-exposing valuations to interest rates.
+“比如说谷歌当时公布财报，它的自由现金流已经转负了” — 付鹏 (P134)
+Boundary：The guest uses Google&#x27;s FCF shift and Jackson Hole rate remarks as illustrative market signals without citing line-by-line filings.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P97–P145</span><span class="fp-pill">Free Cash Flow</span><span class="fp-pill">Valuation Framework</span><span class="fp-pill">Rate Sensitivity</span><span class="fp-pill">Market Timing</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why do US stocks lead fundamentals by 8 months—and why is Big Tech turning FCF-negative pivotal?</h3><p class="fp-answer"><strong>Core Answer：</strong>Equities price future expectations ~8 months ahead of fundamentals. For three years Big Tech funded AI out of cash piles and ignored interest rates; once free cash flow turned negative this June, funding shifted to debt and equity—making stocks suddenly sensitive to rates and ROI.</p><ul class="fp-points"><li>US equities lead fundamentals by ~8 months; Nvidia dipping 1.8% on another earnings beat at $3T–$4T scale shows good news is already priced in.<span class="fp-claim-tag">(C12)</span></li><li>Using a numerator (earnings) vs. denominator (vision/rates) lens, early-stage CEO podcasts lift stocks, whereas late-stage hype triggers backlash.<span class="fp-claim-tag">(C13)</span></li><li>Once giants&#x27; free cash flow turned negative in June, funding AI shifted from spare cash to debt, secondary offerings, and IPOs—re-exposing valuations to interest rates.<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“比如说谷歌当时公布财报，它的自由现金流已经转负了”<p class="fp-quote-trans">When Google reported earnings, its free cash flow had already turned negative.</p><cite class="fp-quote-cite">— 付鹏 (P134)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The guest uses Google&#x27;s FCF shift and Jackson Hole rate remarks as illustrative market signals without citing line-by-line filings.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q6 · 如何提前捕捉 AI 闪崩？英伟达 CDS（信用违约掉期）抬头释放了什么危险信号？
+核心回应：高确定成长期最易堆出高杠杆，2024 年 6 月他在新加坡查出英伟达场外期权过热后次月即发闪崩；今年 6 月英伟达 CDS 飙升，揭示专业机构已在定价 AI 链条“左手股权投资、右手买显卡”三角债的信用裂痕。
+- 2024 年 6 月赴新加坡摸排英伟达场外期权高杠杆与低波动率，提前预警次月全球闪崩；散户在高波动“小登”中总高估自己逃顶能力。
+- 今年 6 月后无散户参与的英伟达 CDS 显著抬头，反映专业机构警惕“投大模型买回显卡/云服务”的地产式自循环三角债在应用未变现前出现裂痕。
+“其实你看在6月份之后，今年英伟达的信用违约掉期CDs是起来了” — 付鹏 (P169)
+结论边界：嘉宾以房地产垫资担保类比 AI 链条自循环，并坦言市场信号只能前瞻风险、无法精确预测崩盘日期。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P146–P188</span><span class="fp-pill">英伟达CDS</span><span class="fp-pill">场外期权</span><span class="fp-pill">三角债</span><span class="fp-pill">闪崩预警</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">如何提前捕捉 AI 闪崩？英伟达 CDS（信用违约掉期）抬头释放了什么危险信号？</h3><p class="fp-answer"><strong>核心回应：</strong>高确定成长期最易堆出高杠杆，2024 年 6 月他在新加坡查出英伟达场外期权过热后次月即发闪崩；今年 6 月英伟达 CDS 飙升，揭示专业机构已在定价 AI 链条“左手股权投资、右手买显卡”三角债的信用裂痕。</p><ul class="fp-points"><li>2024 年 6 月赴新加坡摸排英伟达场外期权高杠杆与低波动率，提前预警次月全球闪崩；散户在高波动“小登”中总高估自己逃顶能力。<span class="fp-claim-tag">(C15)</span></li><li>今年 6 月后无散户参与的英伟达 CDS 显著抬头，反映专业机构警惕“投大模型买回显卡/云服务”的地产式自循环三角债在应用未变现前出现裂痕。<span class="fp-claim-tag">(C16)</span></li></ul><blockquote class="fp-quote">“其实你看在6月份之后，今年英伟达的信用违约掉期CDs是起来了”<cite class="fp-quote-cite">— 付鹏 (P169)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾以房地产垫资担保类比 AI 链条自循环，并坦言市场信号只能前瞻风险、无法精确预测崩盘日期。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q6 · How to spot AI flash crashes early—and what does rising Nvidia CDS signal about circular financing?
+Core Answer：High-conviction booms breed hidden leverage: field checks on Nvidia OTC options in Singapore foreshadowed the July 2024 crash. This June, rising Nvidia CDS shows institutions pricing credit cracks in AI&#x27;s circular vendor-financing loop.
+- Checking Nvidia OTC option leverage in Singapore in June 2024 flagged the July flash crash; retail traders consistently overestimate their ability to time exits.
+- Rising Nvidia CDS—an institutional-only market—signals growing concern over circular vendor financing (equity stakes funding GPU and cloud purchases) before end-user profits materialize.
+“其实你看在6月份之后，今年英伟达的信用违约掉期CDs是起来了” — 付鹏 (P169)
+Boundary：The guest analogizes AI vendor financing to real-estate circular credit and stresses forward indicators flag risk without predicting exact crash dates.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P146–P188</span><span class="fp-pill">Nvidia CDS</span><span class="fp-pill">OTC Options</span><span class="fp-pill">Circular Financing</span><span class="fp-pill">Crash Signal</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How to spot AI flash crashes early—and what does rising Nvidia CDS signal about circular financing?</h3><p class="fp-answer"><strong>Core Answer：</strong>High-conviction booms breed hidden leverage: field checks on Nvidia OTC options in Singapore foreshadowed the July 2024 crash. This June, rising Nvidia CDS shows institutions pricing credit cracks in AI&#x27;s circular vendor-financing loop.</p><ul class="fp-points"><li>Checking Nvidia OTC option leverage in Singapore in June 2024 flagged the July flash crash; retail traders consistently overestimate their ability to time exits.<span class="fp-claim-tag">(C15)</span></li><li>Rising Nvidia CDS—an institutional-only market—signals growing concern over circular vendor financing (equity stakes funding GPU and cloud purchases) before end-user profits materialize.<span class="fp-claim-tag">(C16)</span></li></ul><blockquote class="fp-quote">“其实你看在6月份之后，今年英伟达的信用违约掉期CDs是起来了”<p class="fp-quote-trans">After June this year, Nvidia&#x27;s credit default swaps (CDS) started climbing.</p><cite class="fp-quote-cite">— 付鹏 (P169)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The guest analogizes AI vendor financing to real-estate circular credit and stresses forward indicators flag risk without predicting exact crash dates.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q7 · 中国 50% Token 烧在 AI 漫剧为何全线亏损？为什么 AI 让打工人“效率越高越累”？
+核心回应：AI 漫剧全线亏损的罪魁不是 Token 成本（仅占约 3% 影响），而是 80%–90% 收入被旧平台投流抽走；技术进步无法自动改变旧生产关系与利益分配，不打破旧商业模式，效率提升只会被平台收割，导致人人越卷越累。
+- 国内看似跑通算力→大模型→AI 漫剧链条（占全国 50% Token 消耗），近三月却全线亏损，80%–90% 成本被平台投流吃掉。
+- 核心经济学原理：AI 只是效率工具，若不颠覆旧分发入口与生产关系以提升全要素生产率（TFP），效率越高反而越累越不挣钱。
+“但是技术进步是无法去解决旧生产关系中的矛盾的” — 付鹏 (P202)
+结论边界：“中国 50% Token 耗在 AI 漫剧”系嘉宾转述中文在线公开说法；“80%–90% 投流成本”为业内粗略比例估算。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P189–P224</span><span class="fp-pill">AI漫剧</span><span class="fp-pill">旧生产关系</span><span class="fp-pill">全要素生产率</span><span class="fp-pill">投流内卷</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">中国 50% Token 烧在 AI 漫剧为何全线亏损？为什么 AI 让打工人“效率越高越累”？</h3><p class="fp-answer"><strong>核心回应：</strong>AI 漫剧全线亏损的罪魁不是 Token 成本（仅占约 3% 影响），而是 80%–90% 收入被旧平台投流抽走；技术进步无法自动改变旧生产关系与利益分配，不打破旧商业模式，效率提升只会被平台收割，导致人人越卷越累。</p><ul class="fp-points"><li>国内看似跑通算力→大模型→AI 漫剧链条（占全国 50% Token 消耗），近三月却全线亏损，80%–90% 成本被平台投流吃掉。<span class="fp-claim-tag">(C17)</span></li><li>核心经济学原理：AI 只是效率工具，若不颠覆旧分发入口与生产关系以提升全要素生产率（TFP），效率越高反而越累越不挣钱。<span class="fp-claim-tag">(C18)</span></li></ul><blockquote class="fp-quote">“但是技术进步是无法去解决旧生产关系中的矛盾的”<cite class="fp-quote-cite">— 付鹏 (P202)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“中国 50% Token 耗在 AI 漫剧”系嘉宾转述中文在线公开说法；“80%–90% 投流成本”为业内粗略比例估算。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q7 · Why are AI comic dramas burning 50% of China&#x27;s tokens yet losing money—and why does higher AI efficiency mean harder work?
+Core Answer：AI comic dramas aren&#x27;t losing money on tokens (~3% cost impact)—80%–90% of revenue is drained by legacy platform ad-buying. Tech boosts efficiency, but without breaking old distribution and power structures (relations of production), platforms capture all gains while workers grind harder.
+- Despite consuming ~50% of China&#x27;s tokens (per COL Group), AI comic dramas lost money across the board because 80%–90% of costs go to platform traffic ads, not tokens (~3%).
+- Efficiency tech alone cannot fix legacy distribution economics; without changing relations of production to lift TFP, platforms siphon away savings and workers work even harder.
+“但是技术进步是无法去解决旧生产关系中的矛盾的” — 付鹏 (P202)
+Boundary：The &#x27;50% of China&#x27;s tokens in AI comic dramas&#x27; figure cites COL Group; the 80%–90% traffic-ad share is an industry rough estimate.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P189–P224</span><span class="fp-pill">AI Comic Dramas</span><span class="fp-pill">Relations of Production</span><span class="fp-pill">TFP</span><span class="fp-pill">Platform Take Rate</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why are AI comic dramas burning 50% of China&#x27;s tokens yet losing money—and why does higher AI efficiency mean harder work?</h3><p class="fp-answer"><strong>Core Answer：</strong>AI comic dramas aren&#x27;t losing money on tokens (~3% cost impact)—80%–90% of revenue is drained by legacy platform ad-buying. Tech boosts efficiency, but without breaking old distribution and power structures (relations of production), platforms capture all gains while workers grind harder.</p><ul class="fp-points"><li>Despite consuming ~50% of China&#x27;s tokens (per COL Group), AI comic dramas lost money across the board because 80%–90% of costs go to platform traffic ads, not tokens (~3%).<span class="fp-claim-tag">(C17)</span></li><li>Efficiency tech alone cannot fix legacy distribution economics; without changing relations of production to lift TFP, platforms siphon away savings and workers work even harder.<span class="fp-claim-tag">(C18)</span></li></ul><blockquote class="fp-quote">“但是技术进步是无法去解决旧生产关系中的矛盾的”<p class="fp-quote-trans">Technological progress alone cannot solve the contradictions inside old relations of production.</p><cite class="fp-quote-cite">— 付鹏 (P202)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The &#x27;50% of China&#x27;s tokens in AI comic dramas&#x27; figure cites COL Group; the 80%–90% traffic-ad share is an industry rough estimate.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q8 · 财富积累的三阶段是什么？劳动、债务与杠杆的本质边界在哪？
+核心回应：全球 40 余年财富超 60% 来自债务与杠杆、仅 40% 来自劳动：人一生有效劳动约 33 年仅够攒原始资本；房贷属可承受劳动贴现的“债务”，而 20 套房贷或 200 倍合约则是赌命级“杠杆”，现代金融正是天使与恶魔并存。
+- 财富分劳动价值（上限约 33 年工龄）、债务价值（银行按收入贴现的可承受房贷）与杠杆价值（信用卡倒首付、200 倍永续合约赌命）三阶段。
+- 金融是天使与恶魔的共生体：服务实体经济是天使，永不免费与放大贪婪是恶魔，财富正是在二者博弈中诞生。
+“财富分三个阶段，劳动价值、债务价值，然后杠杆价值” — 付鹏 (P226)
+结论边界：“60% 债务杠杆 / 40% 劳动生产率”引自嘉宾著作《见证逆潮》宏观观察结论，非单一官方统计口径。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P225–P242</span><span class="fp-pill">财富本质</span><span class="fp-pill">债务与杠杆</span><span class="fp-pill">金融双面性</span><span class="fp-pill">资产周期</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">财富积累的三阶段是什么？劳动、债务与杠杆的本质边界在哪？</h3><p class="fp-answer"><strong>核心回应：</strong>全球 40 余年财富超 60% 来自债务与杠杆、仅 40% 来自劳动：人一生有效劳动约 33 年仅够攒原始资本；房贷属可承受劳动贴现的“债务”，而 20 套房贷或 200 倍合约则是赌命级“杠杆”，现代金融正是天使与恶魔并存。</p><ul class="fp-points"><li>财富分劳动价值（上限约 33 年工龄）、债务价值（银行按收入贴现的可承受房贷）与杠杆价值（信用卡倒首付、200 倍永续合约赌命）三阶段。<span class="fp-claim-tag">(C19)</span></li><li>金融是天使与恶魔的共生体：服务实体经济是天使，永不免费与放大贪婪是恶魔，财富正是在二者博弈中诞生。<span class="fp-claim-tag">(C20)</span></li></ul><blockquote class="fp-quote">“财富分三个阶段，劳动价值、债务价值，然后杠杆价值”<cite class="fp-quote-cite">— 付鹏 (P226)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“60% 债务杠杆 / 40% 劳动生产率”引自嘉宾著作《见证逆潮》宏观观察结论，非单一官方统计口径。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q8 · What are the three stages of wealth accumulation—and where is the line between labor, debt, and leverage?
+Core Answer：Over 60% of global wealth over the past 40+ years came from debt and leverage vs. ~40% from labor. A ~33-year working life builds seed capital, mortgages represent sustainable debt backed by future earnings, while 200x crypto leverage is gambling—finance is simultaneously angel and devil.
+- Wealth spans three stages: labor (~33 working years for seed capital), manageable debt (mortgages discounting lifetime earnings), and extreme leverage (200x perpetual futures).
+- Modern finance is twin-faced—an angel when funding the real economy, a devil in its relentless greed—and wealth creation arises right inside that tension.
+“财富分三个阶段，劳动价值、债务价值，然后杠杆价值” — 付鹏 (P226)
+Boundary：The 60% debt-and-leverage vs. 40% labor-productivity split cites the guest&#x27;s book macro thesis rather than one official dataset.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P225–P242</span><span class="fp-pill">Wealth Stages</span><span class="fp-pill">Debt vs Leverage</span><span class="fp-pill">Modern Finance</span><span class="fp-pill">Asset Cycles</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What are the three stages of wealth accumulation—and where is the line between labor, debt, and leverage?</h3><p class="fp-answer"><strong>Core Answer：</strong>Over 60% of global wealth over the past 40+ years came from debt and leverage vs. ~40% from labor. A ~33-year working life builds seed capital, mortgages represent sustainable debt backed by future earnings, while 200x crypto leverage is gambling—finance is simultaneously angel and devil.</p><ul class="fp-points"><li>Wealth spans three stages: labor (~33 working years for seed capital), manageable debt (mortgages discounting lifetime earnings), and extreme leverage (200x perpetual futures).<span class="fp-claim-tag">(C19)</span></li><li>Modern finance is twin-faced—an angel when funding the real economy, a devil in its relentless greed—and wealth creation arises right inside that tension.<span class="fp-claim-tag">(C20)</span></li></ul><blockquote class="fp-quote">“财富分三个阶段，劳动价值、债务价值，然后杠杆价值”<p class="fp-quote-trans">Wealth unfolds in three stages: labor value, debt value, and leverage value.</p><cite class="fp-quote-cite">— 付鹏 (P226)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The 60% debt-and-leverage vs. 40% labor-productivity split cites the guest&#x27;s book macro thesis rather than one official dataset.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="从提前一月逃离 15 年股灾到女儿点醒泡泡玛特：为什么人群一极端就必崩？
+在人人刷短视频、被情绪带着走的时代，对冲基金老兵靠什么看穿杠杆骗局与代际风口？
+
+【起点】对冲基金出身的付鹏有一条铁律：绝不带立场、绝不与资产谈恋爱。2015 年监管刚喊查配资，他亲自赴杭州、宁波调研伞形信托与民间游资，发现真实杠杆竟达监管认知的十倍，一旦抽水谁也接不住，遂提前一月果断撤退。
+【阻力】他指出散户并非看不懂道理，而是短视频容不下完整逻辑，靠极左或极右博眼球，长期刷看会彻底丧失中立分析力；团队爬出的“小红书指数”更验证了一条铁律——人群一扎堆狂热，该资产往往必崩。
+【冲突】不少老派投资人往那一坐只认白酒与古玩，嘲笑塑料盲盒不值钱。付鹏却把女儿当成跨代观察窗，虚心听她讲拆盲盒、集卡牌的情绪价值与类博彩粘性，果断在早年买入泡泡玛特。
+【转折】去年女儿轻描淡写一句“我们早不玩了，年轻人毫无忠诚度、今天喜欢明天就能彻底删光”，瞬间敲醒付鹏——公司需要十二十年发酵的长期粘性，一旦靠爆款驱动遇上极速断舍离，隐忧便已埋下。
+【发展】无论是识破十倍场外杠杆，还是踩准泡泡玛特的进退节奏，核心都指向同一件事：远离极端回声室，用中立框架去一线验证真实人性与代际变迁。
+
+Source: 付鹏：AI 产业周期、投资逻辑与财富本质（《不会就问》） (不会就问)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">付鹏深度访谈：AI 资本支出拐点、英伟达 CDS 裂痕、效率内卷与财富三阶段</span><span class="fp-pill fp-pill--mono">← hedge-fund-discipline-2015-crash</span><span class="fp-pill fp-pill--mono">← short-videos-xhs-index-popmart</span><span class="fp-pill">投资纪律</span><span class="fp-pill">小红书指数</span><span class="fp-pill">泡泡玛特</span><span class="fp-pill">2015股灾</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">从提前一月逃离 15 年股灾到女儿点醒泡泡玛特：为什么人群一极端就必崩？</h3><p class="fp-core-q">在人人刷短视频、被情绪带着走的时代，对冲基金老兵靠什么看穿杠杆骗局与代际风口？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 2015 年全民高喊“一万点刚起步”时，付鹏却提前一个月发微博告别并撤往香港。</p><p class="fp-preview-row"><strong>阻力</strong> 散户之所以屡屡接最后一棒，是被短视频极端流量毁掉了中立判断。</p><p class="fp-preview-row"><strong>冲突</strong> 但反人性不等于守旧固执：老一代投资人常因鄙视年轻人新潮而错失大机会。</p><p class="fp-preview-row"><strong>转折</strong> 正当众人狂赞潮玩 IP 时，女儿一句话又帮他踩下刹车：这代人断舍离极快。</p><p class="fp-preview-row"><strong>发展</strong> 剥离立场、穿透表观杠杆、保持跨代谦逊，才是穿越周期的底牌。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C1, C2</span><p class="fp-stage-body">对冲基金出身的付鹏有一条铁律：绝不带立场、绝不与资产谈恋爱。2015 年监管刚喊查配资，他亲自赴杭州、宁波调研伞形信托与民间游资，发现真实杠杆竟达监管认知的十倍，一旦抽水谁也接不住，遂提前一月果断撤退。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C3, C4</span><p class="fp-stage-body">他指出散户并非看不懂道理，而是短视频容不下完整逻辑，靠极左或极右博眼球，长期刷看会彻底丧失中立分析力；团队爬出的“小红书指数”更验证了一条铁律——人群一扎堆狂热，该资产往往必崩。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C5</span><p class="fp-stage-body">不少老派投资人往那一坐只认白酒与古玩，嘲笑塑料盲盒不值钱。付鹏却把女儿当成跨代观察窗，虚心听她讲拆盲盒、集卡牌的情绪价值与类博彩粘性，果断在早年买入泡泡玛特。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C6</span><p class="fp-stage-body">去年女儿轻描淡写一句“我们早不玩了，年轻人毫无忠诚度、今天喜欢明天就能彻底删光”，瞬间敲醒付鹏——公司需要十二十年发酵的长期粘性，一旦靠爆款驱动遇上极速断舍离，隐忧便已埋下。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C1, C5, C6</span><p class="fp-stage-body">无论是识破十倍场外杠杆，还是踩准泡泡玛特的进退节奏，核心都指向同一件事：远离极端回声室，用中立框架去一线验证真实人性与代际变迁。</p></div></div><details class="fp-sources"><summary>查看原文溯源（6 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P13 · 付鹏（推断） — “不能有立场，就绝对不能谈恋爱，还得是终点立场，就是好坏”</li><li><code>C2</code> · P17 · 付鹏（推断） — “实际上可能是融资融券乘以10，场外配资乘以10”</li><li><code>C3</code> · P32 · 付鹏（推断） — “因为短视频太短，他无法陈述一个完整的逻辑框架”</li><li><code>C4</code> · P33 · 付鹏（推断） — “因为我们在前几年我们还编制了一个叫小红书指数”</li><li><code>C5</code> · P41 · 付鹏（推断） — “他只是讲作为一个年轻人，我为什么喜欢拆盲盒”</li><li><code>C6</code> · P49 · 付鹏（推断） — “他就是断舍离的速度极快，就是今天不喜欢了，说不喜欢马上就不喜欢了”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="From Exiting 2015 Early to Pop Mart: Why Extreme Crowds Always Break
+In an era of short-video extremes, how does a hedge-fund veteran read hidden leverage and generational shifts?
+
+【Start】Trained as a real-money hedge-fund trader who refuses ideological bias, Fu Peng ran field checks across Hangzhou and Ningbo when regulators probed margin lending—uncovering ~10x hidden shadow leverage and retreating to Hong Kong before liquidity froze.
+【Obstacle】Short clips cannot hold nuanced logic—they thrive on polar extremes that destroy independent analysis. His team&#x27;s scraped &#x27;Xiaohongshu Index&#x27; proved that whenever flashy retail crowds pile into an asset, a bust usually follows.
+【Conflict】Many veteran investors dismiss toys while clinging to liquor stocks. Fu Peng instead listened to his daughter explain blind boxes&#x27; emotional and gamified appeal, investing early in Pop Mart.
+【Turn】When she casually remarked her peers had moved on—cutting off fads as swiftly as deleting an ex—he saw the danger for any IP company relying on fleeting hits instead of 20-year stickiness.
+【Development】From spotting hidden 2015 margin to timing Pop Mart&#x27;s rise and risk, durable investing demands escaping algorithmic echo chambers and observing human behavior firsthand.
+
+Source: 付鹏：AI 产业周期、投资逻辑与财富本质（《不会就问》） (不会就问)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">付鹏深度访谈：AI 资本支出拐点、英伟达 CDS 裂痕、效率内卷与财富三阶段</span><span class="fp-pill fp-pill--mono">← hedge-fund-discipline-2015-crash</span><span class="fp-pill fp-pill--mono">← short-videos-xhs-index-popmart</span><span class="fp-pill">Trading Discipline</span><span class="fp-pill">Contrarian Signal</span><span class="fp-pill">Pop Mart</span><span class="fp-pill">2015 Crash</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">From Exiting 2015 Early to Pop Mart: Why Extreme Crowds Always Break</h3><p class="fp-core-q">In an era of short-video extremes, how does a hedge-fund veteran read hidden leverage and generational shifts?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> While retail crowds chanted &#x27;10,000 points,&#x27; Fu Peng exited China&#x27;s 2015 boom a month early.</p><p class="fp-preview-row"><strong>Obstacle</strong> Short-video algorithms erode neutral thinking and turn extreme crowds into contrarian tops.</p><p class="fp-preview-row"><strong>Conflict</strong> Yet contrarianism shouldn&#x27;t become old-guard arrogance toward Gen Z tastes.</p><p class="fp-preview-row"><strong>Turn</strong> Then his daughter handed him an exit warning: Gen Z drops trends overnight with zero loyalty.</p><p class="fp-preview-row"><strong>Development</strong> Stay neutral, check real leverage on the ground, and study the next generation without ego.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C1, C2</span><p class="fp-stage-body">Trained as a real-money hedge-fund trader who refuses ideological bias, Fu Peng ran field checks across Hangzhou and Ningbo when regulators probed margin lending—uncovering ~10x hidden shadow leverage and retreating to Hong Kong before liquidity froze.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C3, C4</span><p class="fp-stage-body">Short clips cannot hold nuanced logic—they thrive on polar extremes that destroy independent analysis. His team&#x27;s scraped &#x27;Xiaohongshu Index&#x27; proved that whenever flashy retail crowds pile into an asset, a bust usually follows.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C5</span><p class="fp-stage-body">Many veteran investors dismiss toys while clinging to liquor stocks. Fu Peng instead listened to his daughter explain blind boxes&#x27; emotional and gamified appeal, investing early in Pop Mart.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C6</span><p class="fp-stage-body">When she casually remarked her peers had moved on—cutting off fads as swiftly as deleting an ex—he saw the danger for any IP company relying on fleeting hits instead of 20-year stickiness.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C1, C5, C6</span><p class="fp-stage-body">From spotting hidden 2015 margin to timing Pop Mart&#x27;s rise and risk, durable investing demands escaping algorithmic echo chambers and observing human behavior firsthand.</p></div></div><details class="fp-sources"><summary>Trace evidence (6 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P13 · 付鹏（推断） — “不能有立场，就绝对不能谈恋爱，还得是终点立场，就是好坏”</li><li><code>C2</code> · P17 · 付鹏（推断） — “实际上可能是融资融券乘以10，场外配资乘以10”</li><li><code>C3</code> · P32 · 付鹏（推断） — “因为短视频太短，他无法陈述一个完整的逻辑框架”</li><li><code>C4</code> · P33 · 付鹏（推断） — “因为我们在前几年我们还编制了一个叫小红书指数”</li><li><code>C5</code> · P41 · 付鹏（推断） — “他只是讲作为一个年轻人，我为什么喜欢拆盲盒”</li><li><code>C6</code> · P49 · 付鹏（推断） — “他就是断舍离的速度极快，就是今天不喜欢了，说不喜欢马上就不喜欢了”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="拆解 AI 上半场见顶信号：大厂自由现金流转负与英伟达 CDS 裂痕意味着什么？
+为什么英伟达财报超预期股价反跌？从拆机柜炒液冷到 CDS 飙升，AI 硬件周期正释放哪些前瞻信号？
+
+【起点】在付鹏看来，AI 是百年信息技术革命的第三环，过去三年唯一高度确定的生意是卖硬件铲子：海外数千亿至万亿资本支出落进芯片订单，把英伟达从 5,000 亿推上 3–4 万亿美元。
+【阻力】如同当年炒果链拆到螺丝钉，如今服务器机柜从 GPU、HBM 一路炒到液冷已无件可拆；2024 年 6 月他在新加坡查出英伟达场外期权高杠杆低波动，次月便爆发全球闪崩，标志着高成长期正转向拼毛利的成熟期。
+【冲突】美股平均提前基本面 8 个月反应。当英伟达财报超预期反跌、今年 6 月谷歌等大厂自由现金流转负，格局骤变：前三年花自有余钱不怕加息，如今口袋掏空须靠发债、配股或 IPO 找钱，央行一提利率市场便迅速吐回涨幅。
+【转折】没有散户参与的英伟达信用违约掉期（CDS）在 6 月后明显走高——专业机构正给“英伟达投大模型、大模型再买显卡、云厂互相担保”的自循环三角债定价风险，一旦下游应用接不上，地产式垫资链条就会露裂痕。
+【发展】硬件龙头未必归零，但会退化为低弹性的“老登股”。想开启第二阶段资本支出，必须等到一个体量足够大的软件应用爆发事件，证明修好的算力高速公路真能收上过路费。
+
+Source: 付鹏：AI 产业周期、投资逻辑与财富本质（《不会就问》） (不会就问)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · ZH · r1</span><span class="fp-pill">付鹏深度访谈：AI 资本支出拐点、英伟达 CDS 裂痕、效率内卷与财富三阶段</span><span class="fp-pill fp-pill--mono">← ai-it-revolution-and-hardware-vs-llm</span><span class="fp-pill fp-pill--mono">← ai-capex-phase1-end-and-rack-disassembly</span><span class="fp-pill fp-pill--mono">← price-leads-8-months-and-fcf-negative</span><span class="fp-pill fp-pill--mono">← otc-options-and-nvidia-cds-cracks</span><span class="fp-pill">AI周期</span><span class="fp-pill">自由现金流</span><span class="fp-pill">英伟达CDS</span><span class="fp-pill">卖铲子</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">拆解 AI 上半场见顶信号：大厂自由现金流转负与英伟达 CDS 裂痕意味着什么？</h3><p class="fp-core-q">为什么英伟达财报超预期股价反跌？从拆机柜炒液冷到 CDS 飙升，AI 硬件周期正释放哪些前瞻信号？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> ChatGPT 点燃的三年 CapEx 卖铲潮，已把 AI 硬件炒成了全民共识。</p><p class="fp-preview-row"><strong>阻力</strong> 但“拆机柜”已拆到液冷，且 2024 年 6 月场外期权过热就已预警高成长期见顶。</p><p class="fp-preview-row"><strong>冲突</strong> 更反直觉的是：财报连超预期股价反跌 1.8%，大厂自由现金流已悄然转负。</p><p class="fp-preview-row"><strong>转折</strong> 最刺眼的机构警报是英伟达 CDS 抬头，直指产业链“左手投右手买”三角债。</p><p class="fp-preview-row"><strong>发展</strong> 下半场能否续命，不再看资本支出画饼，而要等够体量的应用变现事件。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C7, C9, C12</span><p class="fp-stage-body">在付鹏看来，AI 是百年信息技术革命的第三环，过去三年唯一高度确定的生意是卖硬件铲子：海外数千亿至万亿资本支出落进芯片订单，把英伟达从 5,000 亿推上 3–4 万亿美元。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C10, C11, C15</span><p class="fp-stage-body">如同当年炒果链拆到螺丝钉，如今服务器机柜从 GPU、HBM 一路炒到液冷已无件可拆；2024 年 6 月他在新加坡查出英伟达场外期权高杠杆低波动，次月便爆发全球闪崩，标志着高成长期正转向拼毛利的成熟期。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C12, C13, C14</span><p class="fp-stage-body">美股平均提前基本面 8 个月反应。当英伟达财报超预期反跌、今年 6 月谷歌等大厂自由现金流转负，格局骤变：前三年花自有余钱不怕加息，如今口袋掏空须靠发债、配股或 IPO 找钱，央行一提利率市场便迅速吐回涨幅。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C16</span><p class="fp-stage-body">没有散户参与的英伟达信用违约掉期（CDS）在 6 月后明显走高——专业机构正给“英伟达投大模型、大模型再买显卡、云厂互相担保”的自循环三角债定价风险，一旦下游应用接不上，地产式垫资链条就会露裂痕。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C10, C14, C16</span><p class="fp-stage-body">硬件龙头未必归零，但会退化为低弹性的“老登股”。想开启第二阶段资本支出，必须等到一个体量足够大的软件应用爆发事件，证明修好的算力高速公路真能收上过路费。</p></div></div><details class="fp-sources"><summary>查看原文溯源（9 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C7</code> · P56 · 付鹏（推断） — “所以AI本质上是信息技术智能化的组成部分，他是这部分的三部分”</li><li><code>C9</code> · P72 · 付鹏（推断） — “毕竟海外资本支出在投对吧？你每年几千亿，23年初开始开盘子支出”</li><li><code>C12</code> · P98 · 付鹏（推断） — “等你的基本面变化的时候，股价已经提前反应8个月了”</li><li><code>C10</code> · P86 · 付鹏（推断） — “对不？意味着它的高成长期结束了”</li><li><code>C11</code> · P94 · 付鹏（推断） — “你开始炒到什么液冷这种东西的时候，基本上就到头了”</li><li><code>C15</code> · P147 · 付鹏（推断） — “24年的6月份，当时我去新加坡，你猜调研什么？我调研是英伟达场外期权有多少”</li><li><code>C13</code> · P110 · 付鹏（推断） — “在分析中间这就叫订单的潜质，订单落地以后才报的利润，这都叫分子”</li><li><code>C14</code> · P134 · 付鹏（推断） — “比如说谷歌当时公布财报，它的自由现金流已经转负了”</li><li><code>C16</code> · P169 · 付鹏（推断） — “其实你看在6月份之后，今年英伟达的信用违约掉期CDs是起来了”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Decoding AI&#x27;s Phase-One Peak: Negative Big Tech FCF and Nvidia CDS Cracks
+Why did Nvidia dip on an earnings beat? What do liquid-cooling hype, negative Big Tech FCF, and rising CDS signal?
+
+【Start】Viewing AI as phase three of the IT revolution, Fu Peng notes hardware pick-and-shovel makers captured the only sure profits over the past three years, propelling Nvidia from $500B to $3T–$4T.
+【Obstacle】Just as Apple-chain hype ended at tiny screws, AI server hype moving from GPUs down to liquid cooling leaves nothing left to disassemble—while Singapore OTC option checks foreshadowed July 2024&#x27;s flash crash.
+【Conflict】With equities leading fundamentals by ~8 months, Nvidia slipping on a beat showed expectations were priced in. Once Big Tech&#x27;s FCF turned negative, funding AI shifted from spare cash to debt and IPOs—making stocks acutely rate-sensitive.
+【Turn】Institutional CDS spreads climbed after June as pros scrutinized circular deals—chipmakers investing equity in labs that buy back GPUs—fearing real-estate-style credit stress if end-user revenue lags.
+【Development】Hardware leaders shift toward slower mature stocks; only a breakout software application proving real ROI can justify the next CapEx super-cycle.
+
+Source: 付鹏：AI 产业周期、投资逻辑与财富本质（《不会就问》） (不会就问)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · EN · r1</span><span class="fp-pill">付鹏深度访谈：AI 资本支出拐点、英伟达 CDS 裂痕、效率内卷与财富三阶段</span><span class="fp-pill fp-pill--mono">← ai-it-revolution-and-hardware-vs-llm</span><span class="fp-pill fp-pill--mono">← ai-capex-phase1-end-and-rack-disassembly</span><span class="fp-pill fp-pill--mono">← price-leads-8-months-and-fcf-negative</span><span class="fp-pill fp-pill--mono">← otc-options-and-nvidia-cds-cracks</span><span class="fp-pill">AI Cycle</span><span class="fp-pill">Free Cash Flow</span><span class="fp-pill">Nvidia CDS</span><span class="fp-pill">CapEx Peak</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Decoding AI&#x27;s Phase-One Peak: Negative Big Tech FCF and Nvidia CDS Cracks</h3><p class="fp-core-q">Why did Nvidia dip on an earnings beat? What do liquid-cooling hype, negative Big Tech FCF, and rising CDS signal?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Three years of ChatGPT-fueled CapEx turned AI hardware into a consensus juggernaut.</p><p class="fp-preview-row"><strong>Obstacle</strong> Rack hype reaching liquid cooling and 2024 OTC option excess signaled hypergrowth exhaustion.</p><p class="fp-preview-row"><strong>Conflict</strong> Earnings beats stopped lifting stocks as Big Tech free cash flow turned negative in June.</p><p class="fp-preview-row"><strong>Turn</strong> Rising Nvidia CDS shows smart money pricing cracks in AI&#x27;s circular vendor-financing loop.</p><p class="fp-preview-row"><strong>Development</strong> Phase two now awaits a scaled application breakout proving the compute highway pays tolls.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C7, C9, C12</span><p class="fp-stage-body">Viewing AI as phase three of the IT revolution, Fu Peng notes hardware pick-and-shovel makers captured the only sure profits over the past three years, propelling Nvidia from $500B to $3T–$4T.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C10, C11, C15</span><p class="fp-stage-body">Just as Apple-chain hype ended at tiny screws, AI server hype moving from GPUs down to liquid cooling leaves nothing left to disassemble—while Singapore OTC option checks foreshadowed July 2024&#x27;s flash crash.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C12, C13, C14</span><p class="fp-stage-body">With equities leading fundamentals by ~8 months, Nvidia slipping on a beat showed expectations were priced in. Once Big Tech&#x27;s FCF turned negative, funding AI shifted from spare cash to debt and IPOs—making stocks acutely rate-sensitive.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C16</span><p class="fp-stage-body">Institutional CDS spreads climbed after June as pros scrutinized circular deals—chipmakers investing equity in labs that buy back GPUs—fearing real-estate-style credit stress if end-user revenue lags.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C10, C14, C16</span><p class="fp-stage-body">Hardware leaders shift toward slower mature stocks; only a breakout software application proving real ROI can justify the next CapEx super-cycle.</p></div></div><details class="fp-sources"><summary>Trace evidence (9 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C7</code> · P56 · 付鹏（推断） — “所以AI本质上是信息技术智能化的组成部分，他是这部分的三部分”</li><li><code>C9</code> · P72 · 付鹏（推断） — “毕竟海外资本支出在投对吧？你每年几千亿，23年初开始开盘子支出”</li><li><code>C12</code> · P98 · 付鹏（推断） — “等你的基本面变化的时候，股价已经提前反应8个月了”</li><li><code>C10</code> · P86 · 付鹏（推断） — “对不？意味着它的高成长期结束了”</li><li><code>C11</code> · P94 · 付鹏（推断） — “你开始炒到什么液冷这种东西的时候，基本上就到头了”</li><li><code>C15</code> · P147 · 付鹏（推断） — “24年的6月份，当时我去新加坡，你猜调研什么？我调研是英伟达场外期权有多少”</li><li><code>C13</code> · P110 · 付鹏（推断） — “在分析中间这就叫订单的潜质，订单落地以后才报的利润，这都叫分子”</li><li><code>C14</code> · P134 · 付鹏（推断） — “比如说谷歌当时公布财报，它的自由现金流已经转负了”</li><li><code>C16</code> · P169 · 付鹏（推断） — “其实你看在6月份之后，今年英伟达的信用违约掉期CDs是起来了”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="效率越高为何越累？AI 漫剧全线亏损背后的“旧生产关系”与财富三阶段
+AI 明明让内容制作效率暴涨，为何创作者和打工人反而更穷更累？普通人又该如何看清劳动、债务与杠杆？
+
+【起点】国内从算力中心、大模型到 AI 漫剧制作上架看似已打通全链条，一天能爆产上百集，中文在线甚至披露全国一半 Token 消耗都在 AI 漫剧里，无数小镇青年和小夫妻涌入淘金。
+【阻力】短短半年行业就陷入全线亏损。付鹏拆账发现，Token 涨价对成本影响仅 3%，真正要命的是 80%–90% 的平台投流费，再加上算力与显卡折旧，创作者辛苦半月只剩 5% 分账，沦为给大平台打工的“骆驼祥子”。
+【冲突】他点出一条扎心铁律——技术进步解决不了旧生产关系的矛盾。只要流量入口和模型仍握在旧平台手里、商业模式仍是投流抽成，你靠 AI 省下的全部效率红利都会瞬间被平台吸走，造成“效率越高越累、该不挣钱还不挣钱”。
+【转折】跳出工具内卷，他把财富拆为三阶段：人一生约 33 年有效劳动只贡献约四成财富，够攒原始资本却难发财；善用可承受的跨期“债务”（如合理房贷）是第二层，而 200 倍合约则是赌命的第三层“杠杆”。
+【发展】现代金融天使与恶魔并存，AI 亦然：创作者想赚钱必须打破旧分发入口（改变生产关系提升 TFP），个人守财则要分清合理债务与致命高杠杆，别把工具红利误当成稳赢的财富密码。
+
+Source: 付鹏：AI 产业周期、投资逻辑与财富本质（《不会就问》） (不会就问)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · ZH · r1</span><span class="fp-pill">付鹏深度访谈：AI 资本支出拐点、英伟达 CDS 裂痕、效率内卷与财富三阶段</span><span class="fp-pill fp-pill--mono">← ai-comic-drama-and-old-production-relations</span><span class="fp-pill fp-pill--mono">← three-stages-of-wealth-and-finance</span><span class="fp-pill">AI漫剧</span><span class="fp-pill">旧生产关系</span><span class="fp-pill">效率内卷</span><span class="fp-pill">财富三阶段</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">效率越高为何越累？AI 漫剧全线亏损背后的“旧生产关系”与财富三阶段</h3><p class="fp-core-q">AI 明明让内容制作效率暴涨，为何创作者和打工人反而更穷更累？普通人又该如何看清劳动、债务与杠杆？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 中国 50% 的 Token 都烧在了 AI 漫剧上，表面看是最完整的 AI 商业闭环。</p><p class="fp-preview-row"><strong>阻力</strong> 结果近三个月全线亏损：不是 Token 太贵，而是九成收入被平台投流抽干。</p><p class="fp-preview-row"><strong>冲突</strong> 核心病灶在于：AI 只是效率工具，根本改不了垄断分发的旧生产关系。</p><p class="fp-preview-row"><strong>转折</strong> 看懂生产关系后，再看个人财富本质：全球六成财富来自债务与杠杆。</p><p class="fp-preview-row"><strong>发展</strong> 唯有先改商业模式打破旧分配，并敬畏金融双面性，效率才能真正变成利润。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">国内从算力中心、大模型到 AI 漫剧制作上架看似已打通全链条，一天能爆产上百集，中文在线甚至披露全国一半 Token 消耗都在 AI 漫剧里，无数小镇青年和小夫妻涌入淘金。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">短短半年行业就陷入全线亏损。付鹏拆账发现，Token 涨价对成本影响仅 3%，真正要命的是 80%–90% 的平台投流费，再加上算力与显卡折旧，创作者辛苦半月只剩 5% 分账，沦为给大平台打工的“骆驼祥子”。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">他点出一条扎心铁律——技术进步解决不了旧生产关系的矛盾。只要流量入口和模型仍握在旧平台手里、商业模式仍是投流抽成，你靠 AI 省下的全部效率红利都会瞬间被平台吸走，造成“效率越高越累、该不挣钱还不挣钱”。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C19</span><p class="fp-stage-body">跳出工具内卷，他把财富拆为三阶段：人一生约 33 年有效劳动只贡献约四成财富，够攒原始资本却难发财；善用可承受的跨期“债务”（如合理房贷）是第二层，而 200 倍合约则是赌命的第三层“杠杆”。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C18, C20</span><p class="fp-stage-body">现代金融天使与恶魔并存，AI 亦然：创作者想赚钱必须打破旧分发入口（改变生产关系提升 TFP），个人守财则要分清合理债务与致命高杠杆，别把工具红利误当成稳赢的财富密码。</p></div></div><details class="fp-sources"><summary>查看原文溯源（4 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C17</code> · P196 · 付鹏（推断） — “中国50%的头肯消耗其实都消耗在AI漫剧上了”</li><li><code>C18</code> · P202 · 付鹏（推断） — “但是技术进步是无法去解决旧生产关系中的矛盾的”</li><li><code>C19</code> · P226 · 付鹏（推断） — “财富分三个阶段，劳动价值、债务价值，然后杠杆价值”</li><li><code>C20</code> · P239 · 付鹏（推断） — “金融我一直说它叫天使和恶魔并存，金融服务于实体经济，这是我的天使的一面”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Why Higher AI Efficiency Means Harder Work: AI Comic Dramas &amp; Wealth&#x27;s 3 Stages
+If AI skyrocketed production speed, why are AI drama studios losing money and workers more exhausted—and how is wealth really built?
+
+【Start】From data centers and frontier models to studios churning out 100 episodes a day, AI comic dramas looked like China&#x27;s breakout AI use case, absorbing half the nation&#x27;s token consumption.
+【Obstacle】Within six months the sector bled cash: token pricing only shifted costs by ~3%, while 80%–90% went straight into platform traffic ads plus GPU depreciation, leaving creators with ~5% scraps.
+【Conflict】Fu Peng&#x27;s core lesson: AI boosts output, not bargaining power. When legacy platforms still control both traffic and models, every efficiency gain gets siphoned off—creating a world where &#x27;higher efficiency makes you even more exhausted.&#x27;
+【Turn】He frames wealth in three tiers: ~33 years of labor builds seed capital (~40% of wealth), manageable debt discounts future income, while extreme 200x leverage is sheer gambling.
+【Development】Finance is both angel and devil: builders earn real profit only by reinventing distribution to lift TFP, while individuals must separate prudent debt from ruinous leverage.
+
+Source: 付鹏：AI 产业周期、投资逻辑与财富本质（《不会就问》） (不会就问)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · EN · r1</span><span class="fp-pill">付鹏深度访谈：AI 资本支出拐点、英伟达 CDS 裂痕、效率内卷与财富三阶段</span><span class="fp-pill fp-pill--mono">← ai-comic-drama-and-old-production-relations</span><span class="fp-pill fp-pill--mono">← three-stages-of-wealth-and-finance</span><span class="fp-pill">AI Comic Dramas</span><span class="fp-pill">Relations of Production</span><span class="fp-pill">Efficiency Trap</span><span class="fp-pill">Wealth Stages</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why Higher AI Efficiency Means Harder Work: AI Comic Dramas &amp; Wealth&#x27;s 3 Stages</h3><p class="fp-core-q">If AI skyrocketed production speed, why are AI drama studios losing money and workers more exhausted—and how is wealth really built?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> AI comic dramas burn 50% of China&#x27;s tokens—looking like a complete AI value chain.</p><p class="fp-preview-row"><strong>Obstacle</strong> Yet studios lost money across the board—not from token prices, but 80%–90% ad-buying tolls.</p><p class="fp-preview-row"><strong>Conflict</strong> Efficiency tech cannot fix legacy distribution—platforms capture the gains while workers grind harder.</p><p class="fp-preview-row"><strong>Turn</strong> Zooming out to personal wealth, ~60% of global wealth came from debt and leverage, not labor.</p><p class="fp-preview-row"><strong>Development</strong> Efficiency becomes profit only after breaking old distribution—and respecting finance&#x27;s twin edges.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">From data centers and frontier models to studios churning out 100 episodes a day, AI comic dramas looked like China&#x27;s breakout AI use case, absorbing half the nation&#x27;s token consumption.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">Within six months the sector bled cash: token pricing only shifted costs by ~3%, while 80%–90% went straight into platform traffic ads plus GPU depreciation, leaving creators with ~5% scraps.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">Fu Peng&#x27;s core lesson: AI boosts output, not bargaining power. When legacy platforms still control both traffic and models, every efficiency gain gets siphoned off—creating a world where &#x27;higher efficiency makes you even more exhausted.&#x27;</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C19</span><p class="fp-stage-body">He frames wealth in three tiers: ~33 years of labor builds seed capital (~40% of wealth), manageable debt discounts future income, while extreme 200x leverage is sheer gambling.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C18, C20</span><p class="fp-stage-body">Finance is both angel and devil: builders earn real profit only by reinventing distribution to lift TFP, while individuals must separate prudent debt from ruinous leverage.</p></div></div><details class="fp-sources"><summary>Trace evidence (4 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C17</code> · P196 · 付鹏（推断） — “中国50%的头肯消耗其实都消耗在AI漫剧上了”</li><li><code>C18</code> · P202 · 付鹏（推断） — “但是技术进步是无法去解决旧生产关系中的矛盾的”</li><li><code>C19</code> · P226 · 付鹏（推断） — “财富分三个阶段，劳动价值、债务价值，然后杠杆价值”</li><li><code>C20</code> · P239 · 付鹏（推断） — “金融我一直说它叫天使和恶魔并存，金融服务于实体经济，这是我的天使的一面”</li></ul></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = "复制失败";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

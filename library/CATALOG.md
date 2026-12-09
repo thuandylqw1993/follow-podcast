@@ -1,6 +1,6 @@
 # Follow Podcast · 公共精选播客总表 / Curated Podcast Catalog
 
-> 更新时间：`2026-12-09T15:19:10+00:00` · 现货双语故事卡 **6** 期（**60** 组问题卡 · **17** 组五段叙事卡） · 可点播生成池 **154** 期
+> 更新时间：`2026-12-09T16:19:14+00:00` · 现货双语故事卡 **11** 期（**103** 组问题卡 · **32** 组五段叙事卡） · 可点播生成池 **154** 期
 >
 > 同步表格：[catalog.csv](catalog.csv)（7 列标准结构：`date, channel, title, url, note, status, cards`，与下表字段 1:1 对应；由脚本自动生成，请勿手工修改）。公共库仅保留核验故事卡与公开片单索引，不含第三方完整逐字稿。
 
@@ -8,6 +8,11 @@
 
 | 发布日期 | 频道 | 标题与原链接 | 看点 / 中文标题 | 状态 | 故事卡 |
 |---|---|---|---|---|---|
+| 2026-12-09 | 晚点聊 LateTalk | 《晚点聊》Anthropic 招股书解读与 AI 产业趋势分析（含 SpaceX S-1 附段） | 张璐深读 Anthropic S-1（NRR 900%、开源冲击、5亿美元账单）与 SpaceX 星舰 V3 三大板块 | ✅ 已出故事卡 | [五段卡(3)](episodes/wandian-zhanglu-anthropic-s1/stories.md) · [问题卡(9)](episodes/wandian-zhanglu-anthropic-s1/units.md) · [HTML](episodes/wandian-zhanglu-anthropic-s1/cards.html) |
+| 2026-12-09 | Harvard Business School Talk | TALK: How to Talk Gooder in Business and Life — 哈佛商学院沟通课程核心框架 | 哈佛商学院 Alison Wood Brooks 详解 TALK 四步框架、倾听三步法、话题金字塔与应对打断/贬损话术 | ✅ 已出故事卡 | [五段卡(3)](episodes/hbs-brooks-talk-framework/stories.md) · [问题卡(9)](episodes/hbs-brooks-talk-framework/units.md) · [HTML](episodes/hbs-brooks-talk-framework/cards.html) |
+| 2026-12-09 | 出海 AI 访谈录 | Ep. 64 中国公司怎么在美国卖 Token？（Gavin · Sunrise） | Gavin 拆解中国 AI 赴美卖 Token：中部 SMB 蓝海、美式 Premium、Kimi 翻车教训与 3 个月破冰手册 | ✅ 已出故事卡 | [五段卡(3)](episodes/gavin-sunrise-sell-tokens-us/stories.md) · [问题卡(10)](episodes/gavin-sunrise-sell-tokens-us/units.md) · [HTML](episodes/gavin-sunrise-sell-tokens-us/cards.html) |
+| 2026-12-09 | 不会就问 | 付鹏：AI 产业周期、投资逻辑与财富本质（《不会就问》） | 付鹏拆解 AI CapEx 见顶与英伟达 CDS 裂痕、AI 漫剧亏损背后的旧生产关系与财富三阶段 | ✅ 已出故事卡 | [五段卡(3)](episodes/fupeng-ai-cycle-wealth/stories.md) · [问题卡(8)](episodes/fupeng-ai-cycle-wealth/units.md) · [HTML](episodes/fupeng-ai-cycle-wealth/cards.html) |
+| 2026-12-09 | AWS 生命科学专题分享 | AI 在生命科学与企业应用中的演进与实践（线下专题分享与 Q&A） | AWS 生命科学于老师实战：业务买单、本体论双知识库、黑灯实验室 Physical AI 与“经验没有压缩算法” | ✅ 已出故事卡 | [五段卡(3)](episodes/aws-yu-ai-life-sciences/stories.md) · [问题卡(7)](episodes/aws-yu-ai-life-sciences/units.md) · [HTML](episodes/aws-yu-ai-life-sciences/cards.html) |
 | 2026-12-08 | Silicon Valley Girl | [Google's Head of Research: AI Makes These 2 Skills Worth More](https://www.youtube.com/watch?v=W4TATlqBD0A) | Google Research 负责人 Yossi Matias：AI 时代最值钱的 2 项人类能力、3 天复现几年科研假设的 Co-Scientist、16,000 篇论文实测 Deep Review 与用 Gemini 攻克城市山洪。 | ✅ 已出故事卡 | [五段卡(2)](episodes/svg-yossi-matias/stories.md) · [问题卡(8)](episodes/svg-yossi-matias/units.md) · [HTML](episodes/svg-yossi-matias/cards.html) |
 | 2026-11-25 | Lenny's Podcast | [Why PMs are suddenly valuable again ｜ Tulsee Doshi (Head of Product, Gemini)](https://www.youtube.com/watch?v=qGf2Yvan4Wg) | Gemini 产品负责人 Tulsee Doshi：AI 时代为何 PM 突然更值钱、60/20/20 前瞻构建法则、5–20 条 mini eval 入门与防 AI slop 的「人给洞察、AI 给数据」原则。 | ✅ 已出故事卡 | [五段卡(3)](episodes/lenny-tulsee-doshi/stories.md) · [问题卡(10)](episodes/lenny-tulsee-doshi/units.md) · [HTML](episodes/lenny-tulsee-doshi/cards.html) |
 | 2026-11-15 | Lenny's Podcast | [Meta’s Muse: Inside the launch of the most successful consumer product this year ｜ Mona Sarantakos](https://www.youtube.com/watch?v=WY0cdD4gNoQ) | Meta Muse 为何憋了 7 个月才发、临时玩偶 Jolly 如何打败企业 Logo、单主对话内战与 Agent 蜂群实战。 | ✅ 已出故事卡 | [五段卡(3)](episodes/lenny-metas-muse/stories.md) · [问题卡(13)](episodes/lenny-metas-muse/units.md) · [HTML](episodes/lenny-metas-muse/cards.html) |
@@ -178,5 +183,5 @@
 
 ## 全库热门关键词 / Top Tags
 
-`Vibe Coding`, `模型PM`, `产品起源`, `Claude用法`, `Agent vs Chatbot`, `创始人传播`, `AI Agent`, `Gemini`, `OpenClaw`, `太空数据`, `Airbnb AI`, `气场`, `使用门槛`, `模型体感`, `消费级Agent`, `能力突破`, `交互设计`, `声誉战略`, `好奇心`, `魔药课`, `origin`, `claude-use-cases`, `agent-vs-chatbot`, `founder-comms`, `vibe-coding`, `model-pm`, `consumer-agent`, `nasa-data`, `airbnb-ai`, `aura`, `ai-agents`, `model-vibes`
+`Anthropic招股书`, `哈佛商学院`, `AI出海`, `投资纪律`, `本体论`, `Vibe Coding`, `模型PM`, `产品起源`, `Claude用法`, `Agent vs Chatbot`, `创始人传播`, `企业级AI`, `沟通科学`, `卖Token`, `2015股灾`, `业务买单`, `AI Agent`, `Gemini`, `OpenClaw`, `太空数据`, `Airbnb AI`, `气场`, `客户留存`, `影响力`, `美国市场`, `场外杠杆`, `企业Agent`, `使用门槛`, `模型体感`, `消费级Agent`, `能力突破`, `交互设计`
 

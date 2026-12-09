@@ -1,0 +1,797 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ep. 64 中国公司怎么在美国卖 Token？（Gavin · Sunrise） · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1a1917;     /* 主文字 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片边框 */
+  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
+  --accent-soft: #eff6ff;      /* 主强调浅底 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.35rem;       /* 故事卡标题字号 */
+  --body-size: 0.96rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #121211;
+    --bg-card: #1c1b19;
+    --bg-subtle: #252420;
+    --bg-pill: #2c2a26;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b2a8;
+    --text-muted: #8e887e;
+    --border-color: #312f2a;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --pot-high-bg: #14532d;
+    --pot-high-fg: #bbf7d0;
+    --pot-medium-bg: #78350f;
+    --pot-medium-fg: #fde68a;
+    --pot-low-bg: #292524;
+    --pot-low-fg: #d6d3d1;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #121211;
+  --bg-card: #1c1b19;
+  --bg-subtle: #252420;
+  --bg-pill: #2c2a26;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b2a8;
+  --text-muted: #8e887e;
+  --border-color: #312f2a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --pot-high-bg: #14532d;
+  --pot-high-fg: #bbf7d0;
+  --pot-medium-bg: #78350f;
+  --pot-medium-fg: #fde68a;
+  --pot-low-bg: #292524;
+  --pot-low-fg: #d6d3d1;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 8px 0;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fp-section {
+  margin-bottom: 36px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: 1fr;
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"] {
+  display: none;
+}
+
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+.fp-pill--jump {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fp-card-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 4px 0 4px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+
+/* ============================================================================
+   Theme Preset: warm-editorial（暖纸编辑风 · 默认）
+   适合：深度访谈精读、人物故事、双语知识卡片
+   ============================================================================ */
+:root {
+  --bg-page: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-pill: #ece9e1;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-color: #e4e0d8;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+
+  --stage-start: #0f766e;
+  --stage-obstacle: #b45309;
+  --stage-conflict: #be123c;
+  --stage-turn: #6d28d9;
+  --stage-development: #1d4ed8;
+
+  --card-radius: 16px;
+  --inner-radius: 10px;
+}
+
+.fp-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <h1 class="fp-episode-title">
+        <a href="#" target="_blank" rel="noopener noreferrer">Ep. 64 中国公司怎么在美国卖 Token？（Gavin · Sunrise）</a>
+      </h1>
+      <p class="fp-episode-meta">出海 AI 访谈录 · Gavin（Guest (Sunrise 创始人)）、主持人（Host (播客主播)） · 2026-12-09 · 本次核对范围 / Reviewed range · P1–P374</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-btn-group"><button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button></div></nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (10)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · 全球 AI 收入百强中国不足 10 家：为什么现在出海卖 Token 和过去卖小商品完全不同？
+核心回应：过去中国靠低价卖服装、玩具与硬件出海，如今升级为向付费意愿最高的美国市场卖 Token、SaaS 与 AI 软硬件，不能再靠拼便宜，需要深谙美国本土商业规则的新引路人。
+- 全球 AI 收入百强绝大多数来自美国、中国不足 10 家；从传统硬件转向 Token 与 SaaS 出海面临全新贸易与市场规则。
+“在前100名当中基本上大部分都是美国公司” — 主持人 (P2)
+结论边界：“前 100 名中国不足 10 家”为主播引述某公众号榜单概览；P13–P28 穿插嘉宾 2007 年来华留学经历背景介绍。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P2–P31</span><span class="fp-pill">AI出海</span><span class="fp-pill">卖Token</span><span class="fp-pill">美国市场</span><span class="fp-pill">中美商业</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">全球 AI 收入百强中国不足 10 家：为什么现在出海卖 Token 和过去卖小商品完全不同？</h3><p class="fp-answer"><strong>核心回应：</strong>过去中国靠低价卖服装、玩具与硬件出海，如今升级为向付费意愿最高的美国市场卖 Token、SaaS 与 AI 软硬件，不能再靠拼便宜，需要深谙美国本土商业规则的新引路人。</p><ul class="fp-points"><li>全球 AI 收入百强绝大多数来自美国、中国不足 10 家；从传统硬件转向 Token 与 SaaS 出海面临全新贸易与市场规则。<span class="fp-claim-tag">(C1)</span></li></ul><blockquote class="fp-quote">“在前100名当中基本上大部分都是美国公司”<cite class="fp-quote-cite">— 主持人 (P2)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“前 100 名中国不足 10 家”为主播引述某公众号榜单概览；P13–P28 穿插嘉宾 2007 年来华留学经历背景介绍。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · China has under 10 of the top-100 AI revenue companies: why is exporting tokens unlike exporting goods?
+Core Answer：China&#x27;s exports evolved from toys and electronics to tokens, SaaS, and AI hardware targeting the highest-paying US market—where rock-bottom price is no longer enough and local commercial playbooks are essential.
+- US firms dominate the top-100 AI revenue list while China holds under 10 spots; selling tokens and SaaS into the US demands an entirely new playbook.
+“在前100名当中基本上大部分都是美国公司” — 主持人 (P2)
+Boundary：The top-100 statistic cites a WeChat article mentioned by the host; P13–P28 covers Gavin&#x27;s background moving to China in 2007.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P2–P31</span><span class="fp-pill">AI Globalization</span><span class="fp-pill">Selling Tokens</span><span class="fp-pill">US Market</span><span class="fp-pill">Cross-Border</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">China has under 10 of the top-100 AI revenue companies: why is exporting tokens unlike exporting goods?</h3><p class="fp-answer"><strong>Core Answer：</strong>China&#x27;s exports evolved from toys and electronics to tokens, SaaS, and AI hardware targeting the highest-paying US market—where rock-bottom price is no longer enough and local commercial playbooks are essential.</p><ul class="fp-points"><li>US firms dominate the top-100 AI revenue list while China holds under 10 spots; selling tokens and SaaS into the US demands an entirely new playbook.<span class="fp-claim-tag">(C1)</span></li></ul><blockquote class="fp-quote">“在前100名当中基本上大部分都是美国公司”<p class="fp-quote-trans">Most of the top-100 AI companies by revenue are American—the US market has far stronger willingness to pay.</p><cite class="fp-quote-cite">— 主持人 (P2)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The top-100 statistic cites a WeChat article mentioned by the host; P13–P28 covers Gavin&#x27;s background moving to China in 2007.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · 美国为什么舍得为 AI 买单？普通美国人和中小企业真的在意中国产品的数据隐私吗？
+核心回应：根本原因是美国人力史上最贵（抽走约千万蓝领 + 远程办公升至 26% 带动中小企业爆发，泳池维护利润率高达 70%–80%）；且普通消费者与 SMB 并不在意隐私，只有政府、银行、保险、医院在意，建议直接跳过。
+- 移民收紧拿走约 1,000 万蓝领、远程办公升至 26% 推动中小企业和二三线爆发，极致高人力成本催生 AI 与机器人降本刚需。
+- 工具型机器人已卖爆：美国泳池维护中小企业利润率高达 70%–80%，单户年人工维护数千美元。
+- Made in China 已无贬义，且美国普通老百姓和 SMB 不在乎数据隐私；真在意安全的政府/银行/医院/大保险单子最不值得中国公司去碰。
+“为什么？是因为美国的人力真的从来没有这么贵过” — Gavin (P34)
+结论边界：“抽走 1,000 万蓝领”“泳池维护利润率 70%–80%”及远程办公 26% 系嘉宾口述的宏观体感数字。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P32–P76</span><span class="fp-pill">美国人力成本</span><span class="fp-pill">中小企业SMB</span><span class="fp-pill">工具机器人</span><span class="fp-pill">隐私误区</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">美国为什么舍得为 AI 买单？普通美国人和中小企业真的在意中国产品的数据隐私吗？</h3><p class="fp-answer"><strong>核心回应：</strong>根本原因是美国人力史上最贵（抽走约千万蓝领 + 远程办公升至 26% 带动中小企业爆发，泳池维护利润率高达 70%–80%）；且普通消费者与 SMB 并不在意隐私，只有政府、银行、保险、医院在意，建议直接跳过。</p><ul class="fp-points"><li>移民收紧拿走约 1,000 万蓝领、远程办公升至 26% 推动中小企业和二三线爆发，极致高人力成本催生 AI 与机器人降本刚需。<span class="fp-claim-tag">(C2)</span></li><li>工具型机器人已卖爆：美国泳池维护中小企业利润率高达 70%–80%，单户年人工维护数千美元。<span class="fp-claim-tag">(C3)</span></li><li>Made in China 已无贬义，且美国普通老百姓和 SMB 不在乎数据隐私；真在意安全的政府/银行/医院/大保险单子最不值得中国公司去碰。<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“为什么？是因为美国的人力真的从来没有这么贵过”<cite class="fp-quote-cite">— Gavin (P34)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“抽走 1,000 万蓝领”“泳池维护利润率 70%–80%”及远程办公 26% 系嘉宾口述的宏观体感数字。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · Why do US businesses pay up for AI—and do ordinary Americans and SMBs actually care about data privacy?
+Core Answer：US labor has never been pricier (~10M blue-collar workers pulled out, remote work jumping from 5% to 26%, fueling SMBs like 70%–80% margin pool maintenance). Ordinary Americans and SMBs don&#x27;t care about data privacy—only government, banks, insurers, and hospitals do, which Chinese firms should skip.
+- Tighter immigration removed ~10M blue-collar workers while 26% remote work fueled SMBs in secondary cities—making labor-saving AI and robotics urgent.
+- Purpose-built robots (cleaning, pool care—where SMB margins hit 70%–80%) already sell briskly across US homes and facilities.
+- &#x27;Made in China&#x27; carries no stigma and regular consumers/SMBs don&#x27;t worry about data privacy; Chinese startups should simply pass on government, bank, insurance, and hospital deals.
+“为什么？是因为美国的人力真的从来没有这么贵过” — Gavin (P34)
+Boundary：The ~10M workforce reduction, 26% remote-work share, and 70%–80% pool-maintenance margins are the guest&#x27;s spoken estimates.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P32–P76</span><span class="fp-pill">US Labor Cost</span><span class="fp-pill">US SMBs</span><span class="fp-pill">Utility Robots</span><span class="fp-pill">Privacy Myth</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why do US businesses pay up for AI—and do ordinary Americans and SMBs actually care about data privacy?</h3><p class="fp-answer"><strong>Core Answer：</strong>US labor has never been pricier (~10M blue-collar workers pulled out, remote work jumping from 5% to 26%, fueling SMBs like 70%–80% margin pool maintenance). Ordinary Americans and SMBs don&#x27;t care about data privacy—only government, banks, insurers, and hospitals do, which Chinese firms should skip.</p><ul class="fp-points"><li>Tighter immigration removed ~10M blue-collar workers while 26% remote work fueled SMBs in secondary cities—making labor-saving AI and robotics urgent.<span class="fp-claim-tag">(C2)</span></li><li>Purpose-built robots (cleaning, pool care—where SMB margins hit 70%–80%) already sell briskly across US homes and facilities.<span class="fp-claim-tag">(C3)</span></li><li>&#x27;Made in China&#x27; carries no stigma and regular consumers/SMBs don&#x27;t worry about data privacy; Chinese startups should simply pass on government, bank, insurance, and hospital deals.<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“为什么？是因为美国的人力真的从来没有这么贵过”<p class="fp-quote-trans">Americans are willing to spend on AI because US labor has literally never been this expensive.</p><cite class="fp-quote-cite">— Gavin (P34)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The ~10M workforce reduction, 26% remote-work share, and 70%–80% pool-maintenance margins are the guest&#x27;s spoken estimates.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q3 · 中国 AI 团队出海最容易踩哪两个大坑？为什么说旧金山是红海、美国中部才是蓝海？
+核心回应：一是把面向投资人的“Agent 生态”术语搬给泛 SMB（老板只认“帮我接电话排期”），二是扎堆挤进旧金山超级红海；真正的蓝海在芝加哥、达拉斯、凤凰城、底特律等中部与红州城市，竞争极少且当地政府媒体热情支持。
+- 别对中小企业讲“Agent/虚拟人”，要讲“帮你接电话、排日程、春季催单”；美国本土维修 AI 独角兽技术不如中国却靠精准垂直定位融数千万。
+- 旧金山高速每 200 米一块 AI 广告牌且人口外流，而芝加哥、达拉斯、底特律等中部大城几乎无 AI 竞品，办活动连当地媒体政府都来捧场。
+“agent你去问一个中小企业的老板，他根本不知道agent是什么样的一个理念” — Gavin (P86)
+结论边界：嘉宾与主播关于蓝州/红州经济差异的讨论带有现场体感观察，非严格计量经济学统计。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P77–P114</span><span class="fp-pill">美国中部蓝海</span><span class="fp-pill">旧金山红海</span><span class="fp-pill">精准定位</span><span class="fp-pill">SMB话术</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">中国 AI 团队出海最容易踩哪两个大坑？为什么说旧金山是红海、美国中部才是蓝海？</h3><p class="fp-answer"><strong>核心回应：</strong>一是把面向投资人的“Agent 生态”术语搬给泛 SMB（老板只认“帮我接电话排期”），二是扎堆挤进旧金山超级红海；真正的蓝海在芝加哥、达拉斯、凤凰城、底特律等中部与红州城市，竞争极少且当地政府媒体热情支持。</p><ul class="fp-points"><li>别对中小企业讲“Agent/虚拟人”，要讲“帮你接电话、排日程、春季催单”；美国本土维修 AI 独角兽技术不如中国却靠精准垂直定位融数千万。<span class="fp-claim-tag">(C5)</span></li><li>旧金山高速每 200 米一块 AI 广告牌且人口外流，而芝加哥、达拉斯、底特律等中部大城几乎无 AI 竞品，办活动连当地媒体政府都来捧场。<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“agent你去问一个中小企业的老板，他根本不知道agent是什么样的一个理念”<cite class="fp-quote-cite">— Gavin (P86)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾与主播关于蓝州/红州经济差异的讨论带有现场体感观察，非严格计量经济学统计。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q3 · What are the top two mistakes Chinese AI founders make in the US—and why skip San Francisco for the Heartland?
+Core Answer：Founders mistakenly pitch investor jargon (&#x27;agent ecosystem&#x27;) to generic SMBs instead of concrete services (answering phones, scheduling), and crowd into hyper-competitive San Francisco. Real blue oceans lie in Chicago, Dallas, Phoenix, Cleveland, and Detroit—where AI rivals are scarce and local press welcomes you.
+- SMBs don&#x27;t know what an &#x27;agent&#x27; is—pitch answering calls and booking jobs; US trades-AI startups with simpler tech raised tens of millions by starting from customer pain.
+- Skip saturated SF/NYC for multi-million-person heartland cities like Chicago, Dallas, Cleveland, and resurgent Detroit, where local media and officials actually show up.
+“agent你去问一个中小企业的老板，他根本不知道agent是什么样的一个理念” — Gavin (P86)
+Boundary：Comments comparing red-state vs. blue-state growth reflect on-the-ground impressions rather than formal economic data.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P77–P114</span><span class="fp-pill">US Heartland</span><span class="fp-pill">SF Red Ocean</span><span class="fp-pill">Positioning</span><span class="fp-pill">SMB Messaging</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What are the top two mistakes Chinese AI founders make in the US—and why skip San Francisco for the Heartland?</h3><p class="fp-answer"><strong>Core Answer：</strong>Founders mistakenly pitch investor jargon (&#x27;agent ecosystem&#x27;) to generic SMBs instead of concrete services (answering phones, scheduling), and crowd into hyper-competitive San Francisco. Real blue oceans lie in Chicago, Dallas, Phoenix, Cleveland, and Detroit—where AI rivals are scarce and local press welcomes you.</p><ul class="fp-points"><li>SMBs don&#x27;t know what an &#x27;agent&#x27; is—pitch answering calls and booking jobs; US trades-AI startups with simpler tech raised tens of millions by starting from customer pain.<span class="fp-claim-tag">(C5)</span></li><li>Skip saturated SF/NYC for multi-million-person heartland cities like Chicago, Dallas, Cleveland, and resurgent Detroit, where local media and officials actually show up.<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“agent你去问一个中小企业的老板，他根本不知道agent是什么样的一个理念”<p class="fp-quote-trans">Ask a small-business owner what an &#x27;agent&#x27; is—they have zero idea what that concept means.</p><cite class="fp-quote-cite">— Gavin (P86)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Comments comparing red-state vs. blue-state growth reflect on-the-ground impressions rather than formal economic data.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q4 · 为什么在纽约或旧金山只混华人圈等于“根本没去美国”？如何获取真正的一手语境？
+核心回应：在纽约和旧金山可以全程用华人服务和同行交流，但这只能吃到别人咀嚼过的二手美国认知，彻底失去创造独特生意所需的一手语境（Context）；华人圈只适合软着陆，必须迫使自己走出舒适区并练熟 LinkedIn 扫码社交。
+- 在纽约旧金山只混华人圈就丧失一手 Context，沦为听别人二手解读抄作业；华人圈只宜软着陆，应直奔克利夫兰等地结识本土客户并练熟 LinkedIn 扫码。
+“但是这个就没有去美国” — Gavin (P118)
+结论边界：嘉宾肯定华人圈作为初期软着陆（soft landing）的价值，反对的是长期停留在其中。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P115–P137</span><span class="fp-pill">一手语境</span><span class="fp-pill">走出华人圈</span><span class="fp-pill">LinkedIn社交</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么在纽约或旧金山只混华人圈等于“根本没去美国”？如何获取真正的一手语境？</h3><p class="fp-answer"><strong>核心回应：</strong>在纽约和旧金山可以全程用华人服务和同行交流，但这只能吃到别人咀嚼过的二手美国认知，彻底失去创造独特生意所需的一手语境（Context）；华人圈只适合软着陆，必须迫使自己走出舒适区并练熟 LinkedIn 扫码社交。</p><ul class="fp-points"><li>在纽约旧金山只混华人圈就丧失一手 Context，沦为听别人二手解读抄作业；华人圈只宜软着陆，应直奔克利夫兰等地结识本土客户并练熟 LinkedIn 扫码。<span class="fp-claim-tag">(C7)</span></li></ul><blockquote class="fp-quote">“但是这个就没有去美国”<cite class="fp-quote-cite">— Gavin (P118)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾肯定华人圈作为初期软着陆（soft landing）的价值，反对的是长期停留在其中。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q4 · Why does staying inside Chinese circles in NYC/SF mean you &#x27;never really went to America&#x27;?
+Core Answer：You can live entirely inside Chinese bubbles in NYC or SF, but relying on secondhand interpretations destroys the firsthand local context needed for unique products. Use Chinese networks only for soft landing, then get out into American cities—and learn to pull up your LinkedIn QR code in 5 seconds.
+- Staying in Chinese circles in NYC/SF leaves you digesting secondhand views without original context; treat it only as a soft landing and immerse in real US events with LinkedIn ready.
+“但是这个就没有去美国” — Gavin (P118)
+Boundary：Gavin acknowledges Chinese networks help with initial soft landing; his critique targets staying trapped inside them.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P115–P137</span><span class="fp-pill">Firsthand Context</span><span class="fp-pill">Local Immersion</span><span class="fp-pill">LinkedIn Networking</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why does staying inside Chinese circles in NYC/SF mean you &#x27;never really went to America&#x27;?</h3><p class="fp-answer"><strong>Core Answer：</strong>You can live entirely inside Chinese bubbles in NYC or SF, but relying on secondhand interpretations destroys the firsthand local context needed for unique products. Use Chinese networks only for soft landing, then get out into American cities—and learn to pull up your LinkedIn QR code in 5 seconds.</p><ul class="fp-points"><li>Staying in Chinese circles in NYC/SF leaves you digesting secondhand views without original context; treat it only as a soft landing and immerse in real US events with LinkedIn ready.<span class="fp-claim-tag">(C7)</span></li></ul><blockquote class="fp-quote">“但是这个就没有去美国”<p class="fp-quote-trans">Living entirely inside that bubble means you never really went to America.</p><cite class="fp-quote-cite">— Gavin (P118)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Gavin acknowledges Chinese networks help with initial soft landing; his critique targets staying trapped inside them.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q5 · 同样 100 元成本为何美国人愿付 10 倍高价？中美产品审美的致命鸿沟在哪里？
+核心回应：中国式高端是“车里装冰箱烤箱、大而全拼参数”，美国人却极度反感信息过载（连淘宝外卖弹窗都受不了）；美式 Premium 是极致聚焦、界面清爽与全链路质感——如 Oura Ring 卖体验，Calendly、DocuSign 靠单一功能做成高付费订阅。
+- 美式 Premium 可在基础溢价上再加 3–6 倍，如 Oura Ring 硬件未必最强，却凭网站、尺码盒、包装与清爽 App 的整体质感大胜堆传感器竞品。
+- 创业者常高估功能堆砌而低估用户反馈；美国用户厌恶淘宝式杂乱弹窗，反倒乐意为只做好单一垂直功能的 Calendly、DocuSign 按月付费。
+“但是premium products是在这个技术之上还能加个3456倍了” — Gavin (P143)
+结论边界：嘉宾以新能源汽车、智能戒指与视频模型官网为例说明审美差异，并非否定中国供应链工程实力。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P138–P160</span><span class="fp-pill">美式Premium</span><span class="fp-pill">产品审美</span><span class="fp-pill">OuraRing</span><span class="fp-pill">做减法</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">同样 100 元成本为何美国人愿付 10 倍高价？中美产品审美的致命鸿沟在哪里？</h3><p class="fp-answer"><strong>核心回应：</strong>中国式高端是“车里装冰箱烤箱、大而全拼参数”，美国人却极度反感信息过载（连淘宝外卖弹窗都受不了）；美式 Premium 是极致聚焦、界面清爽与全链路质感——如 Oura Ring 卖体验，Calendly、DocuSign 靠单一功能做成高付费订阅。</p><ul class="fp-points"><li>美式 Premium 可在基础溢价上再加 3–6 倍，如 Oura Ring 硬件未必最强，却凭网站、尺码盒、包装与清爽 App 的整体质感大胜堆传感器竞品。<span class="fp-claim-tag">(C8)</span></li><li>创业者常高估功能堆砌而低估用户反馈；美国用户厌恶淘宝式杂乱弹窗，反倒乐意为只做好单一垂直功能的 Calendly、DocuSign 按月付费。<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“但是premium products是在这个技术之上还能加个3456倍了”<cite class="fp-quote-cite">— Gavin (P143)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾以新能源汽车、智能戒指与视频模型官网为例说明审美差异，并非否定中国供应链工程实力。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q5 · Why will US buyers pay 3–6x more for &#x27;Premium&#x27;—and what is the fatal China–US product taste gap?
+Core Answer：Chinese &#x27;premium&#x27; packs in every feature (fridges in EVs, cluttered dashboards), which overwhelms US users. American premium means clean presentation, full-journey polish (like Oura Ring), and doing one vertical job brilliantly (Calendly, DocuSign).
+- US &#x27;premium&#x27; commands 3–6x markups through end-to-end polish—Oura Ring beats sensor-heavier rivals via clean site flow, sizing kits, packaging, and crisp UI.
+- Founders overestimate feature checklists and underestimate customer feedback; US buyers hate cluttered &#x27;everything apps&#x27; and happily subscribe to single-purpose winners like Calendly and DocuSign.
+“但是premium products是在这个技术之上还能加个3456倍了” — Gavin (P143)
+Boundary：Examples from EVs, smart rings, and video-model websites illustrate UX/taste divergence rather than engineering capability.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P138–P160</span><span class="fp-pill">US Premium</span><span class="fp-pill">Product Taste</span><span class="fp-pill">Oura Ring</span><span class="fp-pill">Simplicity</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why will US buyers pay 3–6x more for &#x27;Premium&#x27;—and what is the fatal China–US product taste gap?</h3><p class="fp-answer"><strong>Core Answer：</strong>Chinese &#x27;premium&#x27; packs in every feature (fridges in EVs, cluttered dashboards), which overwhelms US users. American premium means clean presentation, full-journey polish (like Oura Ring), and doing one vertical job brilliantly (Calendly, DocuSign).</p><ul class="fp-points"><li>US &#x27;premium&#x27; commands 3–6x markups through end-to-end polish—Oura Ring beats sensor-heavier rivals via clean site flow, sizing kits, packaging, and crisp UI.<span class="fp-claim-tag">(C8)</span></li><li>Founders overestimate feature checklists and underestimate customer feedback; US buyers hate cluttered &#x27;everything apps&#x27; and happily subscribe to single-purpose winners like Calendly and DocuSign.<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“但是premium products是在这个技术之上还能加个3456倍了”<p class="fp-quote-trans">Premium products can command another 3x to 6x markup on top of normal retail pricing.</p><cite class="fp-quote-cite">— Gavin (P143)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Examples from EVs, smart rings, and video-model websites illustrate UX/taste divergence rather than engineering capability.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q6 · 中国 AI SaaS 出海为什么迷信 PLG（产品驱动增长）反而频频碰壁？哪些赛道还有机会？
+核心回应：AI 时代 SaaS 只活两类：握有客户惯性的存量巨头（Incumbent）与细分品类首创者（First Mover）；客户切换成本极高，硬造“更好的 AI Slack/CRM”必败，必须转向缺人的细分高增长行业（数据中心承包商、养老、缺房建筑业）做第一。
+- 存量巨头握紧客户关系，细分首创者（如最早接入 Slack 的 AI 工具）吃尽先发红利；迷信产品更好就能靠 PLG 撬动客户是大误区，应切入数据中心承包商、养老院、缺 300–1,000 万套房的建筑等增长细分市场。
+“第一个是incumbent，incumbent” — Gavin (P165)
+结论边界：该判断主要针对 B2B SaaS 出海，嘉宾明确补充 C 端消费硬件逻辑有所不同。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P161–P188</span><span class="fp-pill">PLG误区</span><span class="fp-pill">存量巨头</span><span class="fp-pill">细分首创</span><span class="fp-pill">AI出海SaaS</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">中国 AI SaaS 出海为什么迷信 PLG（产品驱动增长）反而频频碰壁？哪些赛道还有机会？</h3><p class="fp-answer"><strong>核心回应：</strong>AI 时代 SaaS 只活两类：握有客户惯性的存量巨头（Incumbent）与细分品类首创者（First Mover）；客户切换成本极高，硬造“更好的 AI Slack/CRM”必败，必须转向缺人的细分高增长行业（数据中心承包商、养老、缺房建筑业）做第一。</p><ul class="fp-points"><li>存量巨头握紧客户关系，细分首创者（如最早接入 Slack 的 AI 工具）吃尽先发红利；迷信产品更好就能靠 PLG 撬动客户是大误区，应切入数据中心承包商、养老院、缺 300–1,000 万套房的建筑等增长细分市场。<span class="fp-claim-tag">(C10)</span></li></ul><blockquote class="fp-quote">“第一个是incumbent，incumbent”<cite class="fp-quote-cite">— Gavin (P165)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>该判断主要针对 B2B SaaS 出海，嘉宾明确补充 C 端消费硬件逻辑有所不同。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q6 · Why does pure PLG fail for Chinese AI SaaS entering the US—and which niches still have room?
+Core Answer：Only two SaaS types survive: entrenched incumbents (Salesforce, Stripe, Slack) and niche first movers. Because switching costs beat marginal product gains, building a &#x27;better AI Slack&#x27; via PLG fails; target labor-starved booming niches like data-center contractors, senior care, or housing.
+- Incumbents own customer workflows and first movers lock in new niches; pure PLG cannot overcome switching costs in generic SaaS—target booming, labor-shortage verticals instead.
+“第一个是incumbent，incumbent” — Gavin (P165)
+Boundary：Gavin explicitly scopes this incumbent-vs.-first-mover rule to B2B SaaS, noting consumer hardware follows different dynamics.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P161–P188</span><span class="fp-pill">PLG Trap</span><span class="fp-pill">Incumbents</span><span class="fp-pill">First Mover</span><span class="fp-pill">B2B SaaS</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why does pure PLG fail for Chinese AI SaaS entering the US—and which niches still have room?</h3><p class="fp-answer"><strong>Core Answer：</strong>Only two SaaS types survive: entrenched incumbents (Salesforce, Stripe, Slack) and niche first movers. Because switching costs beat marginal product gains, building a &#x27;better AI Slack&#x27; via PLG fails; target labor-starved booming niches like data-center contractors, senior care, or housing.</p><ul class="fp-points"><li>Incumbents own customer workflows and first movers lock in new niches; pure PLG cannot overcome switching costs in generic SaaS—target booming, labor-shortage verticals instead.<span class="fp-claim-tag">(C10)</span></li></ul><blockquote class="fp-quote">“第一个是incumbent，incumbent”<p class="fp-quote-trans">First are incumbents—Salesforce, Stripe, Slack—who already hold long-standing customer relationships.</p><cite class="fp-quote-cite">— Gavin (P165)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Gavin explicitly scopes this incumbent-vs.-first-mover rule to B2B SaaS, noting consumer hardware follows different dynamics.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q7 · 为什么砸钱请大网红爆破一周就打水漂？冷邮件已死后，什么触达渠道真正有效？
+核心回应：遵循 To C 7 次、To B 12 次记忆触达规律，应把预算集中于极窄人群在短时间内多入口反复曝光；冷邮件近半年已被 AI 垃圾邮件彻底毁掉，如今真正管用的是高粘性垂直 Newsletter（Substack）以及带共同活动语境的约见邮件与限额 LinkedIn InMail。
+- To B 需约 12 次触达形成记忆，切忌砸钱做单次烟花式网红投放，应像背单词曲线一样聚焦小圈子多渠道密集打透。
+- 冷邮件已被 AI 销售垃圾邮件毁掉，当前高价值渠道是美国人每日必看的垂直 Newsletter（Substack）及带共同参会语境的定向邮件和限额 LinkedIn InMail。
+“如果就是cold outreach，可能这半年已经被毁掉了” — Gavin (P211)
+结论边界：“7 次 / 12 次触达”系嘉宾引述商学院品牌认知规律（意在说明高频多触点原则，非死板数字）。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P189–P224</span><span class="fp-pill">12次触达</span><span class="fp-pill">冷邮件之死</span><span class="fp-pill">Newsletter</span><span class="fp-pill">LinkedIn</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么砸钱请大网红爆破一周就打水漂？冷邮件已死后，什么触达渠道真正有效？</h3><p class="fp-answer"><strong>核心回应：</strong>遵循 To C 7 次、To B 12 次记忆触达规律，应把预算集中于极窄人群在短时间内多入口反复曝光；冷邮件近半年已被 AI 垃圾邮件彻底毁掉，如今真正管用的是高粘性垂直 Newsletter（Substack）以及带共同活动语境的约见邮件与限额 LinkedIn InMail。</p><ul class="fp-points"><li>To B 需约 12 次触达形成记忆，切忌砸钱做单次烟花式网红投放，应像背单词曲线一样聚焦小圈子多渠道密集打透。<span class="fp-claim-tag">(C11)</span></li><li>冷邮件已被 AI 销售垃圾邮件毁掉，当前高价值渠道是美国人每日必看的垂直 Newsletter（Substack）及带共同参会语境的定向邮件和限额 LinkedIn InMail。<span class="fp-claim-tag">(C12)</span></li></ul><blockquote class="fp-quote">“如果就是cold outreach，可能这半年已经被毁掉了”<cite class="fp-quote-cite">— Gavin (P211)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“7 次 / 12 次触达”系嘉宾引述商学院品牌认知规律（意在说明高频多触点原则，非死板数字）。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q7 · Why do big one-off influencer blasts flop—and what works now that AI ruined cold emails?
+Core Answer：Customers need 7 (B2C) to 12 (B2B) touchpoints to remember a brand—making one-off influencer blasts forgettable within a week. With AI spam killing cold email over the past six months, the working channels are trusted niche Newsletters (Substack), event-contextual emails, and targeted LinkedIn InMail.
+- B2B buyers need ~12 touchpoints; focus budget on hitting a tight vertical across multiple channels repeatedly rather than one big forgettable influencer splash.
+- AI spam has ruined generic cold email—pivot to niche Newsletters (Substack), context-rich event-meeting emails, and high-profile LinkedIn InMail.
+“如果就是cold outreach，可能这半年已经被毁掉了” — Gavin (P211)
+Boundary：The 7-to-12 touchpoint rule is cited as a directional branding principle rather than a rigid magic number.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P189–P224</span><span class="fp-pill">12 Touchpoints</span><span class="fp-pill">Cold Email</span><span class="fp-pill">Newsletter</span><span class="fp-pill">LinkedIn</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why do big one-off influencer blasts flop—and what works now that AI ruined cold emails?</h3><p class="fp-answer"><strong>Core Answer：</strong>Customers need 7 (B2C) to 12 (B2B) touchpoints to remember a brand—making one-off influencer blasts forgettable within a week. With AI spam killing cold email over the past six months, the working channels are trusted niche Newsletters (Substack), event-contextual emails, and targeted LinkedIn InMail.</p><ul class="fp-points"><li>B2B buyers need ~12 touchpoints; focus budget on hitting a tight vertical across multiple channels repeatedly rather than one big forgettable influencer splash.<span class="fp-claim-tag">(C11)</span></li><li>AI spam has ruined generic cold email—pivot to niche Newsletters (Substack), context-rich event-meeting emails, and high-profile LinkedIn InMail.<span class="fp-claim-tag">(C12)</span></li></ul><blockquote class="fp-quote">“如果就是cold outreach，可能这半年已经被毁掉了”<p class="fp-quote-trans">If it&#x27;s just generic cold outreach, it has basically been destroyed over the past six months.</p><cite class="fp-quote-cite">— Gavin (P211)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The 7-to-12 touchpoint rule is cited as a directional branding principle rather than a rigid magic number.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q8 · 中国 AI 公司该不该去 CES？美国消费者如何看待爆卖的 AI 眼镜与随身录音？
+核心回应：CES 已沦为几千家中国公司扎堆的消费电子广交会，SaaS 与通用 AI 去毫无意义（除非是专供海外且能赢下单一品类的消费硬件）；Meta AI 眼镜虽爆卖数千万台，但正遭遇“变态眼镜”隐私反弹，社会还需数年建立类似“飞行模式”的礼仪规则。
+- CES 沦为消费电子广交会，绝大多数美国买家已嫌乱不去；只有极少数从第一天专为海外设计并赢下单一品类的硬件值得参展。
+- Meta AI 眼镜销量超数千万台验证需求，但也因隐蔽拍摄与外包审核丑闻被骂“变态眼镜”，仍处社会规则磨合期。
+“people class is over。Pervert glasses” — Gavin (P255)
+结论边界：嘉宾判断 AI 硬件带来的实用价值最终会高于磨合期尴尬，但普及是逐年渐进过程而非一夜爆发。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P225–P268</span><span class="fp-pill">CES参展</span><span class="fp-pill">AI眼镜</span><span class="fp-pill">隐私磨合</span><span class="fp-pill">消费硬件</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">中国 AI 公司该不该去 CES？美国消费者如何看待爆卖的 AI 眼镜与随身录音？</h3><p class="fp-answer"><strong>核心回应：</strong>CES 已沦为几千家中国公司扎堆的消费电子广交会，SaaS 与通用 AI 去毫无意义（除非是专供海外且能赢下单一品类的消费硬件）；Meta AI 眼镜虽爆卖数千万台，但正遭遇“变态眼镜”隐私反弹，社会还需数年建立类似“飞行模式”的礼仪规则。</p><ul class="fp-points"><li>CES 沦为消费电子广交会，绝大多数美国买家已嫌乱不去；只有极少数从第一天专为海外设计并赢下单一品类的硬件值得参展。<span class="fp-claim-tag">(C13)</span></li><li>Meta AI 眼镜销量超数千万台验证需求，但也因隐蔽拍摄与外包审核丑闻被骂“变态眼镜”，仍处社会规则磨合期。<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“people class is over。Pervert glasses”<cite class="fp-quote-cite">— Gavin (P255)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾判断 AI 硬件带来的实用价值最终会高于磨合期尴尬，但普及是逐年渐进过程而非一夜爆发。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q8 · Should Chinese AI startups go to CES—and why are hit AI glasses facing a &#x27;pervert glasses&#x27; backlash?
+Core Answer：CES has turned into a crowded consumer-electronics trade fair where generic AI/SaaS gets zero depth—only go if a overseas-native hardware product can win one category. Meanwhile, Meta&#x27;s hit AI glasses face a &#x27;pervert glasses&#x27; privacy backlash until society develops &#x27;airplane-mode&#x27; etiquette.
+- CES is overcrowded and shallow for B2B AI/SaaS; only specialized overseas-first consumer hardware aiming to own one category sees real press ROI.
+- Meta&#x27;s AI glasses outsold all its VR combined yet triggered &#x27;pervert glasses&#x27; pushback and privacy scandals—requiring years of new social etiquette like airplane mode.
+“people class is over。Pervert glasses” — Gavin (P255)
+Boundary：Gavin expects AI hardware&#x27;s utility (for seniors, learners, etc.) to outlast privacy friction, scaling gradually year by year.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P225–P268</span><span class="fp-pill">CES Strategy</span><span class="fp-pill">AI Glasses</span><span class="fp-pill">Privacy Etiquette</span><span class="fp-pill">AI Hardware</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Should Chinese AI startups go to CES—and why are hit AI glasses facing a &#x27;pervert glasses&#x27; backlash?</h3><p class="fp-answer"><strong>Core Answer：</strong>CES has turned into a crowded consumer-electronics trade fair where generic AI/SaaS gets zero depth—only go if a overseas-native hardware product can win one category. Meanwhile, Meta&#x27;s hit AI glasses face a &#x27;pervert glasses&#x27; privacy backlash until society develops &#x27;airplane-mode&#x27; etiquette.</p><ul class="fp-points"><li>CES is overcrowded and shallow for B2B AI/SaaS; only specialized overseas-first consumer hardware aiming to own one category sees real press ROI.<span class="fp-claim-tag">(C13)</span></li><li>Meta&#x27;s AI glasses outsold all its VR combined yet triggered &#x27;pervert glasses&#x27; pushback and privacy scandals—requiring years of new social etiquette like airplane mode.<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“people class is over。Pervert glasses”<p class="fp-quote-trans">People already have nasty nicknames for them—calling them &#x27;pervert glasses.&#x27;</p><cite class="fp-quote-cite">— Gavin (P255)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Gavin expects AI hardware&#x27;s utility (for seniors, learners, etc.) to outlast privacy friction, scaling gradually year by year.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q9 · Kimi 推特隐匿广告为何翻车成笑料？海外社群怎么营运，影石 Insta360 做对了什么？
+核心回应：Kimi 翻车折射大厂通病：懂海外的人进不了决策层，26 岁海外负责人拦不住国内老板“花钱就不标广告”的命令，信任一毁难复；海外社群核心是和深度用户“共创产品”，影石 Insta360 凭有机内容、创作者代言与高阶外籍团队堪称满分样本。
+- Kimi 要求网红发帖不标广告遭曝光，连累真实粉丝被误封；深层原因是本土高层听不进年轻出海执行者的合规劝告，一次失信长期受损。
+- 美国社群是“共同创造产品”而非花钱买好评；影石 Insta360 靠有机内容、创作者上台代言与高阶外籍高管成为中国出海标杆。
+“在美国不是是我们共同去创造 product” — Gavin (P290)
+结论边界：Kimi 推特广告风波系主播与嘉宾依据当时公开社交媒体事件讨论；大疆因受特殊政策标签影响，嘉宾认为不宜与影石简单横向打分对比。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P269–P311</span><span class="fp-pill">Kimi公关翻车</span><span class="fp-pill">海外社群共创</span><span class="fp-pill">影石Insta360</span><span class="fp-pill">出海组织</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">Kimi 推特隐匿广告为何翻车成笑料？海外社群怎么营运，影石 Insta360 做对了什么？</h3><p class="fp-answer"><strong>核心回应：</strong>Kimi 翻车折射大厂通病：懂海外的人进不了决策层，26 岁海外负责人拦不住国内老板“花钱就不标广告”的命令，信任一毁难复；海外社群核心是和深度用户“共创产品”，影石 Insta360 凭有机内容、创作者代言与高阶外籍团队堪称满分样本。</p><ul class="fp-points"><li>Kimi 要求网红发帖不标广告遭曝光，连累真实粉丝被误封；深层原因是本土高层听不进年轻出海执行者的合规劝告，一次失信长期受损。<span class="fp-claim-tag">(C15)</span></li><li>美国社群是“共同创造产品”而非花钱买好评；影石 Insta360 靠有机内容、创作者上台代言与高阶外籍高管成为中国出海标杆。<span class="fp-claim-tag">(C16)</span></li></ul><blockquote class="fp-quote">“在美国不是是我们共同去创造 product”<cite class="fp-quote-cite">— Gavin (P290)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Kimi 推特广告风波系主播与嘉宾依据当时公开社交媒体事件讨论；大疆因受特殊政策标签影响，嘉宾认为不宜与影石简单横向打分对比。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q9 · Why did Kimi&#x27;s undisclosed Twitter ads backfire—and why is Insta360 the gold standard for US GTM?
+Core Answer：Kimi&#x27;s PR blowup exposes a structural flaw: overseas-savvy talent rarely reaches Chinese HQ leadership, so junior GTM staff can&#x27;t block &#x27;hide the ad label&#x27; orders—destroying trust. US community means co-creating with power users, as benchmark winner Insta360 does with organic creators and senior foreign leaders.
+- Kimi&#x27;s undisclosed-ad backlash hurt even organic fans—stemming from HQ executives overriding junior GTM staff on US disclosure norms.
+- US communities thrive on product co-creation, not paid reviews; Insta360 scores top marks via organic creator advocacy and senior international leadership from day one.
+“在美国不是是我们共同去创造 product” — Gavin (P290)
+Boundary：The Kimi case cites public Twitter/X controversy; Gavin notes DJI faces unique policy headwinds (&#x27;dual-use&#x27; labels) making direct scoring against Insta360 unfair.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P269–P311</span><span class="fp-pill">Kimi PR Crisis</span><span class="fp-pill">Community Co-Creation</span><span class="fp-pill">Insta360</span><span class="fp-pill">GTM Org</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why did Kimi&#x27;s undisclosed Twitter ads backfire—and why is Insta360 the gold standard for US GTM?</h3><p class="fp-answer"><strong>Core Answer：</strong>Kimi&#x27;s PR blowup exposes a structural flaw: overseas-savvy talent rarely reaches Chinese HQ leadership, so junior GTM staff can&#x27;t block &#x27;hide the ad label&#x27; orders—destroying trust. US community means co-creating with power users, as benchmark winner Insta360 does with organic creators and senior foreign leaders.</p><ul class="fp-points"><li>Kimi&#x27;s undisclosed-ad backlash hurt even organic fans—stemming from HQ executives overriding junior GTM staff on US disclosure norms.<span class="fp-claim-tag">(C15)</span></li><li>US communities thrive on product co-creation, not paid reviews; Insta360 scores top marks via organic creator advocacy and senior international leadership from day one.<span class="fp-claim-tag">(C16)</span></li></ul><blockquote class="fp-quote">“在美国不是是我们共同去创造 product”<p class="fp-quote-trans">In the US, it&#x27;s not a finished handoff—we co-create the product together with users.</p><cite class="fp-quote-cite">— Gavin (P290)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The Kimi case cites public Twitter/X controversy; Gavin notes DJI faces unique policy headwinds (&#x27;dual-use&#x27; labels) making direct scoring against Insta360 unfair.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q10 · 3 个月美国 To B 破冰实操手册：怎么拿首批客户，以及中国创始人该怎么做海外 IP？
+核心回应：选定 2–3 个垂直行业，带产品负责人直奔“没中国人去”的美国本土协会展请吃饭、当面录反馈；借美式大选“敲门扫街（Canvassing）”精神甚至付费请人看 Demo（Ramp 曾付 $3,500/人）；创始人须真人现身活动打造有机 IP，语言不是门槛、敢讲才是。
+- 3 个月破冰三步：研究本土竞品话术锁定 2–3 个细分行业 → 赴美国本土垂直协会展提前用 App 约见并录像取反馈 → 跑通后在细分协会圈砸透声量。
+- 借鉴 600 亿美元独角兽 Ramp 早期付 $3,500（后改为 AirPods）请客户深度 Demo 的打法，用“敲门扫街（Canvassing）”见真人；创始人注意力有限，极难中美双线兼顾。
+- AI 文案泛滥下，“真人上台演讲 + 有机录屏”才具信任背书；不善英语可配高阶联合创始人出面，真正门槛是走出去敢讲的胆量。
+“他在这个台上去讲的话，目前来看的话还是真人就比较有影响力了” — Gavin (P361)
+结论边界：Ramp 早期付 3,500 美元及估值 600 亿美元系嘉宾转述其大学同学创业经历，数字为口述回忆。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q10 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P312–P374</span><span class="fp-pill">3个月破冰手册</span><span class="fp-pill">行业协会展</span><span class="fp-pill">付费Demo</span><span class="fp-pill">创始人IP</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">3 个月美国 To B 破冰实操手册：怎么拿首批客户，以及中国创始人该怎么做海外 IP？</h3><p class="fp-answer"><strong>核心回应：</strong>选定 2–3 个垂直行业，带产品负责人直奔“没中国人去”的美国本土协会展请吃饭、当面录反馈；借美式大选“敲门扫街（Canvassing）”精神甚至付费请人看 Demo（Ramp 曾付 $3,500/人）；创始人须真人现身活动打造有机 IP，语言不是门槛、敢讲才是。</p><ul class="fp-points"><li>3 个月破冰三步：研究本土竞品话术锁定 2–3 个细分行业 → 赴美国本土垂直协会展提前用 App 约见并录像取反馈 → 跑通后在细分协会圈砸透声量。<span class="fp-claim-tag">(C17)</span></li><li>借鉴 600 亿美元独角兽 Ramp 早期付 $3,500（后改为 AirPods）请客户深度 Demo 的打法，用“敲门扫街（Canvassing）”见真人；创始人注意力有限，极难中美双线兼顾。<span class="fp-claim-tag">(C18)</span></li><li>AI 文案泛滥下，“真人上台演讲 + 有机录屏”才具信任背书；不善英语可配高阶联合创始人出面，真正门槛是走出去敢讲的胆量。<span class="fp-claim-tag">(C19)</span></li></ul><blockquote class="fp-quote">“他在这个台上去讲的话，目前来看的话还是真人就比较有影响力了”<cite class="fp-quote-cite">— Gavin (P361)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Ramp 早期付 3,500 美元及估值 600 亿美元系嘉宾转述其大学同学创业经历，数字为口述回忆。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q10 · The 3-Month US B2B Playbook: How to Win First Customers &amp; Build an Organic Founder IP
+Core Answer：Pick 2–3 verticals, send your product head to niche American association trade shows, wine-and-dine prospects, and record raw feedback. Embrace election-style &#x27;canvassing&#x27;—even paying for demos like Ramp&#x27;s $3,500 early push—and build an organic, in-person founder IP where courage beats accent-free English.
+- 3-month sprint: study US vertical rivals to pick 2–3 niches, attend niche American trade shows with your product head to dine and film feedback, then flood local associations.
+- Follow $60B Ramp&#x27;s early tactic of paying $3,500 (later AirPods) for deep demos and embrace election-style canvassing—recognizing founder attention rarely stretches across both China and the US.
+- In an era of AI-generated spam, real humans speaking onstage organically build trust; courage to show up matters far more than perfect English.
+“他在这个台上去讲的话，目前来看的话还是真人就比较有影响力了” — Gavin (P361)
+Boundary：Ramp&#x27;s $3,500 early customer incentive and ~$60B valuation reflect Gavin&#x27;s verbal recollection of his college classmate&#x27;s company.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q10 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P312–P374</span><span class="fp-pill">3-Month Playbook</span><span class="fp-pill">Trade Shows</span><span class="fp-pill">Paid Demos</span><span class="fp-pill">Founder IP</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">The 3-Month US B2B Playbook: How to Win First Customers &amp; Build an Organic Founder IP</h3><p class="fp-answer"><strong>Core Answer：</strong>Pick 2–3 verticals, send your product head to niche American association trade shows, wine-and-dine prospects, and record raw feedback. Embrace election-style &#x27;canvassing&#x27;—even paying for demos like Ramp&#x27;s $3,500 early push—and build an organic, in-person founder IP where courage beats accent-free English.</p><ul class="fp-points"><li>3-month sprint: study US vertical rivals to pick 2–3 niches, attend niche American trade shows with your product head to dine and film feedback, then flood local associations.<span class="fp-claim-tag">(C17)</span></li><li>Follow $60B Ramp&#x27;s early tactic of paying $3,500 (later AirPods) for deep demos and embrace election-style canvassing—recognizing founder attention rarely stretches across both China and the US.<span class="fp-claim-tag">(C18)</span></li><li>In an era of AI-generated spam, real humans speaking onstage organically build trust; courage to show up matters far more than perfect English.<span class="fp-claim-tag">(C19)</span></li></ul><blockquote class="fp-quote">“他在这个台上去讲的话，目前来看的话还是真人就比较有影响力了”<p class="fp-quote-trans">Only when people see a real human onstage at an event does it still carry genuine influence.</p><cite class="fp-quote-cite">— Gavin (P361)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Ramp&#x27;s $3,500 early customer incentive and ~$60B valuation reflect Gavin&#x27;s verbal recollection of his college classmate&#x27;s company.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="别挤旧金山红海了：美国缺千万蓝领、泳池利润 70%，中国 AI 出海真正的蓝海在中部中小企业
+中国 AI 团队赴美为什么总在硅谷卷得头破血流？美国高付费意愿的真需求究竟藏在哪里？
+
+【起点】眼看美国 AI 付费意愿全球最高，中国大模型与 SaaS 团队蜂拥奔向旧金山和纽约，结果一下飞机就撞见高速路每 200 米一块 AI 广告牌的超级红海，且很多人进了当地仍只混华人圈。
+【阻力】团队总怕美国人嫌中国产品不安全，或迷信靠 PLG 造“更好的 AI Slack”取代巨头，官网更是满屏“Agent 生态”——可中小企业老板压根听不懂 Agent，存量巨头也根本撬不动。
+【冲突】深耕中美出海的美国人 Gavin 揭开底牌：移民收紧抽走千万蓝领、远程办公升至 26% 把高薪消费带入腹地，催生了泳池维护（利润率 70%–80%）、数据中心承包商、养老与建筑等极度缺人的行业；且普通美国人和 SMB 压根不在乎隐私。
+【转折】去芝加哥、达拉斯、凤凰城、克利夫兰和复苏中的底特律，几百万人口却几乎没有 AI 竞品，办活动连当地政府和媒体都会来撑场；少讲高大上技术，直接卖“帮你接电话、排日程、省人工”的具体结果，先切细分品类做第一。
+【发展】直接放弃最难啃的政府、大银行与医院，把华人圈当软着陆跳板，一头扎进美国中部缺人又赚钱的中小企业里听一手 Context，中国团队的工程优势才能真正变现。
+
+Source: Ep. 64 中国公司怎么在美国卖 Token？（Gavin · Sunrise） (出海 AI 访谈录)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">中国公司怎么在美国卖 Token？Gavin 详解美国中部蓝海、美式 Premium 与 3 个月 To B 破冰手册</span><span class="fp-pill fp-pill--mono">← us-labor-shortage-and-privacy-myth</span><span class="fp-pill fp-pill--mono">← agent-jargon-and-heartland-blue-ocean</span><span class="fp-pill fp-pill--mono">← escape-chinese-bubble-and-context</span><span class="fp-pill fp-pill--mono">← incumbent-vs-first-mover-and-plg</span><span class="fp-pill">美国中部蓝海</span><span class="fp-pill">SMB刚需</span><span class="fp-pill">人力成本</span><span class="fp-pill">AI出海</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">别挤旧金山红海了：美国缺千万蓝领、泳池利润 70%，中国 AI 出海真正的蓝海在中部中小企业</h3><p class="fp-core-q">中国 AI 团队赴美为什么总在硅谷卷得头破血流？美国高付费意愿的真需求究竟藏在哪里？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 全球 AI 收入百强中国不足十家，几乎所有团队出海第一站都挤向旧金山。</p><p class="fp-preview-row"><strong>阻力</strong> 不仅卷死在红海，更踩中三大错觉：怕隐私、硬刚存量巨头、拿“Agent”忽悠小老板。</p><p class="fp-preview-row"><strong>冲突</strong> 真相恰恰相反：美国人力史上最贵，真正爆发的肥肉全在中部和二三线 SMB。</p><p class="fp-preview-row"><strong>转折</strong> 破局关键是跳出硅谷下沉腹地，把“Agent”翻译成“接电话排期催单”。</p><p class="fp-preview-row"><strong>发展</strong> 走出华人舒适区、直面美国腹地刚需，才是中国卖 Token 最稳的掘金道。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C1, C6, C7</span><p class="fp-stage-body">眼看美国 AI 付费意愿全球最高，中国大模型与 SaaS 团队蜂拥奔向旧金山和纽约，结果一下飞机就撞见高速路每 200 米一块 AI 广告牌的超级红海，且很多人进了当地仍只混华人圈。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C4, C5, C10</span><p class="fp-stage-body">团队总怕美国人嫌中国产品不安全，或迷信靠 PLG 造“更好的 AI Slack”取代巨头，官网更是满屏“Agent 生态”——可中小企业老板压根听不懂 Agent，存量巨头也根本撬不动。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C2, C3, C4, C10</span><p class="fp-stage-body">深耕中美出海的美国人 Gavin 揭开底牌：移民收紧抽走千万蓝领、远程办公升至 26% 把高薪消费带入腹地，催生了泳池维护（利润率 70%–80%）、数据中心承包商、养老与建筑等极度缺人的行业；且普通美国人和 SMB 压根不在乎隐私。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C5, C6, C10</span><p class="fp-stage-body">去芝加哥、达拉斯、凤凰城、克利夫兰和复苏中的底特律，几百万人口却几乎没有 AI 竞品，办活动连当地政府和媒体都会来撑场；少讲高大上技术，直接卖“帮你接电话、排日程、省人工”的具体结果，先切细分品类做第一。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C4, C7</span><p class="fp-stage-body">直接放弃最难啃的政府、大银行与医院，把华人圈当软着陆跳板，一头扎进美国中部缺人又赚钱的中小企业里听一手 Context，中国团队的工程优势才能真正变现。</p></div></div><details class="fp-sources"><summary>查看原文溯源（8 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P2 · 主持人（推断） — “在前100名当中基本上大部分都是美国公司”</li><li><code>C6</code> · P98 · Gavin（推断） — “不像旧金山你一下飞机到处都是AI的各种各样的广告”</li><li><code>C7</code> · P118 · Gavin（推断） — “但是这个就没有去美国”</li><li><code>C4</code> · P65 · Gavin（推断） — “普通的老百姓，对根本不在乎他们的data到哪去”</li><li><code>C5</code> · P86 · Gavin（推断） — “agent你去问一个中小企业的老板，他根本不知道agent是什么样的一个理念”</li><li><code>C10</code> · P165 · Gavin（推断） — “第一个是incumbent，incumbent”</li><li><code>C2</code> · P34 · Gavin（推断） — “为什么？是因为美国的人力真的从来没有这么贵过”</li><li><code>C3</code> · P52 · Gavin（推断） — “你知道在所有的中小企业里面利润最高的是什么种类的吗？就是游泳池维护”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Skip San Francisco: Why America&#x27;s Heartland SMBs Are China AI&#x27;s Real Goldmine
+Why do Chinese AI teams burn out in Silicon Valley—and where is the real willingness to pay in America?
+
+【Start】Chasing America&#x27;s unmatched willingness to pay, Chinese AI startups flood San Francisco and NYC—landing amid AI billboards every 200 meters while often staying trapped inside Chinese social circles.
+【Obstacle】Many fear consumer privacy backlash, try to out-PLG giants like Slack, and pitch &#x27;agent ecosystems&#x27; to SMBs—yet small-business owners have no idea what an &#x27;agent&#x27; is.
+【Conflict】Gavin reveals the real driver: ~10M fewer blue-collar workers and 26% remote work fueled labor-starved niches like pool care (70%–80% margins), data-center contractors, senior care, and housing—and regular SMBs simply don&#x27;t care about data-privacy politics.
+【Turn】Heartland metros boast millions of buyers, scarce AI rivals, and welcoming local press. Skip government/banks, translate tech into concrete labor savings, and become first mover in one booming niche.
+【Development】Use Chinese networks only for soft landing, then embed directly with labor-hungry American SMBs to capture durable, high-margin token revenue.
+
+Source: Ep. 64 中国公司怎么在美国卖 Token？（Gavin · Sunrise） (出海 AI 访谈录)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">中国公司怎么在美国卖 Token？Gavin 详解美国中部蓝海、美式 Premium 与 3 个月 To B 破冰手册</span><span class="fp-pill fp-pill--mono">← us-labor-shortage-and-privacy-myth</span><span class="fp-pill fp-pill--mono">← agent-jargon-and-heartland-blue-ocean</span><span class="fp-pill fp-pill--mono">← escape-chinese-bubble-and-context</span><span class="fp-pill fp-pill--mono">← incumbent-vs-first-mover-and-plg</span><span class="fp-pill">US Heartland</span><span class="fp-pill">US SMBs</span><span class="fp-pill">Labor Shortage</span><span class="fp-pill">AI Globalization</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Skip San Francisco: Why America&#x27;s Heartland SMBs Are China AI&#x27;s Real Goldmine</h3><p class="fp-core-q">Why do Chinese AI teams burn out in Silicon Valley—and where is the real willingness to pay in America?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> With under 10 Chinese firms in AI&#x27;s top 100, nearly every founder rushes straight to SF.</p><p class="fp-preview-row"><strong>Obstacle</strong> They hit three self-inflicted walls: privacy myths, chasing incumbents, and &#x27;agent&#x27; jargon.</p><p class="fp-preview-row"><strong>Conflict</strong> In reality, record-high US labor costs have ignited booming SMBs across the Heartland.</p><p class="fp-preview-row"><strong>Turn</strong> Move to Chicago, Dallas, or Detroit, and sell &#x27;answers your phone&#x27; instead of &#x27;agents.&#x27;</p><p class="fp-preview-row"><strong>Development</strong> Leaving the SF bubble for firsthand Heartland context turns Chinese engineering into real dollars.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C1, C6, C7</span><p class="fp-stage-body">Chasing America&#x27;s unmatched willingness to pay, Chinese AI startups flood San Francisco and NYC—landing amid AI billboards every 200 meters while often staying trapped inside Chinese social circles.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C4, C5, C10</span><p class="fp-stage-body">Many fear consumer privacy backlash, try to out-PLG giants like Slack, and pitch &#x27;agent ecosystems&#x27; to SMBs—yet small-business owners have no idea what an &#x27;agent&#x27; is.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C2, C3, C4, C10</span><p class="fp-stage-body">Gavin reveals the real driver: ~10M fewer blue-collar workers and 26% remote work fueled labor-starved niches like pool care (70%–80% margins), data-center contractors, senior care, and housing—and regular SMBs simply don&#x27;t care about data-privacy politics.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C5, C6, C10</span><p class="fp-stage-body">Heartland metros boast millions of buyers, scarce AI rivals, and welcoming local press. Skip government/banks, translate tech into concrete labor savings, and become first mover in one booming niche.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C4, C7</span><p class="fp-stage-body">Use Chinese networks only for soft landing, then embed directly with labor-hungry American SMBs to capture durable, high-margin token revenue.</p></div></div><details class="fp-sources"><summary>Trace evidence (8 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P2 · 主持人（推断） — “在前100名当中基本上大部分都是美国公司”</li><li><code>C6</code> · P98 · Gavin（推断） — “不像旧金山你一下飞机到处都是AI的各种各样的广告”</li><li><code>C7</code> · P118 · Gavin（推断） — “但是这个就没有去美国”</li><li><code>C4</code> · P65 · Gavin（推断） — “普通的老百姓，对根本不在乎他们的data到哪去”</li><li><code>C5</code> · P86 · Gavin（推断） — “agent你去问一个中小企业的老板，他根本不知道agent是什么样的一个理念”</li><li><code>C10</code> · P165 · Gavin（推断） — “第一个是incumbent，incumbent”</li><li><code>C2</code> · P34 · Gavin（推断） — “为什么？是因为美国的人力真的从来没有这么贵过”</li><li><code>C3</code> · P52 · Gavin（推断） — “你知道在所有的中小企业里面利润最高的是什么种类的吗？就是游泳池维护”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="为什么中国式“大而全”在美国水土不服？从 Oura Ring 溢价到 Kimi 隐匿广告翻车的惨痛教训
+中国产品明明参数更卷、功能更多，为何在美国既卖不上高价，还频频在公关与社群上栽跟头？
+
+【起点】从满载冰箱烤箱的电车到塞满排行榜和按钮的 AI 官网，中国公司习惯认为“工具越多、参数越猛、价格越便宜，客户自然买单”。
+【阻力】连常驻中国的 Gavin 都受不了淘宝外卖弹窗轰炸。美国用户反倒愿为硬件不算最强的 Oura Ring 付 3–6 倍溢价（赢在下单、试码盒、包装到清爽 App 的完整质感），并乐意为只做好一件事的 Calendly、DocuSign 按月付费。
+【冲突】近期 Kimi 发新模型时让海外网红发指定稿且不得标注广告，被网红直接公开曝光，不仅沦为笑料，还连累大批真心夸它的有机粉丝账号遭误封，品牌信任一夕崩塌。
+【转折】Gavin 一针见血：真正懂海外规则的人很少能在国内大厂做到高层，导致出海 GTM 交给 26–28 岁年轻人扛，哪怕明知违规也拗不过老板“我花钱就不想带广告标”；相反，满分样本影石 Insta360 从第一天就重用高阶外籍高管，借有机内容与深度用户共创赢得口碑。
+【发展】新一代出海卖的不再是义乌小商品。学会站在美国审美做减法、尊重合规红线、让海外决策者拥有话语权并真正响应用户迭代，才能把产品卖出高溢价。
+
+Source: Ep. 64 中国公司怎么在美国卖 Token？（Gavin · Sunrise） (出海 AI 访谈录)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · ZH · r1</span><span class="fp-pill">中国公司怎么在美国卖 Token？Gavin 详解美国中部蓝海、美式 Premium 与 3 个月 To B 破冰手册</span><span class="fp-pill fp-pill--mono">← us-premium-vs-china-everything-app</span><span class="fp-pill fp-pill--mono">← kimi-pr-crisis-and-insta360-benchmark</span><span class="fp-pill">美式Premium</span><span class="fp-pill">Kimi翻车</span><span class="fp-pill">影石Insta360</span><span class="fp-pill">产品审美</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么中国式“大而全”在美国水土不服？从 Oura Ring 溢价到 Kimi 隐匿广告翻车的惨痛教训</h3><p class="fp-core-q">中国产品明明参数更卷、功能更多，为何在美国既卖不上高价，还频频在公关与社群上栽跟头？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 中国团队擅长把产品卷到极致——传感器更多、功能大而全、价格还便宜。</p><p class="fp-preview-row"><strong>阻力</strong> 但美国消费者截然相反：满屏弹窗直接劝退，更愿为极简体验付 3–6 倍溢价。</p><p class="fp-preview-row"><strong>冲突</strong> 文化错位更在公关上炸雷：Kimi 在推特花钱买帖要求“不标广告”遭曝光群嘲。</p><p class="fp-preview-row"><strong>转折</strong> 病根在组织：懂海外的进不了高层，26 岁执行者挡不住国内老板的本土习惯。</p><p class="fp-preview-row"><strong>发展</strong> 告别拼低价堆功能：做减法拉满 Premium 质感，把用户当共创伙伴而非买来的好评。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C8, C9</span><p class="fp-stage-body">从满载冰箱烤箱的电车到塞满排行榜和按钮的 AI 官网，中国公司习惯认为“工具越多、参数越猛、价格越便宜，客户自然买单”。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C8, C9</span><p class="fp-stage-body">连常驻中国的 Gavin 都受不了淘宝外卖弹窗轰炸。美国用户反倒愿为硬件不算最强的 Oura Ring 付 3–6 倍溢价（赢在下单、试码盒、包装到清爽 App 的完整质感），并乐意为只做好一件事的 Calendly、DocuSign 按月付费。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C15</span><p class="fp-stage-body">近期 Kimi 发新模型时让海外网红发指定稿且不得标注广告，被网红直接公开曝光，不仅沦为笑料，还连累大批真心夸它的有机粉丝账号遭误封，品牌信任一夕崩塌。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C15, C16</span><p class="fp-stage-body">Gavin 一针见血：真正懂海外规则的人很少能在国内大厂做到高层，导致出海 GTM 交给 26–28 岁年轻人扛，哪怕明知违规也拗不过老板“我花钱就不想带广告标”；相反，满分样本影石 Insta360 从第一天就重用高阶外籍高管，借有机内容与深度用户共创赢得口碑。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C8, C9, C16</span><p class="fp-stage-body">新一代出海卖的不再是义乌小商品。学会站在美国审美做减法、尊重合规红线、让海外决策者拥有话语权并真正响应用户迭代，才能把产品卖出高溢价。</p></div></div><details class="fp-sources"><summary>查看原文溯源（4 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C8</code> · P143 · Gavin（推断） — “但是premium products是在这个技术之上还能加个3456倍了”</li><li><code>C9</code> · P157 · Gavin（推断） — “我觉得创业者高估风险的重要性，而低估 custom feedback的重要性”</li><li><code>C15</code> · P277 · Gavin（推断） — “那个人可能其实懂发这个东西是不对的，但是他们的领导听不进去”</li><li><code>C16</code> · P290 · Gavin（推断） — “在美国不是是我们共同去创造 product”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Why China&#x27;s &#x27;Everything App&#x27; Taste Flops in the US: Oura Ring vs. Kimi&#x27;s PR Lesson
+Why do feature-packed Chinese products struggle to charge US premium prices—and keep tripping over PR and community?
+
+【Start】From EVs packed with fridges to cluttered AI model websites, domestic habits assume &#x27;more features plus lower cost automatically wins buyers.&#x27;
+【Obstacle】Overwhelmed by Taobao-style popups, Americans happily pay 3–6x premiums for Oura Ring&#x27;s seamless end-to-end polish—and subscribe monthly to single-purpose winners like Calendly and DocuSign.
+【Conflict】Asking X influencers to post scripted praise without ad labels backfired publicly—destroying trust and even getting genuine organic fans suspended as suspected paid shills.
+【Turn】Because seasoned overseas leaders rarely sit in Chinese C-suites, 26-year-old GTM managers can&#x27;t stop HQ from exporting local PR habits—whereas gold-standard Insta360 empowered senior foreign executives and organic creator co-creation from day one.
+【Development】Selling tokens isn&#x27;t selling cheap goods: match American minimalist taste, empower real overseas leadership, and turn community feedback into visible product updates.
+
+Source: Ep. 64 中国公司怎么在美国卖 Token？（Gavin · Sunrise） (出海 AI 访谈录)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · EN · r1</span><span class="fp-pill">中国公司怎么在美国卖 Token？Gavin 详解美国中部蓝海、美式 Premium 与 3 个月 To B 破冰手册</span><span class="fp-pill fp-pill--mono">← us-premium-vs-china-everything-app</span><span class="fp-pill fp-pill--mono">← kimi-pr-crisis-and-insta360-benchmark</span><span class="fp-pill">US Premium</span><span class="fp-pill">Kimi PR Crisis</span><span class="fp-pill">Insta360</span><span class="fp-pill">Product Taste</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why China&#x27;s &#x27;Everything App&#x27; Taste Flops in the US: Oura Ring vs. Kimi&#x27;s PR Lesson</h3><p class="fp-core-q">Why do feature-packed Chinese products struggle to charge US premium prices—and keep tripping over PR and community?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Chinese teams excel at packing more sensors and features at lower prices.</p><p class="fp-preview-row"><strong>Obstacle</strong> Yet US buyers hate cluttered &#x27;everything apps&#x27; and pay 3–6x more for focused polish.</p><p class="fp-preview-row"><strong>Conflict</strong> The same gap sparked Kimi&#x27;s Twitter PR crisis over undisclosed paid influencer posts.</p><p class="fp-preview-row"><strong>Turn</strong> The root flaw is organizational: junior GTM leads can&#x27;t overrule domestic HQ habits.</p><p class="fp-preview-row"><strong>Development</strong> Win US premiums by subtracting clutter, honoring rules, and co-creating with power users.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C8, C9</span><p class="fp-stage-body">From EVs packed with fridges to cluttered AI model websites, domestic habits assume &#x27;more features plus lower cost automatically wins buyers.&#x27;</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C8, C9</span><p class="fp-stage-body">Overwhelmed by Taobao-style popups, Americans happily pay 3–6x premiums for Oura Ring&#x27;s seamless end-to-end polish—and subscribe monthly to single-purpose winners like Calendly and DocuSign.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C15</span><p class="fp-stage-body">Asking X influencers to post scripted praise without ad labels backfired publicly—destroying trust and even getting genuine organic fans suspended as suspected paid shills.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C15, C16</span><p class="fp-stage-body">Because seasoned overseas leaders rarely sit in Chinese C-suites, 26-year-old GTM managers can&#x27;t stop HQ from exporting local PR habits—whereas gold-standard Insta360 empowered senior foreign executives and organic creator co-creation from day one.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C8, C9, C16</span><p class="fp-stage-body">Selling tokens isn&#x27;t selling cheap goods: match American minimalist taste, empower real overseas leadership, and turn community feedback into visible product updates.</p></div></div><details class="fp-sources"><summary>Trace evidence (4 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C8</code> · P143 · Gavin（推断） — “但是premium products是在这个技术之上还能加个3456倍了”</li><li><code>C9</code> · P157 · Gavin（推断） — “我觉得创业者高估风险的重要性，而低估 custom feedback的重要性”</li><li><code>C15</code> · P277 · Gavin（推断） — “那个人可能其实懂发这个东西是不对的，但是他们的领导听不进去”</li><li><code>C16</code> · P290 · Gavin（推断） — “在美国不是是我们共同去创造 product”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="3 个月美国 To B 破冰手册：别去 CES 和发冷邮件，用行业小展、扫街与付费 Demo 拿下首批客户
+如果只有 3 个月预算和时间，一家中国 AI SaaS 公司到底该怎么在美国敲开首批真实付费客户的大门？
+
+【起点】中国团队出海常犯执行惯性：要么重金找大网红搞一次烟花式投放，一周后无人问津；要么靠 AI 群发冷邮件；要么跟风几千家同行去 CES 摆摊，结果人多嘈杂毫无转化。
+【阻力】近半年 AI 销售垃圾邮件把美国邮箱彻底淹没，冷触达几乎失效；CES 已变成消费电子广交会，真正 To B 买家根本不去；而 B2B 客户平均需要 12 次多入口触达才会记住一个新品牌。
+【冲突】相比花钱投广告，见真人又苦又慢、短期数据不好看，但若创始人自己都不飞去一线，就永远活在假想的美国市场里；且创始人注意力有限，极难中美双线兼顾。
+【转折】Gavin 给出硬核清单：先研究本土竞品话术锁定 2–3 个行业；再带产品负责人直奔“没中国人去”的美国本土协会展，提前用 App 约人吃饭并全程录像带回国内迭代；跑通后在协会圈砸透 Newsletter 与多触点，甚至像 Ramp 早期花 3,500 美元（后送 AirPods）一样付费请客户深度 Demo。
+【发展】把线下真实发言与社群互动自然拍下来做有机传播——邮件人人都能用 AI 写，唯独真人肉身在场无法伪造。语言从不是障碍，敢飞过去敲开一百扇门（Canvassing）的胆量才是。
+
+Source: Ep. 64 中国公司怎么在美国卖 Token？（Gavin · Sunrise） (出海 AI 访谈录)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · ZH · r1</span><span class="fp-pill">中国公司怎么在美国卖 Token？Gavin 详解美国中部蓝海、美式 Premium 与 3 个月 To B 破冰手册</span><span class="fp-pill fp-pill--mono">← 12-touchpoints-newsletter-and-cold-email-death</span><span class="fp-pill fp-pill--mono">← skip-ces-and-ai-glasses-backlash</span><span class="fp-pill fp-pill--mono">← three-month-tob-playbook-and-founder-ip</span><span class="fp-pill">3个月破冰手册</span><span class="fp-pill">行业协会展</span><span class="fp-pill">付费Demo</span><span class="fp-pill">创始人IP</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">3 个月美国 To B 破冰手册：别去 CES 和发冷邮件，用行业小展、扫街与付费 Demo 拿下首批客户</h3><p class="fp-core-q">如果只有 3 个月预算和时间，一家中国 AI SaaS 公司到底该怎么在美国敲开首批真实付费客户的大门？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 很多公司融完钱就走三套老路：砸百万找大网红、群发 AI 冷邮件、扎堆挤 CES。</p><p class="fp-preview-row"><strong>阻力</strong> 现实很残酷：冷邮件已被 AI 垃圾邮件毁掉，CES 沦为广交会，大网红换不来转化。</p><p class="fp-preview-row"><strong>冲突</strong> 症结在于躲在卧室里消费二手攻略，不敢真身走出去直面客户。</p><p class="fp-preview-row"><strong>转折</strong> 3 个月破冰三步走：垂直协会小展 + 扫街请吃饭录像 + 付费请客户看 Demo。</p><p class="fp-preview-row"><strong>发展</strong> AI 文案泛滥时代，创始人真人上台发言与“敢讲的勇气”才是最强信任护城河。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C11, C12, C13</span><p class="fp-stage-body">中国团队出海常犯执行惯性：要么重金找大网红搞一次烟花式投放，一周后无人问津；要么靠 AI 群发冷邮件；要么跟风几千家同行去 CES 摆摊，结果人多嘈杂毫无转化。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C11, C12, C13</span><p class="fp-stage-body">近半年 AI 销售垃圾邮件把美国邮箱彻底淹没，冷触达几乎失效；CES 已变成消费电子广交会，真正 To B 买家根本不去；而 B2B 客户平均需要 12 次多入口触达才会记住一个新品牌。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C17, C18</span><p class="fp-stage-body">相比花钱投广告，见真人又苦又慢、短期数据不好看，但若创始人自己都不飞去一线，就永远活在假想的美国市场里；且创始人注意力有限，极难中美双线兼顾。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C12, C17, C18</span><p class="fp-stage-body">Gavin 给出硬核清单：先研究本土竞品话术锁定 2–3 个行业；再带产品负责人直奔“没中国人去”的美国本土协会展，提前用 App 约人吃饭并全程录像带回国内迭代；跑通后在协会圈砸透 Newsletter 与多触点，甚至像 Ramp 早期花 3,500 美元（后送 AirPods）一样付费请客户深度 Demo。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C18, C19</span><p class="fp-stage-body">把线下真实发言与社群互动自然拍下来做有机传播——邮件人人都能用 AI 写，唯独真人肉身在场无法伪造。语言从不是障碍，敢飞过去敲开一百扇门（Canvassing）的胆量才是。</p></div></div><details class="fp-sources"><summary>查看原文溯源（6 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C11</code> · P190 · Gavin（推断） — “这个最开始是7次，然后如果是to，b是12次”</li><li><code>C12</code> · P211 · Gavin（推断） — “如果就是cold outreach，可能这半年已经被毁掉了”</li><li><code>C13</code> · P234 · Gavin（推断） — “但是你很多都是综合性的产品，可能去年我忘了好像是好几千个中国公司都过去了”</li><li><code>C17</code> · P320 · Gavin（推断） — “没有中国人去的活动，这是美国本土的”</li><li><code>C18</code> · P327 · Gavin（推断） — “他最开始会给一个人3500刀，为了作为他的客户”</li><li><code>C19</code> · P361 · Gavin（推断） — “他在这个台上去讲的话，目前来看的话还是真人就比较有影响力了”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="The 3-Month US B2B Playbook: Skip CES &amp; Cold Email—Use Niche Shows, Canvassing &amp; Paid Demos
+With just three months on the clock, how does a Chinese AI SaaS startup actually land its first paying US customers?
+
+【Start】Many Chinese startups burn cash on one-off influencer splashes forgotten in a week, blast AI cold emails, or join thousands of peers at noisy CES booths with zero B2B conversion.
+【Obstacle】AI sales spam ruined cold outreach over the past six months; real B2B buyers skip chaotic CES; and winning B2B recall requires ~12 repeated touchpoints across niche channels.
+【Conflict】Sending ads feels easier than flying out to meet prospects, yet secondhand reading breeds illusions—and stretched founder attention rarely wins China and the US simultaneously.
+【Turn】Pick 2–3 verticals, take your product head to American-only association shows via event apps, dine and record raw feedback, saturate niche Newsletters, and—like $60B Ramp paying $3,500 early on—even pay prospects for deep demos.
+【Development】Film real talks and meetups organically: AI can write any email, but it can&#x27;t fake a human leader showing up onstage. Courage to knock on 100 doors beats perfect English.
+
+Source: Ep. 64 中国公司怎么在美国卖 Token？（Gavin · Sunrise） (出海 AI 访谈录)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · EN · r1</span><span class="fp-pill">中国公司怎么在美国卖 Token？Gavin 详解美国中部蓝海、美式 Premium 与 3 个月 To B 破冰手册</span><span class="fp-pill fp-pill--mono">← 12-touchpoints-newsletter-and-cold-email-death</span><span class="fp-pill fp-pill--mono">← skip-ces-and-ai-glasses-backlash</span><span class="fp-pill fp-pill--mono">← three-month-tob-playbook-and-founder-ip</span><span class="fp-pill">3-Month Playbook</span><span class="fp-pill">Trade Shows</span><span class="fp-pill">Paid Demos</span><span class="fp-pill">Founder IP</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">The 3-Month US B2B Playbook: Skip CES &amp; Cold Email—Use Niche Shows, Canvassing &amp; Paid Demos</h3><p class="fp-core-q">With just three months on the clock, how does a Chinese AI SaaS startup actually land its first paying US customers?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Freshly funded teams default to three losing moves: big influencer blasts, cold email, and CES.</p><p class="fp-preview-row"><strong>Obstacle</strong> AI spam killed cold email, CES turned into a consumer bazaar, and B2B needs 12 touchpoints.</p><p class="fp-preview-row"><strong>Conflict</strong> The deeper trap is imagining America from a bedroom instead of meeting real buyers.</p><p class="fp-preview-row"><strong>Turn</strong> Run the 3-month sprint: niche trade shows, filmed dinners, Newsletters, and paid demos.</p><p class="fp-preview-row"><strong>Development</strong> When AI floods every inbox, real founders onstage—and canvassing courage—win trust.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C11, C12, C13</span><p class="fp-stage-body">Many Chinese startups burn cash on one-off influencer splashes forgotten in a week, blast AI cold emails, or join thousands of peers at noisy CES booths with zero B2B conversion.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C11, C12, C13</span><p class="fp-stage-body">AI sales spam ruined cold outreach over the past six months; real B2B buyers skip chaotic CES; and winning B2B recall requires ~12 repeated touchpoints across niche channels.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C17, C18</span><p class="fp-stage-body">Sending ads feels easier than flying out to meet prospects, yet secondhand reading breeds illusions—and stretched founder attention rarely wins China and the US simultaneously.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C12, C17, C18</span><p class="fp-stage-body">Pick 2–3 verticals, take your product head to American-only association shows via event apps, dine and record raw feedback, saturate niche Newsletters, and—like $60B Ramp paying $3,500 early on—even pay prospects for deep demos.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C18, C19</span><p class="fp-stage-body">Film real talks and meetups organically: AI can write any email, but it can&#x27;t fake a human leader showing up onstage. Courage to knock on 100 doors beats perfect English.</p></div></div><details class="fp-sources"><summary>Trace evidence (6 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C11</code> · P190 · Gavin（推断） — “这个最开始是7次，然后如果是to，b是12次”</li><li><code>C12</code> · P211 · Gavin（推断） — “如果就是cold outreach，可能这半年已经被毁掉了”</li><li><code>C13</code> · P234 · Gavin（推断） — “但是你很多都是综合性的产品，可能去年我忘了好像是好几千个中国公司都过去了”</li><li><code>C17</code> · P320 · Gavin（推断） — “没有中国人去的活动，这是美国本土的”</li><li><code>C18</code> · P327 · Gavin（推断） — “他最开始会给一个人3500刀，为了作为他的客户”</li><li><code>C19</code> · P361 · Gavin（推断） — “他在这个台上去讲的话，目前来看的话还是真人就比较有影响力了”</li></ul></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = "复制失败";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

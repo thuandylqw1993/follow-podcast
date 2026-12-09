@@ -1,0 +1,811 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>《晚点聊》Anthropic 招股书解读与 AI 产业趋势分析（含 SpaceX S-1 附段） · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1a1917;     /* 主文字 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片边框 */
+  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
+  --accent-soft: #eff6ff;      /* 主强调浅底 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.35rem;       /* 故事卡标题字号 */
+  --body-size: 0.96rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #121211;
+    --bg-card: #1c1b19;
+    --bg-subtle: #252420;
+    --bg-pill: #2c2a26;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b2a8;
+    --text-muted: #8e887e;
+    --border-color: #312f2a;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --pot-high-bg: #14532d;
+    --pot-high-fg: #bbf7d0;
+    --pot-medium-bg: #78350f;
+    --pot-medium-fg: #fde68a;
+    --pot-low-bg: #292524;
+    --pot-low-fg: #d6d3d1;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #121211;
+  --bg-card: #1c1b19;
+  --bg-subtle: #252420;
+  --bg-pill: #2c2a26;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b2a8;
+  --text-muted: #8e887e;
+  --border-color: #312f2a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --pot-high-bg: #14532d;
+  --pot-high-fg: #bbf7d0;
+  --pot-medium-bg: #78350f;
+  --pot-medium-fg: #fde68a;
+  --pot-low-bg: #292524;
+  --pot-low-fg: #d6d3d1;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 8px 0;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fp-section {
+  margin-bottom: 36px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: 1fr;
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"] {
+  display: none;
+}
+
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+.fp-pill--jump {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fp-card-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 4px 0 4px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+
+/* ============================================================================
+   Theme Preset: warm-editorial（暖纸编辑风 · 默认）
+   适合：深度访谈精读、人物故事、双语知识卡片
+   ============================================================================ */
+:root {
+  --bg-page: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-pill: #ece9e1;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-color: #e4e0d8;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+
+  --stage-start: #0f766e;
+  --stage-obstacle: #b45309;
+  --stage-conflict: #be123c;
+  --stage-turn: #6d28d9;
+  --stage-development: #1d4ed8;
+
+  --card-radius: 16px;
+  --inner-radius: 10px;
+}
+
+.fp-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <h1 class="fp-episode-title">
+        <a href="#" target="_blank" rel="noopener noreferrer">《晚点聊》Anthropic 招股书解读与 AI 产业趋势分析（含 SpaceX S-1 附段）</a>
+      </h1>
+      <p class="fp-episode-meta">晚点聊 LateTalk · 张璐（Guest (Fusion Fund 创始合伙人)）、曼琪（Host (《晚点聊》主播)） · 2026-12-09 · 本次核对范围 / Reviewed range · P1–P212</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-btn-group"><button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button></div></nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (9)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · 看完 Anthropic S-1 招股书，最让人看好和最让人谨慎的信号分别是什么？
+核心回应：最惊艳的是 1.1 万–1.2 万家年付 10 万美元+及 2,000 家百万美元+企业客户，证明它已深度嵌入工作流；最需谨慎的是巨额算力资本承诺下的经营利润率与现金流。
+- Anthropic IPO 对美股虹吸显著，多家拟上市公司被迫延期，Oura 智能戒指甚至在上市前 24 小时撤回计划。
+- 超过 1.1 万家 10 万美元+及约 2,000 家百万美元+大客户，说明它不再是浅层技术工具，而是企业级工作流基础设施。
+- 模型性能只决定企业是否尝鲜，真正决定高留存和持续增购的是深度嵌入既有工作流。
+- 尽管账上现金充裕，但算力投入与长期合同规模巨大，需紧盯经营利润率与现金流健康度。
+“11,000多家，可能到12,000家，年消费超过10万美元以上的客户” — 张璐 (P12)
+结论边界：客户数量系嘉宾口述回忆招股书区间；本节目录制后招股书对三季度收入与长期合同数字有进一步微调。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P2–P15</span><span class="fp-pill">Anthropic招股书</span><span class="fp-pill">企业级AI</span><span class="fp-pill">客户留存</span><span class="fp-pill">IPO</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">看完 Anthropic S-1 招股书，最让人看好和最让人谨慎的信号分别是什么？</h3><p class="fp-answer"><strong>核心回应：</strong>最惊艳的是 1.1 万–1.2 万家年付 10 万美元+及 2,000 家百万美元+企业客户，证明它已深度嵌入工作流；最需谨慎的是巨额算力资本承诺下的经营利润率与现金流。</p><ul class="fp-points"><li>Anthropic IPO 对美股虹吸显著，多家拟上市公司被迫延期，Oura 智能戒指甚至在上市前 24 小时撤回计划。<span class="fp-claim-tag">(C1)</span></li><li>超过 1.1 万家 10 万美元+及约 2,000 家百万美元+大客户，说明它不再是浅层技术工具，而是企业级工作流基础设施。<span class="fp-claim-tag">(C2)</span></li><li>模型性能只决定企业是否尝鲜，真正决定高留存和持续增购的是深度嵌入既有工作流。<span class="fp-claim-tag">(C3)</span></li><li>尽管账上现金充裕，但算力投入与长期合同规模巨大，需紧盯经营利润率与现金流健康度。<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“11,000多家，可能到12,000家，年消费超过10万美元以上的客户”<cite class="fp-quote-cite">— 张璐 (P12)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>客户数量系嘉宾口述回忆招股书区间；本节目录制后招股书对三季度收入与长期合同数字有进一步微调。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · Reading Anthropic&#x27;s S-1: What are the strongest bull and bear signals?
+Core Answer：The standout bull signal is 11K–12K enterprises spending $100K+/yr (and ~2,000 at $1M+/yr), proving deep workflow integration; the key caution is operating margin and cash flow under massive compute commitments.
+- Anthropic&#x27;s IPO casts a huge shadow over Nasdaq—forcing other issuers to delay and prompting Oura to pull back 24 hours before listing.
+- 11K–12K customers at $100K+/yr and ~2,000 at $1M+/yr prove Anthropic is becoming embedded enterprise infrastructure rather than a point tool.
+- Model benchmarks win initial trials, but workflow integration drives long-term retention and upsell.
+- Massive compute spending and long-term commitments make operating margin and cash flow the main watchpoints.
+“11,000多家，可能到12,000家，年消费超过10万美元以上的客户” — 张璐 (P12)
+Boundary：Customer counts reflect the guest&#x27;s recollection of the S-1 filing; Q3 revenue and commitment figures were updated slightly after recording.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P2–P15</span><span class="fp-pill">Anthropic S-1</span><span class="fp-pill">Enterprise AI</span><span class="fp-pill">Retention</span><span class="fp-pill">IPO</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Reading Anthropic&#x27;s S-1: What are the strongest bull and bear signals?</h3><p class="fp-answer"><strong>Core Answer：</strong>The standout bull signal is 11K–12K enterprises spending $100K+/yr (and ~2,000 at $1M+/yr), proving deep workflow integration; the key caution is operating margin and cash flow under massive compute commitments.</p><ul class="fp-points"><li>Anthropic&#x27;s IPO casts a huge shadow over Nasdaq—forcing other issuers to delay and prompting Oura to pull back 24 hours before listing.<span class="fp-claim-tag">(C1)</span></li><li>11K–12K customers at $100K+/yr and ~2,000 at $1M+/yr prove Anthropic is becoming embedded enterprise infrastructure rather than a point tool.<span class="fp-claim-tag">(C2)</span></li><li>Model benchmarks win initial trials, but workflow integration drives long-term retention and upsell.<span class="fp-claim-tag">(C3)</span></li><li>Massive compute spending and long-term commitments make operating margin and cash flow the main watchpoints.<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“11,000多家，可能到12,000家，年消费超过10万美元以上的客户”<p class="fp-quote-trans">It already has over 11,000—maybe 12,000—customers spending more than $100,000 a year.</p><cite class="fp-quote-cite">— 张璐 (P12)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Customer counts reflect the guest&#x27;s recollection of the S-1 filing; Q3 revenue and commitment figures were updated slightly after recording.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · Anthropic 约 1.5 万亿美元窗口上市会让 AI 行情反转吗？开源崛起是否构成致命威胁？
+核心回应：不会反转大趋势，但标志产业从“拼算力追模型”转向“拼成本与产业整合”；尽管闭源采用率从 57% 降至 14%，AI 正向占美国 GDP 30%–50% 的实体经济渗透，蛋糕远大于单家份额之争。
+- Anthropic 上市处于产业拐点：估值若有泡沫回调反而有利于市场理性定价与长线创业生态。
+- 市场估值讨论正从 2 万亿向 1.5 万亿美元窗口收敛，定价克制加上分段锁定期更利于上市后走势。
+- 近期报告显示大企业闭源前沿模型使用率从 57% 降至 14%，AT&amp;T 将 60%–70% 预算转向开源，英伟达亦大力推动开源生态。
+- 美国科技业仅占 GDP 不足 10%，AI 正向 30%–50% GDP 的传统行业铺开，未来将是开源与闭源共存切分更大蛋糕。
+“模型能力不再是最重要的因素，而成本整合等等这些才是” — 张璐 (P18)
+结论边界：57% 降至 14% 系嘉宾引述两周前某公开报告；1.5 万亿美元估值窗口仍取决于后续路演与 10 月 run rate 数据。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P16–P32</span><span class="fp-pill">AI周期</span><span class="fp-pill">开源模型</span><span class="fp-pill">IPO估值</span><span class="fp-pill">英伟达</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">Anthropic 约 1.5 万亿美元窗口上市会让 AI 行情反转吗？开源崛起是否构成致命威胁？</h3><p class="fp-answer"><strong>核心回应：</strong>不会反转大趋势，但标志产业从“拼算力追模型”转向“拼成本与产业整合”；尽管闭源采用率从 57% 降至 14%，AI 正向占美国 GDP 30%–50% 的实体经济渗透，蛋糕远大于单家份额之争。</p><ul class="fp-points"><li>Anthropic 上市处于产业拐点：估值若有泡沫回调反而有利于市场理性定价与长线创业生态。<span class="fp-claim-tag">(C5)</span></li><li>市场估值讨论正从 2 万亿向 1.5 万亿美元窗口收敛，定价克制加上分段锁定期更利于上市后走势。<span class="fp-claim-tag">(C6)</span></li><li>近期报告显示大企业闭源前沿模型使用率从 57% 降至 14%，AT&amp;T 将 60%–70% 预算转向开源，英伟达亦大力推动开源生态。<span class="fp-claim-tag">(C7)</span></li><li>美国科技业仅占 GDP 不足 10%，AI 正向 30%–50% GDP 的传统行业铺开，未来将是开源与闭源共存切分更大蛋糕。<span class="fp-claim-tag">(C8)</span></li></ul><blockquote class="fp-quote">“模型能力不再是最重要的因素，而成本整合等等这些才是”<cite class="fp-quote-cite">— 张璐 (P18)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>57% 降至 14% 系嘉宾引述两周前某公开报告；1.5 万亿美元估值窗口仍取决于后续路演与 10 月 run rate 数据。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · Will Anthropic&#x27;s ~$1.5T IPO mark the AI peak—and does open source threaten closed frontier models?
+Core Answer：It won&#x27;t reverse AI&#x27;s trajectory, but it marks a pivot from compute arms races to cost-efficient industry integration. Even as closed-model enterprise share dropped from 57% to 14%, AI is expanding into 30%–50% of US GDP.
+- The IPO sits at an industry inflection point; a valuation reset could actually benefit long-term AI builders.
+- Valuation expectations are converging toward ~$1.5T rather than $2T, which—paired with staged lockups—supports healthier post-IPO trading.
+- Enterprise closed-model adoption fell from 57% to 14% in a recent report, with AT&amp;T shifting 60%–70% of AI spend to open source backed by Nvidia.
+- Tech is under 10% of US GDP; as AI penetrates 30%–50% of the economy, both open and closed ecosystems share a much larger pie.
+“模型能力不再是最重要的因素，而成本整合等等这些才是” — 张璐 (P18)
+Boundary：The 57%-to-14% figure cites a recent third-party report; final IPO pricing depends on roadshow demand and October run-rate metrics.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P16–P32</span><span class="fp-pill">AI Cycle</span><span class="fp-pill">Open Source</span><span class="fp-pill">IPO Valuation</span><span class="fp-pill">Nvidia</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Will Anthropic&#x27;s ~$1.5T IPO mark the AI peak—and does open source threaten closed frontier models?</h3><p class="fp-answer"><strong>Core Answer：</strong>It won&#x27;t reverse AI&#x27;s trajectory, but it marks a pivot from compute arms races to cost-efficient industry integration. Even as closed-model enterprise share dropped from 57% to 14%, AI is expanding into 30%–50% of US GDP.</p><ul class="fp-points"><li>The IPO sits at an industry inflection point; a valuation reset could actually benefit long-term AI builders.<span class="fp-claim-tag">(C5)</span></li><li>Valuation expectations are converging toward ~$1.5T rather than $2T, which—paired with staged lockups—supports healthier post-IPO trading.<span class="fp-claim-tag">(C6)</span></li><li>Enterprise closed-model adoption fell from 57% to 14% in a recent report, with AT&amp;T shifting 60%–70% of AI spend to open source backed by Nvidia.<span class="fp-claim-tag">(C7)</span></li><li>Tech is under 10% of US GDP; as AI penetrates 30%–50% of the economy, both open and closed ecosystems share a much larger pie.<span class="fp-claim-tag">(C8)</span></li></ul><blockquote class="fp-quote">“模型能力不再是最重要的因素，而成本整合等等这些才是”<p class="fp-quote-trans">Model capability is no longer the single most important factor—cost and integration are.</p><cite class="fp-quote-cite">— 张璐 (P18)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The 57%-to-14% figure cites a recent third-party report; final IPO pricing depends on roadshow demand and October run-rate metrics.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q3 · 非核心员工上市首日解禁 10% 期权与赶在 OpenAI 前上市，背后是什么资本考量？
+核心回应：成立到上市周期极短，首日有限解禁兼顾激励与长期持有信心；抢跑 2026 年则既趁增速高点募资，又先于推迟至 2027 年的 OpenAI 抢占二级市场有限的万亿级 AI 资金池。
+- Anthropic 成立周期远短于传统上市公司，首日解禁 10% 非核心员工期权虽有潜在波动，但强文化认同下实际抛压未必大。
+- OpenAI 推迟至 2027 年既有选择也有财务准备现实，Anthropic 抢先上市可优先吸纳专注 AI 的万亿级公开市场资金。
+“sop选择现在上市，可能确实也是因为他希望能够赶在open AI之前去上市” — 张璐 (P39)
+结论边界：关于 OpenAI 财务准备度及员工首日实际抛售意愿均属投资人推演，尚未经二级市场验证。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P33–P43</span><span class="fp-pill">IPO时机</span><span class="fp-pill">锁定期设计</span><span class="fp-pill">OpenAI竞争</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">非核心员工上市首日解禁 10% 期权与赶在 OpenAI 前上市，背后是什么资本考量？</h3><p class="fp-answer"><strong>核心回应：</strong>成立到上市周期极短，首日有限解禁兼顾激励与长期持有信心；抢跑 2026 年则既趁增速高点募资，又先于推迟至 2027 年的 OpenAI 抢占二级市场有限的万亿级 AI 资金池。</p><ul class="fp-points"><li>Anthropic 成立周期远短于传统上市公司，首日解禁 10% 非核心员工期权虽有潜在波动，但强文化认同下实际抛压未必大。<span class="fp-claim-tag">(C9)</span></li><li>OpenAI 推迟至 2027 年既有选择也有财务准备现实，Anthropic 抢先上市可优先吸纳专注 AI 的万亿级公开市场资金。<span class="fp-claim-tag">(C10)</span></li></ul><blockquote class="fp-quote">“sop选择现在上市，可能确实也是因为他希望能够赶在open AI之前去上市”<cite class="fp-quote-cite">— 张璐 (P39)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>关于 OpenAI 财务准备度及员工首日实际抛售意愿均属投资人推演，尚未经二级市场验证。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q3 · Why allow 10% Day-1 employee option unlocks and rush to IPO ahead of OpenAI in 2026?
+Core Answer：Given Anthropic&#x27;s unusually short path to IPO, a 10% unlock balances employee liquidity with long-term conviction; listing in 2026 ahead of OpenAI&#x27;s 2027 timeline captures first-mover public capital before growth slows further.
+- Because Anthropic reached IPO far faster than typical tech firms, a 10% unlock offers flexible liquidity while strong internal conviction may limit selling.
+- With OpenAI pushed to 2027, listing first lets Anthropic lock in public AI capital allocations while market momentum remains strong.
+“sop选择现在上市，可能确实也是因为他希望能够赶在open AI之前去上市” — 张璐 (P39)
+Boundary：Assessments of OpenAI&#x27;s IPO readiness and employee Day-1 selling behavior are investor hypotheses prior to listing.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P33–P43</span><span class="fp-pill">IPO Timing</span><span class="fp-pill">Lockup Design</span><span class="fp-pill">OpenAI Rivalry</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why allow 10% Day-1 employee option unlocks and rush to IPO ahead of OpenAI in 2026?</h3><p class="fp-answer"><strong>Core Answer：</strong>Given Anthropic&#x27;s unusually short path to IPO, a 10% unlock balances employee liquidity with long-term conviction; listing in 2026 ahead of OpenAI&#x27;s 2027 timeline captures first-mover public capital before growth slows further.</p><ul class="fp-points"><li>Because Anthropic reached IPO far faster than typical tech firms, a 10% unlock offers flexible liquidity while strong internal conviction may limit selling.<span class="fp-claim-tag">(C9)</span></li><li>With OpenAI pushed to 2027, listing first lets Anthropic lock in public AI capital allocations while market momentum remains strong.<span class="fp-claim-tag">(C10)</span></li></ul><blockquote class="fp-quote">“sop选择现在上市，可能确实也是因为他希望能够赶在open AI之前去上市”<p class="fp-quote-trans">I think Anthropic chose to list now largely because it wants to get out ahead of OpenAI.</p><cite class="fp-quote-cite">— 张璐 (P39)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Assessments of OpenAI&#x27;s IPO readiness and employee Day-1 selling behavior are investor hypotheses prior to listing.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q4 · 900% 净留存、Spark Capital 与 FTX 往事，以及 AI Coding 为何成首个“准 AGI”智能体？
+核心回应：S-1 披露高达 900% 的净收入留存率（NRR）印证企业增购爆发；从 2023 年非共识融资（Spark 与 FTX）到 2025–2026 年爆发，AI Coding 成为目前唯一满足“完成 90% 工作且胜过 90% 人类”的智能体。
+- 招股书披露净收入留存率（NRR）达 900%，凸显大客户持续增购扩张的强劲势头。
+- Spark Capital 于 2023 年 5 月约 45 亿美元估值非共识入局并推动聚焦 Coding，但招股书高频出现也因董事席位强制披露。
+- 早期因有效利他主义圈子引入 FTX 资金，其股权破产后折价拍卖，否则如今收益已足以覆盖 FTX 全部亏空。
+- 借李开复“做 90% 工作且比 90% 的人好”的标尺，AI Coding 是当前唯一达标的 Agent，让前沿模型从问答走向直接生产。
+“现在看到所有的智能体里面唯一达到这个标准的就是AI扣顶” — 张璐 (P63)
+结论边界：900% NRR 系主播引述招股书统计口径；“唯一达标”反映嘉宾截至录制时的行业体感判断。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P44–P63</span><span class="fp-pill">NRR</span><span class="fp-pill">SparkCapital</span><span class="fp-pill">AI编程</span><span class="fp-pill">VC非共识</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">900% 净留存、Spark Capital 与 FTX 往事，以及 AI Coding 为何成首个“准 AGI”智能体？</h3><p class="fp-answer"><strong>核心回应：</strong>S-1 披露高达 900% 的净收入留存率（NRR）印证企业增购爆发；从 2023 年非共识融资（Spark 与 FTX）到 2025–2026 年爆发，AI Coding 成为目前唯一满足“完成 90% 工作且胜过 90% 人类”的智能体。</p><ul class="fp-points"><li>招股书披露净收入留存率（NRR）达 900%，凸显大客户持续增购扩张的强劲势头。<span class="fp-claim-tag">(C11)</span></li><li>Spark Capital 于 2023 年 5 月约 45 亿美元估值非共识入局并推动聚焦 Coding，但招股书高频出现也因董事席位强制披露。<span class="fp-claim-tag">(C12)</span></li><li>早期因有效利他主义圈子引入 FTX 资金，其股权破产后折价拍卖，否则如今收益已足以覆盖 FTX 全部亏空。<span class="fp-claim-tag">(C13)</span></li><li>借李开复“做 90% 工作且比 90% 的人好”的标尺，AI Coding 是当前唯一达标的 Agent，让前沿模型从问答走向直接生产。<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“现在看到所有的智能体里面唯一达到这个标准的就是AI扣顶”<cite class="fp-quote-cite">— 张璐 (P63)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>900% NRR 系主播引述招股书统计口径；“唯一达标”反映嘉宾截至录制时的行业体感判断。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q4 · 900% NRR, Spark Capital&#x27;s non-consensus bet, FTX&#x27;s auctioned stake, and why Coding hit the 90% bar first
+Core Answer：Anthropic&#x27;s 900% NRR underscores explosive enterprise expansion. From a non-consensus 2023 bet (Spark Capital and FTX&#x27;s later-auctioned stake), Claude broke out as AI Coding became the first agent clearing the 90%/90% bar.
+- S-1 disclosure of 900% Net Revenue Retention (NRR) highlights dramatic enterprise expansion.
+- Spark Capital backed Anthropic in May 2023 at ~$4.5B before consensus formed and championed coding—though frequent S-1 mentions also reflect board-seat disclosure rules.
+- FTX invested early via effective-altruism ties; had it not collapsed and auctioned its stake, Anthropic&#x27;s appreciation would have covered FTX&#x27;s liabilities.
+- Using Kai-Fu Lee&#x27;s 90%/90% benchmark, AI Coding is the only agent so far moving frontier models from Q&amp;A into high-ROI production.
+“现在看到所有的智能体里面唯一达到这个标准的就是AI扣顶” — 张璐 (P63)
+Boundary：The 900% NRR figure cites the S-1 filing; calling AI Coding the only agent meeting the 90% bar is the guest&#x27;s current assessment.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P44–P63</span><span class="fp-pill">NRR</span><span class="fp-pill">Spark Capital</span><span class="fp-pill">AI Coding</span><span class="fp-pill">VC Strategy</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">900% NRR, Spark Capital&#x27;s non-consensus bet, FTX&#x27;s auctioned stake, and why Coding hit the 90% bar first</h3><p class="fp-answer"><strong>Core Answer：</strong>Anthropic&#x27;s 900% NRR underscores explosive enterprise expansion. From a non-consensus 2023 bet (Spark Capital and FTX&#x27;s later-auctioned stake), Claude broke out as AI Coding became the first agent clearing the 90%/90% bar.</p><ul class="fp-points"><li>S-1 disclosure of 900% Net Revenue Retention (NRR) highlights dramatic enterprise expansion.<span class="fp-claim-tag">(C11)</span></li><li>Spark Capital backed Anthropic in May 2023 at ~$4.5B before consensus formed and championed coding—though frequent S-1 mentions also reflect board-seat disclosure rules.<span class="fp-claim-tag">(C12)</span></li><li>FTX invested early via effective-altruism ties; had it not collapsed and auctioned its stake, Anthropic&#x27;s appreciation would have covered FTX&#x27;s liabilities.<span class="fp-claim-tag">(C13)</span></li><li>Using Kai-Fu Lee&#x27;s 90%/90% benchmark, AI Coding is the only agent so far moving frontier models from Q&amp;A into high-ROI production.<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“现在看到所有的智能体里面唯一达到这个标准的就是AI扣顶”<p class="fp-quote-trans">Among all agents we see right now, the only one that meets this standard is AI Coding.</p><cite class="fp-quote-cite">— 张璐 (P63)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The 900% NRR figure cites the S-1 filing; calling AI Coding the only agent meeting the 90% bar is the guest&#x27;s current assessment.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q5 · 放弃 To C 专注 To B 是对是错？Coding 之后 Anthropic 的下一张牌是什么？
+核心回应：作为市场第二名，舍弃发散且低付费率（北美约 5%）的 To C、聚焦强付费且具备三重数据闭环的 To B 极为正确；下一阶段不靠单一爆品，而靠 Cowork + MCP 打造企业级 Agent 工作流中台。
+- To C 需求发散且北美付费率仅约 5%–10%，而 To B 流程结构化、付费强且同时拥有训练、反馈与生成三重高质量数据闭环。
+- Coding 之后未必再出同级单点爆品，Anthropic 应借 Cowork 与 MCP 连接企业软件，卡位 Agent 工作流中台入口。
+- 2026 年上半年订阅收入同比大涨 1690% 高于 API 的 1200%，但既可能代表知识工作者扩圈，也可能受改政策前订阅更划算影响。
+“通过MCP各各种各样的软件去进行连接之后的话，形成了一个中台的效应” — 张璐 (P77)
+结论边界：嘉宾明确声明自己 11 年纯投 To B 带有视角偏好；订阅与 API 的用户结构拆分尚未在招股书中官方披露。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P64–P82</span><span class="fp-pill">ToB战略</span><span class="fp-pill">数据闭环</span><span class="fp-pill">Cowork</span><span class="fp-pill">MCP</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">放弃 To C 专注 To B 是对是错？Coding 之后 Anthropic 的下一张牌是什么？</h3><p class="fp-answer"><strong>核心回应：</strong>作为市场第二名，舍弃发散且低付费率（北美约 5%）的 To C、聚焦强付费且具备三重数据闭环的 To B 极为正确；下一阶段不靠单一爆品，而靠 Cowork + MCP 打造企业级 Agent 工作流中台。</p><ul class="fp-points"><li>To C 需求发散且北美付费率仅约 5%–10%，而 To B 流程结构化、付费强且同时拥有训练、反馈与生成三重高质量数据闭环。<span class="fp-claim-tag">(C15)</span></li><li>Coding 之后未必再出同级单点爆品，Anthropic 应借 Cowork 与 MCP 连接企业软件，卡位 Agent 工作流中台入口。<span class="fp-claim-tag">(C16)</span></li><li>2026 年上半年订阅收入同比大涨 1690% 高于 API 的 1200%，但既可能代表知识工作者扩圈，也可能受改政策前订阅更划算影响。<span class="fp-claim-tag">(C17)</span></li></ul><blockquote class="fp-quote">“通过MCP各各种各样的软件去进行连接之后的话，形成了一个中台的效应”<cite class="fp-quote-cite">— 张璐 (P77)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾明确声明自己 11 年纯投 To B 带有视角偏好；订阅与 API 的用户结构拆分尚未在招股书中官方披露。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q5 · Was skipping consumer AI to focus on B2B right—and what comes after Coding for Anthropic?
+Core Answer：As the second mover, skipping fragmented low-conversion consumer AI (~5% paid in North America) for structured, high-retention B2B with a triple data flywheel was smart. Next up isn&#x27;t one product—it&#x27;s becoming the enterprise agent hub via Cowork + MCP.
+- Consumer AI is fragmented with ~5%–10% paid conversion, whereas B2B offers structured workflows, clear ROI, and a three-part data flywheel.
+- Rather than chasing another standalone coding hit, Anthropic should turn Cowork + MCP into the central hub for enterprise agent workflows.
+- H1 2026 subscription revenue grew 1690% YoY vs. 1200% for usage API—potentially signaling broader knowledge-worker adoption, though prior pricing arbitrage may have inflated it.
+“通过MCP各各种各样的软件去进行连接之后的话，形成了一个中台的效应” — 张璐 (P77)
+Boundary：The guest explicitly notes her 11-year B2B-only investing bias; official developer vs. non-developer revenue splits are not yet disclosed.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P64–P82</span><span class="fp-pill">B2B Strategy</span><span class="fp-pill">Data Flywheel</span><span class="fp-pill">Cowork</span><span class="fp-pill">MCP</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Was skipping consumer AI to focus on B2B right—and what comes after Coding for Anthropic?</h3><p class="fp-answer"><strong>Core Answer：</strong>As the second mover, skipping fragmented low-conversion consumer AI (~5% paid in North America) for structured, high-retention B2B with a triple data flywheel was smart. Next up isn&#x27;t one product—it&#x27;s becoming the enterprise agent hub via Cowork + MCP.</p><ul class="fp-points"><li>Consumer AI is fragmented with ~5%–10% paid conversion, whereas B2B offers structured workflows, clear ROI, and a three-part data flywheel.<span class="fp-claim-tag">(C15)</span></li><li>Rather than chasing another standalone coding hit, Anthropic should turn Cowork + MCP into the central hub for enterprise agent workflows.<span class="fp-claim-tag">(C16)</span></li><li>H1 2026 subscription revenue grew 1690% YoY vs. 1200% for usage API—potentially signaling broader knowledge-worker adoption, though prior pricing arbitrage may have inflated it.<span class="fp-claim-tag">(C17)</span></li></ul><blockquote class="fp-quote">“通过MCP各各种各样的软件去进行连接之后的话，形成了一个中台的效应”<p class="fp-quote-trans">Once Cowork connects to various enterprise software via MCP, it creates a middleware hub effect.</p><cite class="fp-quote-cite">— 张璐 (P77)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The guest explicitly notes her 11-year B2B-only investing bias; official developer vs. non-developer revenue splits are not yet disclosed.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q6 · 500 强非科技大企业用 AI 的真实进度如何？为何开始限制员工用 Token？
+核心回应：大企业已形成“不用就被同行淘汰”的共识，预算惊人（有美国大行年投超百亿美元），但落地需先走 3–5 年嵌入式自动化再做优化；同时单月近 5 亿美元 Claude 账单震惊 CFO，倒逼成本与透明度管控。
+- 企业落地分两步：先做嵌入旧软件的自动化降本（约 3–5 年），再做重塑营收的 AI 原生优化，保险等行业绝不愿推倒重写 CRM。
+- 前 20 药企 60%–70% 将 AI 列为第一优先级，美国某大行年预算超 100 亿美元，但医疗与金融整体渗透率仍低于 10%。
+- 某大企业单月 Claude 账单飙升至近 5 亿美元令 CFO 震惊，促使大厂限制 Token 用量、拥抱开源并加速清洗内部数据资产。
+“它的账单就达到了几亿美金，将近5亿美金的规模” — 张璐 (P96)
+结论边界：5 亿美元账单系嘉宾转述某咨询公司匿名案例，未具名具体企业；银行百亿预算同样未公开机构名称。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P83–P109</span><span class="fp-pill">世界500强</span><span class="fp-pill">AI预算</span><span class="fp-pill">成本管控</span><span class="fp-pill">数据资产</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">500 强非科技大企业用 AI 的真实进度如何？为何开始限制员工用 Token？</h3><p class="fp-answer"><strong>核心回应：</strong>大企业已形成“不用就被同行淘汰”的共识，预算惊人（有美国大行年投超百亿美元），但落地需先走 3–5 年嵌入式自动化再做优化；同时单月近 5 亿美元 Claude 账单震惊 CFO，倒逼成本与透明度管控。</p><ul class="fp-points"><li>企业落地分两步：先做嵌入旧软件的自动化降本（约 3–5 年），再做重塑营收的 AI 原生优化，保险等行业绝不愿推倒重写 CRM。<span class="fp-claim-tag">(C18)</span></li><li>前 20 药企 60%–70% 将 AI 列为第一优先级，美国某大行年预算超 100 亿美元，但医疗与金融整体渗透率仍低于 10%。<span class="fp-claim-tag">(C19)</span></li><li>某大企业单月 Claude 账单飙升至近 5 亿美元令 CFO 震惊，促使大厂限制 Token 用量、拥抱开源并加速清洗内部数据资产。<span class="fp-claim-tag">(C20)</span></li></ul><blockquote class="fp-quote">“它的账单就达到了几亿美金，将近5亿美金的规模”<cite class="fp-quote-cite">— 张璐 (P96)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>5 亿美元账单系嘉宾转述某咨询公司匿名案例，未具名具体企业；银行百亿预算同样未公开机构名称。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q6 · How are Fortune 500 enterprises actually deploying AI—and why are CFOs capping token usage?
+Core Answer：Enterprises now view AI as existential against peers—one major US bank budgeted $10B+ this year—yet deployment takes a 3–5 year embedded automation phase before optimization. Meanwhile, a ~$500M single-month Claude bill shocked CFOs into capping tokens.
+- Enterprise AI unfolds in two stages—3–5 years of workflow automation inside legacy tools, then revenue optimization; insurers won&#x27;t rebuild their CRMs from scratch.
+- 60%–70% of top-20 pharma rank AI #1 and one major US bank budgets $10B+/yr, yet overall penetration in healthcare and finance remains under 10%.
+- A large enterprise&#x27;s ~$500M one-month Claude bill shocked its CFO, driving token limits, open-source adoption, and internal data-hygiene initiatives.
+“它的账单就达到了几亿美金，将近5亿美金的规模” — 张璐 (P96)
+Boundary：The ~$500M bill cites an unnamed enterprise via a consulting firm, and the $10B+ bank budget is also anonymized.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P83–P109</span><span class="fp-pill">Fortune 500</span><span class="fp-pill">AI Budgets</span><span class="fp-pill">Cost Control</span><span class="fp-pill">Data Assets</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How are Fortune 500 enterprises actually deploying AI—and why are CFOs capping token usage?</h3><p class="fp-answer"><strong>Core Answer：</strong>Enterprises now view AI as existential against peers—one major US bank budgeted $10B+ this year—yet deployment takes a 3–5 year embedded automation phase before optimization. Meanwhile, a ~$500M single-month Claude bill shocked CFOs into capping tokens.</p><ul class="fp-points"><li>Enterprise AI unfolds in two stages—3–5 years of workflow automation inside legacy tools, then revenue optimization; insurers won&#x27;t rebuild their CRMs from scratch.<span class="fp-claim-tag">(C18)</span></li><li>60%–70% of top-20 pharma rank AI #1 and one major US bank budgets $10B+/yr, yet overall penetration in healthcare and finance remains under 10%.<span class="fp-claim-tag">(C19)</span></li><li>A large enterprise&#x27;s ~$500M one-month Claude bill shocked its CFO, driving token limits, open-source adoption, and internal data-hygiene initiatives.<span class="fp-claim-tag">(C20)</span></li></ul><blockquote class="fp-quote">“它的账单就达到了几亿美金，将近5亿美金的规模”<p class="fp-quote-trans">Within about a month, its Claude bill suddenly surged to hundreds of millions—nearly $500 million.</p><cite class="fp-quote-cite">— 张璐 (P96)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The ~$500M bill cites an unnamed enterprise via a consulting firm, and the $10B+ bank budget is also anonymized.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q7 · Coding 之外创业公司还有哪些大机会？如何看大模型自建湿实验室与 AI 制药？
+核心回应：算力重心正从 80% 训练转向 80% 推理降本与 Physical AI；应用层高监管医疗本地小模型是创业金矿，因药企忌惮巨头自建湿实验室反手竞争；且 AI 制药最值钱的是提升临床成功率而非盲目堆靶点。
+- 医疗占美国 GDP 近 20%、数据质量高且受强隐私法规约束，医院与药企必须用本地部署垂直小模型，给初创留下深护城河。
+- 未来 80% 算力将消耗在分布式推理，加上端侧算力与电量受限的 Physical AI，催生新一代推理降本与异构芯片基础设施机会。
+- 大企业愿向可控的初创分享数据，却担心模型巨头借数据反噬——Anthropic 自建湿实验室已引发药企警觉。
+- 药物研发最大成本在临床而非靶点发现：从几百个靶点中用 AI 筛出成功率超 50%–60% 的极少数候选与细胞数字孪生，商业价值更大。
+“它会让这些药厂觉得说你用了我所有的这些数据，你现在反过来跟我竞争” — 张璐 (P130)
+结论边界：嘉宾背景深度聚焦医疗 AI 与美国 To B 创投，对数学形式化证明与 AI for Science 的短期商业化持偏谨慎态度。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P110–P143</span><span class="fp-pill">推理算力</span><span class="fp-pill">AI医疗</span><span class="fp-pill">湿实验室</span><span class="fp-pill">PhysicalAI</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">Coding 之外创业公司还有哪些大机会？如何看大模型自建湿实验室与 AI 制药？</h3><p class="fp-answer"><strong>核心回应：</strong>算力重心正从 80% 训练转向 80% 推理降本与 Physical AI；应用层高监管医疗本地小模型是创业金矿，因药企忌惮巨头自建湿实验室反手竞争；且 AI 制药最值钱的是提升临床成功率而非盲目堆靶点。</p><ul class="fp-points"><li>医疗占美国 GDP 近 20%、数据质量高且受强隐私法规约束，医院与药企必须用本地部署垂直小模型，给初创留下深护城河。<span class="fp-claim-tag">(C21)</span></li><li>未来 80% 算力将消耗在分布式推理，加上端侧算力与电量受限的 Physical AI，催生新一代推理降本与异构芯片基础设施机会。<span class="fp-claim-tag">(C22)</span></li><li>大企业愿向可控的初创分享数据，却担心模型巨头借数据反噬——Anthropic 自建湿实验室已引发药企警觉。<span class="fp-claim-tag">(C23)</span></li><li>药物研发最大成本在临床而非靶点发现：从几百个靶点中用 AI 筛出成功率超 50%–60% 的极少数候选与细胞数字孪生，商业价值更大。<span class="fp-claim-tag">(C24)</span></li></ul><blockquote class="fp-quote">“它会让这些药厂觉得说你用了我所有的这些数据，你现在反过来跟我竞争”<cite class="fp-quote-cite">— 张璐 (P130)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾背景深度聚焦医疗 AI 与美国 To B 创投，对数学形式化证明与 AI for Science 的短期商业化持偏谨慎态度。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q7 · Where are the biggest startup opportunities beyond Coding—and what&#x27;s the catch with AI drug discovery?
+Core Answer：Compute is flipping from 80% training to 80% inference efficiency and Physical AI. In apps, local small models for regulated healthcare are prime startup territory—especially as Anthropic&#x27;s wet lab spooks pharma—and AI&#x27;s biggest pharma ROI lies in clinical trial success, not just finding more targets.
+- Healthcare (~20% of US GDP) has high-quality data and strict privacy laws, requiring on-prem vertical small models—a strong moat for startups.
+- As 80% of compute shifts from training to distributed inference and power-constrained Physical AI, new inference infrastructure startups thrive.
+- Pharma and insurers trust startups with proprietary data more than frontier labs—especially after Anthropic launched its own wet lab.
+- Clinical trials, not target discovery, dominate pharma costs; using AI to pick the 2–3 targets with 50%–60%+ trial odds and cell digital twins creates greater value.
+“它会让这些药厂觉得说你用了我所有的这些数据，你现在反过来跟我竞争” — 张璐 (P130)
+Boundary：The guest focuses on US B2B and healthcare AI VC and views short-term commercial revenue from math/science frontier research cautiously.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P110–P143</span><span class="fp-pill">Inference Compute</span><span class="fp-pill">Healthcare AI</span><span class="fp-pill">Wet Lab</span><span class="fp-pill">Physical AI</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Where are the biggest startup opportunities beyond Coding—and what&#x27;s the catch with AI drug discovery?</h3><p class="fp-answer"><strong>Core Answer：</strong>Compute is flipping from 80% training to 80% inference efficiency and Physical AI. In apps, local small models for regulated healthcare are prime startup territory—especially as Anthropic&#x27;s wet lab spooks pharma—and AI&#x27;s biggest pharma ROI lies in clinical trial success, not just finding more targets.</p><ul class="fp-points"><li>Healthcare (~20% of US GDP) has high-quality data and strict privacy laws, requiring on-prem vertical small models—a strong moat for startups.<span class="fp-claim-tag">(C21)</span></li><li>As 80% of compute shifts from training to distributed inference and power-constrained Physical AI, new inference infrastructure startups thrive.<span class="fp-claim-tag">(C22)</span></li><li>Pharma and insurers trust startups with proprietary data more than frontier labs—especially after Anthropic launched its own wet lab.<span class="fp-claim-tag">(C23)</span></li><li>Clinical trials, not target discovery, dominate pharma costs; using AI to pick the 2–3 targets with 50%–60%+ trial odds and cell digital twins creates greater value.<span class="fp-claim-tag">(C24)</span></li></ul><blockquote class="fp-quote">“它会让这些药厂觉得说你用了我所有的这些数据，你现在反过来跟我竞争”<p class="fp-quote-trans">It makes pharma companies worry: you used all our data, and now you&#x27;re turning around to compete with us.</p><cite class="fp-quote-cite">— 张璐 (P130)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The guest focuses on US B2B and healthcare AI VC and views short-term commercial revenue from math/science frontier research cautiously.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q8 · 独角兽转租算力会压垮算力行情吗？创业应避开哪些红海？为何 AI 监管迫在眉睫？
+核心回应：算力非同质商品，旧卡（H100）降价闲置与新卡（B300/H200）紧缺可并行；美国 To C 与通用套壳正被巨头吃干抹净；进入 Physical AI 后幻觉可能危及生命，产业界正急寻前置监管技术层。
+- GPU 与集群架构非标准化商品，旧代卡租赁跌价与全产业算力总消耗上升完全可以同时发生，不会因腰部转租压垮新卡需求。
+- 非高监管套壳应用与美国 To C 赛道竞争急剧恶化，谷歌等巨头凭免费分发入口与亿级反馈闭环将拿走 80%–90% 份额。
+- Physical AI 与医疗容错率极低，龙头企业 CTO 要求先把跨产业、面向未来的监管技术层嵌入系统，否则不敢放量部署。
+“而且我觉得算力需求增长和算力资产价格下跌，我觉得是可以同时发生的” — 张璐 (P156)
+结论边界：To C 80%–90% 归属巨头的判断被嘉宾明确限定为美国市场，不直接套用于中国市场。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P144–P174</span><span class="fp-pill">算力周期</span><span class="fp-pill">GPU转租</span><span class="fp-pill">ToC格局</span><span class="fp-pill">AI监管</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">独角兽转租算力会压垮算力行情吗？创业应避开哪些红海？为何 AI 监管迫在眉睫？</h3><p class="fp-answer"><strong>核心回应：</strong>算力非同质商品，旧卡（H100）降价闲置与新卡（B300/H200）紧缺可并行；美国 To C 与通用套壳正被巨头吃干抹净；进入 Physical AI 后幻觉可能危及生命，产业界正急寻前置监管技术层。</p><ul class="fp-points"><li>GPU 与集群架构非标准化商品，旧代卡租赁跌价与全产业算力总消耗上升完全可以同时发生，不会因腰部转租压垮新卡需求。<span class="fp-claim-tag">(C25)</span></li><li>非高监管套壳应用与美国 To C 赛道竞争急剧恶化，谷歌等巨头凭免费分发入口与亿级反馈闭环将拿走 80%–90% 份额。<span class="fp-claim-tag">(C26)</span></li><li>Physical AI 与医疗容错率极低，龙头企业 CTO 要求先把跨产业、面向未来的监管技术层嵌入系统，否则不敢放量部署。<span class="fp-claim-tag">(C27)</span></li></ul><blockquote class="fp-quote">“而且我觉得算力需求增长和算力资产价格下跌，我觉得是可以同时发生的”<cite class="fp-quote-cite">— 张璐 (P156)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>To C 80%–90% 归属巨头的判断被嘉宾明确限定为美国市场，不直接套用于中国市场。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q8 · Will unicorn GPU subleasing crash compute? Which AI sectors should startups avoid, and why is regulation urgent?
+Core Answer：GPUs aren&#x27;t fungible: older H100 rentals can fall while total compute and B300/H200 demand surge. US consumer AI and thin wrappers are being absorbed by giants, while Physical AI makes built-in safety/regulation urgent before mass deployment.
+- GPUs and cluster topologies aren&#x27;t fungible; falling legacy H100 rental rates can coexist with soaring demand for next-gen B300/H200 compute.
+- Thin wrappers and US consumer AI face brutal odds as giants like Google leverage billions of browser users and feedback loops to take 80%–90% of the market.
+- Because Physical AI errors can cost lives, enterprise CTOs demand built-in regulatory and safety layers before scaling deployments.
+“而且我觉得算力需求增长和算力资产价格下跌，我觉得是可以同时发生的” — 张璐 (P156)
+Boundary：The guest explicitly scopes her 80%–90% giant-dominance forecast for consumer AI to the US market, noting China differs.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P144–P174</span><span class="fp-pill">Compute Cycle</span><span class="fp-pill">GPU Subleasing</span><span class="fp-pill">Consumer AI</span><span class="fp-pill">AI Regulation</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Will unicorn GPU subleasing crash compute? Which AI sectors should startups avoid, and why is regulation urgent?</h3><p class="fp-answer"><strong>Core Answer：</strong>GPUs aren&#x27;t fungible: older H100 rentals can fall while total compute and B300/H200 demand surge. US consumer AI and thin wrappers are being absorbed by giants, while Physical AI makes built-in safety/regulation urgent before mass deployment.</p><ul class="fp-points"><li>GPUs and cluster topologies aren&#x27;t fungible; falling legacy H100 rental rates can coexist with soaring demand for next-gen B300/H200 compute.<span class="fp-claim-tag">(C25)</span></li><li>Thin wrappers and US consumer AI face brutal odds as giants like Google leverage billions of browser users and feedback loops to take 80%–90% of the market.<span class="fp-claim-tag">(C26)</span></li><li>Because Physical AI errors can cost lives, enterprise CTOs demand built-in regulatory and safety layers before scaling deployments.<span class="fp-claim-tag">(C27)</span></li></ul><blockquote class="fp-quote">“而且我觉得算力需求增长和算力资产价格下跌，我觉得是可以同时发生的”<p class="fp-quote-trans">I think rising compute demand and falling compute asset prices can happen at the exact same time.</p><cite class="fp-quote-cite">— 张璐 (P156)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The guest explicitly scopes her 80%–90% giant-dominance forecast for consumer AI to the US market, noting China differs.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q9 · 附段解读：星舰 V3 与 SpaceX 招股书如何把一家火箭公司重构为“太空 + 星链 + AI 算力”平台？
+核心回应：星舰第 12 次发射用 V3 与 Raptor 3 迈入工业化迭代并首次在轨释放星链卫星；S-1 将其划为太空发射、星链连接、AI 算力三大板块，前两者已成熟造血，后者瞄准长线太空算力，同时催生洛杉矶数百家太空初创生态。
+- 星舰第 12 次发射采用全新 V3 与轻量高推力 Raptor 3 发动机并首次在轨释放 20 多颗星链卫星，标志从验证步入工业化低成本可回收。
+- S-1 将 SpaceX 拆为太空发射（成本领先 5–7 年）、星链连接（最大利润引擎，赋能边缘与物理 AI）及 AI 算力（长线整合 xAI 与太空数据中心）三大板块。
+- 马斯克生态纵横扩张却并非寸草不生，洛杉矶 SpaceX 总部周边已涌现数百家太空科技初创公司并融入其供应链生态。
+“未来的太空基础设施的平台公司，人工基础设施的平台公司” — 张璐 (P194)
+结论边界：P183–P212 为附接的另一段 SpaceX S-1 访谈转写（原稿未附完整尾段）；轨道太空算力与以太瓦芯片工厂属长线愿景，落地周期仍待观察。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P176–P212</span><span class="fp-pill">SpaceX招股书</span><span class="fp-pill">星舰V3</span><span class="fp-pill">Starlink</span><span class="fp-pill">太空经济</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">附段解读：星舰 V3 与 SpaceX 招股书如何把一家火箭公司重构为“太空 + 星链 + AI 算力”平台？</h3><p class="fp-answer"><strong>核心回应：</strong>星舰第 12 次发射用 V3 与 Raptor 3 迈入工业化迭代并首次在轨释放星链卫星；S-1 将其划为太空发射、星链连接、AI 算力三大板块，前两者已成熟造血，后者瞄准长线太空算力，同时催生洛杉矶数百家太空初创生态。</p><ul class="fp-points"><li>星舰第 12 次发射采用全新 V3 与轻量高推力 Raptor 3 发动机并首次在轨释放 20 多颗星链卫星，标志从验证步入工业化低成本可回收。<span class="fp-claim-tag">(C28)</span></li><li>S-1 将 SpaceX 拆为太空发射（成本领先 5–7 年）、星链连接（最大利润引擎，赋能边缘与物理 AI）及 AI 算力（长线整合 xAI 与太空数据中心）三大板块。<span class="fp-claim-tag">(C29)</span></li><li>马斯克生态纵横扩张却并非寸草不生，洛杉矶 SpaceX 总部周边已涌现数百家太空科技初创公司并融入其供应链生态。<span class="fp-claim-tag">(C30)</span></li></ul><blockquote class="fp-quote">“未来的太空基础设施的平台公司，人工基础设施的平台公司”<cite class="fp-quote-cite">— 张璐 (P194)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>P183–P212 为附接的另一段 SpaceX S-1 访谈转写（原稿未附完整尾段）；轨道太空算力与以太瓦芯片工厂属长线愿景，落地周期仍待观察。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q9 · Bonus Segment: How Starship V3 and SpaceX&#x27;s S-1 reframe a rocket maker into a Space + Starlink + AI Infra giant
+Core Answer：Starship&#x27;s 12th flight with V3 and Raptor 3—and its first orbital Starlink deployment—marks industrialized iteration. SpaceX&#x27;s S-1 frames three pillars (Launch, Starlink, AI Compute): the first two already print cash, AI infra is long-term, and hundreds of space startups now cluster around LA.
+- Starship Flight 12 introduced V3 architecture, lighter Raptor 3 engines, and its first 20+ orbital Starlink deployments—entering industrialized reusable iteration.
+- SpaceX&#x27;s S-1 defines three pillars: Launch (5–7 year cost lead), Starlink (top profit engine powering edge/Physical AI connectivity), and long-term AI compute/xAI integration.
+- Despite Musk&#x27;s massive vertical ecosystem, hundreds of space-tech startups have sprung up around SpaceX in Los Angeles to partner with it.
+“未来的太空基础设施的平台公司，人工基础设施的平台公司” — 张璐 (P194)
+Boundary：P183–P212 is an appended SpaceX S-1 interview segment (truncated at the very end); orbital AI data centers and terawatt chip fabs remain long-term visions.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P176–P212</span><span class="fp-pill">SpaceX S-1</span><span class="fp-pill">Starship V3</span><span class="fp-pill">Starlink</span><span class="fp-pill">Space Economy</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Bonus Segment: How Starship V3 and SpaceX&#x27;s S-1 reframe a rocket maker into a Space + Starlink + AI Infra giant</h3><p class="fp-answer"><strong>Core Answer：</strong>Starship&#x27;s 12th flight with V3 and Raptor 3—and its first orbital Starlink deployment—marks industrialized iteration. SpaceX&#x27;s S-1 frames three pillars (Launch, Starlink, AI Compute): the first two already print cash, AI infra is long-term, and hundreds of space startups now cluster around LA.</p><ul class="fp-points"><li>Starship Flight 12 introduced V3 architecture, lighter Raptor 3 engines, and its first 20+ orbital Starlink deployments—entering industrialized reusable iteration.<span class="fp-claim-tag">(C28)</span></li><li>SpaceX&#x27;s S-1 defines three pillars: Launch (5–7 year cost lead), Starlink (top profit engine powering edge/Physical AI connectivity), and long-term AI compute/xAI integration.<span class="fp-claim-tag">(C29)</span></li><li>Despite Musk&#x27;s massive vertical ecosystem, hundreds of space-tech startups have sprung up around SpaceX in Los Angeles to partner with it.<span class="fp-claim-tag">(C30)</span></li></ul><blockquote class="fp-quote">“未来的太空基础设施的平台公司，人工基础设施的平台公司”<p class="fp-quote-trans">It will become a future platform company for space infrastructure, AI infrastructure, and global communications.</p><cite class="fp-quote-cite">— 张璐 (P194)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>P183–P212 is an appended SpaceX S-1 interview segment (truncated at the very end); orbital AI data centers and terawatt chip fabs remain long-term visions.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="从 900% 净留存到 5 亿美元账单：Anthropic 招股书揭开的 AI 企业级真相
+当开源浪潮兴起、大厂开始给员工限额 Token，Anthropic 靠什么撑起万亿级 IPO，又面临怎样的估值重塑？
+
+【起点】Anthropic 披露 S-1 招股书，首次掀开前沿大模型公司的财务底牌，甚至让纳斯达克多家公司推迟上市，Oura 更在挂牌前 24 小时紧急撤回。招股书最震撼的数字不是纯增速，而是已有超 1.1 万家年付 10 万美元以上、约 2,000 家百万美元以上的企业客户，净收入留存率（NRR）高达 900%。
+【阻力】然而二级市场并不盲目买单。一边是庞大算力投入下的利润率与现金流考验；另一边是开源生态突围——近期报告称大企业前沿闭源模型采用率从 57% 跌至 14%，AT&amp;T 将 60%–70% 预算转投开源。更戏剧性的是，某大企业单月 Claude 账单冲上近 5 亿美元，逼得各大公司从鼓励多用 Token 转为严格限额。
+【冲突】估值预期从 2 万亿美元回落至 1.5 万亿美元窗口，不少人担忧这会成为 AI 行情由盛转衰的顶峰。但在深耕硅谷 To B 11 年的张璐看来，价格虚高与真实需求是两回事：过去 5 年拼算力堆模型，如今胜负手变成了低成本嵌入工作流。
+【转折】Anthropic 之所以能从 2023 年 45 亿美元的非共识标的逆袭，关键在于战略克制：放弃北美付费率仅约 5% 的 C 端，专攻流程结构化、付费明确的 B 端，并以 AI Coding 成为首个达到“完成 90% 工作且胜过 90% 人类”门槛的智能体，跑通训练、反馈与生成三重数据闭环。
+【发展】科技业仅占美国 GDP 不足 10%，AI 正迈向占 GDP 30%–50% 的传统经济体。接下来未必再出第二个 Coding 级单品，Anthropic 必须靠 Cowork 加 MCP 连接企业旧软件，把先发模型优势固化为难以替换的企业级 Agent 中台。
+
+Source: 《晚点聊》Anthropic 招股书解读与 AI 产业趋势分析（含 SpaceX S-1 附段） (晚点聊 LateTalk)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">Anthropic 招股书深读与 AI 产业换挡：张璐谈 900% 留存、开源冲击与 SpaceX 太空算力</span><span class="fp-pill fp-pill--mono">← anthropic-s1-first-take</span><span class="fp-pill fp-pill--mono">← ipo-valuation-and-opensource</span><span class="fp-pill fp-pill--mono">← nrr-spark-ftx-and-coding</span><span class="fp-pill fp-pill--mono">← fortune500-adoption-and-bill-shock</span><span class="fp-pill">Anthropic招股书</span><span class="fp-pill">企业级AI</span><span class="fp-pill">开源冲击</span><span class="fp-pill">NRR</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">从 900% 净留存到 5 亿美元账单：Anthropic 招股书揭开的 AI 企业级真相</h3><p class="fp-core-q">当开源浪潮兴起、大厂开始给员工限额 Token，Anthropic 靠什么撑起万亿级 IPO，又面临怎样的估值重塑？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> Anthropic 披露 S-1 冲刺上市，大到让 Oura 在挂牌前一天撤回。</p><p class="fp-preview-row"><strong>阻力</strong> 风头之下寒意并存：闭源采用率跌至 14%，有企业单月烧出 5 亿美元账单。</p><p class="fp-preview-row"><strong>冲突</strong> 估值向 1.5 万亿美元收敛，焦点已从堆算力转向低成本嵌入工作流。</p><p class="fp-preview-row"><strong>转折</strong> 它舍弃低付费 To C，靠 AI Coding 跑通企业三重数据闭环。</p><p class="fp-preview-row"><strong>发展</strong> 蛋糕正扩向 50% 美国 GDP，下一步靠 Cowork 加 MCP 坐稳中台。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C1, C2, C11</span><p class="fp-stage-body">Anthropic 披露 S-1 招股书，首次掀开前沿大模型公司的财务底牌，甚至让纳斯达克多家公司推迟上市，Oura 更在挂牌前 24 小时紧急撤回。招股书最震撼的数字不是纯增速，而是已有超 1.1 万家年付 10 万美元以上、约 2,000 家百万美元以上的企业客户，净收入留存率（NRR）高达 900%。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C4, C7, C20</span><p class="fp-stage-body">然而二级市场并不盲目买单。一边是庞大算力投入下的利润率与现金流考验；另一边是开源生态突围——近期报告称大企业前沿闭源模型采用率从 57% 跌至 14%，AT&amp;T 将 60%–70% 预算转投开源。更戏剧性的是，某大企业单月 Claude 账单冲上近 5 亿美元，逼得各大公司从鼓励多用 Token 转为严格限额。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C5, C6</span><p class="fp-stage-body">估值预期从 2 万亿美元回落至 1.5 万亿美元窗口，不少人担忧这会成为 AI 行情由盛转衰的顶峰。但在深耕硅谷 To B 11 年的张璐看来，价格虚高与真实需求是两回事：过去 5 年拼算力堆模型，如今胜负手变成了低成本嵌入工作流。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C12, C14, C15</span><p class="fp-stage-body">Anthropic 之所以能从 2023 年 45 亿美元的非共识标的逆袭，关键在于战略克制：放弃北美付费率仅约 5% 的 C 端，专攻流程结构化、付费明确的 B 端，并以 AI Coding 成为首个达到“完成 90% 工作且胜过 90% 人类”门槛的智能体，跑通训练、反馈与生成三重数据闭环。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C8, C16</span><p class="fp-stage-body">科技业仅占美国 GDP 不足 10%，AI 正迈向占 GDP 30%–50% 的传统经济体。接下来未必再出第二个 Coding 级单品，Anthropic 必须靠 Cowork 加 MCP 连接企业旧软件，把先发模型优势固化为难以替换的企业级 Agent 中台。</p></div></div><details class="fp-sources"><summary>查看原文溯源（13 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P9 · 张璐（推断） — “提前一天铺bug，这种情况他说在纳斯达克的历史上可能就发生过两次”</li><li><code>C2</code> · P12 · 张璐（推断） — “11,000多家，可能到12,000家，年消费超过10万美元以上的客户”</li><li><code>C11</code> · P48 · 曼琪（推断） — “净收入，留存率就是n二，这个应该是对应你刚才说的就是客户的增购的情况的”</li><li><code>C4</code> · P15 · 张璐（推断） — “尤其是要看一下它实际比如说经营的一个利润率，它的现金流”</li><li><code>C7</code> · P30 · 张璐（推断） — “对于这个闭源模型的或者说前沿AI模型的使用率，已经从57%降到了14%”</li><li><code>C20</code> · P96 · 张璐（推断） — “它的账单就达到了几亿美金，将近5亿美金的规模”</li><li><code>C5</code> · P18 · 张璐（推断） — “模型能力不再是最重要的因素，而成本整合等等这些才是”</li><li><code>C6</code> · P22 · 张璐（推断） — “偏向于1.5万亿的一个区间的话，反而可能对于之后股价的一个变化会更良性一点”</li><li><code>C12</code> · P50 · 张璐（推断） — “更重要的是他在投案消费的时候，那个时候市场并没有形成一个共识”</li><li><code>C14</code> · P63 · 张璐（推断） — “现在看到所有的智能体里面唯一达到这个标准的就是AI扣顶”</li><li><code>C15</code> · P69 · 张璐（推断） — “我记得现在拆PPT好像在北美的付费用户的比我上次去看的时候，大概是5%”</li><li><code>C8</code> · P32 · 张璐（推断） — “现在我们是去向超过30% 50%的美国的GDP的这些经济体去进行AI整合”</li><li><code>C16</code> · P77 · 张璐（推断） — “通过MCP各各种各样的软件去进行连接之后的话，形成了一个中台的效应”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="From 900% NRR to a $500M Bill: What Anthropic&#x27;s S-1 Reveals About Enterprise AI
+As open source surges and CFOs cap token bills, what sustains Anthropic&#x27;s trillion-dollar IPO—and where is the friction?
+
+【Start】Anthropic&#x27;s S-1 pulled back the curtain on frontier AI economics, prompting other Nasdaq issuers to delay and Oura to withdraw 24 hours before listing. More impressive than raw growth: 11K–12K enterprises spending $100K+/yr, ~2,000 spending $1M+/yr, and a staggering 900% NRR.
+【Obstacle】Public investors still see real friction: steep compute obligations test cash flow, while a recent report showed enterprise closed-model usage dropping from 57% to 14% as AT&amp;T moved 60%–70% of AI spend to open source. Worse, a ~$500M one-month Claude bill shocked one enterprise CFO, flipping tech firms from promoting tokens to capping them.
+【Conflict】As valuation talk narrowed from $2T toward ~$1.5T, skeptics feared a market top. Veteran B2B VC Lu Zhang separates frothy pricing from real demand: the last five years rewarded raw model benchmarks, whereas the next era rewards low-cost workflow integration.
+【Turn】Rising from a non-consensus $4.5B round in 2023, Anthropic ignored consumer AI (~5% North American paid conversion) to focus on structured enterprise workflows. AI Coding became the first agent clearing the 90%/90% productivity bar, locking in training, feedback, and generation data loops.
+【Development】Because tech is under 10% of US GDP, open and closed players are dividing a rapidly expanding pie. Rather than banking on a second standalone Coding hit, Anthropic is betting on Cowork and MCP to become the enterprise agent middleware layer.
+
+Source: 《晚点聊》Anthropic 招股书解读与 AI 产业趋势分析（含 SpaceX S-1 附段） (晚点聊 LateTalk)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">Anthropic 招股书深读与 AI 产业换挡：张璐谈 900% 留存、开源冲击与 SpaceX 太空算力</span><span class="fp-pill fp-pill--mono">← anthropic-s1-first-take</span><span class="fp-pill fp-pill--mono">← ipo-valuation-and-opensource</span><span class="fp-pill fp-pill--mono">← nrr-spark-ftx-and-coding</span><span class="fp-pill fp-pill--mono">← fortune500-adoption-and-bill-shock</span><span class="fp-pill">Anthropic S-1</span><span class="fp-pill">Enterprise AI</span><span class="fp-pill">Open Source</span><span class="fp-pill">NRR</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">From 900% NRR to a $500M Bill: What Anthropic&#x27;s S-1 Reveals About Enterprise AI</h3><p class="fp-core-q">As open source surges and CFOs cap token bills, what sustains Anthropic&#x27;s trillion-dollar IPO—and where is the friction?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Anthropic&#x27;s S-1 stunned Nasdaq—even pushing Oura to pull its IPO 24 hours before listing.</p><p class="fp-preview-row"><strong>Obstacle</strong> Yet closed-model share slid to 14% as a $500M one-month Claude bill jolted enterprise CFOs.</p><p class="fp-preview-row"><strong>Conflict</strong> The debate isn&#x27;t whether AI is over—it&#x27;s that valuation froth is colliding with a real phase shift.</p><p class="fp-preview-row"><strong>Turn</strong> Anthropic won by skipping fragmented consumer AI and letting AI Coding lock in a B2B data flywheel.</p><p class="fp-preview-row"><strong>Development</strong> With AI expanding into 30%–50% of US GDP, Cowork + MCP must turn Anthropic into an agent hub.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C1, C2, C11</span><p class="fp-stage-body">Anthropic&#x27;s S-1 pulled back the curtain on frontier AI economics, prompting other Nasdaq issuers to delay and Oura to withdraw 24 hours before listing. More impressive than raw growth: 11K–12K enterprises spending $100K+/yr, ~2,000 spending $1M+/yr, and a staggering 900% NRR.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C4, C7, C20</span><p class="fp-stage-body">Public investors still see real friction: steep compute obligations test cash flow, while a recent report showed enterprise closed-model usage dropping from 57% to 14% as AT&amp;T moved 60%–70% of AI spend to open source. Worse, a ~$500M one-month Claude bill shocked one enterprise CFO, flipping tech firms from promoting tokens to capping them.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C5, C6</span><p class="fp-stage-body">As valuation talk narrowed from $2T toward ~$1.5T, skeptics feared a market top. Veteran B2B VC Lu Zhang separates frothy pricing from real demand: the last five years rewarded raw model benchmarks, whereas the next era rewards low-cost workflow integration.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C12, C14, C15</span><p class="fp-stage-body">Rising from a non-consensus $4.5B round in 2023, Anthropic ignored consumer AI (~5% North American paid conversion) to focus on structured enterprise workflows. AI Coding became the first agent clearing the 90%/90% productivity bar, locking in training, feedback, and generation data loops.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C8, C16</span><p class="fp-stage-body">Because tech is under 10% of US GDP, open and closed players are dividing a rapidly expanding pie. Rather than banking on a second standalone Coding hit, Anthropic is betting on Cowork and MCP to become the enterprise agent middleware layer.</p></div></div><details class="fp-sources"><summary>Trace evidence (13 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P9 · 张璐（推断） — “提前一天铺bug，这种情况他说在纳斯达克的历史上可能就发生过两次”</li><li><code>C2</code> · P12 · 张璐（推断） — “11,000多家，可能到12,000家，年消费超过10万美元以上的客户”</li><li><code>C11</code> · P48 · 曼琪（推断） — “净收入，留存率就是n二，这个应该是对应你刚才说的就是客户的增购的情况的”</li><li><code>C4</code> · P15 · 张璐（推断） — “尤其是要看一下它实际比如说经营的一个利润率，它的现金流”</li><li><code>C7</code> · P30 · 张璐（推断） — “对于这个闭源模型的或者说前沿AI模型的使用率，已经从57%降到了14%”</li><li><code>C20</code> · P96 · 张璐（推断） — “它的账单就达到了几亿美金，将近5亿美金的规模”</li><li><code>C5</code> · P18 · 张璐（推断） — “模型能力不再是最重要的因素，而成本整合等等这些才是”</li><li><code>C6</code> · P22 · 张璐（推断） — “偏向于1.5万亿的一个区间的话，反而可能对于之后股价的一个变化会更良性一点”</li><li><code>C12</code> · P50 · 张璐（推断） — “更重要的是他在投案消费的时候，那个时候市场并没有形成一个共识”</li><li><code>C14</code> · P63 · 张璐（推断） — “现在看到所有的智能体里面唯一达到这个标准的就是AI扣顶”</li><li><code>C15</code> · P69 · 张璐（推断） — “我记得现在拆PPT好像在北美的付费用户的比我上次去看的时候，大概是5%”</li><li><code>C8</code> · P32 · 张璐（推断） — “现在我们是去向超过30% 50%的美国的GDP的这些经济体去进行AI整合”</li><li><code>C16</code> · P77 · 张璐（推断） — “通过MCP各各种各样的软件去进行连接之后的话，形成了一个中台的效应”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Coding 之后还有什么？当 80% 算力转向推理，创业者在高监管产业里的突围战
+模型巨头通吃通用与 To C 赛道后，独立 AI 创业者真正的避风港和结构性红利藏在哪里？
+
+【起点】大模型能力跃迁后，“模型即产品”让非高监管科技套壳应用迅速失去空间；在美国 To C 市场，谷歌等巨头凭借数十亿 Chrome 用户免费入口与实时反馈闭环，预计将拿走 80%–90% 份额，令无数初创团队倍感窒息。
+【阻力】转看非科技产业，预算虽惊人——前 20 药企六七成将 AI 排在首位，某美国大行年投超百亿美元——但保险与医疗等行业不愿推倒重写 CRM，更不能像写代码一样秒级验证，先嵌入旧流程的自动化阶段往往就要走上三五年。
+【冲突】模型巨头也盯上了医疗与金融，却踩中大企业的信任红线：敏感数据受法律约束必须留在本地，不能全传云端；当 Anthropic 自建湿实验室涉足制药后，药企更警觉“你用了我的数据，反手来跟我竞争”。
+【转折】这恰好为创业公司留出两条硬核主线。横向上，未来 80% 算力将从训练转向分布式推理降本，叠加算力受限的 Physical AI 催生新芯片与架构；纵向上，高监管医疗本地小模型更受信任——比如用 AI 把临床成功率提到 50%–60% 以上，远比盲目多找靶点更击中痛点。
+【发展】旧代 GPU 跌价不会逆转总算力增长，真正的闸门转向安全：文本幻觉能一笑置之，Physical AI 与医疗出错却会危及生命。龙头企业 CTO 们已在急寻“内置监管技术层”，这也成为下一代创业者与资本的新金矿。
+
+Source: 《晚点聊》Anthropic 招股书解读与 AI 产业趋势分析（含 SpaceX S-1 附段） (晚点聊 LateTalk)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · ZH · r1</span><span class="fp-pill">Anthropic 招股书深读与 AI 产业换挡：张璐谈 900% 留存、开源冲击与 SpaceX 太空算力</span><span class="fp-pill fp-pill--mono">← fortune500-adoption-and-bill-shock</span><span class="fp-pill fp-pill--mono">← vertical-startups-inference-and-wetlab</span><span class="fp-pill fp-pill--mono">← gpu-subleasing-b2c-and-regulation</span><span class="fp-pill">AI创业</span><span class="fp-pill">推理算力</span><span class="fp-pill">AI医疗</span><span class="fp-pill">AI监管</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">Coding 之后还有什么？当 80% 算力转向推理，创业者在高监管产业里的突围战</h3><p class="fp-core-q">模型巨头通吃通用与 To C 赛道后，独立 AI 创业者真正的避风港和结构性红利藏在哪里？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 套壳应用与美国 To C 赛道被巨头收割，不少初创团队倍感窒息。</p><p class="fp-preview-row"><strong>阻力</strong> 传统 500 强预算惊人，却绝不肯推倒旧系统，落地至少需三五年。</p><p class="fp-preview-row"><strong>冲突</strong> 巨头想吃垂直市场，却因数据隐私与自建湿实验室吓跑了药企客户。</p><p class="fp-preview-row"><strong>转折</strong> 算力 80% 转向推理降本，高监管本地小模型与临床提效成创业金矿。</p><p class="fp-preview-row"><strong>发展</strong> Physical AI 容错率极低，把 AI 监管做成前置技术层成为新入场券。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C26</span><p class="fp-stage-body">大模型能力跃迁后，“模型即产品”让非高监管科技套壳应用迅速失去空间；在美国 To C 市场，谷歌等巨头凭借数十亿 Chrome 用户免费入口与实时反馈闭环，预计将拿走 80%–90% 份额，令无数初创团队倍感窒息。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C18, C19</span><p class="fp-stage-body">转看非科技产业，预算虽惊人——前 20 药企六七成将 AI 排在首位，某美国大行年投超百亿美元——但保险与医疗等行业不愿推倒重写 CRM，更不能像写代码一样秒级验证，先嵌入旧流程的自动化阶段往往就要走上三五年。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C21, C23</span><p class="fp-stage-body">模型巨头也盯上了医疗与金融，却踩中大企业的信任红线：敏感数据受法律约束必须留在本地，不能全传云端；当 Anthropic 自建湿实验室涉足制药后，药企更警觉“你用了我的数据，反手来跟我竞争”。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C22, C24</span><p class="fp-stage-body">这恰好为创业公司留出两条硬核主线。横向上，未来 80% 算力将从训练转向分布式推理降本，叠加算力受限的 Physical AI 催生新芯片与架构；纵向上，高监管医疗本地小模型更受信任——比如用 AI 把临床成功率提到 50%–60% 以上，远比盲目多找靶点更击中痛点。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C25, C27</span><p class="fp-stage-body">旧代 GPU 跌价不会逆转总算力增长，真正的闸门转向安全：文本幻觉能一笑置之，Physical AI 与医疗出错却会危及生命。龙头企业 CTO 们已在急寻“内置监管技术层”，这也成为下一代创业者与资本的新金矿。</p></div></div><details class="fp-sources"><summary>查看原文溯源（9 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C26</code> · P163 · 张璐（推断） — “c端的AI市场最终大头百分之八九十还是会被大的模型公司”</li><li><code>C18</code> · P83 · 张璐（推断） — “完成叫business automaker，就是一个整个商业的一个自动化”</li><li><code>C19</code> · P88 · 张璐（推断） — “我从他们的首席AI官听到了，他在AI今年的预算是已经达到了100多亿美金”</li><li><code>C21</code> · P116 · 张璐（推断） — “像医疗和金融它是高监管，它不是说它想不想的问题，是它确实有法律风险”</li><li><code>C23</code> · P130 · 张璐（推断） — “它会让这些药厂觉得说你用了我所有的这些数据，你现在反过来跟我竞争”</li><li><code>C22</code> · P121 · 张璐（推断） — “80%的算力消耗都是在training”</li><li><code>C24</code> · P140 · 张璐（推断） — “本身在整个药物研发的过程中，最大的成本其实是花在临床的过程中的”</li><li><code>C25</code> · P156 · 张璐（推断） — “而且我觉得算力需求增长和算力资产价格下跌，我觉得是可以同时发生的”</li><li><code>C27</code> · P173 · 张璐（推断） — “先把监管层技术解决方案做进去之后，才可以进行大规模的”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Beyond Coding: How Startups Win in Inference and Regulated Industries
+As frontier labs absorb generic apps and consumer AI, where do independent AI startups still hold durable structural advantages?
+
+【Start】As frontier models turn into full products, non-regulated tech wrappers are losing defensibility. In US consumer AI, giants like Google can leverage billions of free Chrome users and live feedback loops to capture 80%–90% of the market.
+【Obstacle】Non-tech giants are spending aggressively—60%–70% of top-20 pharma rank AI #1 and one major US bank budgets $10B+—yet healthcare and finance penetration remains under 10%. Legacy firms refuse to rip out existing CRMs, requiring years of embedded automation before AI-native optimization.
+【Conflict】Regulated industries face strict legal limits on sending sensitive data to closed cloud models. Worse, Anthropic launching its own wet lab made pharma executives wary that frontier labs will ingest client data and then compete directly.
+【Turn】Two structural openings emerge: horizontally, 80% of future compute is flipping from training to distributed inference and power-constrained Physical AI; vertically, startups building on-prem regulated models—like AI selecting high-odds clinical trials—earn enterprise data trust.
+【Development】Even as legacy GPU rentals dip while total compute climbs, Physical AI and healthcare raise the stakes from harmless hallucinations to life-or-death risk—making pre-built regulatory tech layers the next must-solve startup opportunity.
+
+Source: 《晚点聊》Anthropic 招股书解读与 AI 产业趋势分析（含 SpaceX S-1 附段） (晚点聊 LateTalk)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · EN · r1</span><span class="fp-pill">Anthropic 招股书深读与 AI 产业换挡：张璐谈 900% 留存、开源冲击与 SpaceX 太空算力</span><span class="fp-pill fp-pill--mono">← fortune500-adoption-and-bill-shock</span><span class="fp-pill fp-pill--mono">← vertical-startups-inference-and-wetlab</span><span class="fp-pill fp-pill--mono">← gpu-subleasing-b2c-and-regulation</span><span class="fp-pill">AI Startups</span><span class="fp-pill">Inference</span><span class="fp-pill">Healthcare AI</span><span class="fp-pill">AI Governance</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Beyond Coding: How Startups Win in Inference and Regulated Industries</h3><p class="fp-core-q">As frontier labs absorb generic apps and consumer AI, where do independent AI startups still hold durable structural advantages?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Thin wrappers and US consumer AI are getting crushed by giants with billion-user distribution.</p><p class="fp-preview-row"><strong>Obstacle</strong> Meanwhile, Fortune 500 budgets are huge—$10B+ at one bank—but adoption takes 3–5 years.</p><p class="fp-preview-row"><strong>Conflict</strong> Frontier labs hit a trust wall: regulated enterprises fear cloud data leaks and direct rivalry.</p><p class="fp-preview-row"><strong>Turn</strong> Startups win on two fronts: 80% inference-compute efficiency and local vertical models.</p><p class="fp-preview-row"><strong>Development</strong> Built-in AI governance is the next gatekeeper before Physical AI can scale across industry.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C26</span><p class="fp-stage-body">As frontier models turn into full products, non-regulated tech wrappers are losing defensibility. In US consumer AI, giants like Google can leverage billions of free Chrome users and live feedback loops to capture 80%–90% of the market.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C18, C19</span><p class="fp-stage-body">Non-tech giants are spending aggressively—60%–70% of top-20 pharma rank AI #1 and one major US bank budgets $10B+—yet healthcare and finance penetration remains under 10%. Legacy firms refuse to rip out existing CRMs, requiring years of embedded automation before AI-native optimization.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C21, C23</span><p class="fp-stage-body">Regulated industries face strict legal limits on sending sensitive data to closed cloud models. Worse, Anthropic launching its own wet lab made pharma executives wary that frontier labs will ingest client data and then compete directly.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C22, C24</span><p class="fp-stage-body">Two structural openings emerge: horizontally, 80% of future compute is flipping from training to distributed inference and power-constrained Physical AI; vertically, startups building on-prem regulated models—like AI selecting high-odds clinical trials—earn enterprise data trust.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C25, C27</span><p class="fp-stage-body">Even as legacy GPU rentals dip while total compute climbs, Physical AI and healthcare raise the stakes from harmless hallucinations to life-or-death risk—making pre-built regulatory tech layers the next must-solve startup opportunity.</p></div></div><details class="fp-sources"><summary>Trace evidence (9 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C26</code> · P163 · 张璐（推断） — “c端的AI市场最终大头百分之八九十还是会被大的模型公司”</li><li><code>C18</code> · P83 · 张璐（推断） — “完成叫business automaker，就是一个整个商业的一个自动化”</li><li><code>C19</code> · P88 · 张璐（推断） — “我从他们的首席AI官听到了，他在AI今年的预算是已经达到了100多亿美金”</li><li><code>C21</code> · P116 · 张璐（推断） — “像医疗和金融它是高监管，它不是说它想不想的问题，是它确实有法律风险”</li><li><code>C23</code> · P130 · 张璐（推断） — “它会让这些药厂觉得说你用了我所有的这些数据，你现在反过来跟我竞争”</li><li><code>C22</code> · P121 · 张璐（推断） — “80%的算力消耗都是在training”</li><li><code>C24</code> · P140 · 张璐（推断） — “本身在整个药物研发的过程中，最大的成本其实是花在临床的过程中的”</li><li><code>C25</code> · P156 · 张璐（推断） — “而且我觉得算力需求增长和算力资产价格下跌，我觉得是可以同时发生的”</li><li><code>C27</code> · P173 · 张璐（推断） — “先把监管层技术解决方案做进去之后，才可以进行大规模的”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="不止是火箭公司：SpaceX 招股书三大板块与星舰 V3 背后的太空 AI 基础设施野心
+在 Anthropic 成为其太空数据中心大客户之际，SpaceX 如何借星舰 V3 与三大板块重构商业边界？
+
+【起点】回顾 2020 年首次载人发射至今不过六年，SpaceX 却已站上 IPO 门前，连 Anthropic 也被曝成为其数据中心重要客户。随着星舰第 12 次发射圆满升空，市场对未来 5–10 万亿美元太空经济的想象瞬间被点燃。
+【阻力】尽管猎鹰 9 号已让发射成本领先对手 5–7 年，但要把星舰从实验品变成高频廉价运输工具并不容易——此次发射就经历从 19 日一路推迟至 22 日的波折，且回收末端仍有小瑕疵。
+【冲突】在 S-1 招股书中，SpaceX 直接划出太空发射、星链连接、AI 算力三大板块，甚至把收购后的 xAI、超级计算中心、轨道数据中心和芯片工厂纳入远景，让市场疑惑它的业务边界究竟在哪里。
+【转折】转折点藏在工程细节里：星舰 V3 搭载更轻、推力更强的 Raptor 3 发动机，首次在轨释放 20 多颗星链卫星，正式步入工业化低成本迭代。而 Starlink 已成最大利润引擎，未来将连接飞机、航运、物联网、自动驾驶与全球边缘物理 AI 设备。
+【发展】张璐将马斯克生态拆出清晰梯队：火箭发射与星链高度成熟，电力与轨道算力整合则是更长线布局；而且巨头扩张并非吞噬一切——洛杉矶 SpaceX 总部周围已催生出数百家小型太空科技初创公司，共同撑起新一代太空产业链。
+
+Source: 《晚点聊》Anthropic 招股书解读与 AI 产业趋势分析（含 SpaceX S-1 附段） (晚点聊 LateTalk)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · ZH · r1</span><span class="fp-pill">Anthropic 招股书深读与 AI 产业换挡：张璐谈 900% 留存、开源冲击与 SpaceX 太空算力</span><span class="fp-pill fp-pill--mono">← spacex-s1-and-starship-v3</span><span class="fp-pill fp-pill--mono">← anthropic-s1-first-take</span><span class="fp-pill">SpaceX</span><span class="fp-pill">星舰V3</span><span class="fp-pill">Starlink</span><span class="fp-pill">太空算力</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">不止是火箭公司：SpaceX 招股书三大板块与星舰 V3 背后的太空 AI 基础设施野心</h3><p class="fp-core-q">在 Anthropic 成为其太空数据中心大客户之际，SpaceX 如何借星舰 V3 与三大板块重构商业边界？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 首次载人发射才过六年，SpaceX 已把 IPO 叙事推向 5–10 万亿美元太空经济。</p><p class="fp-preview-row"><strong>阻力</strong> 星舰此前长期处于试错验证期，高强度低成本商业回收仍是硬骨头。</p><p class="fp-preview-row"><strong>冲突</strong> 外界疑惑：火箭、星链、xAI 与太空算力同时上桌，马斯克版图边界在哪？</p><p class="fp-preview-row"><strong>转折</strong> 星舰 V3 首放 20 余颗星链跨入工业化，星链正延伸为全球物理 AI 连接层。</p><p class="fp-preview-row"><strong>发展</strong> 发射与星链成熟造血，太空算力属长线，洛杉矶更长出数百家太空初创。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C1, C28</span><p class="fp-stage-body">回顾 2020 年首次载人发射至今不过六年，SpaceX 却已站上 IPO 门前，连 Anthropic 也被曝成为其数据中心重要客户。随着星舰第 12 次发射圆满升空，市场对未来 5–10 万亿美元太空经济的想象瞬间被点燃。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C28, C29</span><p class="fp-stage-body">尽管猎鹰 9 号已让发射成本领先对手 5–7 年，但要把星舰从实验品变成高频廉价运输工具并不容易——此次发射就经历从 19 日一路推迟至 22 日的波折，且回收末端仍有小瑕疵。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C29, C30</span><p class="fp-stage-body">在 S-1 招股书中，SpaceX 直接划出太空发射、星链连接、AI 算力三大板块，甚至把收购后的 xAI、超级计算中心、轨道数据中心和芯片工厂纳入远景，让市场疑惑它的业务边界究竟在哪里。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C28, C29</span><p class="fp-stage-body">转折点藏在工程细节里：星舰 V3 搭载更轻、推力更强的 Raptor 3 发动机，首次在轨释放 20 多颗星链卫星，正式步入工业化低成本迭代。而 Starlink 已成最大利润引擎，未来将连接飞机、航运、物联网、自动驾驶与全球边缘物理 AI 设备。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C29, C30</span><p class="fp-stage-body">张璐将马斯克生态拆出清晰梯队：火箭发射与星链高度成熟，电力与轨道算力整合则是更长线布局；而且巨头扩张并非吞噬一切——洛杉矶 SpaceX 总部周围已催生出数百家小型太空科技初创公司，共同撑起新一代太空产业链。</p></div></div><details class="fp-sources"><summary>查看原文溯源（4 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P9 · 张璐（推断） — “提前一天铺bug，这种情况他说在纳斯达克的历史上可能就发生过两次”</li><li><code>C28</code> · P186 · 张璐（推断） — “从原始验证阶段进入到了一个工业化迭代的一个阶段”</li><li><code>C29</code> · P194 · 张璐（推断） — “未来的太空基础设施的平台公司，人工基础设施的平台公司”</li><li><code>C30</code> · P212 · 张璐（推断） — “你会发现在斯贝塞克斯的周围那个城市基本上出来了好几百家小型的太空科技公司”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Beyond Rockets: SpaceX&#x27;s S-1 Three Pillars and Starship V3&#x27;s Orbital AI Ambition
+As Anthropic becomes a key data-center customer, how do Starship V3 and SpaceX&#x27;s S-1 reshape a rocket company into global infrastructure?
+
+【Start】Just six years after its 2020 crewed launch, SpaceX enters IPO territory—with Anthropic even reported as a major data-center customer—turning Starship&#x27;s 12th flight into a catalyst for a $5T–$10T space-economy thesis.
+【Obstacle】Even with Falcon 9 holding a 5–7 year launch-cost lead, industrializing Starship faced delays from the 19th to the 22nd and minor recovery hiccups at the finish.
+【Conflict】SpaceX&#x27;s S-1 splits operations into three pillars—Space Launch, Connectivity, and AI—weaving xAI, supercomputing, and orbital compute into a sprawling roadmap that raised questions about strategic boundaries.
+【Turn】Starship V3&#x27;s lighter, higher-thrust Raptor 3 engines and first orbital deployment of 20+ Starlink satellites marked the shift to industrialized reusability. Meanwhile, Starlink is already SpaceX&#x27;s top profit engine, poised to connect aviation, IoT, autonomous vehicles, and global edge Physical AI.
+【Development】Launch and Starlink are proven cash engines while power-and-compute integration is longer-term. Far from crowding everyone out, SpaceX has catalyzed hundreds of space-tech startups around Los Angeles.
+
+Source: 《晚点聊》Anthropic 招股书解读与 AI 产业趋势分析（含 SpaceX S-1 附段） (晚点聊 LateTalk)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · EN · r1</span><span class="fp-pill">Anthropic 招股书深读与 AI 产业换挡：张璐谈 900% 留存、开源冲击与 SpaceX 太空算力</span><span class="fp-pill fp-pill--mono">← spacex-s1-and-starship-v3</span><span class="fp-pill fp-pill--mono">← anthropic-s1-first-take</span><span class="fp-pill">SpaceX</span><span class="fp-pill">Starship V3</span><span class="fp-pill">Starlink</span><span class="fp-pill">Orbital Compute</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Beyond Rockets: SpaceX&#x27;s S-1 Three Pillars and Starship V3&#x27;s Orbital AI Ambition</h3><p class="fp-core-q">As Anthropic becomes a key data-center customer, how do Starship V3 and SpaceX&#x27;s S-1 reshape a rocket company into global infrastructure?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Six years after its first crewed flight, SpaceX&#x27;s S-1 reframes a $5T–$10T space economy.</p><p class="fp-preview-row"><strong>Obstacle</strong> Turning Starship from experimental prototypes into low-cost industrial reusability remained tough.</p><p class="fp-preview-row"><strong>Conflict</strong> Investors wondered how rockets, Starlink, xAI, and orbital data centers fit under one roof.</p><p class="fp-preview-row"><strong>Turn</strong> Starship V3&#x27;s Raptor 3 engines and first 20+ Starlink deployments unlock edge-AI connectivity.</p><p class="fp-preview-row"><strong>Development</strong> Launch and Starlink print cash today, orbital AI is long-term, and LA&#x27;s startup cluster booms.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C1, C28</span><p class="fp-stage-body">Just six years after its 2020 crewed launch, SpaceX enters IPO territory—with Anthropic even reported as a major data-center customer—turning Starship&#x27;s 12th flight into a catalyst for a $5T–$10T space-economy thesis.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C28, C29</span><p class="fp-stage-body">Even with Falcon 9 holding a 5–7 year launch-cost lead, industrializing Starship faced delays from the 19th to the 22nd and minor recovery hiccups at the finish.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C29, C30</span><p class="fp-stage-body">SpaceX&#x27;s S-1 splits operations into three pillars—Space Launch, Connectivity, and AI—weaving xAI, supercomputing, and orbital compute into a sprawling roadmap that raised questions about strategic boundaries.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C28, C29</span><p class="fp-stage-body">Starship V3&#x27;s lighter, higher-thrust Raptor 3 engines and first orbital deployment of 20+ Starlink satellites marked the shift to industrialized reusability. Meanwhile, Starlink is already SpaceX&#x27;s top profit engine, poised to connect aviation, IoT, autonomous vehicles, and global edge Physical AI.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C29, C30</span><p class="fp-stage-body">Launch and Starlink are proven cash engines while power-and-compute integration is longer-term. Far from crowding everyone out, SpaceX has catalyzed hundreds of space-tech startups around Los Angeles.</p></div></div><details class="fp-sources"><summary>Trace evidence (4 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P9 · 张璐（推断） — “提前一天铺bug，这种情况他说在纳斯达克的历史上可能就发生过两次”</li><li><code>C28</code> · P186 · 张璐（推断） — “从原始验证阶段进入到了一个工业化迭代的一个阶段”</li><li><code>C29</code> · P194 · 张璐（推断） — “未来的太空基础设施的平台公司，人工基础设施的平台公司”</li><li><code>C30</code> · P212 · 张璐（推断） — “你会发现在斯贝塞克斯的周围那个城市基本上出来了好几百家小型的太空科技公司”</li></ul></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = "复制失败";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

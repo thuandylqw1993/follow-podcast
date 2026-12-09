@@ -1,0 +1,1805 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "original_title": "Ep. 64 中国公司怎么在美国卖 Token？（Gavin · Sunrise）",
+      "platform": "出海 AI 访谈录",
+      "source_origin": "local_transcript",
+      "source_url": null,
+      "transcript_url": null,
+      "source_published_at": "2026-12-09",
+      "kind": "auto_captions",
+      "caption_language": "zh",
+      "has_speaker_labels": false,
+      "material_scope": "full_episode",
+      "clock_note": "本地中文语音转写文稿（含 ASR 商业术语谐音误差，核验卡中已注明校正）。",
+      "participants": [
+        {
+          "name": "Gavin",
+          "transcript_label": null,
+          "role": "Guest (Sunrise 创始人)"
+        },
+        {
+          "name": "主持人",
+          "transcript_label": null,
+          "role": "Host (播客主播)"
+        }
+      ]
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        1
+      ],
+      "reason": "intro_banter",
+      "note": "文稿标题行"
+    }
+  ],
+  "series": {
+    "series_id": "gavin-sunrise-us-token-gtm",
+    "series_title": "中国公司怎么在美国卖 Token？Gavin 详解美国中部蓝海、美式 Premium 与 3 个月 To B 破冰手册",
+    "source_id": "gavin-sunrise-sell-tokens-us"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "全球 AI 收入百强榜单中绝大多数是美国公司、中国不足 10 家；从过去出海卖衣服玩具小家电，到如今卖 Token、SaaS 与新一代 AI 软硬件，中国公司正急需全新的美国出海打法。",
+      "speaker": "主持人",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P2",
+      "excerpt": "在前100名当中基本上大部分都是美国公司",
+      "condition": "主播引出本期访谈背景及嘉宾 Gavin（2007 年来华、深耕中美双向出海的 Sunrise 创始人，结合 P3–P21）。",
+      "asr_correction_note": "转写将 SaaS 误识为“SARS”，Token 误识为“头啃”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "2026 年依然是中国公司赴美的好时机，但须避开国防与政府等军民两用（dual-use）禁区；美国市场高收入高利润的根本动力是“人力史上最贵”——移民收紧抽走约 1,000 万蓝领，远程办公从 5% 飙升至 26% 又把消费力带到二三线城市，引爆中小企业降本刚需。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P34",
+      "excerpt": "为什么？是因为美国的人力真的从来没有这么贵过",
+      "condition": "嘉宾拆解美国 AI 强付费意愿背后的两大宏观推力（结合 P33–P44）。",
+      "asr_correction_note": "转写将 dual-use 误识为“Do news technology”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "比起遥远的人形机器人，针对具体人工痛点的工具型机器人和垂直 AI 已在美国卖爆——例如美国泳池维护中小企业利润率高达 70%–80%，单户年养护动辄数千美元，催生去年 CES 满屏泳池与扫地机器人。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P52",
+      "excerpt": "你知道在所有的中小企业里面利润最高的是什么种类的吗？就是游泳池维护",
+      "condition": "嘉宾以中国扫地/泳池机器人热销美国为例说明工具型刚需（结合 P49–P55）。",
+      "asr_correction_note": "转写将 CES 误识为“CS”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "“Made in China”早已失去贬义；至于数据隐私担忧，美国普通消费者和中小企业其实根本不在乎（这也是 TikTok 爆火的原因），真正在乎安全合规的只有政府、大银行、大保险、医院与公立大学——他建议中国公司直接放弃这块最难啃的骨头。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P65",
+      "excerpt": "普通的老百姓，对根本不在乎他们的data到哪去",
+      "condition": "嘉宾打破中国创业者对“美国人极度在意隐私”的笼统误解（结合 P59–P75）。",
+      "asr_correction_note": "转写将 TikTok 误识为“talk”，Meta 误识为“matter”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "许多中国团队从未去过美国，官网却喊着“面向所有 SMB 打造 Agent 生态”——中小企业老板根本听不懂 Agent 和虚拟人，只认具体结果（帮我接电话、排日程、春季催单维修）；美国本土融资数千万的维修行业 AI 公司技术不如中国，胜在定位极准、先访客户再造产品。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P86",
+      "excerpt": "agent你去问一个中小企业的老板，他根本不知道agent是什么样的一个理念",
+      "condition": "嘉宾指出中国 AI 出海最常见的定位与话术误区（结合 P79–P93）。",
+      "asr_correction_note": "转写将 SMB 误识为“SNB”，PLG 误识为“PLC”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "旧金山与纽约已是资本过剩、高速路每 200 米一块 AI 广告牌的超级红海且人口外流；真正的蓝海在芝加哥、达拉斯、亚特兰大、凤凰城、克利夫兰与复苏中的底特律等中部与红州城市——数百万人口、经济火热、几乎没有 AI 竞品，办场发布连当地政府和媒体都会主动捧场。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P98",
+      "excerpt": "不像旧金山你一下飞机到处都是AI的各种各样的广告",
+      "condition": "嘉宾类比当年外企只认北上而错过杭青宁，建议中国团队跳出硅谷去美国腹地（结合 P96–P113）。",
+      "asr_correction_note": "转写将 Detroit 误识为“destroyed/to trade”，Chicago 误识为“是卡狗/卡口”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "在纽约和旧金山可以全用华人律师、会计、餐馆、见全华人同行，但这等于“根本没去美国”——若只消化二手中文播客和别人嚼过的美国解读，就会丧失一手语境（Context）与独特洞察；华人圈只宜作软着陆第一步，且必须练熟 5 秒掏出 LinkedIn 二维码社交。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P118",
+      "excerpt": "但是这个就没有去美国",
+      "condition": "嘉宾与主播警示“人在美国心在华人圈”的认知陷阱（结合 P116–P136）。",
+      "asr_correction_note": "转写将 LinkedIn 误识为“link”，soft landing 误识为“萨弗兰迪”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C8",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "同样成本的商品在美国做 Premium（高端溢价）能加价 3–6 倍，核心不在堆硬件传感器而在完整体验——例如 Oura Ring 硬件并非最强，却凭从网站下单、试戒码套装、包装到清爽 App 的一体化质感赢得高溢价。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P143",
+      "excerpt": "但是premium products是在这个技术之上还能加个3456倍了",
+      "condition": "嘉宾以 Oura Ring 对比国内智能戒指厂商解析美式溢价逻辑（结合 P141–P144）。",
+      "asr_correction_note": "转写将 Oura Ring 误识为“all ring/Oral rain/oracle”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C9",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "中美审美与产品哲学截然相反：国内把“车里装冰箱烤箱、满屏弹窗与功能大而全”当高级，美国人却被淘宝式信息过载劝退，更愿为只做好一件事的极简垂直工具（如只约时间的 Calendly、只签文件的 DocuSign）按月爽快付费。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P157",
+      "excerpt": "我觉得创业者高估风险的重要性，而低估 custom feedback的重要性",
+      "condition": "嘉宾对比中美产品审美与功能做减法的付费逻辑（结合 P145–P160）。",
+      "asr_correction_note": "转写将 function 误识为“风声/风险/风信”，Calendly 误识为“凯文迪”，DocuSign 误识为“大q三”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C10",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "AI SaaS 战场只有两类玩家能活：一是握有客户关系的存量巨头（Salesforce、Stripe、Slack 等，几乎不可能是中国公司），二是率先抢占新细分场景的首创者（First Mover）；迷信“我功能更强靠 PLG 就能取代现有工具”必死无疑，中国团队应瞄准缺人的细分增长行业（数据中心承包商、养老院、缺 300–1,000 万套房的建筑业）做品类第一。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P165",
+      "excerpt": "第一个是incumbent，incumbent",
+      "condition": "嘉宾剖析中国 AI SaaS 用纯 PLG 思维硬刚美国通用软件屡败的原因（结合 P165–P188）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C11",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "引述商学院品牌记忆规律（To C 约 7 次、To B 约 12 次触达才形成心智）：千万别融了钱就砸百万美元请大网红搞一次烟花式爆破——一周后没人记得；应聚焦极窄细分人群，在短时间内用多入口高频反复触达。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P190",
+      "excerpt": "这个最开始是7次，然后如果是to，b是12次",
+      "condition": "嘉宾解释多触点小圈子打法为何完胜单次大网红投放（结合 P191–P205）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C12",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "冷邮件（cold outreach）近半年已被泛滥的 AI 销售邮件彻底毁掉（每天几百封垃圾邮件逼得他要用 AI 回复 AI）；如今真正有效的邮件打法只剩两类：一是高粘性的垂直订阅 Newsletter（Substack/Medium），二是带有明确共同活动语境的定向约见邮件及限额高质 LinkedIn InMail。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P211",
+      "excerpt": "如果就是cold outreach，可能这半年已经被毁掉了",
+      "condition": "嘉宾拆解 AI 时代邮件与 LinkedIn 触达的生死分界（结合 P208–P223）。",
+      "asr_correction_note": "转写将 Substack 误识为“SARS/三不三”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C13",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "除非你的消费硬件极度聚焦且能赢下单一细分品类（如借前苹果设计理念或联手 Google Android XR 专供海外的眼镜团队），否则中国 SaaS 与 AI 公司千万别去 CES——它已沦为几千家中国公司扎堆的“广交会”，人多嘈杂聊不出深度转化。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P234",
+      "excerpt": "但是你很多都是综合性的产品，可能去年我忘了好像是好几千个中国公司都过去了",
+      "condition": "嘉宾给打算明年赴美参展 CES 的中国团队泼冷水并给出例外标准（结合 P231–P243）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C14",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "Meta AI 眼镜销量冲上数千万台超越全部 VR 总和，验证了 AI 硬件早期市场，但也随即撞上社会反弹——被骂“变态眼镜（pervert glasses）”并曝出私密画面流向海外审核丑闻；正如当年带摄像头的手机一样，社会需要数年磨合出类似“飞行模式”的隐私礼仪规则。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P255",
+      "excerpt": "people class is over。Pervert glasses",
+      "condition": "嘉宾评述美国消费者对 AI 眼镜与随身录音设备的真实预期与磨合期（结合 P251–P267）。",
+      "asr_correction_note": "转写将 Meta 误识为“卖的”，Quest 误识为“快s”，Kenya/Nigeria 外包审核误识为“乃杰瑞”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C15",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "复盘 Kimi 在 X（推特）花钱买网红发帖却要求“不标广告”遭曝光翻车、连累真粉丝账号被误封：深层病根在于大厂懂出海的人进不了高层，把整个 GTM 交给 26–28 岁年轻人执行，哪怕员工知道违规也拧不过本土老板“我花钱就不想带广告标”的指令，信任一旦破坏极难修复。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P277",
+      "excerpt": "那个人可能其实懂发这个东西是不对的，但是他们的领导听不进去",
+      "condition": "嘉宾剖析中国科技公司海外 PR 频频翻车的组织结构病灶（结合 P269–P285）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C16",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "海外社群不是花钱买好评，而是和核心用户“共创产品”——及时响应反馈、请最深度用户闭门畅聊并真做迭代，才能赢得自发发声；影石 Insta360 正是出海满分样本：有机内容、深度创作者社群、让海外创作者替自己上 CES 讲故事，且从第一天就重用高阶外籍高管。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P290",
+      "excerpt": "在美国不是是我们共同去创造 product",
+      "condition": "嘉宾对比中美社群观并推荐影石 Insta360 为出海 GTM 标杆（结合 P286–P310）。",
+      "asr_correction_note": "转写将 Insta360 误识为“n4360/ins360/因此360/win3300”，DJI 误识为“大疆/deejay I”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C17",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "3 个月美国 To B 破冰三步走：先锁定 2–3 个高增长垂直行业研究本土竞品话术；再带产品负责人直奔“没有中国人去”的美国本土行业协会展（如汽车展、房产展、幼师展），提前用展会 App 约人、请吃饭、当面录下真实反馈带回国内研发；最后在验证跑通的细分圈子砸透声量。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P320",
+      "excerpt": "没有中国人去的活动，这是美国本土的",
+      "condition": "嘉宾给出 3 个月内在美国跑出首批 To B 客户的可落地行动清单（结合 P316–P326）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C18",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "SaaS 极粘但破冰极难，甚至可以付费请目标客户看 Demo 提反馈——例如 600 亿美元独角兽 Ramp 早期曾给每人 3,500 美元（后来降到送 AirPods）换取深度 Demo 试用；这种高频见真人的打法类似美国大选“敲门扫街（Canvassing）”，也解释了创始人为何很难中美双线兼顾。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P327",
+      "excerpt": "他最开始会给一个人3500刀，为了作为他的客户",
+      "condition": "嘉宾分享 Ramp 付费 Demo 案例并点明创始人注意力是中美兼顾的最大瓶颈（结合 P327–P355）。",
+      "asr_correction_note": "转写将 Ramp 误识为“rap”，AirPods 误识为“airport”，Canvassing 误识为“campus in/开发性/开门行”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C19",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "claim": "打造美国创始人 IP 要靠高频参加真实线下活动、上台发言并自然（organic）录屏传播——在 AI 批量生成邮件与文案泛滥的时代，真人肉身在场才是稀缺信任背书；若创始人实在不善英语，应配一位高阶联合创始人级别（而非普通总监）对外发声，其实语言从不是门槛，敢讲的勇气才是。",
+      "speaker": "Gavin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P361",
+      "excerpt": "他在这个台上去讲的话，目前来看的话还是真人就比较有影响力了",
+      "condition": "嘉宾拆解 AI 时代出海创始人 IP 的真实感壁垒与团队分工（结合 P356–P371）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "us-ai-market-and-new-globalization",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        2,
+        31
+      ],
+      "locale": "zh",
+      "question": "全球 AI 收入百强中国不足 10 家：为什么现在出海卖 Token 和过去卖小商品完全不同？",
+      "core_answer": "过去中国靠低价卖服装、玩具与硬件出海，如今升级为向付费意愿最高的美国市场卖 Token、SaaS 与 AI 软硬件，不能再靠拼便宜，需要深谙美国本土商业规则的新引路人。",
+      "discussion_points": [
+        {
+          "point": "全球 AI 收入百强绝大多数来自美国、中国不足 10 家；从传统硬件转向 Token 与 SaaS 出海面临全新贸易与市场规则。",
+          "claim_ids": [
+            "C1"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "在前100名当中基本上大部分都是美国公司",
+        "paragraph": "P2",
+        "speaker": "主持人",
+        "translation": null
+      },
+      "boundary_note": "“前 100 名中国不足 10 家”为主播引述某公众号榜单概览；P13–P28 穿插嘉宾 2007 年来华留学经历背景介绍。",
+      "topic_tags": [
+        "AI出海",
+        "卖Token",
+        "美国市场",
+        "中美商业"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "us-ai-market-and-new-globalization",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        2,
+        31
+      ],
+      "locale": "en",
+      "question": "China has under 10 of the top-100 AI revenue companies: why is exporting tokens unlike exporting goods?",
+      "core_answer": "China's exports evolved from toys and electronics to tokens, SaaS, and AI hardware targeting the highest-paying US market—where rock-bottom price is no longer enough and local commercial playbooks are essential.",
+      "discussion_points": [
+        {
+          "point": "US firms dominate the top-100 AI revenue list while China holds under 10 spots; selling tokens and SaaS into the US demands an entirely new playbook.",
+          "claim_ids": [
+            "C1"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "在前100名当中基本上大部分都是美国公司",
+        "paragraph": "P2",
+        "speaker": "主持人",
+        "translation": "Most of the top-100 AI companies by revenue are American—the US market has far stronger willingness to pay."
+      },
+      "boundary_note": "The top-100 statistic cites a WeChat article mentioned by the host; P13–P28 covers Gavin's background moving to China in 2007.",
+      "topic_tags": [
+        "AI Globalization",
+        "Selling Tokens",
+        "US Market",
+        "Cross-Border"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "us-labor-shortage-and-privacy-myth",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        32,
+        76
+      ],
+      "locale": "zh",
+      "question": "美国为什么舍得为 AI 买单？普通美国人和中小企业真的在意中国产品的数据隐私吗？",
+      "core_answer": "根本原因是美国人力史上最贵（抽走约千万蓝领 + 远程办公升至 26% 带动中小企业爆发，泳池维护利润率高达 70%–80%）；且普通消费者与 SMB 并不在意隐私，只有政府、银行、保险、医院在意，建议直接跳过。",
+      "discussion_points": [
+        {
+          "point": "移民收紧拿走约 1,000 万蓝领、远程办公升至 26% 推动中小企业和二三线爆发，极致高人力成本催生 AI 与机器人降本刚需。",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "point": "工具型机器人已卖爆：美国泳池维护中小企业利润率高达 70%–80%，单户年人工维护数千美元。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "Made in China 已无贬义，且美国普通老百姓和 SMB 不在乎数据隐私；真在意安全的政府/银行/医院/大保险单子最不值得中国公司去碰。",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "为什么？是因为美国的人力真的从来没有这么贵过",
+        "paragraph": "P34",
+        "speaker": "Gavin",
+        "translation": null
+      },
+      "boundary_note": "“抽走 1,000 万蓝领”“泳池维护利润率 70%–80%”及远程办公 26% 系嘉宾口述的宏观体感数字。",
+      "topic_tags": [
+        "美国人力成本",
+        "中小企业SMB",
+        "工具机器人",
+        "隐私误区"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "us-labor-shortage-and-privacy-myth",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        32,
+        76
+      ],
+      "locale": "en",
+      "question": "Why do US businesses pay up for AI—and do ordinary Americans and SMBs actually care about data privacy?",
+      "core_answer": "US labor has never been pricier (~10M blue-collar workers pulled out, remote work jumping from 5% to 26%, fueling SMBs like 70%–80% margin pool maintenance). Ordinary Americans and SMBs don't care about data privacy—only government, banks, insurers, and hospitals do, which Chinese firms should skip.",
+      "discussion_points": [
+        {
+          "point": "Tighter immigration removed ~10M blue-collar workers while 26% remote work fueled SMBs in secondary cities—making labor-saving AI and robotics urgent.",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "point": "Purpose-built robots (cleaning, pool care—where SMB margins hit 70%–80%) already sell briskly across US homes and facilities.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "'Made in China' carries no stigma and regular consumers/SMBs don't worry about data privacy; Chinese startups should simply pass on government, bank, insurance, and hospital deals.",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "为什么？是因为美国的人力真的从来没有这么贵过",
+        "paragraph": "P34",
+        "speaker": "Gavin",
+        "translation": "Americans are willing to spend on AI because US labor has literally never been this expensive."
+      },
+      "boundary_note": "The ~10M workforce reduction, 26% remote-work share, and 70%–80% pool-maintenance margins are the guest's spoken estimates.",
+      "topic_tags": [
+        "US Labor Cost",
+        "US SMBs",
+        "Utility Robots",
+        "Privacy Myth"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "agent-jargon-and-heartland-blue-ocean",
+      "episode_order": 3,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        77,
+        114
+      ],
+      "locale": "zh",
+      "question": "中国 AI 团队出海最容易踩哪两个大坑？为什么说旧金山是红海、美国中部才是蓝海？",
+      "core_answer": "一是把面向投资人的“Agent 生态”术语搬给泛 SMB（老板只认“帮我接电话排期”），二是扎堆挤进旧金山超级红海；真正的蓝海在芝加哥、达拉斯、凤凰城、底特律等中部与红州城市，竞争极少且当地政府媒体热情支持。",
+      "discussion_points": [
+        {
+          "point": "别对中小企业讲“Agent/虚拟人”，要讲“帮你接电话、排日程、春季催单”；美国本土维修 AI 独角兽技术不如中国却靠精准垂直定位融数千万。",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "point": "旧金山高速每 200 米一块 AI 广告牌且人口外流，而芝加哥、达拉斯、底特律等中部大城几乎无 AI 竞品，办活动连当地媒体政府都来捧场。",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "agent你去问一个中小企业的老板，他根本不知道agent是什么样的一个理念",
+        "paragraph": "P86",
+        "speaker": "Gavin",
+        "translation": null
+      },
+      "boundary_note": "嘉宾与主播关于蓝州/红州经济差异的讨论带有现场体感观察，非严格计量经济学统计。",
+      "topic_tags": [
+        "美国中部蓝海",
+        "旧金山红海",
+        "精准定位",
+        "SMB话术"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "agent-jargon-and-heartland-blue-ocean",
+      "episode_order": 3,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        77,
+        114
+      ],
+      "locale": "en",
+      "question": "What are the top two mistakes Chinese AI founders make in the US—and why skip San Francisco for the Heartland?",
+      "core_answer": "Founders mistakenly pitch investor jargon ('agent ecosystem') to generic SMBs instead of concrete services (answering phones, scheduling), and crowd into hyper-competitive San Francisco. Real blue oceans lie in Chicago, Dallas, Phoenix, Cleveland, and Detroit—where AI rivals are scarce and local press welcomes you.",
+      "discussion_points": [
+        {
+          "point": "SMBs don't know what an 'agent' is—pitch answering calls and booking jobs; US trades-AI startups with simpler tech raised tens of millions by starting from customer pain.",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "point": "Skip saturated SF/NYC for multi-million-person heartland cities like Chicago, Dallas, Cleveland, and resurgent Detroit, where local media and officials actually show up.",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "agent你去问一个中小企业的老板，他根本不知道agent是什么样的一个理念",
+        "paragraph": "P86",
+        "speaker": "Gavin",
+        "translation": "Ask a small-business owner what an 'agent' is—they have zero idea what that concept means."
+      },
+      "boundary_note": "Comments comparing red-state vs. blue-state growth reflect on-the-ground impressions rather than formal economic data.",
+      "topic_tags": [
+        "US Heartland",
+        "SF Red Ocean",
+        "Positioning",
+        "SMB Messaging"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "escape-chinese-bubble-and-context",
+      "episode_order": 4,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        115,
+        137
+      ],
+      "locale": "zh",
+      "question": "为什么在纽约或旧金山只混华人圈等于“根本没去美国”？如何获取真正的一手语境？",
+      "core_answer": "在纽约和旧金山可以全程用华人服务和同行交流，但这只能吃到别人咀嚼过的二手美国认知，彻底失去创造独特生意所需的一手语境（Context）；华人圈只适合软着陆，必须迫使自己走出舒适区并练熟 LinkedIn 扫码社交。",
+      "discussion_points": [
+        {
+          "point": "在纽约旧金山只混华人圈就丧失一手 Context，沦为听别人二手解读抄作业；华人圈只宜软着陆，应直奔克利夫兰等地结识本土客户并练熟 LinkedIn 扫码。",
+          "claim_ids": [
+            "C7"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "但是这个就没有去美国",
+        "paragraph": "P118",
+        "speaker": "Gavin",
+        "translation": null
+      },
+      "boundary_note": "嘉宾肯定华人圈作为初期软着陆（soft landing）的价值，反对的是长期停留在其中。",
+      "topic_tags": [
+        "一手语境",
+        "走出华人圈",
+        "LinkedIn社交"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "escape-chinese-bubble-and-context",
+      "episode_order": 4,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        115,
+        137
+      ],
+      "locale": "en",
+      "question": "Why does staying inside Chinese circles in NYC/SF mean you 'never really went to America'?",
+      "core_answer": "You can live entirely inside Chinese bubbles in NYC or SF, but relying on secondhand interpretations destroys the firsthand local context needed for unique products. Use Chinese networks only for soft landing, then get out into American cities—and learn to pull up your LinkedIn QR code in 5 seconds.",
+      "discussion_points": [
+        {
+          "point": "Staying in Chinese circles in NYC/SF leaves you digesting secondhand views without original context; treat it only as a soft landing and immerse in real US events with LinkedIn ready.",
+          "claim_ids": [
+            "C7"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "但是这个就没有去美国",
+        "paragraph": "P118",
+        "speaker": "Gavin",
+        "translation": "Living entirely inside that bubble means you never really went to America."
+      },
+      "boundary_note": "Gavin acknowledges Chinese networks help with initial soft landing; his critique targets staying trapped inside them.",
+      "topic_tags": [
+        "Firsthand Context",
+        "Local Immersion",
+        "LinkedIn Networking"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "us-premium-vs-china-everything-app",
+      "episode_order": 5,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        138,
+        160
+      ],
+      "locale": "zh",
+      "question": "同样 100 元成本为何美国人愿付 10 倍高价？中美产品审美的致命鸿沟在哪里？",
+      "core_answer": "中国式高端是“车里装冰箱烤箱、大而全拼参数”，美国人却极度反感信息过载（连淘宝外卖弹窗都受不了）；美式 Premium 是极致聚焦、界面清爽与全链路质感——如 Oura Ring 卖体验，Calendly、DocuSign 靠单一功能做成高付费订阅。",
+      "discussion_points": [
+        {
+          "point": "美式 Premium 可在基础溢价上再加 3–6 倍，如 Oura Ring 硬件未必最强，却凭网站、尺码盒、包装与清爽 App 的整体质感大胜堆传感器竞品。",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "point": "创业者常高估功能堆砌而低估用户反馈；美国用户厌恶淘宝式杂乱弹窗，反倒乐意为只做好单一垂直功能的 Calendly、DocuSign 按月付费。",
+          "claim_ids": [
+            "C9"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "但是premium products是在这个技术之上还能加个3456倍了",
+        "paragraph": "P143",
+        "speaker": "Gavin",
+        "translation": null
+      },
+      "boundary_note": "嘉宾以新能源汽车、智能戒指与视频模型官网为例说明审美差异，并非否定中国供应链工程实力。",
+      "topic_tags": [
+        "美式Premium",
+        "产品审美",
+        "OuraRing",
+        "做减法"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "us-premium-vs-china-everything-app",
+      "episode_order": 5,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        138,
+        160
+      ],
+      "locale": "en",
+      "question": "Why will US buyers pay 3–6x more for 'Premium'—and what is the fatal China–US product taste gap?",
+      "core_answer": "Chinese 'premium' packs in every feature (fridges in EVs, cluttered dashboards), which overwhelms US users. American premium means clean presentation, full-journey polish (like Oura Ring), and doing one vertical job brilliantly (Calendly, DocuSign).",
+      "discussion_points": [
+        {
+          "point": "US 'premium' commands 3–6x markups through end-to-end polish—Oura Ring beats sensor-heavier rivals via clean site flow, sizing kits, packaging, and crisp UI.",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "point": "Founders overestimate feature checklists and underestimate customer feedback; US buyers hate cluttered 'everything apps' and happily subscribe to single-purpose winners like Calendly and DocuSign.",
+          "claim_ids": [
+            "C9"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "但是premium products是在这个技术之上还能加个3456倍了",
+        "paragraph": "P143",
+        "speaker": "Gavin",
+        "translation": "Premium products can command another 3x to 6x markup on top of normal retail pricing."
+      },
+      "boundary_note": "Examples from EVs, smart rings, and video-model websites illustrate UX/taste divergence rather than engineering capability.",
+      "topic_tags": [
+        "US Premium",
+        "Product Taste",
+        "Oura Ring",
+        "Simplicity"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "incumbent-vs-first-mover-and-plg",
+      "episode_order": 6,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        161,
+        188
+      ],
+      "locale": "zh",
+      "question": "中国 AI SaaS 出海为什么迷信 PLG（产品驱动增长）反而频频碰壁？哪些赛道还有机会？",
+      "core_answer": "AI 时代 SaaS 只活两类：握有客户惯性的存量巨头（Incumbent）与细分品类首创者（First Mover）；客户切换成本极高，硬造“更好的 AI Slack/CRM”必败，必须转向缺人的细分高增长行业（数据中心承包商、养老、缺房建筑业）做第一。",
+      "discussion_points": [
+        {
+          "point": "存量巨头握紧客户关系，细分首创者（如最早接入 Slack 的 AI 工具）吃尽先发红利；迷信产品更好就能靠 PLG 撬动客户是大误区，应切入数据中心承包商、养老院、缺 300–1,000 万套房的建筑等增长细分市场。",
+          "claim_ids": [
+            "C10"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "第一个是incumbent，incumbent",
+        "paragraph": "P165",
+        "speaker": "Gavin",
+        "translation": null
+      },
+      "boundary_note": "该判断主要针对 B2B SaaS 出海，嘉宾明确补充 C 端消费硬件逻辑有所不同。",
+      "topic_tags": [
+        "PLG误区",
+        "存量巨头",
+        "细分首创",
+        "AI出海SaaS"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "incumbent-vs-first-mover-and-plg",
+      "episode_order": 6,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        161,
+        188
+      ],
+      "locale": "en",
+      "question": "Why does pure PLG fail for Chinese AI SaaS entering the US—and which niches still have room?",
+      "core_answer": "Only two SaaS types survive: entrenched incumbents (Salesforce, Stripe, Slack) and niche first movers. Because switching costs beat marginal product gains, building a 'better AI Slack' via PLG fails; target labor-starved booming niches like data-center contractors, senior care, or housing.",
+      "discussion_points": [
+        {
+          "point": "Incumbents own customer workflows and first movers lock in new niches; pure PLG cannot overcome switching costs in generic SaaS—target booming, labor-shortage verticals instead.",
+          "claim_ids": [
+            "C10"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "第一个是incumbent，incumbent",
+        "paragraph": "P165",
+        "speaker": "Gavin",
+        "translation": "First are incumbents—Salesforce, Stripe, Slack—who already hold long-standing customer relationships."
+      },
+      "boundary_note": "Gavin explicitly scopes this incumbent-vs.-first-mover rule to B2B SaaS, noting consumer hardware follows different dynamics.",
+      "topic_tags": [
+        "PLG Trap",
+        "Incumbents",
+        "First Mover",
+        "B2B SaaS"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "12-touchpoints-newsletter-and-cold-email-death",
+      "episode_order": 7,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        189,
+        224
+      ],
+      "locale": "zh",
+      "question": "为什么砸钱请大网红爆破一周就打水漂？冷邮件已死后，什么触达渠道真正有效？",
+      "core_answer": "遵循 To C 7 次、To B 12 次记忆触达规律，应把预算集中于极窄人群在短时间内多入口反复曝光；冷邮件近半年已被 AI 垃圾邮件彻底毁掉，如今真正管用的是高粘性垂直 Newsletter（Substack）以及带共同活动语境的约见邮件与限额 LinkedIn InMail。",
+      "discussion_points": [
+        {
+          "point": "To B 需约 12 次触达形成记忆，切忌砸钱做单次烟花式网红投放，应像背单词曲线一样聚焦小圈子多渠道密集打透。",
+          "claim_ids": [
+            "C11"
+          ]
+        },
+        {
+          "point": "冷邮件已被 AI 销售垃圾邮件毁掉，当前高价值渠道是美国人每日必看的垂直 Newsletter（Substack）及带共同参会语境的定向邮件和限额 LinkedIn InMail。",
+          "claim_ids": [
+            "C12"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "如果就是cold outreach，可能这半年已经被毁掉了",
+        "paragraph": "P211",
+        "speaker": "Gavin",
+        "translation": null
+      },
+      "boundary_note": "“7 次 / 12 次触达”系嘉宾引述商学院品牌认知规律（意在说明高频多触点原则，非死板数字）。",
+      "topic_tags": [
+        "12次触达",
+        "冷邮件之死",
+        "Newsletter",
+        "LinkedIn"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "12-touchpoints-newsletter-and-cold-email-death",
+      "episode_order": 7,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        189,
+        224
+      ],
+      "locale": "en",
+      "question": "Why do big one-off influencer blasts flop—and what works now that AI ruined cold emails?",
+      "core_answer": "Customers need 7 (B2C) to 12 (B2B) touchpoints to remember a brand—making one-off influencer blasts forgettable within a week. With AI spam killing cold email over the past six months, the working channels are trusted niche Newsletters (Substack), event-contextual emails, and targeted LinkedIn InMail.",
+      "discussion_points": [
+        {
+          "point": "B2B buyers need ~12 touchpoints; focus budget on hitting a tight vertical across multiple channels repeatedly rather than one big forgettable influencer splash.",
+          "claim_ids": [
+            "C11"
+          ]
+        },
+        {
+          "point": "AI spam has ruined generic cold email—pivot to niche Newsletters (Substack), context-rich event-meeting emails, and high-profile LinkedIn InMail.",
+          "claim_ids": [
+            "C12"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "如果就是cold outreach，可能这半年已经被毁掉了",
+        "paragraph": "P211",
+        "speaker": "Gavin",
+        "translation": "If it's just generic cold outreach, it has basically been destroyed over the past six months."
+      },
+      "boundary_note": "The 7-to-12 touchpoint rule is cited as a directional branding principle rather than a rigid magic number.",
+      "topic_tags": [
+        "12 Touchpoints",
+        "Cold Email",
+        "Newsletter",
+        "LinkedIn"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "skip-ces-and-ai-glasses-backlash",
+      "episode_order": 8,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        225,
+        268
+      ],
+      "locale": "zh",
+      "question": "中国 AI 公司该不该去 CES？美国消费者如何看待爆卖的 AI 眼镜与随身录音？",
+      "core_answer": "CES 已沦为几千家中国公司扎堆的消费电子广交会，SaaS 与通用 AI 去毫无意义（除非是专供海外且能赢下单一品类的消费硬件）；Meta AI 眼镜虽爆卖数千万台，但正遭遇“变态眼镜”隐私反弹，社会还需数年建立类似“飞行模式”的礼仪规则。",
+      "discussion_points": [
+        {
+          "point": "CES 沦为消费电子广交会，绝大多数美国买家已嫌乱不去；只有极少数从第一天专为海外设计并赢下单一品类的硬件值得参展。",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "point": "Meta AI 眼镜销量超数千万台验证需求，但也因隐蔽拍摄与外包审核丑闻被骂“变态眼镜”，仍处社会规则磨合期。",
+          "claim_ids": [
+            "C14"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "people class is over。Pervert glasses",
+        "paragraph": "P255",
+        "speaker": "Gavin",
+        "translation": null
+      },
+      "boundary_note": "嘉宾判断 AI 硬件带来的实用价值最终会高于磨合期尴尬，但普及是逐年渐进过程而非一夜爆发。",
+      "topic_tags": [
+        "CES参展",
+        "AI眼镜",
+        "隐私磨合",
+        "消费硬件"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "skip-ces-and-ai-glasses-backlash",
+      "episode_order": 8,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        225,
+        268
+      ],
+      "locale": "en",
+      "question": "Should Chinese AI startups go to CES—and why are hit AI glasses facing a 'pervert glasses' backlash?",
+      "core_answer": "CES has turned into a crowded consumer-electronics trade fair where generic AI/SaaS gets zero depth—only go if a overseas-native hardware product can win one category. Meanwhile, Meta's hit AI glasses face a 'pervert glasses' privacy backlash until society develops 'airplane-mode' etiquette.",
+      "discussion_points": [
+        {
+          "point": "CES is overcrowded and shallow for B2B AI/SaaS; only specialized overseas-first consumer hardware aiming to own one category sees real press ROI.",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "point": "Meta's AI glasses outsold all its VR combined yet triggered 'pervert glasses' pushback and privacy scandals—requiring years of new social etiquette like airplane mode.",
+          "claim_ids": [
+            "C14"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "people class is over。Pervert glasses",
+        "paragraph": "P255",
+        "speaker": "Gavin",
+        "translation": "People already have nasty nicknames for them—calling them 'pervert glasses.'"
+      },
+      "boundary_note": "Gavin expects AI hardware's utility (for seniors, learners, etc.) to outlast privacy friction, scaling gradually year by year.",
+      "topic_tags": [
+        "CES Strategy",
+        "AI Glasses",
+        "Privacy Etiquette",
+        "AI Hardware"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "kimi-pr-crisis-and-insta360-benchmark",
+      "episode_order": 9,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        269,
+        311
+      ],
+      "locale": "zh",
+      "question": "Kimi 推特隐匿广告为何翻车成笑料？海外社群怎么营运，影石 Insta360 做对了什么？",
+      "core_answer": "Kimi 翻车折射大厂通病：懂海外的人进不了决策层，26 岁海外负责人拦不住国内老板“花钱就不标广告”的命令，信任一毁难复；海外社群核心是和深度用户“共创产品”，影石 Insta360 凭有机内容、创作者代言与高阶外籍团队堪称满分样本。",
+      "discussion_points": [
+        {
+          "point": "Kimi 要求网红发帖不标广告遭曝光，连累真实粉丝被误封；深层原因是本土高层听不进年轻出海执行者的合规劝告，一次失信长期受损。",
+          "claim_ids": [
+            "C15"
+          ]
+        },
+        {
+          "point": "美国社群是“共同创造产品”而非花钱买好评；影石 Insta360 靠有机内容、创作者上台代言与高阶外籍高管成为中国出海标杆。",
+          "claim_ids": [
+            "C16"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "在美国不是是我们共同去创造 product",
+        "paragraph": "P290",
+        "speaker": "Gavin",
+        "translation": null
+      },
+      "boundary_note": "Kimi 推特广告风波系主播与嘉宾依据当时公开社交媒体事件讨论；大疆因受特殊政策标签影响，嘉宾认为不宜与影石简单横向打分对比。",
+      "topic_tags": [
+        "Kimi公关翻车",
+        "海外社群共创",
+        "影石Insta360",
+        "出海组织"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "kimi-pr-crisis-and-insta360-benchmark",
+      "episode_order": 9,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        269,
+        311
+      ],
+      "locale": "en",
+      "question": "Why did Kimi's undisclosed Twitter ads backfire—and why is Insta360 the gold standard for US GTM?",
+      "core_answer": "Kimi's PR blowup exposes a structural flaw: overseas-savvy talent rarely reaches Chinese HQ leadership, so junior GTM staff can't block 'hide the ad label' orders—destroying trust. US community means co-creating with power users, as benchmark winner Insta360 does with organic creators and senior foreign leaders.",
+      "discussion_points": [
+        {
+          "point": "Kimi's undisclosed-ad backlash hurt even organic fans—stemming from HQ executives overriding junior GTM staff on US disclosure norms.",
+          "claim_ids": [
+            "C15"
+          ]
+        },
+        {
+          "point": "US communities thrive on product co-creation, not paid reviews; Insta360 scores top marks via organic creator advocacy and senior international leadership from day one.",
+          "claim_ids": [
+            "C16"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "在美国不是是我们共同去创造 product",
+        "paragraph": "P290",
+        "speaker": "Gavin",
+        "translation": "In the US, it's not a finished handoff—we co-create the product together with users."
+      },
+      "boundary_note": "The Kimi case cites public Twitter/X controversy; Gavin notes DJI faces unique policy headwinds ('dual-use' labels) making direct scoring against Insta360 unfair.",
+      "topic_tags": [
+        "Kimi PR Crisis",
+        "Community Co-Creation",
+        "Insta360",
+        "GTM Org"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "three-month-tob-playbook-and-founder-ip",
+      "episode_order": 10,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        312,
+        374
+      ],
+      "locale": "zh",
+      "question": "3 个月美国 To B 破冰实操手册：怎么拿首批客户，以及中国创始人该怎么做海外 IP？",
+      "core_answer": "选定 2–3 个垂直行业，带产品负责人直奔“没中国人去”的美国本土协会展请吃饭、当面录反馈；借美式大选“敲门扫街（Canvassing）”精神甚至付费请人看 Demo（Ramp 曾付 $3,500/人）；创始人须真人现身活动打造有机 IP，语言不是门槛、敢讲才是。",
+      "discussion_points": [
+        {
+          "point": "3 个月破冰三步：研究本土竞品话术锁定 2–3 个细分行业 → 赴美国本土垂直协会展提前用 App 约见并录像取反馈 → 跑通后在细分协会圈砸透声量。",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "point": "借鉴 600 亿美元独角兽 Ramp 早期付 $3,500（后改为 AirPods）请客户深度 Demo 的打法，用“敲门扫街（Canvassing）”见真人；创始人注意力有限，极难中美双线兼顾。",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "point": "AI 文案泛滥下，“真人上台演讲 + 有机录屏”才具信任背书；不善英语可配高阶联合创始人出面，真正门槛是走出去敢讲的胆量。",
+          "claim_ids": [
+            "C19"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "他在这个台上去讲的话，目前来看的话还是真人就比较有影响力了",
+        "paragraph": "P361",
+        "speaker": "Gavin",
+        "translation": null
+      },
+      "boundary_note": "Ramp 早期付 3,500 美元及估值 600 亿美元系嘉宾转述其大学同学创业经历，数字为口述回忆。",
+      "topic_tags": [
+        "3个月破冰手册",
+        "行业协会展",
+        "付费Demo",
+        "创始人IP"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    },
+    {
+      "card_id": "three-month-tob-playbook-and-founder-ip",
+      "episode_order": 10,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        312,
+        374
+      ],
+      "locale": "en",
+      "question": "The 3-Month US B2B Playbook: How to Win First Customers & Build an Organic Founder IP",
+      "core_answer": "Pick 2–3 verticals, send your product head to niche American association trade shows, wine-and-dine prospects, and record raw feedback. Embrace election-style 'canvassing'—even paying for demos like Ramp's $3,500 early push—and build an organic, in-person founder IP where courage beats accent-free English.",
+      "discussion_points": [
+        {
+          "point": "3-month sprint: study US vertical rivals to pick 2–3 niches, attend niche American trade shows with your product head to dine and film feedback, then flood local associations.",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "point": "Follow $60B Ramp's early tactic of paying $3,500 (later AirPods) for deep demos and embrace election-style canvassing—recognizing founder attention rarely stretches across both China and the US.",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "point": "In an era of AI-generated spam, real humans speaking onstage organically build trust; courage to show up matters far more than perfect English.",
+          "claim_ids": [
+            "C19"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "他在这个台上去讲的话，目前来看的话还是真人就比较有影响力了",
+        "paragraph": "P361",
+        "speaker": "Gavin",
+        "translation": "Only when people see a real human onstage at an event does it still carry genuine influence."
+      },
+      "boundary_note": "Ramp's $3,500 early customer incentive and ~$60B valuation reflect Gavin's verbal recollection of his college classmate's company.",
+      "topic_tags": [
+        "3-Month Playbook",
+        "Trade Shows",
+        "Paid Demos",
+        "Founder IP"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "gavin-us-heartland-and-smb-goldmine",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "别挤旧金山红海了：美国缺千万蓝领、泳池利润 70%，中国 AI 出海真正的蓝海在中部中小企业",
+      "core_question": "中国 AI 团队赴美为什么总在硅谷卷得头破血流？美国高付费意愿的真需求究竟藏在哪里？",
+      "source_question_ids": [
+        "us-labor-shortage-and-privacy-myth",
+        "agent-jargon-and-heartland-blue-ocean",
+        "escape-chinese-bubble-and-context",
+        "incumbent-vs-first-mover-and-plg"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "全球 AI 收入百强中国不足十家，几乎所有团队出海第一站都挤向旧金山。",
+          "body": "眼看美国 AI 付费意愿全球最高，中国大模型与 SaaS 团队蜂拥奔向旧金山和纽约，结果一下飞机就撞见高速路每 200 米一块 AI 广告牌的超级红海，且很多人进了当地仍只混华人圈。",
+          "claim_ids": [
+            "C1",
+            "C6",
+            "C7"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "不仅卷死在红海，更踩中三大错觉：怕隐私、硬刚存量巨头、拿“Agent”忽悠小老板。",
+          "body": "团队总怕美国人嫌中国产品不安全，或迷信靠 PLG 造“更好的 AI Slack”取代巨头，官网更是满屏“Agent 生态”——可中小企业老板压根听不懂 Agent，存量巨头也根本撬不动。",
+          "claim_ids": [
+            "C4",
+            "C5",
+            "C10"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "真相恰恰相反：美国人力史上最贵，真正爆发的肥肉全在中部和二三线 SMB。",
+          "body": "深耕中美出海的美国人 Gavin 揭开底牌：移民收紧抽走千万蓝领、远程办公升至 26% 把高薪消费带入腹地，催生了泳池维护（利润率 70%–80%）、数据中心承包商、养老与建筑等极度缺人的行业；且普通美国人和 SMB 压根不在乎隐私。",
+          "claim_ids": [
+            "C2",
+            "C3",
+            "C4",
+            "C10"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "破局关键是跳出硅谷下沉腹地，把“Agent”翻译成“接电话排期催单”。",
+          "body": "去芝加哥、达拉斯、凤凰城、克利夫兰和复苏中的底特律，几百万人口却几乎没有 AI 竞品，办活动连当地政府和媒体都会来撑场；少讲高大上技术，直接卖“帮你接电话、排日程、省人工”的具体结果，先切细分品类做第一。",
+          "claim_ids": [
+            "C5",
+            "C6",
+            "C10"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "走出华人舒适区、直面美国腹地刚需，才是中国卖 Token 最稳的掘金道。",
+          "body": "直接放弃最难啃的政府、大银行与医院，把华人圈当软着陆跳板，一头扎进美国中部缺人又赚钱的中小企业里听一手 Context，中国团队的工程优势才能真正变现。",
+          "claim_ids": [
+            "C4",
+            "C7"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "美国中部蓝海",
+        "SMB刚需",
+        "人力成本",
+        "AI出海"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "series_id": "gavin-sunrise-us-token-gtm",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "gavin-us-heartland-and-smb-goldmine",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "Skip San Francisco: Why America's Heartland SMBs Are China AI's Real Goldmine",
+      "core_question": "Why do Chinese AI teams burn out in Silicon Valley—and where is the real willingness to pay in America?",
+      "source_question_ids": [
+        "us-labor-shortage-and-privacy-myth",
+        "agent-jargon-and-heartland-blue-ocean",
+        "escape-chinese-bubble-and-context",
+        "incumbent-vs-first-mover-and-plg"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "With under 10 Chinese firms in AI's top 100, nearly every founder rushes straight to SF.",
+          "body": "Chasing America's unmatched willingness to pay, Chinese AI startups flood San Francisco and NYC—landing amid AI billboards every 200 meters while often staying trapped inside Chinese social circles.",
+          "claim_ids": [
+            "C1",
+            "C6",
+            "C7"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "They hit three self-inflicted walls: privacy myths, chasing incumbents, and 'agent' jargon.",
+          "body": "Many fear consumer privacy backlash, try to out-PLG giants like Slack, and pitch 'agent ecosystems' to SMBs—yet small-business owners have no idea what an 'agent' is.",
+          "claim_ids": [
+            "C4",
+            "C5",
+            "C10"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "In reality, record-high US labor costs have ignited booming SMBs across the Heartland.",
+          "body": "Gavin reveals the real driver: ~10M fewer blue-collar workers and 26% remote work fueled labor-starved niches like pool care (70%–80% margins), data-center contractors, senior care, and housing—and regular SMBs simply don't care about data-privacy politics.",
+          "claim_ids": [
+            "C2",
+            "C3",
+            "C4",
+            "C10"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Move to Chicago, Dallas, or Detroit, and sell 'answers your phone' instead of 'agents.'",
+          "body": "Heartland metros boast millions of buyers, scarce AI rivals, and welcoming local press. Skip government/banks, translate tech into concrete labor savings, and become first mover in one booming niche.",
+          "claim_ids": [
+            "C5",
+            "C6",
+            "C10"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Leaving the SF bubble for firsthand Heartland context turns Chinese engineering into real dollars.",
+          "body": "Use Chinese networks only for soft landing, then embed directly with labor-hungry American SMBs to capture durable, high-margin token revenue.",
+          "claim_ids": [
+            "C4",
+            "C7"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "US Heartland",
+        "US SMBs",
+        "Labor Shortage",
+        "AI Globalization"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "series_id": "gavin-sunrise-us-token-gtm",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "gavin-premium-taste-and-kimi-lesson",
+      "series_order": 2,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "为什么中国式“大而全”在美国水土不服？从 Oura Ring 溢价到 Kimi 隐匿广告翻车的惨痛教训",
+      "core_question": "中国产品明明参数更卷、功能更多，为何在美国既卖不上高价，还频频在公关与社群上栽跟头？",
+      "source_question_ids": [
+        "us-premium-vs-china-everything-app",
+        "kimi-pr-crisis-and-insta360-benchmark"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "中国团队擅长把产品卷到极致——传感器更多、功能大而全、价格还便宜。",
+          "body": "从满载冰箱烤箱的电车到塞满排行榜和按钮的 AI 官网，中国公司习惯认为“工具越多、参数越猛、价格越便宜，客户自然买单”。",
+          "claim_ids": [
+            "C8",
+            "C9"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "但美国消费者截然相反：满屏弹窗直接劝退，更愿为极简体验付 3–6 倍溢价。",
+          "body": "连常驻中国的 Gavin 都受不了淘宝外卖弹窗轰炸。美国用户反倒愿为硬件不算最强的 Oura Ring 付 3–6 倍溢价（赢在下单、试码盒、包装到清爽 App 的完整质感），并乐意为只做好一件事的 Calendly、DocuSign 按月付费。",
+          "claim_ids": [
+            "C8",
+            "C9"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "文化错位更在公关上炸雷：Kimi 在推特花钱买帖要求“不标广告”遭曝光群嘲。",
+          "body": "近期 Kimi 发新模型时让海外网红发指定稿且不得标注广告，被网红直接公开曝光，不仅沦为笑料，还连累大批真心夸它的有机粉丝账号遭误封，品牌信任一夕崩塌。",
+          "claim_ids": [
+            "C15"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "病根在组织：懂海外的进不了高层，26 岁执行者挡不住国内老板的本土习惯。",
+          "body": "Gavin 一针见血：真正懂海外规则的人很少能在国内大厂做到高层，导致出海 GTM 交给 26–28 岁年轻人扛，哪怕明知违规也拗不过老板“我花钱就不想带广告标”；相反，满分样本影石 Insta360 从第一天就重用高阶外籍高管，借有机内容与深度用户共创赢得口碑。",
+          "claim_ids": [
+            "C15",
+            "C16"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "告别拼低价堆功能：做减法拉满 Premium 质感，把用户当共创伙伴而非买来的好评。",
+          "body": "新一代出海卖的不再是义乌小商品。学会站在美国审美做减法、尊重合规红线、让海外决策者拥有话语权并真正响应用户迭代，才能把产品卖出高溢价。",
+          "claim_ids": [
+            "C8",
+            "C9",
+            "C16"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "美式Premium",
+        "Kimi翻车",
+        "影石Insta360",
+        "产品审美"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "series_id": "gavin-sunrise-us-token-gtm",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "gavin-premium-taste-and-kimi-lesson",
+      "series_order": 2,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "Why China's 'Everything App' Taste Flops in the US: Oura Ring vs. Kimi's PR Lesson",
+      "core_question": "Why do feature-packed Chinese products struggle to charge US premium prices—and keep tripping over PR and community?",
+      "source_question_ids": [
+        "us-premium-vs-china-everything-app",
+        "kimi-pr-crisis-and-insta360-benchmark"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Chinese teams excel at packing more sensors and features at lower prices.",
+          "body": "From EVs packed with fridges to cluttered AI model websites, domestic habits assume 'more features plus lower cost automatically wins buyers.'",
+          "claim_ids": [
+            "C8",
+            "C9"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Yet US buyers hate cluttered 'everything apps' and pay 3–6x more for focused polish.",
+          "body": "Overwhelmed by Taobao-style popups, Americans happily pay 3–6x premiums for Oura Ring's seamless end-to-end polish—and subscribe monthly to single-purpose winners like Calendly and DocuSign.",
+          "claim_ids": [
+            "C8",
+            "C9"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "The same gap sparked Kimi's Twitter PR crisis over undisclosed paid influencer posts.",
+          "body": "Asking X influencers to post scripted praise without ad labels backfired publicly—destroying trust and even getting genuine organic fans suspended as suspected paid shills.",
+          "claim_ids": [
+            "C15"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "The root flaw is organizational: junior GTM leads can't overrule domestic HQ habits.",
+          "body": "Because seasoned overseas leaders rarely sit in Chinese C-suites, 26-year-old GTM managers can't stop HQ from exporting local PR habits—whereas gold-standard Insta360 empowered senior foreign executives and organic creator co-creation from day one.",
+          "claim_ids": [
+            "C15",
+            "C16"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Win US premiums by subtracting clutter, honoring rules, and co-creating with power users.",
+          "body": "Selling tokens isn't selling cheap goods: match American minimalist taste, empower real overseas leadership, and turn community feedback into visible product updates.",
+          "claim_ids": [
+            "C8",
+            "C9",
+            "C16"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "US Premium",
+        "Kimi PR Crisis",
+        "Insta360",
+        "Product Taste"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "series_id": "gavin-sunrise-us-token-gtm",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "gavin-3-month-us-tob-playbook",
+      "series_order": 3,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "3 个月美国 To B 破冰手册：别去 CES 和发冷邮件，用行业小展、扫街与付费 Demo 拿下首批客户",
+      "core_question": "如果只有 3 个月预算和时间，一家中国 AI SaaS 公司到底该怎么在美国敲开首批真实付费客户的大门？",
+      "source_question_ids": [
+        "12-touchpoints-newsletter-and-cold-email-death",
+        "skip-ces-and-ai-glasses-backlash",
+        "three-month-tob-playbook-and-founder-ip"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "很多公司融完钱就走三套老路：砸百万找大网红、群发 AI 冷邮件、扎堆挤 CES。",
+          "body": "中国团队出海常犯执行惯性：要么重金找大网红搞一次烟花式投放，一周后无人问津；要么靠 AI 群发冷邮件；要么跟风几千家同行去 CES 摆摊，结果人多嘈杂毫无转化。",
+          "claim_ids": [
+            "C11",
+            "C12",
+            "C13"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "现实很残酷：冷邮件已被 AI 垃圾邮件毁掉，CES 沦为广交会，大网红换不来转化。",
+          "body": "近半年 AI 销售垃圾邮件把美国邮箱彻底淹没，冷触达几乎失效；CES 已变成消费电子广交会，真正 To B 买家根本不去；而 B2B 客户平均需要 12 次多入口触达才会记住一个新品牌。",
+          "claim_ids": [
+            "C11",
+            "C12",
+            "C13"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "症结在于躲在卧室里消费二手攻略，不敢真身走出去直面客户。",
+          "body": "相比花钱投广告，见真人又苦又慢、短期数据不好看，但若创始人自己都不飞去一线，就永远活在假想的美国市场里；且创始人注意力有限，极难中美双线兼顾。",
+          "claim_ids": [
+            "C17",
+            "C18"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "3 个月破冰三步走：垂直协会小展 + 扫街请吃饭录像 + 付费请客户看 Demo。",
+          "body": "Gavin 给出硬核清单：先研究本土竞品话术锁定 2–3 个行业；再带产品负责人直奔“没中国人去”的美国本土协会展，提前用 App 约人吃饭并全程录像带回国内迭代；跑通后在协会圈砸透 Newsletter 与多触点，甚至像 Ramp 早期花 3,500 美元（后送 AirPods）一样付费请客户深度 Demo。",
+          "claim_ids": [
+            "C12",
+            "C17",
+            "C18"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "AI 文案泛滥时代，创始人真人上台发言与“敢讲的勇气”才是最强信任护城河。",
+          "body": "把线下真实发言与社群互动自然拍下来做有机传播——邮件人人都能用 AI 写，唯独真人肉身在场无法伪造。语言从不是障碍，敢飞过去敲开一百扇门（Canvassing）的胆量才是。",
+          "claim_ids": [
+            "C18",
+            "C19"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "3个月破冰手册",
+        "行业协会展",
+        "付费Demo",
+        "创始人IP"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "series_id": "gavin-sunrise-us-token-gtm",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "gavin-3-month-us-tob-playbook",
+      "series_order": 3,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "The 3-Month US B2B Playbook: Skip CES & Cold Email—Use Niche Shows, Canvassing & Paid Demos",
+      "core_question": "With just three months on the clock, how does a Chinese AI SaaS startup actually land its first paying US customers?",
+      "source_question_ids": [
+        "12-touchpoints-newsletter-and-cold-email-death",
+        "skip-ces-and-ai-glasses-backlash",
+        "three-month-tob-playbook-and-founder-ip"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Freshly funded teams default to three losing moves: big influencer blasts, cold email, and CES.",
+          "body": "Many Chinese startups burn cash on one-off influencer splashes forgotten in a week, blast AI cold emails, or join thousands of peers at noisy CES booths with zero B2B conversion.",
+          "claim_ids": [
+            "C11",
+            "C12",
+            "C13"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "AI spam killed cold email, CES turned into a consumer bazaar, and B2B needs 12 touchpoints.",
+          "body": "AI sales spam ruined cold outreach over the past six months; real B2B buyers skip chaotic CES; and winning B2B recall requires ~12 repeated touchpoints across niche channels.",
+          "claim_ids": [
+            "C11",
+            "C12",
+            "C13"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "The deeper trap is imagining America from a bedroom instead of meeting real buyers.",
+          "body": "Sending ads feels easier than flying out to meet prospects, yet secondhand reading breeds illusions—and stretched founder attention rarely wins China and the US simultaneously.",
+          "claim_ids": [
+            "C17",
+            "C18"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Run the 3-month sprint: niche trade shows, filmed dinners, Newsletters, and paid demos.",
+          "body": "Pick 2–3 verticals, take your product head to American-only association shows via event apps, dine and record raw feedback, saturate niche Newsletters, and—like $60B Ramp paying $3,500 early on—even pay prospects for deep demos.",
+          "claim_ids": [
+            "C12",
+            "C17",
+            "C18"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "When AI floods every inbox, real founders onstage—and canvassing courage—win trust.",
+          "body": "Film real talks and meetups organically: AI can write any email, but it can't fake a human leader showing up onstage. Courage to knock on 100 doors beats perfect English.",
+          "claim_ids": [
+            "C18",
+            "C19"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "3-Month Playbook",
+        "Trade Shows",
+        "Paid Demos",
+        "Founder IP"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "gavin-sunrise-sell-tokens-us",
+      "status": "draft",
+      "series_id": "gavin-sunrise-us-token-gtm",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:19:01+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "C1: speaker '主持人' is inferred from unlabeled transcript (P2)",
+    "C2: speaker 'Gavin' is inferred from unlabeled transcript (P34)",
+    "C3: speaker 'Gavin' is inferred from unlabeled transcript (P52)",
+    "C4: speaker 'Gavin' is inferred from unlabeled transcript (P65)",
+    "C5: speaker 'Gavin' is inferred from unlabeled transcript (P86)",
+    "C6: speaker 'Gavin' is inferred from unlabeled transcript (P98)",
+    "C7: speaker 'Gavin' is inferred from unlabeled transcript (P118)",
+    "C8: speaker 'Gavin' is inferred from unlabeled transcript (P143)",
+    "C9: speaker 'Gavin' is inferred from unlabeled transcript (P157)",
+    "C10: speaker 'Gavin' is inferred from unlabeled transcript (P165)",
+    "C11: speaker 'Gavin' is inferred from unlabeled transcript (P190)",
+    "C12: speaker 'Gavin' is inferred from unlabeled transcript (P211)",
+    "C13: speaker 'Gavin' is inferred from unlabeled transcript (P234)",
+    "C14: speaker 'Gavin' is inferred from unlabeled transcript (P255)",
+    "C15: speaker 'Gavin' is inferred from unlabeled transcript (P277)",
+    "C16: speaker 'Gavin' is inferred from unlabeled transcript (P290)",
+    "C17: speaker 'Gavin' is inferred from unlabeled transcript (P320)",
+    "C18: speaker 'Gavin' is inferred from unlabeled transcript (P327)",
+    "C19: speaker 'Gavin' is inferred from unlabeled transcript (P361)"
+  ],
+  "transcript_sha256": "5539fc823a0213a80e79ea37d0b6d638b45fa64ffb2d7561ab66ffaab7f593f5",
+  "library_meta": {
+    "episode_slug": "gavin-sunrise-sell-tokens-us",
+    "added_at": "2026-12-09T16:19:14+00:00",
+    "week": "2026-W50",
+    "editor_note": "Gavin 拆解中国 AI 赴美卖 Token：中部 SMB 蓝海、美式 Premium、Kimi 翻车教训与 3 个月破冰手册",
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_run": "gavin-sunrise-sell-tokens-us-full-r1"
+  }
+}

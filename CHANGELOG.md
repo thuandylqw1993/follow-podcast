@@ -2,6 +2,17 @@
 
 记录 prompt、数据契约与脚本的每次变更，方便使用者评估对输出的影响。
 
+## [0.7.0] - 2026-12-09
+
+### 现货故事卡扩充（6 → 11 期）与本地转写文稿支持
+- **支持 `source_origin: "local_transcript"` 无链接本地转写文稿入库**：`scripts/podcast.py` 与 `scripts/search_library.py` 优雅兼容 `source_url: null` 的线下讲座/本地转写文稿，全链路校验、渲染、检索与目录输出均无 `[title](None)` 断链；原始转写文稿仍严格仅留本地 `work/`（gitignored），绝不进入公共库 `library/`。
+- **第 7 期 `wandian-zhanglu-anthropic-s1`**（*晚点聊 LateTalk* · Fusion Fund 张璐 × 曼琪）：9 组双语问题卡 + 3 组五段故事卡（Anthropic S-1 NRR 900% 与单月 5 亿美元账单 / 80% 算力转向推理与高监管医疗创业 / SpaceX 招股书三大板块与星舰 V3 附段）。
+- **第 8 期 `hbs-brooks-talk-framework`**（*Harvard Business School Talk* · Prof. Alison Wood Brooks）：9 组双语问题卡 + 3 组五段故事卡（哈佛《Talk Gooder》与 30 秒话题预备 / 倾听三步法、共识锚定与话题金字塔 / 话霸疏导、职场搭子应对打断与“自我分身术”化解贬损）。
+- **第 9 期 `fupeng-ai-cycle-wealth`**（*不会就问* · 付鹏）：8 组双语问题卡 + 3 组五段故事卡（15 年股灾十倍场外杠杆与小红书指数/泡泡玛特代际观察 / 大厂自由现金流转负与英伟达 CDS 裂痕 / AI 漫剧全线亏损揭示旧生产关系与财富三阶段）。
+- **第 10 期 `aws-yu-ai-life-sciences`**（*AWS 生命科学专题分享* · 于老师）：7 组双语问题卡 + 3 组五段故事卡（业务部门直接买单与本体论+双知识库治 Agent 失控 / 抗体发现、确定性工程与黑灯实验室 Physical AI / 月烧 3 万美元 Token 悟透“经验没有压缩算法”）。
+- **第 11 期 `gavin-sunrise-sell-tokens-us`**（*出海 AI 访谈录 Ep.64* · Gavin · Sunrise）：10 组双语问题卡 + 3 组五段故事卡（避开旧金山红海去美国中部抓缺人 SMB / Oura Ring 美式 Premium 与 Kimi 隐匿广告翻车教训 / 3 个月 To B 破冰手册：行业小展、扫街与付费 Demo）。
+- 公共库同步更新至 **11 期现货双语故事卡**（103 组问题卡 · 32 组五段叙事卡）+ **154 期⚡可点播生成池**（总表 165 期，1:1 同步 `catalog.csv` 与 `CATALOG.md`）。
+
 ## [0.6.2] - 2026-12-09
 
 ### 现货故事卡扩充（4 → 6 期）

@@ -600,7 +600,7 @@ def prepare(
     for key in ("source_id", "original_title", "platform"):
         if not text(source.get(key)):
             missing.append(key)
-    if not web_url(source.get("source_url")):
+    if not web_url(source.get("source_url")) and source.get("source_origin") != "local_transcript":
         missing.append("original episode URL")
     if not text(source.get("kind")) or source["kind"] not in KINDS:
         missing.append("primary transcript or captions")
@@ -1198,7 +1198,7 @@ def render_cards_html(
                         "",
                         *[f"【{lbl}】{part['body']}" for lbl, part in zip(LABELS[loc], s["stages"])],
                         "",
-                        f"Source: {source.get('original_title')} ({source.get('source_url')})",
+                        f"Source: {source.get('original_title')} ({source.get('source_url') or source.get('platform')})",
                     ]
                     cards_html.append(
                         f'<article class="fp-card" data-locale="{_esc(loc)}" data-copy-text="{_esc(chr(10).join(copy_lines))}">'
@@ -1468,7 +1468,11 @@ def build(
                     quote_block += f"\n>\n> {kq['translation']}"
                 units_md.append(quote_block)
                 units_md.append(f"**结论边界 / Boundary：** {c['boundary_note']}")
-                units_md.append(f"Source: [{source['original_title']}]({source['source_url']})")
+                units_md.append(
+                    f"Source: [{source['original_title']}]({source['source_url']})"
+                    if source.get("source_url")
+                    else f"Source: {source['original_title']} ({source['platform']})"
+                )
 
                 reviews.append(f"### Q{c['episode_order']} · {c['question']} · {loc}")
                 for idx, pt in enumerate(c["discussion_points"], 1):
@@ -1507,7 +1511,11 @@ def build(
                 stories_md.extend(
                     [
                         "## Source",
-                        f"[{source['original_title']}]({source['source_url']})",
+                        (
+                            f"[{source['original_title']}]({source['source_url']})"
+                            if source.get("source_url")
+                            else f"{source['original_title']} ({source['platform']})"
+                        ),
                         source_meta,
                         note,
                         clock,

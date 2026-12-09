@@ -549,8 +549,10 @@ def format_hits_markdown(
                     if c.get("jump_url"):
                         loc_txt = f"[{loc_txt}]({c['jump_url']})"
                     trace.append(f"- `{cid}` · {loc_txt} · {c['speaker']} — “{c['excerpt']}”")
+                src_title = src.get("original_title") or item["episode_slug"]
+                src_ref = f"[{src_title}]({src['source_url']})" if src.get("source_url") else src_title
                 blocks.append(
-                    f"**Source:** [{src.get('original_title')}]({src.get('source_url')}) ({src.get('platform')})\n\n"
+                    f"**Source:** {src_ref} ({src.get('platform')})\n\n"
                     + "\n".join(trace)
                 )
             else:
@@ -571,7 +573,9 @@ def format_hits_markdown(
                     quote += f"\n>\n> {kq['translation']}"
                 blocks.append(quote)
                 blocks.append(f"**结论边界：** {card['boundary_note']}")
-                blocks.append(f"**Source:** [{src.get('original_title')}]({src.get('source_url')})")
+                src_title = src.get("original_title") or item["episode_slug"]
+                src_ref = f"[{src_title}]({src['source_url']})" if src.get("source_url") else src_title
+                blocks.append(f"**Source:** {src_ref}")
     if wl_section:
         blocks.append(wl_section.strip())
     return "\n\n".join(blocks) + "\n"
@@ -838,7 +842,11 @@ def main(argv: list[str] | None = None) -> int:
                 )
             else:
                 ep_lines = "\n".join(
-                    f"- **[{e.get('original_title')}]({e.get('source_url')})** (`{e['episode_slug']}`)"
+                    (
+                        f"- **[{e.get('original_title')}]({e.get('source_url')})** (`{e['episode_slug']}`)"
+                        if e.get("source_url")
+                        else f"- **{e.get('original_title')}** (`{e['episode_slug']}`)"
+                    )
                     + (f" — {e['editor_note']}" if e.get("editor_note") else "")
                     for e in selected_eps
                 )
@@ -894,7 +902,11 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 title_line = f"# 播客推荐：`{args.query}`" if args.query else "# 播客推荐（现货故事卡 + 可点播生成）"
                 ready_lines = "\n".join(
-                    f"- **[{h['source'].get('original_title')}]({h['source'].get('source_url')})** (`{h['episode_slug']}` · `✅ 现货故事卡`)"
+                    (
+                        f"- **[{h['source'].get('original_title')}]({h['source'].get('source_url')})** (`{h['episode_slug']}` · `✅ 现货故事卡`)"
+                        if h["source"].get("source_url")
+                        else f"- **{h['source'].get('original_title')}** (`{h['episode_slug']}` · `✅ 现货故事卡`)"
+                    )
                     for h in hydrated
                 ) or "（当前主题暂无现货故事卡，可从下方精选池直接点播生成）"
                 od_md = format_on_demand_section(

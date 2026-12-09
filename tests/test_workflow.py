@@ -1011,6 +1011,66 @@ class V05CsvWatchlistTests(unittest.TestCase):
             self.assertIn("https://www.youtube.com/watch?v=MIN11111111", (lib_dir / "catalog.csv").read_text(encoding="utf-8"))
             self.assertIn("https://www.youtube.com/watch?v=MIN11111111", (lib_dir / "CATALOG.md").read_text(encoding="utf-8"))
 
+    def test_v07_local_transcript_without_source_url(self):
+        """Local transcripts (source_origin='local_transcript', source_url=None) render, publish, and search without broken '(None)' links."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lib_dir = root / "library"
+            src_mod = json.loads((EX / "source.json").read_text(encoding="utf-8"))
+            src_mod["source_origin"] = "local_transcript"
+            src_mod["source_url"] = None
+            src_mod["transcript_url"] = None
+            src_path = root / "source.json"
+            src_path.write_text(json.dumps(src_mod, ensure_ascii=False), encoding="utf-8")
+
+            run_dir = root / "run-local"
+            r_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(PODCAST),
+                    "render",
+                    "--source",
+                    str(src_path),
+                    "--transcript",
+                    str(EX / "transcript.md"),
+                    "--draft",
+                    str(EX / "draft-full.json"),
+                    "--out",
+                    str(run_dir),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(r_proc.returncode, 0, r_proc.stderr)
+            for fname in ("units.md", "stories.md", "cards.html", "review.md"):
+                content = (run_dir / fname).read_text(encoding="utf-8")
+                self.assertNotIn("](None)", content)
+
+            self.pub.publish_run(
+                run_dir,
+                lib_dir,
+                slug="local-demo",
+                week="2026-W50",
+                editor_note="线下讲座本地转写测试。",
+            )
+            self.assertNotIn("](None)", (lib_dir / "CATALOG.md").read_text(encoding="utf-8"))
+
+            for sub_args in (
+                ["search", "--query", "freight"],
+                ["weekly", "--limit", "1"],
+                ["catalog"],
+                ["recommend", "--query", "freight"],
+            ):
+                s_proc = subprocess.run(
+                    [sys.executable, str(SEARCH), *sub_args, "--source", "local", "--local-dir", str(lib_dir)],
+                    capture_output=True,
+                    text=True,
+                    timeout=10,
+                )
+                self.assertEqual(s_proc.returncode, 0, s_proc.stderr)
+                self.assertNotIn("](None)", s_proc.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
