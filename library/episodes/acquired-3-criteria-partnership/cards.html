@@ -1,0 +1,667 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acquired 创始人精华片段：打造爆款商业播客的三条铁律与“五年半 50/50 合伙人”信任观 · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1a1917;     /* 主文字 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片边框 */
+  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
+  --accent-soft: #eff6ff;      /* 主强调浅底 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.35rem;       /* 故事卡标题字号 */
+  --body-size: 0.96rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #121211;
+    --bg-card: #1c1b19;
+    --bg-subtle: #252420;
+    --bg-pill: #2c2a26;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b2a8;
+    --text-muted: #8e887e;
+    --border-color: #312f2a;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --pot-high-bg: #14532d;
+    --pot-high-fg: #bbf7d0;
+    --pot-medium-bg: #78350f;
+    --pot-medium-fg: #fde68a;
+    --pot-low-bg: #292524;
+    --pot-low-fg: #d6d3d1;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #121211;
+  --bg-card: #1c1b19;
+  --bg-subtle: #252420;
+  --bg-pill: #2c2a26;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b2a8;
+  --text-muted: #8e887e;
+  --border-color: #312f2a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --pot-high-bg: #14532d;
+  --pot-high-fg: #bbf7d0;
+  --pot-medium-bg: #78350f;
+  --pot-medium-fg: #fde68a;
+  --pot-low-bg: #292524;
+  --pot-low-fg: #d6d3d1;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 8px 0;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fp-section {
+  margin-bottom: 36px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: 1fr;
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"] {
+  display: none;
+}
+
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+.fp-pill--jump {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fp-card-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 4px 0 4px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+
+/* ============================================================================
+   Theme Preset: warm-editorial（暖纸编辑风 · 默认）
+   适合：深度访谈精读、人物故事、双语知识卡片
+   ============================================================================ */
+:root {
+  --bg-page: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-pill: #ece9e1;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-color: #e4e0d8;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+
+  --stage-start: #0f766e;
+  --stage-obstacle: #b45309;
+  --stage-conflict: #be123c;
+  --stage-turn: #6d28d9;
+  --stage-development: #1d4ed8;
+
+  --card-radius: 16px;
+  --inner-radius: 10px;
+}
+
+.fp-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <h1 class="fp-episode-title">
+        <a href="#" target="_blank" rel="noopener noreferrer">Acquired 创始人精华片段：打造爆款商业播客的三条铁律与“五年半 50/50 合伙人”信任观</a>
+      </h1>
+      <p class="fp-episode-meta">Acquired Founders Interview (Excerpt) · Ben Gilbert（Guest (Co-host of Acquired)）、David Rosenthal（Guest (Co-host of Acquired)）、Interviewer（Host） · 2026-12-10 · 覆盖部分材料 / Partial coverage · P1–P17</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-btn-group"><button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button></div></nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (2)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · 顶级商业播客 Acquired 挑选题的三条黄金标准是什么？
+核心回应：一是主角从默默无闻到无处不在的英雄之旅；二是藏在明处的商业秘密（像 Costco、Trader Joe&#x27;s，听完能看见机器运转的所有齿轮）；三是配得上花两个月全情研究的世界级分量。
+- 三条选品铁律：英雄之旅（obscurity → ubiquity）、显眼处藏秘密，以及配得上两个月深研的重大体量（告别早期千万美元小并购）。
+- 以 Costco 为例：普通人只知道喜欢它，听完 Acquired 却能看见商业机器里所有精密转动的齿轮。
+“when someone who&#x27;s listened to and the acquired episode on Costco thinks about Costco, they see like all the gears turning” — Ben Gilbert (P5 · 00:12)
+结论边界：本集为 2 分 42 秒英文原声精华片段（excerpt），非完整长访谈。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P1–P6 · 00:00–00:12</span><span class="fp-pill">Acquired</span><span class="fp-pill">播客选题</span><span class="fp-pill">Costco</span><span class="fp-pill">内容方法论</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">顶级商业播客 Acquired 挑选题的三条黄金标准是什么？</h3><p class="fp-answer"><strong>核心回应：</strong>一是主角从默默无闻到无处不在的英雄之旅；二是藏在明处的商业秘密（像 Costco、Trader Joe&#x27;s，听完能看见机器运转的所有齿轮）；三是配得上花两个月全情研究的世界级分量。</p><ul class="fp-points"><li>三条选品铁律：英雄之旅（obscurity → ubiquity）、显眼处藏秘密，以及配得上两个月深研的重大体量（告别早期千万美元小并购）。<span class="fp-claim-tag">(C1)</span></li><li>以 Costco 为例：普通人只知道喜欢它，听完 Acquired 却能看见商业机器里所有精密转动的齿轮。<span class="fp-claim-tag">(C2)</span></li></ul><blockquote class="fp-quote">“when someone who&#x27;s listened to and the acquired episode on Costco thinks about Costco, they see like all the gears turning”<p class="fp-quote-trans">听完 Acquired 讲 Costco 之后再想到 Costco，你看到的将是这台商业机器里所有转动的齿轮。</p><cite class="fp-quote-cite">— Ben Gilbert (P5 · 00:12)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>本集为 2 分 42 秒英文原声精华片段（excerpt），非完整长访谈。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · What are the three criteria that make a great Acquired episode?
+Core Answer：Three rules: (1) a protagonist&#x27;s hero&#x27;s journey from obscurity to ubiquity, (2) a secret hiding in plain sight (making Costco&#x27;s hidden gears visible), and (3) world-scale importance worthy of two months of research.
+- Great episodes require an obscurity-to-ubiquity hero&#x27;s journey, a secret hiding in plain sight, and scale worthy of two months of research.
+- After listening to the Costco episode, ordinary shoppers suddenly see all the hidden gears turning inside the machine.
+“when someone who&#x27;s listened to and the acquired episode on Costco thinks about Costco, they see like all the gears turning” — Ben Gilbert (P5 · 00:12)
+Boundary：This entry is a 2m42s primary interview excerpt rather than a full episode.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P1–P6 · 00:00–00:12</span><span class="fp-pill">Acquired</span><span class="fp-pill">Podcast Craft</span><span class="fp-pill">Costco</span><span class="fp-pill">Content Strategy</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What are the three criteria that make a great Acquired episode?</h3><p class="fp-answer"><strong>Core Answer：</strong>Three rules: (1) a protagonist&#x27;s hero&#x27;s journey from obscurity to ubiquity, (2) a secret hiding in plain sight (making Costco&#x27;s hidden gears visible), and (3) world-scale importance worthy of two months of research.</p><ul class="fp-points"><li>Great episodes require an obscurity-to-ubiquity hero&#x27;s journey, a secret hiding in plain sight, and scale worthy of two months of research.<span class="fp-claim-tag">(C1)</span></li><li>After listening to the Costco episode, ordinary shoppers suddenly see all the hidden gears turning inside the machine.<span class="fp-claim-tag">(C2)</span></li></ul><blockquote class="fp-quote">“when someone who&#x27;s listened to and the acquired episode on Costco thinks about Costco, they see like all the gears turning”<cite class="fp-quote-cite">— Ben Gilbert (P5 · 00:12)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>This entry is a 2m42s primary interview excerpt rather than a full episode.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · David 比 Ben 早三年半全职做播客且靠它谋生，为什么股权却始终保持 50/50 从未争执？
+核心回应：David 2020 年全职、Ben 2024 年 1 月才全职，中间三年多里 David 甚至从未动过“我全职应多占股”的念头——两人把 Acquired 视为天生属于彼此的共同体，一旦算计股权反而会亵渎并毁掉节目。
+- 创业三年后才开始赚钱，David 第五年（2020）全职而 Ben 直到 2024 年 1 月才全职，其间三年半始终维持 50/50 平等股权。
+- David 坦言从未闪过要更多股份的念头：改成不平等股权是一种亵渎，甚至会直接毁掉 Acquired。
+“It would be profane for it to be anything” — David Rosenthal (P16 · 02:32)
+结论边界：原转写 P8 将 &#x27;2020, 5 years in&#x27; 误识为 &#x27;20, 205 years in&#x27;，已在核验卡校正为 2020 年（创业第 5 年）。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P7–P17 · 00:12–02:42</span><span class="fp-pill">合伙人关系</span><span class="fp-pill">50/50股权</span><span class="fp-pill">长期主义</span><span class="fp-pill">Acquired</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">David 比 Ben 早三年半全职做播客且靠它谋生，为什么股权却始终保持 50/50 从未争执？</h3><p class="fp-answer"><strong>核心回应：</strong>David 2020 年全职、Ben 2024 年 1 月才全职，中间三年多里 David 甚至从未动过“我全职应多占股”的念头——两人把 Acquired 视为天生属于彼此的共同体，一旦算计股权反而会亵渎并毁掉节目。</p><ul class="fp-points"><li>创业三年后才开始赚钱，David 第五年（2020）全职而 Ben 直到 2024 年 1 月才全职，其间三年半始终维持 50/50 平等股权。<span class="fp-claim-tag">(C3)</span></li><li>David 坦言从未闪过要更多股份的念头：改成不平等股权是一种亵渎，甚至会直接毁掉 Acquired。<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“It would be profane for it to be anything”<p class="fp-quote-trans">如果把 Acquired 变成不是我们俩平分的东西，那简直是一种亵渎。</p><cite class="fp-quote-cite">— David Rosenthal (P16 · 02:32)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>原转写 P8 将 &#x27;2020, 5 years in&#x27; 误识为 &#x27;20, 205 years in&#x27;，已在核验卡校正为 2020 年（创业第 5 年）。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · David went full-time on Acquired 3.5 years before Ben—why did their 50/50 partnership never waver?
+Core Answer：Even while David depended on Acquired full-time from 2020 to January 2024 as Ben stayed part-time, asking for more equity never once crossed his mind—changing their 50/50 split felt &#x27;profane&#x27; and would break what makes Acquired work.
+- They made no money until year three; David went full-time in 2020 while Ben stayed part-time until Jan 2024—yet equity stayed 50/50 throughout.
+- Asking for a bigger share never crossed David&#x27;s mind: altering the 50/50 bond would feel &#x27;profane&#x27; and break the show.
+“It would be profane for it to be anything” — David Rosenthal (P16 · 02:32)
+Boundary：ASR transcribed &#x27;2020, 5 years in&#x27; as &#x27;20, 205 years in&#x27; in P8, corrected in verified claims.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P7–P17 · 00:12–02:42</span><span class="fp-pill">Co-Founder Trust</span><span class="fp-pill">50/50 Equity</span><span class="fp-pill">Long-Termism</span><span class="fp-pill">Acquired</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">David went full-time on Acquired 3.5 years before Ben—why did their 50/50 partnership never waver?</h3><p class="fp-answer"><strong>Core Answer：</strong>Even while David depended on Acquired full-time from 2020 to January 2024 as Ben stayed part-time, asking for more equity never once crossed his mind—changing their 50/50 split felt &#x27;profane&#x27; and would break what makes Acquired work.</p><ul class="fp-points"><li>They made no money until year three; David went full-time in 2020 while Ben stayed part-time until Jan 2024—yet equity stayed 50/50 throughout.<span class="fp-claim-tag">(C3)</span></li><li>Asking for a bigger share never crossed David&#x27;s mind: altering the 50/50 bond would feel &#x27;profane&#x27; and break the show.<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“It would be profane for it to be anything”<cite class="fp-quote-cite">— David Rosenthal (P16 · 02:32)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>ASR transcribed &#x27;2020, 5 years in&#x27; as &#x27;20, 205 years in&#x27; in P8, corrected in verified claims.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (1)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="三条选品铁律与三年半“单人全职仍 50/50”：Acquired 两位创始人的长期主义秘密
+一档商业播客凭什么让听众甘愿听数小时？两位联合创始人又靠什么度过三年半“一全职一兼职”的考验？
+
+【起点】Ben Gilbert 与 David Rosenthal 起初并未把 Acquired 当生意做，前三年零盈利，早期选题也只是千万美元级小并购。
+【阻力】当一期节目需要投入整整两个月深度研究，小公司故事撑不起舞台；同时大众爱逛 Costco 或 Trader Joe&#x27;s，却并不明白背后的精妙机制。
+【冲突】创业第五年（2020 年）David 率先辞职全职押注 Acquired 维持生计，而 Ben 直到 2024 年 1 月才全职——换成多数创业搭档，这三年半极易引发股权失衡之争。
+【转折】内容上他们锁定三条铁律：英雄之旅、掀开 Costco 机器齿轮般的“显眼秘密”与世界级体量；合伙关系上，David 从未闪过要更多股份的念头，直言打破 50/50 简直是亵渎。
+【发展】真正顶级的长期主义双管齐下：对外每期花两个月拆透显眼处的商业真相，对内把合伙人信任摆在短期得失之上——一旦开始斤斤计较，魔力就碎了。
+
+Source: Acquired 创始人精华片段：打造爆款商业播客的三条铁律与“五年半 50/50 合伙人”信任观 (Acquired Founders Interview (Excerpt))"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">Acquired 创始人精华：爆款商业播客三条铁律与“永不动摇的 50/50 合伙人”</span><span class="fp-pill fp-pill--mono">← acquired-three-episode-criteria</span><span class="fp-pill fp-pill--mono">← acquired-equal-5050-partnership</span><span class="fp-pill">Acquired</span><span class="fp-pill">播客方法论</span><span class="fp-pill">50/50合伙人</span><span class="fp-pill">长期主义</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">三条选品铁律与三年半“单人全职仍 50/50”：Acquired 两位创始人的长期主义秘密</h3><p class="fp-core-q">一档商业播客凭什么让听众甘愿听数小时？两位联合创始人又靠什么度过三年半“一全职一兼职”的考验？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 早年 Acquired 聊千万美元小并购，前三年几乎没赚到钱。</p><p class="fp-preview-row"><strong>阻力</strong> 决定商业化并每期投入两个月深研后，怎么选出必爆选题成了关键。</p><p class="fp-preview-row"><strong>冲突</strong> 更大的考验来自内部：David 早三年半全职谋生，Ben 仍在兼职。</p><p class="fp-preview-row"><strong>转折</strong> 内容靠三条铁律掀开“显眼秘密”，股权则死守不计较的 50/50。</p><p class="fp-preview-row"><strong>发展</strong> 极致深研让听众看见商业齿轮，无条件信任让节目长青。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C1, C3</span><p class="fp-stage-body">Ben Gilbert 与 David Rosenthal 起初并未把 Acquired 当生意做，前三年零盈利，早期选题也只是千万美元级小并购。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C1, C2</span><p class="fp-stage-body">当一期节目需要投入整整两个月深度研究，小公司故事撑不起舞台；同时大众爱逛 Costco 或 Trader Joe&#x27;s，却并不明白背后的精妙机制。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C3</span><p class="fp-stage-body">创业第五年（2020 年）David 率先辞职全职押注 Acquired 维持生计，而 Ben 直到 2024 年 1 月才全职——换成多数创业搭档，这三年半极易引发股权失衡之争。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C1, C2, C4</span><p class="fp-stage-body">内容上他们锁定三条铁律：英雄之旅、掀开 Costco 机器齿轮般的“显眼秘密”与世界级体量；合伙关系上，David 从未闪过要更多股份的念头，直言打破 50/50 简直是亵渎。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C2, C4</span><p class="fp-stage-body">真正顶级的长期主义双管齐下：对外每期花两个月拆透显眼处的商业真相，对内把合伙人信任摆在短期得失之上——一旦开始斤斤计较，魔力就碎了。</p></div></div><details class="fp-sources"><summary>查看原文溯源（4 条主张）</summary><p style="margin:6px 0 4px;">Local 2m42s English ASR excerpt (Ben Gilbert &amp; David Rosenthal discussing Acquired criteria and equal partnership).</p><ul><li><code>C1</code> · P5 · 00:12 · Ben Gilbert（推断） — “There&#x27;s three things that make a great acquired episode.”</li><li><code>C3</code> · P9 · 01:40 · David Rosenthal（推断） — “I went full time on acquired in 20, 205 years in. Ben didn&#x27;t go full time until January 24”</li><li><code>C2</code> · P5 · 00:12 · Ben Gilbert（推断） — “when someone who&#x27;s listened to and the acquired episode on Costco thinks about Costco, they see like all the gears turning”</li><li><code>C4</code> · P16 · 02:32 · David Rosenthal（推断） — “It would be profane for it to be anything”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="3 Episode Rules &amp; 3.5 Years of Unshaken 50/50 Trust: Inside Acquired&#x27;s Secret
+What makes an Acquired episode unforgettable—and how did its co-hosts survive 3.5 years of one full-time and one part-time without fighting over equity?
+
+【Start】Ben Gilbert and David Rosenthal didn&#x27;t launch Acquired as a business—they made no money until year three and initially covered modest acquisitions.
+【Obstacle】Spending two months per story meant small companies no longer fit the stage; listeners needed revelations hidden inside everyday favorites like Costco and Trader Joe&#x27;s.
+【Conflict】David relied on Acquired for his livelihood starting in 2020 while Ben stayed part-time until January 2024—an imbalance that fractures most partnerships.
+【Turn】They locked in three episode rules—an obscurity-to-ubiquity hero&#x27;s journey, exposing hidden gears like Costco&#x27;s, and world-scale importance—while asking for more equity never once crossed David&#x27;s mind (&#x27;it would be profane&#x27;).
+【Development】Great enduring shows pair obsessive craft outside with radical trust inside—because the moment partners start keeping score, the magic breaks.
+
+Source: Acquired 创始人精华片段：打造爆款商业播客的三条铁律与“五年半 50/50 合伙人”信任观 (Acquired Founders Interview (Excerpt))"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">Acquired 创始人精华：爆款商业播客三条铁律与“永不动摇的 50/50 合伙人”</span><span class="fp-pill fp-pill--mono">← acquired-three-episode-criteria</span><span class="fp-pill fp-pill--mono">← acquired-equal-5050-partnership</span><span class="fp-pill">Acquired</span><span class="fp-pill">Podcast Craft</span><span class="fp-pill">50/50 Equity</span><span class="fp-pill">Long-Termism</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">3 Episode Rules &amp; 3.5 Years of Unshaken 50/50 Trust: Inside Acquired&#x27;s Secret</h3><p class="fp-core-q">What makes an Acquired episode unforgettable—and how did its co-hosts survive 3.5 years of one full-time and one part-time without fighting over equity?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Acquired began as a hobby covering $10M deals with zero revenue for three years.</p><p class="fp-preview-row"><strong>Obstacle</strong> Once each episode demanded two months of research, the bar for topics shot up.</p><p class="fp-preview-row"><strong>Conflict</strong> An even trickier test hit internally: David went full-time 3.5 years before Ben.</p><p class="fp-preview-row"><strong>Turn</strong> Three strict story criteria paired with an unquestioned 50/50 bond.</p><p class="fp-preview-row"><strong>Development</strong> Seeing hidden gears hooks listeners; unconditional co-founder trust keeps the magic alive.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C1, C3</span><p class="fp-stage-body">Ben Gilbert and David Rosenthal didn&#x27;t launch Acquired as a business—they made no money until year three and initially covered modest acquisitions.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C1, C2</span><p class="fp-stage-body">Spending two months per story meant small companies no longer fit the stage; listeners needed revelations hidden inside everyday favorites like Costco and Trader Joe&#x27;s.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C3</span><p class="fp-stage-body">David relied on Acquired for his livelihood starting in 2020 while Ben stayed part-time until January 2024—an imbalance that fractures most partnerships.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C1, C2, C4</span><p class="fp-stage-body">They locked in three episode rules—an obscurity-to-ubiquity hero&#x27;s journey, exposing hidden gears like Costco&#x27;s, and world-scale importance—while asking for more equity never once crossed David&#x27;s mind (&#x27;it would be profane&#x27;).</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C2, C4</span><p class="fp-stage-body">Great enduring shows pair obsessive craft outside with radical trust inside—because the moment partners start keeping score, the magic breaks.</p></div></div><details class="fp-sources"><summary>Trace evidence (4 claims)</summary><p style="margin:6px 0 4px;">Local 2m42s English ASR excerpt (Ben Gilbert &amp; David Rosenthal discussing Acquired criteria and equal partnership).</p><ul><li><code>C1</code> · P5 · 00:12 · Ben Gilbert（推断） — “There&#x27;s three things that make a great acquired episode.”</li><li><code>C3</code> · P9 · 01:40 · David Rosenthal（推断） — “I went full time on acquired in 20, 205 years in. Ben didn&#x27;t go full time until January 24”</li><li><code>C2</code> · P5 · 00:12 · Ben Gilbert（推断） — “when someone who&#x27;s listened to and the acquired episode on Costco thinks about Costco, they see like all the gears turning”</li><li><code>C4</code> · P16 · 02:32 · David Rosenthal（推断） — “It would be profane for it to be anything”</li></ul></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = "复制失败";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

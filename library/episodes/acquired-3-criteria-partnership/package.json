@@ -1,0 +1,466 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "acquired-3-criteria-partnership",
+      "original_title": "Acquired 创始人精华片段：打造爆款商业播客的三条铁律与“五年半 50/50 合伙人”信任观",
+      "platform": "Acquired Founders Interview (Excerpt)",
+      "source_origin": "local_transcript",
+      "source_url": null,
+      "transcript_url": null,
+      "source_published_at": "2026-12-10",
+      "kind": "auto_captions",
+      "caption_language": "en",
+      "has_speaker_labels": false,
+      "material_scope": "excerpt",
+      "clock_note": "Local 2m42s English ASR excerpt (Ben Gilbert & David Rosenthal discussing Acquired criteria and equal partnership).",
+      "participants": [
+        {
+          "name": "Ben Gilbert",
+          "transcript_label": null,
+          "role": "Guest (Co-host of Acquired)"
+        },
+        {
+          "name": "David Rosenthal",
+          "transcript_label": null,
+          "role": "Guest (Co-host of Acquired)"
+        },
+        {
+          "name": "Interviewer",
+          "transcript_label": null,
+          "role": "Host"
+        }
+      ]
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [],
+  "series": {
+    "series_id": "acquired-craft-and-partnership",
+    "series_title": "Acquired 创始人精华：爆款商业播客三条铁律与“永不动摇的 50/50 合伙人”",
+    "source_id": "acquired-3-criteria-partnership"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "acquired-3-criteria-partnership",
+      "claim": "打造一期顶级 Acquired 商业史播客有三条黄金选品铁律：第一，主角有“从默默无闻到无处不在（from obscurity to ubiquity）”的动人英雄之旅；第二，藏在明处的商业秘密（像 Costco、Trader Joe's，听完能看透整台机器运转的齿轮）；第三，足以配得上花两个月心血深研的世界级重要性。",
+      "speaker": "Ben Gilbert",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P5",
+      "excerpt": "There's three things that make a great acquired episode.",
+      "condition": "Ben Gilbert 总结 Acquired 选题演进与三条硬标准（结合 P1–P6）。",
+      "time": "00:12",
+      "start_sec": 12,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "acquired-3-criteria-partnership",
+      "claim": "好的深度商业播客不是复述常识，而是揭开大众天天光顾却看不懂的“显眼秘密”——普通消费者只觉得喜欢 Costco，听完 Acquired 后再走进 Costco 眼里看到的却是整台商业机器精密咬合的所有齿轮。",
+      "speaker": "Ben Gilbert",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P5",
+      "excerpt": "when someone who's listened to and the acquired episode on Costco thinks about Costco, they see like all the gears turning",
+      "condition": "嘉宾以 Costco 与 Trader Joe's 为例诠释“藏在明处的秘密（secret hiding in plain sight）”（结合 P4–P5）。",
+      "time": "00:12",
+      "start_sec": 12,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "acquired-3-criteria-partnership",
+      "claim": "两人创业五年后，David 在 2020 年率先全职做 Acquired，而 Ben 直到 2024 年 1 月才辞职全职——在此期间长达三年半、一人全职谋生一人兼职，两人却始终保持 50/50 平等合伙人。",
+      "speaker": "David Rosenthal",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P9",
+      "excerpt": "I went full time on acquired in 20, 205 years in. Ben didn't go full time until January 24",
+      "condition": "David 与 Ben 回忆全职转折时间线（结合 P7–P11）。",
+      "time": "01:40",
+      "start_sec": 100,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "acquired-3-criteria-partnership",
+      "claim": "在那三年半里，David 从未哪怕一次提出“我全职靠它谋生应该占更多股份”——因为这念头压根没在他脑海里闪过；在他看来，Acquired 永远属于他们两个人，改成不平等股权“简直是一种亵渎”，甚至会直接毁掉节目灵魂。",
+      "speaker": "David Rosenthal",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P16",
+      "excerpt": "It would be profane for it to be anything",
+      "condition": "两位合伙人阐释超越功利算计的 50/50 信任契约（结合 P12–P17）。",
+      "time": "02:32",
+      "start_sec": 152,
+      "jump_url": null
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "acquired-three-episode-criteria",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        1,
+        6
+      ],
+      "locale": "zh",
+      "question": "顶级商业播客 Acquired 挑选题的三条黄金标准是什么？",
+      "core_answer": "一是主角从默默无闻到无处不在的英雄之旅；二是藏在明处的商业秘密（像 Costco、Trader Joe's，听完能看见机器运转的所有齿轮）；三是配得上花两个月全情研究的世界级分量。",
+      "discussion_points": [
+        {
+          "point": "三条选品铁律：英雄之旅（obscurity → ubiquity）、显眼处藏秘密，以及配得上两个月深研的重大体量（告别早期千万美元小并购）。",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "以 Costco 为例：普通人只知道喜欢它，听完 Acquired 却能看见商业机器里所有精密转动的齿轮。",
+          "claim_ids": [
+            "C2"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "when someone who's listened to and the acquired episode on Costco thinks about Costco, they see like all the gears turning",
+        "paragraph": "P5",
+        "speaker": "Ben Gilbert",
+        "translation": "听完 Acquired 讲 Costco 之后再想到 Costco，你看到的将是这台商业机器里所有转动的齿轮。"
+      },
+      "boundary_note": "本集为 2 分 42 秒英文原声精华片段（excerpt），非完整长访谈。",
+      "topic_tags": [
+        "Acquired",
+        "播客选题",
+        "Costco",
+        "内容方法论"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "acquired-3-criteria-partnership",
+      "status": "draft",
+      "time_range": "00:00–00:12",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:34:36+00:00"
+    },
+    {
+      "card_id": "acquired-three-episode-criteria",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        1,
+        6
+      ],
+      "locale": "en",
+      "question": "What are the three criteria that make a great Acquired episode?",
+      "core_answer": "Three rules: (1) a protagonist's hero's journey from obscurity to ubiquity, (2) a secret hiding in plain sight (making Costco's hidden gears visible), and (3) world-scale importance worthy of two months of research.",
+      "discussion_points": [
+        {
+          "point": "Great episodes require an obscurity-to-ubiquity hero's journey, a secret hiding in plain sight, and scale worthy of two months of research.",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "After listening to the Costco episode, ordinary shoppers suddenly see all the hidden gears turning inside the machine.",
+          "claim_ids": [
+            "C2"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "when someone who's listened to and the acquired episode on Costco thinks about Costco, they see like all the gears turning",
+        "paragraph": "P5",
+        "speaker": "Ben Gilbert",
+        "translation": null
+      },
+      "boundary_note": "This entry is a 2m42s primary interview excerpt rather than a full episode.",
+      "topic_tags": [
+        "Acquired",
+        "Podcast Craft",
+        "Costco",
+        "Content Strategy"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "acquired-3-criteria-partnership",
+      "status": "draft",
+      "time_range": "00:00–00:12",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:34:36+00:00"
+    },
+    {
+      "card_id": "acquired-equal-5050-partnership",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        7,
+        17
+      ],
+      "locale": "zh",
+      "question": "David 比 Ben 早三年半全职做播客且靠它谋生，为什么股权却始终保持 50/50 从未争执？",
+      "core_answer": "David 2020 年全职、Ben 2024 年 1 月才全职，中间三年多里 David 甚至从未动过“我全职应多占股”的念头——两人把 Acquired 视为天生属于彼此的共同体，一旦算计股权反而会亵渎并毁掉节目。",
+      "discussion_points": [
+        {
+          "point": "创业三年后才开始赚钱，David 第五年（2020）全职而 Ben 直到 2024 年 1 月才全职，其间三年半始终维持 50/50 平等股权。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "David 坦言从未闪过要更多股份的念头：改成不平等股权是一种亵渎，甚至会直接毁掉 Acquired。",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "It would be profane for it to be anything",
+        "paragraph": "P16",
+        "speaker": "David Rosenthal",
+        "translation": "如果把 Acquired 变成不是我们俩平分的东西，那简直是一种亵渎。"
+      },
+      "boundary_note": "原转写 P8 将 '2020, 5 years in' 误识为 '20, 205 years in'，已在核验卡校正为 2020 年（创业第 5 年）。",
+      "topic_tags": [
+        "合伙人关系",
+        "50/50股权",
+        "长期主义",
+        "Acquired"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "acquired-3-criteria-partnership",
+      "status": "draft",
+      "time_range": "00:12–02:42",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:34:36+00:00"
+    },
+    {
+      "card_id": "acquired-equal-5050-partnership",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        7,
+        17
+      ],
+      "locale": "en",
+      "question": "David went full-time on Acquired 3.5 years before Ben—why did their 50/50 partnership never waver?",
+      "core_answer": "Even while David depended on Acquired full-time from 2020 to January 2024 as Ben stayed part-time, asking for more equity never once crossed his mind—changing their 50/50 split felt 'profane' and would break what makes Acquired work.",
+      "discussion_points": [
+        {
+          "point": "They made no money until year three; David went full-time in 2020 while Ben stayed part-time until Jan 2024—yet equity stayed 50/50 throughout.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "Asking for a bigger share never crossed David's mind: altering the 50/50 bond would feel 'profane' and break the show.",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "It would be profane for it to be anything",
+        "paragraph": "P16",
+        "speaker": "David Rosenthal",
+        "translation": null
+      },
+      "boundary_note": "ASR transcribed '2020, 5 years in' as '20, 205 years in' in P8, corrected in verified claims.",
+      "topic_tags": [
+        "Co-Founder Trust",
+        "50/50 Equity",
+        "Long-Termism",
+        "Acquired"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "acquired-3-criteria-partnership",
+      "status": "draft",
+      "time_range": "00:12–02:42",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:34:36+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "acquired-three-criteria-and-5050-trust",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "三条选品铁律与三年半“单人全职仍 50/50”：Acquired 两位创始人的长期主义秘密",
+      "core_question": "一档商业播客凭什么让听众甘愿听数小时？两位联合创始人又靠什么度过三年半“一全职一兼职”的考验？",
+      "source_question_ids": [
+        "acquired-three-episode-criteria",
+        "acquired-equal-5050-partnership"
+      ],
+      "topic_tags": [
+        "Acquired",
+        "播客方法论",
+        "50/50合伙人",
+        "长期主义"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "早年 Acquired 聊千万美元小并购，前三年几乎没赚到钱。",
+          "body": "Ben Gilbert 与 David Rosenthal 起初并未把 Acquired 当生意做，前三年零盈利，早期选题也只是千万美元级小并购。",
+          "claim_ids": [
+            "C1",
+            "C3"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "决定商业化并每期投入两个月深研后，怎么选出必爆选题成了关键。",
+          "body": "当一期节目需要投入整整两个月深度研究，小公司故事撑不起舞台；同时大众爱逛 Costco 或 Trader Joe's，却并不明白背后的精妙机制。",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "更大的考验来自内部：David 早三年半全职谋生，Ben 仍在兼职。",
+          "body": "创业第五年（2020 年）David 率先辞职全职押注 Acquired 维持生计，而 Ben 直到 2024 年 1 月才全职——换成多数创业搭档，这三年半极易引发股权失衡之争。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "内容靠三条铁律掀开“显眼秘密”，股权则死守不计较的 50/50。",
+          "body": "内容上他们锁定三条铁律：英雄之旅、掀开 Costco 机器齿轮般的“显眼秘密”与世界级体量；合伙关系上，David 从未闪过要更多股份的念头，直言打破 50/50 简直是亵渎。",
+          "claim_ids": [
+            "C1",
+            "C2",
+            "C4"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "极致深研让听众看见商业齿轮，无条件信任让节目长青。",
+          "body": "真正顶级的长期主义双管齐下：对外每期花两个月拆透显眼处的商业真相，对内把合伙人信任摆在短期得失之上——一旦开始斤斤计较，魔力就碎了。",
+          "claim_ids": [
+            "C2",
+            "C4"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "acquired-3-criteria-partnership",
+      "status": "draft",
+      "series_id": "acquired-craft-and-partnership",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:34:36+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "acquired-three-criteria-and-5050-trust",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "3 Episode Rules & 3.5 Years of Unshaken 50/50 Trust: Inside Acquired's Secret",
+      "core_question": "What makes an Acquired episode unforgettable—and how did its co-hosts survive 3.5 years of one full-time and one part-time without fighting over equity?",
+      "source_question_ids": [
+        "acquired-three-episode-criteria",
+        "acquired-equal-5050-partnership"
+      ],
+      "topic_tags": [
+        "Acquired",
+        "Podcast Craft",
+        "50/50 Equity",
+        "Long-Termism"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Acquired began as a hobby covering $10M deals with zero revenue for three years.",
+          "body": "Ben Gilbert and David Rosenthal didn't launch Acquired as a business—they made no money until year three and initially covered modest acquisitions.",
+          "claim_ids": [
+            "C1",
+            "C3"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Once each episode demanded two months of research, the bar for topics shot up.",
+          "body": "Spending two months per story meant small companies no longer fit the stage; listeners needed revelations hidden inside everyday favorites like Costco and Trader Joe's.",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "An even trickier test hit internally: David went full-time 3.5 years before Ben.",
+          "body": "David relied on Acquired for his livelihood starting in 2020 while Ben stayed part-time until January 2024—an imbalance that fractures most partnerships.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Three strict story criteria paired with an unquestioned 50/50 bond.",
+          "body": "They locked in three episode rules—an obscurity-to-ubiquity hero's journey, exposing hidden gears like Costco's, and world-scale importance—while asking for more equity never once crossed David's mind ('it would be profane').",
+          "claim_ids": [
+            "C1",
+            "C2",
+            "C4"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Seeing hidden gears hooks listeners; unconditional co-founder trust keeps the magic alive.",
+          "body": "Great enduring shows pair obsessive craft outside with radical trust inside—because the moment partners start keeping score, the magic breaks.",
+          "claim_ids": [
+            "C2",
+            "C4"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "acquired-3-criteria-partnership",
+      "status": "draft",
+      "series_id": "acquired-craft-and-partnership",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:34:36+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [],
+  "transcript_sha256": "cd9226887eeff070dcd21645bfc345230680b4954a30cbd1ef98aceb526ebcf6",
+  "library_meta": {
+    "episode_slug": "acquired-3-criteria-partnership",
+    "added_at": "2026-12-09T16:36:17+00:00",
+    "week": "2026-W50",
+    "editor_note": "Acquired 创始人精华片段：打造爆款商业播客的三条选品铁律与“五年半 50/50 合伙人”信任观",
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_run": "acquired-3-criteria-partnership-full-r1"
+  }
+}

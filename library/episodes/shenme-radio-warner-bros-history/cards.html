@@ -1,0 +1,767 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>《什么电台》网飞收购华纳与华纳兄弟百年编年史：从卖马放电影、有声革命到孤勇反纳粹 · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1a1917;     /* 主文字 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片边框 */
+  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
+  --accent-soft: #eff6ff;      /* 主强调浅底 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.35rem;       /* 故事卡标题字号 */
+  --body-size: 0.96rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #121211;
+    --bg-card: #1c1b19;
+    --bg-subtle: #252420;
+    --bg-pill: #2c2a26;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b2a8;
+    --text-muted: #8e887e;
+    --border-color: #312f2a;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --pot-high-bg: #14532d;
+    --pot-high-fg: #bbf7d0;
+    --pot-medium-bg: #78350f;
+    --pot-medium-fg: #fde68a;
+    --pot-low-bg: #292524;
+    --pot-low-fg: #d6d3d1;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #121211;
+  --bg-card: #1c1b19;
+  --bg-subtle: #252420;
+  --bg-pill: #2c2a26;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b2a8;
+  --text-muted: #8e887e;
+  --border-color: #312f2a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --pot-high-bg: #14532d;
+  --pot-high-fg: #bbf7d0;
+  --pot-medium-bg: #78350f;
+  --pot-medium-fg: #fde68a;
+  --pot-low-bg: #292524;
+  --pot-low-fg: #d6d3d1;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 8px 0;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fp-section {
+  margin-bottom: 36px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: 1fr;
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"] {
+  display: none;
+}
+
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+.fp-pill--jump {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fp-card-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 4px 0 4px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+
+/* ============================================================================
+   Theme Preset: warm-editorial（暖纸编辑风 · 默认）
+   适合：深度访谈精读、人物故事、双语知识卡片
+   ============================================================================ */
+:root {
+  --bg-page: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-pill: #ece9e1;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-color: #e4e0d8;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+
+  --stage-start: #0f766e;
+  --stage-obstacle: #b45309;
+  --stage-conflict: #be123c;
+  --stage-turn: #6d28d9;
+  --stage-development: #1d4ed8;
+
+  --card-radius: 16px;
+  --inner-radius: 10px;
+}
+
+.fp-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <h1 class="fp-episode-title">
+        <a href="#" target="_blank" rel="noopener noreferrer">《什么电台》网飞收购华纳与华纳兄弟百年编年史：从卖马放电影、有声革命到孤勇反纳粹</a>
+      </h1>
+      <p class="fp-episode-meta">什么电台 · 孔老师（Host (《什么电台》主播)）、小宋老师（Host (《什么电台》主播)） · 2026-12-10 · 本次核对范围 / Reviewed range · P1–P214</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-btn-group"><button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button></div></nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (8)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · 网飞 800 亿 vs 派拉蒙 1,000 亿竞购华纳，网飞看中什么？华纳三大板块谁最吸金？
+核心回应：网飞舍弃 CNN/Discovery，精准盯上华纳制片厂、HBO 流媒体与全球体验三大核心；行业潜规则是“想出名拍电影、想赚钱拍电视剧”，手握《老友记》《生活大爆炸》永久版权的电视制作部与独占高分美剧九成的 HBO 才是真现金牛。
+- 派拉蒙想千亿打包 WBD，网飞 800 亿精准剥离旧传媒只买三大核心板块：娱乐（电影/电视/独立 DC）、流媒体（HBO/Max）与全球体验（哈利波特展/游戏）。
+- 华纳电视部“替他台制作却独享永久版权”手握《老友记》《生活大爆炸》，HBO 更独占口碑前 30 美剧（除动画纪录片）90% 以上。
+“其实不成文的规定，想出名、拍电影、想赚钱、拍电视剧” — 小宋老师 (P25)
+结论边界：网飞与派拉蒙竞购报价为播客录制时新闻传闻口径；文稿中车载智驾语音提示已自动过滤。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P2–P46</span><span class="fp-pill">网飞收购华纳</span><span class="fp-pill">HBO</span><span class="fp-pill">电视版权模式</span><span class="fp-pill">好莱坞格局</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">网飞 800 亿 vs 派拉蒙 1,000 亿竞购华纳，网飞看中什么？华纳三大板块谁最吸金？</h3><p class="fp-answer"><strong>核心回应：</strong>网飞舍弃 CNN/Discovery，精准盯上华纳制片厂、HBO 流媒体与全球体验三大核心；行业潜规则是“想出名拍电影、想赚钱拍电视剧”，手握《老友记》《生活大爆炸》永久版权的电视制作部与独占高分美剧九成的 HBO 才是真现金牛。</p><ul class="fp-points"><li>派拉蒙想千亿打包 WBD，网飞 800 亿精准剥离旧传媒只买三大核心板块：娱乐（电影/电视/独立 DC）、流媒体（HBO/Max）与全球体验（哈利波特展/游戏）。<span class="fp-claim-tag">(C1)</span></li><li>华纳电视部“替他台制作却独享永久版权”手握《老友记》《生活大爆炸》，HBO 更独占口碑前 30 美剧（除动画纪录片）90% 以上。<span class="fp-claim-tag">(C2)</span></li></ul><blockquote class="fp-quote">“其实不成文的规定，想出名、拍电影、想赚钱、拍电视剧”<cite class="fp-quote-cite">— 小宋老师 (P25)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>网飞与派拉蒙竞购报价为播客录制时新闻传闻口径；文稿中车载智驾语音提示已自动过滤。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · Netflix ($80B) vs. Paramount ($100B+) for Warner: What is Netflix buying, and which Warner pillar prints money?
+Core Answer：Netflix skipped CNN/Discovery to bid ~$80B strictly for Warner&#x27;s studio, HBO/Max streaming, and global experiences. In Hollywood, movies bring fame while TV brings cash—Warner&#x27;s studio-owned hits (Friends, Big Bang Theory) and HBO&#x27;s unmatched prestige slate are the true crown jewels.
+- Netflix&#x27;s ~$80B bid targets Warner&#x27;s three jewels—Entertainment (film/TV/DC), Streaming (HBO/Max), and Global Experiences—leaving behind legacy Discovery/CNN networks.
+- Warner Bros. Television retains full IP on syndication giants like Friends and Big Bang Theory, while HBO commands 90%+ of top-30 prestige dramas.
+“其实不成文的规定，想出名、拍电影、想赚钱、拍电视剧” — 小宋老师 (P25)
+Boundary：Netflix/Paramount bid figures reflect news at recording time; incidental car ADAS voice alerts in ASR are ignored.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P2–P46</span><span class="fp-pill">Netflix Warner Bid</span><span class="fp-pill">HBO</span><span class="fp-pill">TV IP Model</span><span class="fp-pill">Hollywood</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Netflix ($80B) vs. Paramount ($100B+) for Warner: What is Netflix buying, and which Warner pillar prints money?</h3><p class="fp-answer"><strong>Core Answer：</strong>Netflix skipped CNN/Discovery to bid ~$80B strictly for Warner&#x27;s studio, HBO/Max streaming, and global experiences. In Hollywood, movies bring fame while TV brings cash—Warner&#x27;s studio-owned hits (Friends, Big Bang Theory) and HBO&#x27;s unmatched prestige slate are the true crown jewels.</p><ul class="fp-points"><li>Netflix&#x27;s ~$80B bid targets Warner&#x27;s three jewels—Entertainment (film/TV/DC), Streaming (HBO/Max), and Global Experiences—leaving behind legacy Discovery/CNN networks.<span class="fp-claim-tag">(C1)</span></li><li>Warner Bros. Television retains full IP on syndication giants like Friends and Big Bang Theory, while HBO commands 90%+ of top-30 prestige dramas.<span class="fp-claim-tag">(C2)</span></li></ul><blockquote class="fp-quote">“其实不成文的规定，想出名、拍电影、想赚钱、拍电视剧”<p class="fp-quote-trans">Hollywood has an unspoken rule: make movies for fame, make TV for money.</p><cite class="fp-quote-cite">— 小宋老师 (P25)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Netflix/Paramount bid figures reflect news at recording time; incidental car ADAS voice alerts in ASR are ignored.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · 网飞收购华纳为何让好莱坞导演界彻底崩溃？为什么说“被收购”反而是华纳百年常态？
+核心回应：网飞补齐百年 IP 长线运营、线下发行与顶级制片团队后将成第二个迪士尼级寡头，导演担忧议价权暴跌且院线窗口期名存实亡；但回看百年史，华纳每次拥抱新技术都伴随被收购，买主换了一代又一代，华纳却依然常青。
+- 网飞补齐 IP 长线运营与线下渠道将威胁院线窗口与导演议价权；但华纳百年屡次易主却历久弥新，买主消失了华纳还在。
+“导演行业确实彻底崩溃了，因为真的这两家公司一结合，他对于娱乐行业的话语权” — 小宋老师 (P55)
+结论边界：关于合并三年后院线窗口期可能消失属主播基于网飞历史策略的行业推演。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P47–P70</span><span class="fp-pill">院线窗口期</span><span class="fp-pill">导演议价权</span><span class="fp-pill">华纳百年史</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">网飞收购华纳为何让好莱坞导演界彻底崩溃？为什么说“被收购”反而是华纳百年常态？</h3><p class="fp-answer"><strong>核心回应：</strong>网飞补齐百年 IP 长线运营、线下发行与顶级制片团队后将成第二个迪士尼级寡头，导演担忧议价权暴跌且院线窗口期名存实亡；但回看百年史，华纳每次拥抱新技术都伴随被收购，买主换了一代又一代，华纳却依然常青。</p><ul class="fp-points"><li>网飞补齐 IP 长线运营与线下渠道将威胁院线窗口与导演议价权；但华纳百年屡次易主却历久弥新，买主消失了华纳还在。<span class="fp-claim-tag">(C3)</span></li></ul><blockquote class="fp-quote">“导演行业确实彻底崩溃了，因为真的这两家公司一结合，他对于娱乐行业的话语权”<cite class="fp-quote-cite">— 小宋老师 (P55)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>关于合并三年后院线窗口期可能消失属主播基于网飞历史策略的行业推演。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · Why did Netflix&#x27;s bid terrify Hollywood directors—and why has Warner outlived every acquirer for a century?
+Core Answer：Adding Warner&#x27;s century-old IP management, theatrical distribution, and studios turns Netflix into a second Disney-scale giant—terrifying directors over leverage and theatrical windows. Yet Warner has survived waves of buyers for 100+ years precisely because it always embraces new tech early.
+- A Netflix–Warner tie-up threatens theatrical windows and director leverage, yet Warner&#x27;s 100-year history shows acquirers come and go while the studio endures.
+“导演行业确实彻底崩溃了，因为真的这两家公司一结合，他对于娱乐行业的话语权” — 小宋老师 (P55)
+Boundary：Expectations that theatrical windows could erode after three years are the hosts&#x27; industry analysis.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P47–P70</span><span class="fp-pill">Theatrical Window</span><span class="fp-pill">Director Leverage</span><span class="fp-pill">Warner Resilience</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why did Netflix&#x27;s bid terrify Hollywood directors—and why has Warner outlived every acquirer for a century?</h3><p class="fp-answer"><strong>Core Answer：</strong>Adding Warner&#x27;s century-old IP management, theatrical distribution, and studios turns Netflix into a second Disney-scale giant—terrifying directors over leverage and theatrical windows. Yet Warner has survived waves of buyers for 100+ years precisely because it always embraces new tech early.</p><ul class="fp-points"><li>A Netflix–Warner tie-up threatens theatrical windows and director leverage, yet Warner&#x27;s 100-year history shows acquirers come and go while the studio endures.<span class="fp-claim-tag">(C3)</span></li></ul><blockquote class="fp-quote">“导演行业确实彻底崩溃了，因为真的这两家公司一结合，他对于娱乐行业的话语权”<p class="fp-quote-trans">Hollywood directors melted down—because combining those two creates Disney-level clout over the entire industry.</p><cite class="fp-quote-cite">— 小宋老师 (P55)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Expectations that theatrical windows could erode after three years are the hosts&#x27; industry analysis.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q3 · 华纳四兄弟最初怎么起家？小弟杰克如何靠一卷曝光报废的胶片秀出超前百年的营销脑洞？
+核心回应：四位波兰犹太移民兄弟靠父亲典当金表、卖掉拉车马买二手放映机，抓住欧洲务工者花 5 分钱看镍币影院的风口起步；升级发行商后，浮夸小弟杰克竟把一卷曝光过度、人脸全发黑的废片包装成“全美首部全有色人种电影”卖了出去。
+- 好莱坞早期巨头多由欧洲犹太移民创立；华纳父子卖马当金表买放映机切入 5 分钱镍币影院，四兄弟早早形成管钱、发行、技术、表演的分工雏形。
+- 升级发行商后，小弟杰克把曝光过度导致人脸全黑的报废胶片包装成“全美首部全有色人种出演电影”，营销鬼才初露锋芒。
+“他把他们家引以为生的这样的一个拉车的马给卖了，以及他把自己非常珍贵的一颗金表” — 小宋老师 (P71)
+结论边界：杰克将曝光过度的废片包装推销的桥段为主播援引好莱坞影史轶闻。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P71–P94</span><span class="fp-pill">华纳四兄弟</span><span class="fp-pill">镍币影院</span><span class="fp-pill">好莱坞移民史</span><span class="fp-pill">营销鬼才</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">华纳四兄弟最初怎么起家？小弟杰克如何靠一卷曝光报废的胶片秀出超前百年的营销脑洞？</h3><p class="fp-answer"><strong>核心回应：</strong>四位波兰犹太移民兄弟靠父亲典当金表、卖掉拉车马买二手放映机，抓住欧洲务工者花 5 分钱看镍币影院的风口起步；升级发行商后，浮夸小弟杰克竟把一卷曝光过度、人脸全发黑的废片包装成“全美首部全有色人种电影”卖了出去。</p><ul class="fp-points"><li>好莱坞早期巨头多由欧洲犹太移民创立；华纳父子卖马当金表买放映机切入 5 分钱镍币影院，四兄弟早早形成管钱、发行、技术、表演的分工雏形。<span class="fp-claim-tag">(C4)</span></li><li>升级发行商后，小弟杰克把曝光过度导致人脸全黑的报废胶片包装成“全美首部全有色人种出演电影”，营销鬼才初露锋芒。<span class="fp-claim-tag">(C5)</span></li></ul><blockquote class="fp-quote">“他把他们家引以为生的这样的一个拉车的马给卖了，以及他把自己非常珍贵的一颗金表”<cite class="fp-quote-cite">— 小宋老师 (P71)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>杰克将曝光过度的废片包装推销的桥段为主播援引好莱坞影史轶闻。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q3 · How did the four immigrant Warner brothers start—and how did Jack turn a ruined film into a marketing stunt?
+Core Answer：Starting when their Polish-Jewish father pawned his gold watch and sold the family horse for a used projector, the four brothers rode the 5-cent Nickelodeon boom. Later, showman youngest brother Jack saved an overexposed film with blackened faces by marketing it as America&#x27;s first all-Black-cast movie.
+- Like other Hollywood founders, the Polish-Jewish Warners began by selling their horse and gold watch to open a 5-cent Nickelodeon, splitting finance, distribution, tech, and showmanship.
+- When an overexposed reel turned actors&#x27; faces dark, Jack Warner pitched it as America&#x27;s first all-Black-cast film.
+“他把他们家引以为生的这样的一个拉车的马给卖了，以及他把自己非常珍贵的一颗金表” — 小宋老师 (P71)
+Boundary：Jack Warner&#x27;s overexposed-reel anecdote is recounted as classic Hollywood lore by the hosts.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P71–P94</span><span class="fp-pill">Warner Brothers</span><span class="fp-pill">Nickelodeon</span><span class="fp-pill">Hollywood Origins</span><span class="fp-pill">Marketing Stunt</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How did the four immigrant Warner brothers start—and how did Jack turn a ruined film into a marketing stunt?</h3><p class="fp-answer"><strong>Core Answer：</strong>Starting when their Polish-Jewish father pawned his gold watch and sold the family horse for a used projector, the four brothers rode the 5-cent Nickelodeon boom. Later, showman youngest brother Jack saved an overexposed film with blackened faces by marketing it as America&#x27;s first all-Black-cast movie.</p><ul class="fp-points"><li>Like other Hollywood founders, the Polish-Jewish Warners began by selling their horse and gold watch to open a 5-cent Nickelodeon, splitting finance, distribution, tech, and showmanship.<span class="fp-claim-tag">(C4)</span></li><li>When an overexposed reel turned actors&#x27; faces dark, Jack Warner pitched it as America&#x27;s first all-Black-cast film.<span class="fp-claim-tag">(C5)</span></li></ul><blockquote class="fp-quote">“他把他们家引以为生的这样的一个拉车的马给卖了，以及他把自己非常珍贵的一颗金表”<p class="fp-quote-trans">Their father sold the family&#x27;s workhorse and pawned his prized gold watch to buy a secondhand projector.</p><cite class="fp-quote-cite">— 小宋老师 (P71)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Jack Warner&#x27;s overexposed-reel anecdote is recounted as classic Hollywood lore by the hosts.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q4 · 华纳如何发明好莱坞第一笔“后端分红”？为什么早期真正养活华纳的头号巨星是一条狗？
+核心回应：1918 年缺钱买《我在德国的四年》版权，大哥哈利发明“后端利润分红”一战净赚 150 万美元进军好莱坞；但在巨头夹击下濒临破产的头六年，真正零绯闻零官司、每片必赚养活华纳的王牌巨星竟是一条德国牧羊犬“任丁丁”。
+- 1918 年靠三哥眼光与大哥发明好莱坞首笔后端分红（Backend Deal）拿下《我在德国的四年》赚 150 万美元，1919 年正式立足好莱坞。
+- 1919–1925 年濒临破产之际，每拍必赚、零绯闻零官司的德国牧羊犬“任丁丁（Rin Tin Tin）”成了养活华纳的头号宠物巨星。
+“因为第一个让华纳活下来的明星就是一条狗” — 小宋老师 (P105)
+结论边界：主播同时调侃好莱坞“净利润后端分红”后来因制片厂财务做账频频引发大牌明星官司。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P95–P115</span><span class="fp-pill">后端分红</span><span class="fp-pill">任丁丁</span><span class="fp-pill">华纳发家史</span><span class="fp-pill">好莱坞会计</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">华纳如何发明好莱坞第一笔“后端分红”？为什么早期真正养活华纳的头号巨星是一条狗？</h3><p class="fp-answer"><strong>核心回应：</strong>1918 年缺钱买《我在德国的四年》版权，大哥哈利发明“后端利润分红”一战净赚 150 万美元进军好莱坞；但在巨头夹击下濒临破产的头六年，真正零绯闻零官司、每片必赚养活华纳的王牌巨星竟是一条德国牧羊犬“任丁丁”。</p><ul class="fp-points"><li>1918 年靠三哥眼光与大哥发明好莱坞首笔后端分红（Backend Deal）拿下《我在德国的四年》赚 150 万美元，1919 年正式立足好莱坞。<span class="fp-claim-tag">(C6)</span></li><li>1919–1925 年濒临破产之际，每拍必赚、零绯闻零官司的德国牧羊犬“任丁丁（Rin Tin Tin）”成了养活华纳的头号宠物巨星。<span class="fp-claim-tag">(C7)</span></li></ul><blockquote class="fp-quote">“因为第一个让华纳活下来的明星就是一条狗”<cite class="fp-quote-cite">— 小宋老师 (P105)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>主播同时调侃好莱坞“净利润后端分红”后来因制片厂财务做账频频引发大牌明星官司。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q4 · How did Warner invent Hollywood&#x27;s first backend deal—and why did a German Shepherd save the studio?
+Core Answer：Too broke to buy rights to My Four Years in Germany in 1918, Harry Warner invented Hollywood&#x27;s first backend profit-sharing deal—netting $1.5M to enter Hollywood. Yet during lean early years, their bankable, scandal-free savior was a German Shepherd star: Rin Tin Tin.
+- Harry Warner&#x27;s pioneering backend profit-sharing deal on My Four Years in Germany earned $1.5M in 1918, funding their move to Hollywood.
+- From 1919–1925, German Shepherd star Rin Tin Tin kept the struggling studio afloat with reliable, lawsuit-free box office hits.
+“因为第一个让华纳活下来的明星就是一条狗” — 小宋老师 (P105)
+Boundary：The hosts note backend net-profit deals later became infamous for Hollywood accounting lawsuits.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P95–P115</span><span class="fp-pill">Backend Deal</span><span class="fp-pill">Rin Tin Tin</span><span class="fp-pill">Studio Survival</span><span class="fp-pill">Hollywood History</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How did Warner invent Hollywood&#x27;s first backend deal—and why did a German Shepherd save the studio?</h3><p class="fp-answer"><strong>Core Answer：</strong>Too broke to buy rights to My Four Years in Germany in 1918, Harry Warner invented Hollywood&#x27;s first backend profit-sharing deal—netting $1.5M to enter Hollywood. Yet during lean early years, their bankable, scandal-free savior was a German Shepherd star: Rin Tin Tin.</p><ul class="fp-points"><li>Harry Warner&#x27;s pioneering backend profit-sharing deal on My Four Years in Germany earned $1.5M in 1918, funding their move to Hollywood.<span class="fp-claim-tag">(C6)</span></li><li>From 1919–1925, German Shepherd star Rin Tin Tin kept the struggling studio afloat with reliable, lawsuit-free box office hits.<span class="fp-claim-tag">(C7)</span></li></ul><blockquote class="fp-quote">“因为第一个让华纳活下来的明星就是一条狗”<p class="fp-quote-trans">The very first star who kept Warner Bros. alive was literally a dog.</p><cite class="fp-quote-cite">— 小宋老师 (P105)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The hosts note backend net-profit deals later became infamous for Hollywood accounting lawsuits.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q5 · 华纳如何凭有声电影一跃成一线巨头？黑胶 33⅓ 转速和影史第一句对白藏着什么戏剧幕后？
+核心回应：技术狂人三哥山姆顶着大哥“谁想听演员说话”的嘲笑借债 700 万押注维他风（同步 11 分钟胶片竟定下今天黑胶 33⅓ 转速）；1927 年《爵士歌王》主演忘关麦一句即兴闲聊成了影史第一句对白并启发迪士尼，可山姆却在首映前几天操劳病逝。
+- 三哥山姆力排众议借 700 万买断维他风并拒绝携技术投奔派拉蒙；为匹配 11 分钟胶片放大唱片、放慢转速，奠定沿用至今的黑胶 33⅓ 转速。
+- 《爵士歌王》主演忘关麦即兴喊出“Wait a minute, you ain&#x27;t heard nothing yet”成就影史第一句对白并启发迪士尼做《威利号汽船》；山姆却于首映前夕年仅 40 岁病逝。
+“这句话就是电影史上的第一句有声电影对白” — 孔老师 (P136)
+结论边界：“33⅓ RPM 源于维他风”与《威利号汽船》受《爵士歌王》启发均为主播整理的经典影史考据。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P116–P152</span><span class="fp-pill">有声电影</span><span class="fp-pill">爵士歌王</span><span class="fp-pill">维他风</span><span class="fp-pill">黑胶33转速</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">华纳如何凭有声电影一跃成一线巨头？黑胶 33⅓ 转速和影史第一句对白藏着什么戏剧幕后？</h3><p class="fp-answer"><strong>核心回应：</strong>技术狂人三哥山姆顶着大哥“谁想听演员说话”的嘲笑借债 700 万押注维他风（同步 11 分钟胶片竟定下今天黑胶 33⅓ 转速）；1927 年《爵士歌王》主演忘关麦一句即兴闲聊成了影史第一句对白并启发迪士尼，可山姆却在首映前几天操劳病逝。</p><ul class="fp-points"><li>三哥山姆力排众议借 700 万买断维他风并拒绝携技术投奔派拉蒙；为匹配 11 分钟胶片放大唱片、放慢转速，奠定沿用至今的黑胶 33⅓ 转速。<span class="fp-claim-tag">(C8)</span></li><li>《爵士歌王》主演忘关麦即兴喊出“Wait a minute, you ain&#x27;t heard nothing yet”成就影史第一句对白并启发迪士尼做《威利号汽船》；山姆却于首映前夕年仅 40 岁病逝。<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“这句话就是电影史上的第一句有声电影对白”<cite class="fp-quote-cite">— 孔老师 (P136)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“33⅓ RPM 源于维他风”与《威利号汽船》受《爵士歌王》启发均为主播整理的经典影史考据。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q5 · How did Vitaphone and The Jazz Singer catapult Warner to the top—and invent the 33⅓ RPM vinyl standard?
+Core Answer：Defying Harry&#x27;s sneer (&#x27;who wants to hear actors talk?&#x27;), tech-obsessed Sam Warner borrowed $7M for Bell Labs&#x27; Vitaphone—creating today&#x27;s 33⅓ RPM vinyl speed to match 11-minute film reels. In 1927&#x27;s The Jazz Singer, an unscripted hot-mic ad-lib became cinema&#x27;s first spoken line and inspired Disney, though Sam tragically died days before the premiere.
+- Sam Warner borrowed $7M for Vitaphone (refusing to defect to Paramount); syncing discs to 11-minute film reels established today&#x27;s 33⅓ RPM vinyl standard.
+- Al Jolson&#x27;s accidental hot-mic ad-lib in The Jazz Singer became cinema&#x27;s first spoken line and inspired Disney&#x27;s Steamboat Willie—days after Sam Warner died at 40.
+“这句话就是电影史上的第一句有声电影对白” — 孔老师 (P136)
+Boundary：The 33⅓ RPM origin and Steamboat Willie inspiration are classic film-history facts cited by the hosts.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P116–P152</span><span class="fp-pill">Talkies</span><span class="fp-pill">The Jazz Singer</span><span class="fp-pill">Vitaphone</span><span class="fp-pill">33⅓ RPM Vinyl</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How did Vitaphone and The Jazz Singer catapult Warner to the top—and invent the 33⅓ RPM vinyl standard?</h3><p class="fp-answer"><strong>Core Answer：</strong>Defying Harry&#x27;s sneer (&#x27;who wants to hear actors talk?&#x27;), tech-obsessed Sam Warner borrowed $7M for Bell Labs&#x27; Vitaphone—creating today&#x27;s 33⅓ RPM vinyl speed to match 11-minute film reels. In 1927&#x27;s The Jazz Singer, an unscripted hot-mic ad-lib became cinema&#x27;s first spoken line and inspired Disney, though Sam tragically died days before the premiere.</p><ul class="fp-points"><li>Sam Warner borrowed $7M for Vitaphone (refusing to defect to Paramount); syncing discs to 11-minute film reels established today&#x27;s 33⅓ RPM vinyl standard.<span class="fp-claim-tag">(C8)</span></li><li>Al Jolson&#x27;s accidental hot-mic ad-lib in The Jazz Singer became cinema&#x27;s first spoken line and inspired Disney&#x27;s Steamboat Willie—days after Sam Warner died at 40.<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“这句话就是电影史上的第一句有声电影对白”<p class="fp-quote-trans">Wait a minute, you ain&#x27;t heard nothing yet—cinema&#x27;s accidental first spoken line.</p><cite class="fp-quote-cite">— 孔老师 (P136)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The 33⅓ RPM origin and Steamboat Willie inspiration are classic film-history facts cited by the hosts.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q6 · 1929 年大萧条各大影厂焦头烂额，华纳靠什么百年前的“泛娱乐”打法弯道超车？
+核心回应：大哥哈利在大萧条中不把鸡蛋放进一个篮子：豪掷 1,000 万美元买下音乐出版公司，并创办兔八哥《乐一通》与《欢乐旋律》动画厂牌，硬性规定在电影开场贴片用动画推自家曲库，早在百年前就跑通了电影+音乐+动画交叉整合营销（Synergy）。
+- 大萧条期豪掷 1,000 万美元收购音乐出版并创办《乐一通》兔八哥动画贴片推歌，百年前跑通跨媒介整合营销与 IP 闭环。
+“我不光要做电影，我要想办法把电影和周围的娱乐产业可以进行相联合” — 孔老师 (P167)
+结论边界：山姆去世后大哥哈利与小弟杰克矛盾失去缓冲，而哈利 23 岁才子儿子路易斯因在古巴摔断智齿感染早逝更添家族悲剧色彩。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P153–P176</span><span class="fp-pill">大萧条逆袭</span><span class="fp-pill">兔八哥</span><span class="fp-pill">整合营销</span><span class="fp-pill">泛娱乐</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">1929 年大萧条各大影厂焦头烂额，华纳靠什么百年前的“泛娱乐”打法弯道超车？</h3><p class="fp-answer"><strong>核心回应：</strong>大哥哈利在大萧条中不把鸡蛋放进一个篮子：豪掷 1,000 万美元买下音乐出版公司，并创办兔八哥《乐一通》与《欢乐旋律》动画厂牌，硬性规定在电影开场贴片用动画推自家曲库，早在百年前就跑通了电影+音乐+动画交叉整合营销（Synergy）。</p><ul class="fp-points"><li>大萧条期豪掷 1,000 万美元收购音乐出版并创办《乐一通》兔八哥动画贴片推歌，百年前跑通跨媒介整合营销与 IP 闭环。<span class="fp-claim-tag">(C10)</span></li></ul><blockquote class="fp-quote">“我不光要做电影，我要想办法把电影和周围的娱乐产业可以进行相联合”<cite class="fp-quote-cite">— 孔老师 (P167)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>山姆去世后大哥哈利与小弟杰克矛盾失去缓冲，而哈利 23 岁才子儿子路易斯因在古巴摔断智齿感染早逝更添家族悲剧色彩。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q6 · How did Warner outmaneuver rivals during the Great Depression using 1929 &#x27;pan-entertainment synergy&#x27;?
+Core Answer：Refusing to rely on movies alone in the 1929 Depression, Harry Warner spent $10M buying music publishers and launched Looney Tunes and Merrie Melodies—mandating animated shorts before films to promote Warner&#x27;s song catalog in a pioneering cross-media synergy loop.
+- Buying music publishers for $10M and launching Looney Tunes shorts to promote Warner songs before features pioneered cross-media synergy in 1929.
+“我不光要做电影，我要想办法把电影和周围的娱乐产业可以进行相联合” — 孔老师 (P167)
+Boundary：Following Sam&#x27;s death, Harry and Jack lost their mediator—deepened when Harry&#x27;s 23-year-old son Lewis died of a tooth infection in Cuba.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P153–P176</span><span class="fp-pill">Great Depression</span><span class="fp-pill">Looney Tunes</span><span class="fp-pill">Synergy</span><span class="fp-pill">IP Flywheel</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How did Warner outmaneuver rivals during the Great Depression using 1929 &#x27;pan-entertainment synergy&#x27;?</h3><p class="fp-answer"><strong>Core Answer：</strong>Refusing to rely on movies alone in the 1929 Depression, Harry Warner spent $10M buying music publishers and launched Looney Tunes and Merrie Melodies—mandating animated shorts before films to promote Warner&#x27;s song catalog in a pioneering cross-media synergy loop.</p><ul class="fp-points"><li>Buying music publishers for $10M and launching Looney Tunes shorts to promote Warner songs before features pioneered cross-media synergy in 1929.<span class="fp-claim-tag">(C10)</span></li></ul><blockquote class="fp-quote">“我不光要做电影，我要想办法把电影和周围的娱乐产业可以进行相联合”<p class="fp-quote-trans">Not just movies—I&#x27;ll link movies with surrounding entertainment industries so they lift each other up.</p><cite class="fp-quote-cite">— 孔老师 (P167)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Following Sam&#x27;s death, Harry and Jack lost their mediator—deepened when Harry&#x27;s 23-year-old son Lewis died of a tooth infection in Cuba.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q7 · 华纳的“黑色电影与工人阶级现实主义”美学，竟然是从省钱逼出来的？
+核心回应：买不起派拉蒙烧钱的柔光“蝴蝶光”梦幻豪宅，穷苦移民出身的华纳改用廉价硬光与浓重阴影、快节奏叙事，竟催生出黑色电影（Film Noir）；同时哈利坚持电影要有社会责任感，《亡命者》直接促成全美监狱改革，《黑色军团》更硬刚三 K 党胜诉。
+- 没钱拍派拉蒙梦幻柔光，靠省钱硬光阴影拍出黑色电影与快节奏工人阶级题材，《亡命者》推动监狱改革，《黑色军团》反击三 K 党胜诉。
+“所以说他们的电影尽管后面大家有钱了，但是依然保持了那种我们叫做坚韧现实主义” — 小宋老师 (P184)
+结论边界：关于海斯法典（Hays Code）出台后对现实主义尖锐题材的约束在下一节反纳粹历史中继续展开。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P177–P199</span><span class="fp-pill">黑色电影</span><span class="fp-pill">现实主义</span><span class="fp-pill">监狱改革</span><span class="fp-pill">华纳美学</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">华纳的“黑色电影与工人阶级现实主义”美学，竟然是从省钱逼出来的？</h3><p class="fp-answer"><strong>核心回应：</strong>买不起派拉蒙烧钱的柔光“蝴蝶光”梦幻豪宅，穷苦移民出身的华纳改用廉价硬光与浓重阴影、快节奏叙事，竟催生出黑色电影（Film Noir）；同时哈利坚持电影要有社会责任感，《亡命者》直接促成全美监狱改革，《黑色军团》更硬刚三 K 党胜诉。</p><ul class="fp-points"><li>没钱拍派拉蒙梦幻柔光，靠省钱硬光阴影拍出黑色电影与快节奏工人阶级题材，《亡命者》推动监狱改革，《黑色军团》反击三 K 党胜诉。<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“所以说他们的电影尽管后面大家有钱了，但是依然保持了那种我们叫做坚韧现实主义”<cite class="fp-quote-cite">— 小宋老师 (P184)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>关于海斯法典（Hays Code）出台后对现实主义尖锐题材的约束在下一节反纳粹历史中继续展开。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q7 · How did Warner&#x27;s thriftiness—and immigrant roots—birth Film Noir and socially conscious cinema?
+Core Answer：Unable to match Paramount&#x27;s lavish soft-lit fantasies, budget-conscious Warner used stark hard lighting, heavy shadows, and brisk pacing—helping pioneer Film Noir. Driven by Harry&#x27;s social conscience, I Am a Fugitive from a Chain Gang sparked US prison reform and Black Legion beat the KKK in court.
+- Thrifty hard lighting and shadows birthed gritty Film Noir and working-class realism—sparking prison reform (Chain Gang) and beating a KKK lawsuit (Black Legion).
+“所以说他们的电影尽管后面大家有钱了，但是依然保持了那种我们叫做坚韧现实主义” — 小宋老师 (P184)
+Boundary：Hays Code restrictions on politically sensitive films carry directly into the anti-Nazi story in the next unit.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P177–P199</span><span class="fp-pill">Film Noir</span><span class="fp-pill">Social Realism</span><span class="fp-pill">Prison Reform</span><span class="fp-pill">Studio Style</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How did Warner&#x27;s thriftiness—and immigrant roots—birth Film Noir and socially conscious cinema?</h3><p class="fp-answer"><strong>Core Answer：</strong>Unable to match Paramount&#x27;s lavish soft-lit fantasies, budget-conscious Warner used stark hard lighting, heavy shadows, and brisk pacing—helping pioneer Film Noir. Driven by Harry&#x27;s social conscience, I Am a Fugitive from a Chain Gang sparked US prison reform and Black Legion beat the KKK in court.</p><ul class="fp-points"><li>Thrifty hard lighting and shadows birthed gritty Film Noir and working-class realism—sparking prison reform (Chain Gang) and beating a KKK lawsuit (Black Legion).<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“所以说他们的电影尽管后面大家有钱了，但是依然保持了那种我们叫做坚韧现实主义”<p class="fp-quote-trans">Even after they got rich, their films kept that gritty, hard-edged realism.</p><cite class="fp-quote-cite">— 小宋老师 (P184)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Hays Code restrictions on politically sensitive films carry directly into the anti-Nazi story in the next unit.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q8 · 宁可自断占全年近半利润的欧洲市场：华纳为何成二战前夕好莱坞唯一率先反纳粹的制片厂？
+核心回应：二战前欧洲贡献了好莱坞近半利润，其他巨头甚至主动把影片送交纳粹宣传部审片删改；唯有犹太移民出身、且柏林办事处主任遭纳粹殴打致死的华纳，在海斯法典禁令与人身威胁下率先自断财路、停止向纳粹德国发行电影。
+- 欧洲曾占好莱坞近半利润、同行甚至送片给纳粹审阅，唯独华纳在柏林主任被害后顶着威胁率先主动停发德国电影、自断经济来源抗争。
+“华纳是正儿八经的通过自断自己的一颗经济来源来体现自己的这样的一个问题” — 小宋老师 (P211)
+结论边界：转写文稿于 P214 讲述华纳准备借前 FBI 特工新闻筹拍反纳粹大片（即《一个纳粹间谍的自白》）处截断，完整上集内容已全部覆盖。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P200–P214</span><span class="fp-pill">反纳粹</span><span class="fp-pill">海斯法典</span><span class="fp-pill">企业价值观</span><span class="fp-pill">好莱坞影史</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">宁可自断占全年近半利润的欧洲市场：华纳为何成二战前夕好莱坞唯一率先反纳粹的制片厂？</h3><p class="fp-answer"><strong>核心回应：</strong>二战前欧洲贡献了好莱坞近半利润，其他巨头甚至主动把影片送交纳粹宣传部审片删改；唯有犹太移民出身、且柏林办事处主任遭纳粹殴打致死的华纳，在海斯法典禁令与人身威胁下率先自断财路、停止向纳粹德国发行电影。</p><ul class="fp-points"><li>欧洲曾占好莱坞近半利润、同行甚至送片给纳粹审阅，唯独华纳在柏林主任被害后顶着威胁率先主动停发德国电影、自断经济来源抗争。<span class="fp-claim-tag">(C12)</span></li></ul><blockquote class="fp-quote">“华纳是正儿八经的通过自断自己的一颗经济来源来体现自己的这样的一个问题”<cite class="fp-quote-cite">— 小宋老师 (P211)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>转写文稿于 P214 讲述华纳准备借前 FBI 特工新闻筹拍反纳粹大片（即《一个纳粹间谍的自白》）处截断，完整上集内容已全部覆盖。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q8 · Forfeiting ~50% of profits: Why was Warner Bros. the first Hollywood studio to cut off Nazi Germany?
+Core Answer：While Europe drove ~50% of Hollywood profits and rival studios let Nazi censors edit their films, the Polish-Jewish Warners—after their Berlin office chief was beaten to death by Nazis—braved death threats and Hays Code bans to become the first studio to cut off Nazi Germany.
+- While rivals submitted films to Nazi censors to protect European profits, Warner cut off Nazi Germany after its Berlin manager was killed—sacrificing major revenue on principle.
+“华纳是正儿八经的通过自断自己的一颗经济来源来体现自己的这样的一个问题” — 小宋老师 (P211)
+Boundary：The local transcript cuts off at P214 just as the hosts introduce Warner&#x27;s anti-Nazi film inspired by an ex-FBI agent (Confessions of a Nazi Spy).
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P200–P214</span><span class="fp-pill">Anti-Nazi Stand</span><span class="fp-pill">Hays Code</span><span class="fp-pill">Corporate Courage</span><span class="fp-pill">Film History</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Forfeiting ~50% of profits: Why was Warner Bros. the first Hollywood studio to cut off Nazi Germany?</h3><p class="fp-answer"><strong>Core Answer：</strong>While Europe drove ~50% of Hollywood profits and rival studios let Nazi censors edit their films, the Polish-Jewish Warners—after their Berlin office chief was beaten to death by Nazis—braved death threats and Hays Code bans to become the first studio to cut off Nazi Germany.</p><ul class="fp-points"><li>While rivals submitted films to Nazi censors to protect European profits, Warner cut off Nazi Germany after its Berlin manager was killed—sacrificing major revenue on principle.<span class="fp-claim-tag">(C12)</span></li></ul><blockquote class="fp-quote">“华纳是正儿八经的通过自断自己的一颗经济来源来体现自己的这样的一个问题”<p class="fp-quote-trans">Warner genuinely severed one of its own major revenue streams to stand up for what it believed.</p><cite class="fp-quote-cite">— 小宋老师 (P211)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The local transcript cuts off at P214 just as the hosts introduce Warner&#x27;s anti-Nazi film inspired by an ex-FBI agent (Confessions of a Nazi Spy).</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="网飞 800 亿抢华纳为何吓坏好莱坞导演？拆解华纳百年最吸金的三大底牌
+派拉蒙愿出千亿整体打包，网飞为何偏偏只花 800 亿精准“掐尖”华纳核心？它真正馋的是什么？
+
+【起点】网飞完全看不上 CNN 与 Discovery 探索频道等传统传媒包袱，一门心思只买华纳的三大精锐：制片娱乐部、HBO/Max 流媒体，以及含哈利波特主题展和游戏的全球体验部。
+【阻力】好莱坞潜规则是“想出名拍电影、想赚钱拍电视剧”：华纳电视部独创“帮他台拍剧却死握永久版权”手握《老友记》《生活大爆炸》，HBO 更独占口碑前 30 美剧九成江山。
+【冲突】连爆十年的《怪奇物语》都难变出衍生宇宙，网飞做游戏也屡战屡败；一旦吃下华纳的顶流团队、线下发行与百年 IP 运营能力，立马化身第二个迪士尼。
+【转折】导演们清楚，网飞口头承诺保留院线窗口期顶多撑两三年，一旦寡头成型、议价权崩塌，整个电影工业的游戏规则都会被彻底改写。
+【发展】每逢科技巨变华纳都在被巨头争抢，但一百年过去，昔日无数收购方早已烟消云散，华纳的 IP 与内容生命力却依然坚挺至今。
+
+Source: 《什么电台》网飞收购华纳与华纳兄弟百年编年史：从卖马放电影、有声革命到孤勇反纳粹 (什么电台)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">《什么电台》华纳百年编年史：网飞 800 亿竞购、狗明星任丁丁、有声革命与孤勇反纳粹</span><span class="fp-pill fp-pill--mono">← netflix-bid-and-warner-three-pillars</span><span class="fp-pill fp-pill--mono">← why-directors-panic-and-century-resilience</span><span class="fp-pill">网飞收购华纳</span><span class="fp-pill">HBO</span><span class="fp-pill">电视版权</span><span class="fp-pill">院线窗口期</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">网飞 800 亿抢华纳为何吓坏好莱坞导演？拆解华纳百年最吸金的三大底牌</h3><p class="fp-core-q">派拉蒙愿出千亿整体打包，网飞为何偏偏只花 800 亿精准“掐尖”华纳核心？它真正馋的是什么？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 围绕华纳兄弟探索的收购战打响：派拉蒙出千亿要全盘，网飞只出 800 亿精准掐尖。</p><p class="fp-preview-row"><strong>阻力</strong> 外界总盯着哈利波特与 DC 电影，却忽略华纳最狠的印钞机藏在电视与 HBO 里。</p><p class="fp-preview-row"><strong>冲突</strong> 网飞虽然极会赚钱，却恰恰缺华纳百年沉淀的 IP 长线运营、游戏与线下发行网。</p><p class="fp-preview-row"><strong>转折</strong> 消息一出好莱坞导演界彻底崩溃：巨头一合并，独立电影与院线窗口期恐将失守。</p><p class="fp-preview-row"><strong>发展</strong> 可翻开华纳百年史才发现：买主换了一茬又一茬，“被收购”恰是它穿越时代的常态。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C1</span><p class="fp-stage-body">网飞完全看不上 CNN 与 Discovery 探索频道等传统传媒包袱，一门心思只买华纳的三大精锐：制片娱乐部、HBO/Max 流媒体，以及含哈利波特主题展和游戏的全球体验部。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C2</span><p class="fp-stage-body">好莱坞潜规则是“想出名拍电影、想赚钱拍电视剧”：华纳电视部独创“帮他台拍剧却死握永久版权”手握《老友记》《生活大爆炸》，HBO 更独占口碑前 30 美剧九成江山。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C1, C3</span><p class="fp-stage-body">连爆十年的《怪奇物语》都难变出衍生宇宙，网飞做游戏也屡战屡败；一旦吃下华纳的顶流团队、线下发行与百年 IP 运营能力，立马化身第二个迪士尼。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C3</span><p class="fp-stage-body">导演们清楚，网飞口头承诺保留院线窗口期顶多撑两三年，一旦寡头成型、议价权崩塌，整个电影工业的游戏规则都会被彻底改写。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C3</span><p class="fp-stage-body">每逢科技巨变华纳都在被巨头争抢，但一百年过去，昔日无数收购方早已烟消云散，华纳的 IP 与内容生命力却依然坚挺至今。</p></div></div><details class="fp-sources"><summary>查看原文溯源（3 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P9 · 小宋老师（推断） — “网飞其实斥资的800多亿美金，它只是买下来华纳所属的那部分”</li><li><code>C2</code> · P25 · 小宋老师（推断） — “其实不成文的规定，想出名、拍电影、想赚钱、拍电视剧”</li><li><code>C3</code> · P55 · 小宋老师（推断） — “导演行业确实彻底崩溃了，因为真的这两家公司一结合，他对于娱乐行业的话语权”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Why Netflix&#x27;s $80B Bid for Warner Terrified Directors: Inside Warner&#x27;s 3 Crown Jewels
+Why did Netflix bid ~$80B strictly for Warner&#x27;s studio and HBO while leaving CNN behind—and why are directors panicking?
+
+【Start】Netflix ignored legacy Discovery and CNN networks, cherry-picking only Warner&#x27;s Entertainment studio, HBO/Max streaming, and Global Experiences (theme parks, games).
+【Obstacle】Following Hollywood&#x27;s rule—movies for fame, TV for money—Warner Bros. Television kept permanent IP on Friends and Big Bang Theory, while HBO holds 90%+ of top prestige dramas.
+【Conflict】Even Stranger Things struggled to become a multi-format franchise; absorbing Warner instantly fills Netflix&#x27;s biggest structural gaps.
+【Turn】Filmmakers fear independent cinema loses bargaining power and theatrical windows could vanish within three years.
+【Development】Across every tech wave from talkies to streaming, buyers come and go—and Warner&#x27;s content engine keeps outliving them all.
+
+Source: 《什么电台》网飞收购华纳与华纳兄弟百年编年史：从卖马放电影、有声革命到孤勇反纳粹 (什么电台)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">《什么电台》华纳百年编年史：网飞 800 亿竞购、狗明星任丁丁、有声革命与孤勇反纳粹</span><span class="fp-pill fp-pill--mono">← netflix-bid-and-warner-three-pillars</span><span class="fp-pill fp-pill--mono">← why-directors-panic-and-century-resilience</span><span class="fp-pill">Netflix Warner</span><span class="fp-pill">HBO</span><span class="fp-pill">TV Cash Cow</span><span class="fp-pill">Theatrical Window</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why Netflix&#x27;s $80B Bid for Warner Terrified Directors: Inside Warner&#x27;s 3 Crown Jewels</h3><p class="fp-core-q">Why did Netflix bid ~$80B strictly for Warner&#x27;s studio and HBO while leaving CNN behind—and why are directors panicking?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> A bidding war erupted over Warner: Paramount offered $100B for all, Netflix $80B for the core.</p><p class="fp-preview-row"><strong>Obstacle</strong> Fans know DC and Harry Potter, yet Warner&#x27;s real cash machines are TV IP and HBO.</p><p class="fp-preview-row"><strong>Conflict</strong> Netflix prints cash yet lacks century-old IP stewardship, games, and theatrical infrastructure.</p><p class="fp-preview-row"><strong>Turn</strong> Directors panicked: a Netflix–Warner merger creates Disney-scale clout over theatrical windows.</p><p class="fp-preview-row"><strong>Development</strong> Yet Warner&#x27;s 100-year archive reveals a twist: acquirers vanish, while Warner always endures.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C1</span><p class="fp-stage-body">Netflix ignored legacy Discovery and CNN networks, cherry-picking only Warner&#x27;s Entertainment studio, HBO/Max streaming, and Global Experiences (theme parks, games).</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C2</span><p class="fp-stage-body">Following Hollywood&#x27;s rule—movies for fame, TV for money—Warner Bros. Television kept permanent IP on Friends and Big Bang Theory, while HBO holds 90%+ of top prestige dramas.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C1, C3</span><p class="fp-stage-body">Even Stranger Things struggled to become a multi-format franchise; absorbing Warner instantly fills Netflix&#x27;s biggest structural gaps.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C3</span><p class="fp-stage-body">Filmmakers fear independent cinema loses bargaining power and theatrical windows could vanish within three years.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C3</span><p class="fp-stage-body">Across every tech wave from talkies to streaming, buyers come and go—and Warner&#x27;s content engine keeps outliving them all.</p></div></div><details class="fp-sources"><summary>Trace evidence (3 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P9 · 小宋老师（推断） — “网飞其实斥资的800多亿美金，它只是买下来华纳所属的那部分”</li><li><code>C2</code> · P25 · 小宋老师（推断） — “其实不成文的规定，想出名、拍电影、想赚钱、拍电视剧”</li><li><code>C3</code> · P55 · 小宋老师（推断） — “导演行业确实彻底崩溃了，因为真的这两家公司一结合，他对于娱乐行业的话语权”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="靠一只德国牧羊犬续命、借一句忘关麦的即兴台词掀翻无声影坛：华纳早年的孤注一掷
+四位卖马起家的穷苦移民兄弟，如何从濒临破产的“宠物电影厂”一跃改写全球电影史？
+
+【起点】大哥哈利管钱、二哥管发行、三哥山姆迷技术、小弟杰克爱作秀；靠大哥发明好莱坞首笔“后端分红”拍《我在德国的四年》赚下 150 万美元，1919 年才勉强挤进好莱坞。
+【阻力】每拍必赚、零绯闻、零官司的德国牧羊犬“任丁丁”竟成华纳头号王牌巨星，让一家好莱坞制片厂一度活成“宠物电影公司”。
+【冲突】1925 年技术狂人山姆相中贝尔实验室有声系统维他风，却遭全家阻挠；连妻子都劝他干脆带着技术跳槽派拉蒙，山姆最终咬牙坚守家族，借债 700 万孤注一掷。
+【转折】为匹配 11 分钟胶片，他们把唱片放大降速定出 33⅓ 转速；1927 年《爵士歌王》主演忘关麦即兴喊出“Wait a minute, you ain&#x27;t heard nothing yet”，山姆力主保留，上映后震翻全美并启发迪士尼造出有声米老鼠。
+【发展】他没能亲眼看到全场沸腾的《爵士歌王》首映，但正是这场孤注一掷的技术豪赌，让华纳一步登顶好莱坞一线巨头，也埋下拥抱新技术的百年基因。
+
+Source: 《什么电台》网飞收购华纳与华纳兄弟百年编年史：从卖马放电影、有声革命到孤勇反纳粹 (什么电台)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · ZH · r1</span><span class="fp-pill">《什么电台》华纳百年编年史：网飞 800 亿竞购、狗明星任丁丁、有声革命与孤勇反纳粹</span><span class="fp-pill fp-pill--mono">← four-brothers-nickelodeon-and-jack-stunt</span><span class="fp-pill fp-pill--mono">← first-backend-deal-and-rin-tin-tin</span><span class="fp-pill fp-pill--mono">← vitaphone-33rpm-and-jazz-singer</span><span class="fp-pill">任丁丁</span><span class="fp-pill">爵士歌王</span><span class="fp-pill">维他风</span><span class="fp-pill">黑胶33转速</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">靠一只德国牧羊犬续命、借一句忘关麦的即兴台词掀翻无声影坛：华纳早年的孤注一掷</h3><p class="fp-core-q">四位卖马起家的穷苦移民兄弟，如何从濒临破产的“宠物电影厂”一跃改写全球电影史？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 波兰犹太移民华纳父子卖掉拉车马、典当金表，靠 5 分钱镍币影院踏入电影江湖。</p><p class="fp-preview-row"><strong>阻力</strong> 刚站稳脚跟就被米高梅与派拉蒙压到濒临破产，头六年全靠一条狗养活全厂。</p><p class="fp-preview-row"><strong>冲突</strong> 想翻身必须豪赌新技术，可大哥哈利一句名言泼来冷水：“究竟谁想听演员说话？”</p><p class="fp-preview-row"><strong>转折</strong> 不仅顺手定下今天黑胶 33⅓ 转速，一句忘关麦的闲聊更引爆影史有声革命。</p><p class="fp-preview-row"><strong>发展</strong> 悲情的是，首映前几天山姆操劳病逝年仅 40 岁，却用一生把华纳送上了巨头宝座。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C4, C6</span><p class="fp-stage-body">大哥哈利管钱、二哥管发行、三哥山姆迷技术、小弟杰克爱作秀；靠大哥发明好莱坞首笔“后端分红”拍《我在德国的四年》赚下 150 万美元，1919 年才勉强挤进好莱坞。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C7</span><p class="fp-stage-body">每拍必赚、零绯闻、零官司的德国牧羊犬“任丁丁”竟成华纳头号王牌巨星，让一家好莱坞制片厂一度活成“宠物电影公司”。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C8</span><p class="fp-stage-body">1925 年技术狂人山姆相中贝尔实验室有声系统维他风，却遭全家阻挠；连妻子都劝他干脆带着技术跳槽派拉蒙，山姆最终咬牙坚守家族，借债 700 万孤注一掷。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C8, C9</span><p class="fp-stage-body">为匹配 11 分钟胶片，他们把唱片放大降速定出 33⅓ 转速；1927 年《爵士歌王》主演忘关麦即兴喊出“Wait a minute, you ain&#x27;t heard nothing yet”，山姆力主保留，上映后震翻全美并启发迪士尼造出有声米老鼠。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C9</span><p class="fp-stage-body">他没能亲眼看到全场沸腾的《爵士歌王》首映，但正是这场孤注一掷的技术豪赌，让华纳一步登顶好莱坞一线巨头，也埋下拥抱新技术的百年基因。</p></div></div><details class="fp-sources"><summary>查看原文溯源（5 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C4</code> · P71 · 小宋老师（推断） — “他把他们家引以为生的这样的一个拉车的马给卖了，以及他把自己非常珍贵的一颗金表”</li><li><code>C6</code> · P94 · 小宋老师（推断） — “这就成为了在好莱坞历史上第一个大家去看交易，就是哈利华大学诞生的”</li><li><code>C7</code> · P105 · 小宋老师（推断） — “因为第一个让华纳活下来的明星就是一条狗”</li><li><code>C8</code> · P119 · 孔老师（推断） — “所以说我们现在的黑胶是以33又1/3IBM这样的速度来去旋转的”</li><li><code>C9</code> · P136 · 孔老师（推断） — “这句话就是电影史上的第一句有声电影对白”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Saved by a Dog Star &amp; a Hot-Mic Ad-Lib: How the Warner Brothers Invented Talkies
+How did four broke immigrant brothers go from relying on a dog star to ending the silent-film era overnight?
+
+【Start】Harry&#x27;s pioneering backend profit-sharing deal on My Four Years in Germany netted $1.5M in 1918, barely getting the four brothers into Hollywood.
+【Obstacle】Scandal-free, lawsuit-free dog star Rin Tin Tin carried the struggling studio through years on the brink of bankruptcy.
+【Conflict】Refusing his wife&#x27;s plea to defect to Paramount with Bell Labs&#x27; Vitaphone, Sam staked the family&#x27;s future on synchronized sound.
+【Turn】In 1927&#x27;s The Jazz Singer, Sam kept Al Jolson&#x27;s accidental &#x27;Wait a minute, you ain&#x27;t heard nothing yet&#x27;—stunning audiences and inspiring Disney&#x27;s Steamboat Willie.
+【Development】He never saw his triumph onstage, yet his bold tech gamble reshaped cinema forever and forged Warner&#x27;s century-long DNA.
+
+Source: 《什么电台》网飞收购华纳与华纳兄弟百年编年史：从卖马放电影、有声革命到孤勇反纳粹 (什么电台)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · EN · r1</span><span class="fp-pill">《什么电台》华纳百年编年史：网飞 800 亿竞购、狗明星任丁丁、有声革命与孤勇反纳粹</span><span class="fp-pill fp-pill--mono">← four-brothers-nickelodeon-and-jack-stunt</span><span class="fp-pill fp-pill--mono">← first-backend-deal-and-rin-tin-tin</span><span class="fp-pill fp-pill--mono">← vitaphone-33rpm-and-jazz-singer</span><span class="fp-pill">Rin Tin Tin</span><span class="fp-pill">The Jazz Singer</span><span class="fp-pill">Vitaphone</span><span class="fp-pill">33⅓ RPM</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Saved by a Dog Star &amp; a Hot-Mic Ad-Lib: How the Warner Brothers Invented Talkies</h3><p class="fp-core-q">How did four broke immigrant brothers go from relying on a dog star to ending the silent-film era overnight?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Polish-Jewish immigrants sold their workhorse and pawned a gold watch to open a 5-cent theater.</p><p class="fp-preview-row"><strong>Obstacle</strong> Crushed by MGM and Paramount, Warner survived its first six years thanks to a German Shepherd.</p><p class="fp-preview-row"><strong>Conflict</strong> Tech visionary Sam Warner bet $7M on sound—despite Harry&#x27;s famous sneer: &#x27;Who wants to hear actors talk?&#x27;</p><p class="fp-preview-row"><strong>Turn</strong> Syncing discs invented today&#x27;s 33⅓ RPM vinyl—and a hot-mic ad-lib launched the talkie revolution.</p><p class="fp-preview-row"><strong>Development</strong> Tragically, Sam died at 40 just days before the premiere that vaulted Warner into the top tier.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C4, C6</span><p class="fp-stage-body">Harry&#x27;s pioneering backend profit-sharing deal on My Four Years in Germany netted $1.5M in 1918, barely getting the four brothers into Hollywood.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C7</span><p class="fp-stage-body">Scandal-free, lawsuit-free dog star Rin Tin Tin carried the struggling studio through years on the brink of bankruptcy.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C8</span><p class="fp-stage-body">Refusing his wife&#x27;s plea to defect to Paramount with Bell Labs&#x27; Vitaphone, Sam staked the family&#x27;s future on synchronized sound.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C8, C9</span><p class="fp-stage-body">In 1927&#x27;s The Jazz Singer, Sam kept Al Jolson&#x27;s accidental &#x27;Wait a minute, you ain&#x27;t heard nothing yet&#x27;—stunning audiences and inspiring Disney&#x27;s Steamboat Willie.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C9</span><p class="fp-stage-body">He never saw his triumph onstage, yet his bold tech gamble reshaped cinema forever and forged Warner&#x27;s century-long DNA.</p></div></div><details class="fp-sources"><summary>Trace evidence (5 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C4</code> · P71 · 小宋老师（推断） — “他把他们家引以为生的这样的一个拉车的马给卖了，以及他把自己非常珍贵的一颗金表”</li><li><code>C6</code> · P94 · 小宋老师（推断） — “这就成为了在好莱坞历史上第一个大家去看交易，就是哈利华大学诞生的”</li><li><code>C7</code> · P105 · 小宋老师（推断） — “因为第一个让华纳活下来的明星就是一条狗”</li><li><code>C8</code> · P119 · 孔老师（推断） — “所以说我们现在的黑胶是以33又1/3IBM这样的速度来去旋转的”</li><li><code>C9</code> · P136 · 孔老师（推断） — “这句话就是电影史上的第一句有声电影对白”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="从大萧条用兔八哥卖音乐到自断欧洲半壁利润反纳粹：华纳刻在骨子里的反叛基因
+在 1929 大萧条和二战前夕两大至暗关头，为什么最“抠门”的华纳反而做出了好莱坞最硬气的选择？
+
+【起点】大哥哈利深知绝不能把鸡蛋全放进电影一个篮子，反而在危机里豪掷 1,000 万美元收购音乐出版公司，寻找逆风破局的跨界支点。
+【阻力】硬性规定每部电影开场前的动画短片必须使用华纳曲库音乐，让电影、动画与唱片互相导流，在大萧条里反手完成弯道超车。
+【冲突】移民背景让华纳天生站在工人阶级一边：《亡命者》直接推动全美监狱改革，《黑色军团》正面讽刺三 K 党并打赢官司，走出独一无二的坚韧现实主义。
+【转折】在《海斯法典》严禁冒犯他国与巨额票房诱惑下，米高梅等巨头甚至主动把片子交给纳粹宣传部审阅删改；而华纳柏林办事处主任惨遭纳粹打死。
+【发展】不同于嘴上呐喊，华纳成为好莱坞第一家实打实自断德国收入来源、硬刚纳粹的制片厂。从精明跨界到孤勇反叛，这正是华纳百年不倒的灵魂所在。
+
+Source: 《什么电台》网飞收购华纳与华纳兄弟百年编年史：从卖马放电影、有声革命到孤勇反纳粹 (什么电台)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · ZH · r1</span><span class="fp-pill">《什么电台》华纳百年编年史：网飞 800 亿竞购、狗明星任丁丁、有声革命与孤勇反纳粹</span><span class="fp-pill fp-pill--mono">← great-depression-synergy-looney-tunes</span><span class="fp-pill fp-pill--mono">← noir-hard-lighting-and-social-realism</span><span class="fp-pill fp-pill--mono">← first-studio-to-cut-off-nazis</span><span class="fp-pill">兔八哥</span><span class="fp-pill">黑色电影</span><span class="fp-pill">反纳粹</span><span class="fp-pill">华纳基因</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">从大萧条用兔八哥卖音乐到自断欧洲半壁利润反纳粹：华纳刻在骨子里的反叛基因</h3><p class="fp-core-q">在 1929 大萧条和二战前夕两大至暗关头，为什么最“抠门”的华纳反而做出了好莱坞最硬气的选择？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 1929 年大萧条席卷美国，好莱坞一片哀鸿，刚登顶的华纳同样面临生死大考。</p><p class="fp-preview-row"><strong>阻力</strong> 他创办兔八哥《乐一通》贴片推歌，百年前就跑通了“泛娱乐”整合营销闭环。</p><p class="fp-preview-row"><strong>冲突</strong> 在内容上，买不起“派拉蒙梦幻柔光”的华纳，靠硬光阴影拍出黑色电影与社会良知。</p><p class="fp-preview-row"><strong>转折</strong> 最大考验在二战前夕来临：欧洲占好莱坞近半利润，各大片厂纷纷向纳粹低头送审。</p><p class="fp-preview-row"><strong>发展</strong> 顶着人身威胁，华纳率先主动停发纳粹德国电影——自断半壁财路守住底线。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C10</span><p class="fp-stage-body">大哥哈利深知绝不能把鸡蛋全放进电影一个篮子，反而在危机里豪掷 1,000 万美元收购音乐出版公司，寻找逆风破局的跨界支点。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C10</span><p class="fp-stage-body">硬性规定每部电影开场前的动画短片必须使用华纳曲库音乐，让电影、动画与唱片互相导流，在大萧条里反手完成弯道超车。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C11</span><p class="fp-stage-body">移民背景让华纳天生站在工人阶级一边：《亡命者》直接推动全美监狱改革，《黑色军团》正面讽刺三 K 党并打赢官司，走出独一无二的坚韧现实主义。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C12</span><p class="fp-stage-body">在《海斯法典》严禁冒犯他国与巨额票房诱惑下，米高梅等巨头甚至主动把片子交给纳粹宣传部审阅删改；而华纳柏林办事处主任惨遭纳粹打死。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C12</span><p class="fp-stage-body">不同于嘴上呐喊，华纳成为好莱坞第一家实打实自断德国收入来源、硬刚纳粹的制片厂。从精明跨界到孤勇反叛，这正是华纳百年不倒的灵魂所在。</p></div></div><details class="fp-sources"><summary>查看原文溯源（3 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C10</code> · P167 · 孔老师（推断） — “我不光要做电影，我要想办法把电影和周围的娱乐产业可以进行相联合”</li><li><code>C11</code> · P184 · 小宋老师（推断） — “所以说他们的电影尽管后面大家有钱了，但是依然保持了那种我们叫做坚韧现实主义”</li><li><code>C12</code> · P211 · 小宋老师（推断） — “华纳是正儿八经的通过自断自己的一颗经济来源来体现自己的这样的一个问题”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="From Looney Tunes Synergy to Cutting Off Nazi Germany: Warner&#x27;s Rebellious DNA
+During the 1929 Depression and pre-WWII appeasement, why did thrifty Warner Bros. make Hollywood&#x27;s boldest business and moral moves?
+
+【Start】He boldly spent $10M buying music publishers to build a recession-proof entertainment ecosystem.
+【Obstacle】Movies, cartoons, and sheet music promoted one another seamlessly, letting Warner overtake rivals during the slump.
+【Conflict】Rooted in working-class realism, Chain Gang sparked US prison reform and Black Legion beat the KKK in court.
+【Turn】Under Hays Code pressure, major studios appeased Berlin—even after Warner&#x27;s own Berlin manager was murdered by Nazis.
+【Development】Sacrificing huge European revenue wasn&#x27;t empty rhetoric—it cemented the scrappy, defiant spirit that defines Warner a century later.
+
+Source: 《什么电台》网飞收购华纳与华纳兄弟百年编年史：从卖马放电影、有声革命到孤勇反纳粹 (什么电台)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · EN · r1</span><span class="fp-pill">《什么电台》华纳百年编年史：网飞 800 亿竞购、狗明星任丁丁、有声革命与孤勇反纳粹</span><span class="fp-pill fp-pill--mono">← great-depression-synergy-looney-tunes</span><span class="fp-pill fp-pill--mono">← noir-hard-lighting-and-social-realism</span><span class="fp-pill fp-pill--mono">← first-studio-to-cut-off-nazis</span><span class="fp-pill">Looney Tunes</span><span class="fp-pill">Film Noir</span><span class="fp-pill">Anti-Nazi</span><span class="fp-pill">Warner DNA</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">From Looney Tunes Synergy to Cutting Off Nazi Germany: Warner&#x27;s Rebellious DNA</h3><p class="fp-core-q">During the 1929 Depression and pre-WWII appeasement, why did thrifty Warner Bros. make Hollywood&#x27;s boldest business and moral moves?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> When the 1929 Great Depression hammered Hollywood, Harry Warner refused to bet solely on movies.</p><p class="fp-preview-row"><strong>Obstacle</strong> Launching Looney Tunes to plug Warner songs before films invented cross-media synergy a century early.</p><p class="fp-preview-row"><strong>Conflict</strong> Too thrifty for Paramount&#x27;s soft-lit fantasies, Warner turned stark shadows into Film Noir and social impact.</p><p class="fp-preview-row"><strong>Turn</strong> Then came the ultimate moral test: Europe drove ~50% of studio profits, and rivals let Nazis censor films.</p><p class="fp-preview-row"><strong>Development</strong> Braving death threats, Warner became Hollywood&#x27;s first studio to cut off Nazi Germany on principle.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C10</span><p class="fp-stage-body">He boldly spent $10M buying music publishers to build a recession-proof entertainment ecosystem.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C10</span><p class="fp-stage-body">Movies, cartoons, and sheet music promoted one another seamlessly, letting Warner overtake rivals during the slump.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C11</span><p class="fp-stage-body">Rooted in working-class realism, Chain Gang sparked US prison reform and Black Legion beat the KKK in court.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C12</span><p class="fp-stage-body">Under Hays Code pressure, major studios appeased Berlin—even after Warner&#x27;s own Berlin manager was murdered by Nazis.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C12</span><p class="fp-stage-body">Sacrificing huge European revenue wasn&#x27;t empty rhetoric—it cemented the scrappy, defiant spirit that defines Warner a century later.</p></div></div><details class="fp-sources"><summary>Trace evidence (3 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C10</code> · P167 · 孔老师（推断） — “我不光要做电影，我要想办法把电影和周围的娱乐产业可以进行相联合”</li><li><code>C11</code> · P184 · 小宋老师（推断） — “所以说他们的电影尽管后面大家有钱了，但是依然保持了那种我们叫做坚韧现实主义”</li><li><code>C12</code> · P211 · 小宋老师（推断） — “华纳是正儿八经的通过自断自己的一颗经济来源来体现自己的这样的一个问题”</li></ul></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = "复制失败";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

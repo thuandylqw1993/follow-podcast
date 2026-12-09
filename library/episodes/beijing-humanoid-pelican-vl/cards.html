@@ -1,0 +1,757 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>《商业漫谈》× 北京人形机器人创新中心：开源具身大脑 Pelican-VL、VLM vs VLA 与 DPPO 训练全解密 · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1a1917;     /* 主文字 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片边框 */
+  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
+  --accent-soft: #eff6ff;      /* 主强调浅底 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.35rem;       /* 故事卡标题字号 */
+  --body-size: 0.96rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #121211;
+    --bg-card: #1c1b19;
+    --bg-subtle: #252420;
+    --bg-pill: #2c2a26;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b2a8;
+    --text-muted: #8e887e;
+    --border-color: #312f2a;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --pot-high-bg: #14532d;
+    --pot-high-fg: #bbf7d0;
+    --pot-medium-bg: #78350f;
+    --pot-medium-fg: #fde68a;
+    --pot-low-bg: #292524;
+    --pot-low-fg: #d6d3d1;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #121211;
+  --bg-card: #1c1b19;
+  --bg-subtle: #252420;
+  --bg-pill: #2c2a26;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b2a8;
+  --text-muted: #8e887e;
+  --border-color: #312f2a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --pot-high-bg: #14532d;
+  --pot-high-fg: #bbf7d0;
+  --pot-medium-bg: #78350f;
+  --pot-medium-fg: #fde68a;
+  --pot-low-bg: #292524;
+  --pot-low-fg: #d6d3d1;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 8px 0;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fp-section {
+  margin-bottom: 36px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: 1fr;
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"] {
+  display: none;
+}
+
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+.fp-pill--jump {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fp-card-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 4px 0 4px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+
+/* ============================================================================
+   Theme Preset: warm-editorial（暖纸编辑风 · 默认）
+   适合：深度访谈精读、人物故事、双语知识卡片
+   ============================================================================ */
+:root {
+  --bg-page: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-pill: #ece9e1;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-color: #e4e0d8;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+
+  --stage-start: #0f766e;
+  --stage-obstacle: #b45309;
+  --stage-conflict: #be123c;
+  --stage-turn: #6d28d9;
+  --stage-development: #1d4ed8;
+
+  --card-radius: 16px;
+  --inner-radius: 10px;
+}
+
+.fp-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <h1 class="fp-episode-title">
+        <a href="#" target="_blank" rel="noopener noreferrer">《商业漫谈》× 北京人形机器人创新中心：开源具身大脑 Pelican-VL、VLM vs VLA 与 DPPO 训练全解密</a>
+      </h1>
+      <p class="fp-episode-meta">商业漫谈 · 施洁 · 鞠少竹（Guest (北京人形机器人创新中心具身大模型研发负责人)）、赵伟（Guest (具身大模型与强化学习研究员)）、Selina（Guest (多模态算法工程师)）、悠悠（Guest (北大实习生 / 强化学习研发)）、施洁（Host (《商业漫谈》主持人)） · 2026-12-10 · 本次核对范围 / Reviewed range · P1–P274</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-btn-group"><button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button></div></nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (7)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · 天宫马拉松冠军团队为何转向“为机器人造脑”？模仿学习为什么造不出真正聪明的机器人？
+核心回应：强化学习已帮人形机器人跨过“能跑能跳能翻跟头”的运控关，但纯模仿学习（ACT）只造出不管别人怎么捣乱都死板执行到底的无情机器；要让机器人真正进家庭工厂干活，必须赋予大脑级规划、理解与泛化能力。
+- 2019 DARPA 强化学习胜出开启运控飞跃，而 ACT 模仿学习缺乏反思与泛化，倒逼行业全力攻克具身大模型大脑。
+“强化学习的方法，战胜了这种传统的心理建模的方法，然后得到了比赛的第一名” — 鞠少竹 (P21 · 01:05)
+结论边界：合并前后两段直播转写已去除中间约 17 分钟重复重叠部分；人名与术语 ASR 误差已在核验卡注明。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P2–P34 · 00:08–01:05</span><span class="fp-pill">具身大脑</span><span class="fp-pill">人形机器人</span><span class="fp-pill">运动控制</span><span class="fp-pill">泛化性</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">天宫马拉松冠军团队为何转向“为机器人造脑”？模仿学习为什么造不出真正聪明的机器人？</h3><p class="fp-answer"><strong>核心回应：</strong>强化学习已帮人形机器人跨过“能跑能跳能翻跟头”的运控关，但纯模仿学习（ACT）只造出不管别人怎么捣乱都死板执行到底的无情机器；要让机器人真正进家庭工厂干活，必须赋予大脑级规划、理解与泛化能力。</p><ul class="fp-points"><li>2019 DARPA 强化学习胜出开启运控飞跃，而 ACT 模仿学习缺乏反思与泛化，倒逼行业全力攻克具身大模型大脑。<span class="fp-claim-tag">(C1)</span></li></ul><blockquote class="fp-quote">“强化学习的方法，战胜了这种传统的心理建模的方法，然后得到了比赛的第一名”<cite class="fp-quote-cite">— 鞠少竹 (P21 · 01:05)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>合并前后两段直播转写已去除中间约 17 分钟重复重叠部分；人名与术语 ASR 误差已在核验卡注明。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · Why did the Tiangong marathon-winning team pivot to building robot brains—and where does imitation learning fall short?
+Core Answer：RL solved walking, running, and flips, yet pure imitation learning (ACT) builds rigid machines that keep grinding blindly even when someone interferes. Making robots genuinely useful requires brain-level reasoning, scene understanding, and generalization.
+- After RL unlocked locomotion post-2019 DARPA, blind ACT imitation learning exposed the urgent need for reasoning robot brains.
+“强化学习的方法，战胜了这种传统的心理建模的方法，然后得到了比赛的第一名” — 鞠少竹 (P21 · 01:05)
+Boundary：Merged from two overlapping livestream transcripts with duplicate overlap removed; ASR terminology quirks annotated.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P2–P34 · 00:08–01:05</span><span class="fp-pill">Embodied Brain</span><span class="fp-pill">Humanoid Robots</span><span class="fp-pill">Locomotion</span><span class="fp-pill">Generalization</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why did the Tiangong marathon-winning team pivot to building robot brains—and where does imitation learning fall short?</h3><p class="fp-answer"><strong>Core Answer：</strong>RL solved walking, running, and flips, yet pure imitation learning (ACT) builds rigid machines that keep grinding blindly even when someone interferes. Making robots genuinely useful requires brain-level reasoning, scene understanding, and generalization.</p><ul class="fp-points"><li>After RL unlocked locomotion post-2019 DARPA, blind ACT imitation learning exposed the urgent need for reasoning robot brains.<span class="fp-claim-tag">(C1)</span></li></ul><blockquote class="fp-quote">“强化学习的方法，战胜了这种传统的心理建模的方法，然后得到了比赛的第一名”<p class="fp-quote-trans">Reinforcement learning beat traditional physics modeling and won first place in that challenge.</p><cite class="fp-quote-cite">— 鞠少竹 (P21 · 01:05)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Merged from two overlapping livestream transcripts with duplicate overlap removed; ASR terminology quirks annotated.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · VLM 和 VLA 两条造脑路线到底怎么分工？为什么现在让纯 VLA 做早餐根本行不通？
+核心回应：VLM 是“大脑”负责感知万物、推理规划并下发高层指令，VLA 是下游“小脑”负责执行动作；因三维具身数据极稀缺，当下纯 VLA 完不成复杂任务，最稳妥路线是先炼好 VLM 大脑，再接 Action Head 泛化出更强 VLA。
+- VLM 与 VLA 如大脑配小脑，当下纯 VLA 缺复杂具身数据连做早餐都难完成，先做好 VLM 再接 Action Head 才能提升泛化。
+- 通用大模型变身具身大脑必须补齐时序空间感知、函数调用与真实物理交互（如双臂协同开洗衣机门放衣服并自检关门），否则苹果永远只是一堆数字。
+“我们通常把vom和VOA比喻成大脑和小脑” — 赵伟 (P35 · 01:05)
+结论边界：团队内部同时保留 VLM 与 VLA 两个互补小组，由大模型大脑向端侧小尺寸 VLA 输送泛化知识。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P35–P68 · 01:05</span><span class="fp-pill">VLM</span><span class="fp-pill">VLA</span><span class="fp-pill">大脑与小脑</span><span class="fp-pill">函数调用</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">VLM 和 VLA 两条造脑路线到底怎么分工？为什么现在让纯 VLA 做早餐根本行不通？</h3><p class="fp-answer"><strong>核心回应：</strong>VLM 是“大脑”负责感知万物、推理规划并下发高层指令，VLA 是下游“小脑”负责执行动作；因三维具身数据极稀缺，当下纯 VLA 完不成复杂任务，最稳妥路线是先炼好 VLM 大脑，再接 Action Head 泛化出更强 VLA。</p><ul class="fp-points"><li>VLM 与 VLA 如大脑配小脑，当下纯 VLA 缺复杂具身数据连做早餐都难完成，先做好 VLM 再接 Action Head 才能提升泛化。<span class="fp-claim-tag">(C2)</span></li><li>通用大模型变身具身大脑必须补齐时序空间感知、函数调用与真实物理交互（如双臂协同开洗衣机门放衣服并自检关门），否则苹果永远只是一堆数字。<span class="fp-claim-tag">(C3)</span></li></ul><blockquote class="fp-quote">“我们通常把vom和VOA比喻成大脑和小脑”<cite class="fp-quote-cite">— 赵伟 (P35 · 01:05)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>团队内部同时保留 VLM 与 VLA 两个互补小组，由大模型大脑向端侧小尺寸 VLA 输送泛化知识。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · How do VLM (&#x27;brain&#x27;) and VLA (&#x27;cerebellum&#x27;) divide work—and why can&#x27;t today&#x27;s VLAs make breakfast?
+Core Answer：VLM acts as the brain perceiving scenes and issuing high-level plans while VLA acts as the cerebellum executing motor control. Because embodied data is scarce, pure VLAs fail multi-step tasks like making breakfast—making &#x27;strong VLM + Action Head&#x27; the reliable path.
+- VLM perceives and plans while VLA executes; scarce embodied data favors building strong VLMs first and attaching an action head.
+- General models need spatiotemporal grounding, function calling, and physical interaction—like coordinating left/right arms at a washer—or apples remain mere numbers.
+“我们通常把vom和VOA比喻成大脑和小脑” — 赵伟 (P35 · 01:05)
+Boundary：The center runs complementary VLM and VLA teams, distilling general VLM understanding into smaller edge-ready VLAs.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P35–P68 · 01:05</span><span class="fp-pill">VLM</span><span class="fp-pill">VLA</span><span class="fp-pill">Brain vs Cerebellum</span><span class="fp-pill">Function Calling</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How do VLM (&#x27;brain&#x27;) and VLA (&#x27;cerebellum&#x27;) divide work—and why can&#x27;t today&#x27;s VLAs make breakfast?</h3><p class="fp-answer"><strong>Core Answer：</strong>VLM acts as the brain perceiving scenes and issuing high-level plans while VLA acts as the cerebellum executing motor control. Because embodied data is scarce, pure VLAs fail multi-step tasks like making breakfast—making &#x27;strong VLM + Action Head&#x27; the reliable path.</p><ul class="fp-points"><li>VLM perceives and plans while VLA executes; scarce embodied data favors building strong VLMs first and attaching an action head.<span class="fp-claim-tag">(C2)</span></li><li>General models need spatiotemporal grounding, function calling, and physical interaction—like coordinating left/right arms at a washer—or apples remain mere numbers.<span class="fp-claim-tag">(C3)</span></li></ul><blockquote class="fp-quote">“我们通常把vom和VOA比喻成大脑和小脑”<p class="fp-quote-trans">We usually compare VLM and VLA to the cerebrum (brain) and the cerebellum.</p><cite class="fp-quote-cite">— 赵伟 (P35 · 01:05)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The center runs complementary VLM and VLA teams, distilling general VLM understanding into smaller edge-ready VLAs.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q3 · 为什么能写诗解物理题的世界顶尖大模型，接到机器人上却连三块乐高积木都搭不好？
+核心回应：过往 VLM 严重偏向语言先验，甚至蒙住双眼照样靠语言幻觉胡说；基于互联网二维图文训练的模型缺乏三维空间关系、尺寸比较与操作顺序规划，实测中连“挑出最大一块积木”都屡屡出错，空间感知确实不及两三岁小孩。
+- 团队亲测顶级多模态模型接机器人搭 3–4 块积木惨败，甚至挑不出最大积木，暴露语言偏好幻觉与二维训练数据的三维空间盲区。
+“就算是简单的3块积木4块积木摞出来的形状，其实两三岁的小孩他就可以参考” — 赵伟 (P72 · 01:05)
+结论边界：该实验为团队研发 Pelican-VL 初期的内部实测复盘，未披露具体参测闭源模型版本号。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P69–P90 · 01:05</span><span class="fp-pill">空间感知</span><span class="fp-pill">乐高实验</span><span class="fp-pill">语言幻觉</span><span class="fp-pill">三维理解</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么能写诗解物理题的世界顶尖大模型，接到机器人上却连三块乐高积木都搭不好？</h3><p class="fp-answer"><strong>核心回应：</strong>过往 VLM 严重偏向语言先验，甚至蒙住双眼照样靠语言幻觉胡说；基于互联网二维图文训练的模型缺乏三维空间关系、尺寸比较与操作顺序规划，实测中连“挑出最大一块积木”都屡屡出错，空间感知确实不及两三岁小孩。</p><ul class="fp-points"><li>团队亲测顶级多模态模型接机器人搭 3–4 块积木惨败，甚至挑不出最大积木，暴露语言偏好幻觉与二维训练数据的三维空间盲区。<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“就算是简单的3块积木4块积木摞出来的形状，其实两三岁的小孩他就可以参考”<cite class="fp-quote-cite">— 赵伟 (P72 · 01:05)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>该实验为团队研发 Pelican-VL 初期的内部实测复盘，未披露具体参测闭源模型版本号。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q3 · Why do frontier VLMs that write poetry and ace physics fail to stack three Lego blocks on a robot?
+Core Answer：Legacy VLMs suffer severe language bias—hallucinating answers even blindfolded. Trained on 2D internet media, frontier models failed to pick out the biggest block or recreate a 3–4 block Lego stack, confirming their spatial perception trails a 3-year-old.
+- Connecting top VLMs to a real robot to copy a 3–4 block stack failed completely—exposing language-prior hallucinations and 2D-to-3D spatial blindness.
+“就算是简单的3块积木4块积木摞出来的形状，其实两三岁的小孩他就可以参考” — 赵伟 (P72 · 01:05)
+Boundary：The Lego test reflects an internal pre-release failure experiment without listing exact closed-model versions.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P69–P90 · 01:05</span><span class="fp-pill">Spatial Perception</span><span class="fp-pill">Lego Test</span><span class="fp-pill">Language Bias</span><span class="fp-pill">3D Understanding</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why do frontier VLMs that write poetry and ace physics fail to stack three Lego blocks on a robot?</h3><p class="fp-answer"><strong>Core Answer：</strong>Legacy VLMs suffer severe language bias—hallucinating answers even blindfolded. Trained on 2D internet media, frontier models failed to pick out the biggest block or recreate a 3–4 block Lego stack, confirming their spatial perception trails a 3-year-old.</p><ul class="fp-points"><li>Connecting top VLMs to a real robot to copy a 3–4 block stack failed completely—exposing language-prior hallucinations and 2D-to-3D spatial blindness.<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“就算是简单的3块积木4块积木摞出来的形状，其实两三岁的小孩他就可以参考”<p class="fp-quote-trans">Even a simple stack of three or four blocks that a two- or three-year-old can easily copy tripped up top models.</p><cite class="fp-quote-cite">— 赵伟 (P72 · 01:05)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The Lego test reflects an internal pre-release failure experiment without listing exact closed-model versions.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q4 · DPPO“高考刷错题”训练法怎么防止模型学新忘旧？为什么团队拒绝做“日吃几十公斤的大象”？
+核心回应：DPPO 模仿高考备考：先靠强化学习（RL）自主刷题暴露错题，再请有监督微调（SFT）当名师一对一攻克难题，既提效又不遗忘旧能力；面对红杉追问的 6,000 亿美元算力 ROI 与惊人卡账单，团队拒绝大象式蛮力堆数据，同步开源 72B 云脑与 7B 端侧模型。
+- 源自认知心理学的 DPPO 交替运用 RL 自我探索与 SFT 精准纠错，避免小模型猛怼数据引发“学新忘旧”的灾难性遗忘。
+- 算力账单惊人，团队拒绝“每天吃几十公斤食物的大象式低效吸收”，精雕配方并开源 72B（强泛化）与 7B（工业与科研）双版本，后续计划推 3B。
+“可能现在更多的是像一个大象对吧？” — 鞠少竹 (P106 · 01:05)
+结论边界：“红杉 2,000 亿/6,000 亿美元问题”系嘉宾引述红杉资本公开文章说明算力 ROI 压力。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P91–P138 · 01:05</span><span class="fp-pill">DPPO算法</span><span class="fp-pill">灾难性遗忘</span><span class="fp-pill">算力ROI</span><span class="fp-pill">开源72B</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">DPPO“高考刷错题”训练法怎么防止模型学新忘旧？为什么团队拒绝做“日吃几十公斤的大象”？</h3><p class="fp-answer"><strong>核心回应：</strong>DPPO 模仿高考备考：先靠强化学习（RL）自主刷题暴露错题，再请有监督微调（SFT）当名师一对一攻克难题，既提效又不遗忘旧能力；面对红杉追问的 6,000 亿美元算力 ROI 与惊人卡账单，团队拒绝大象式蛮力堆数据，同步开源 72B 云脑与 7B 端侧模型。</p><ul class="fp-points"><li>源自认知心理学的 DPPO 交替运用 RL 自我探索与 SFT 精准纠错，避免小模型猛怼数据引发“学新忘旧”的灾难性遗忘。<span class="fp-claim-tag">(C5)</span></li><li>算力账单惊人，团队拒绝“每天吃几十公斤食物的大象式低效吸收”，精雕配方并开源 72B（强泛化）与 7B（工业与科研）双版本，后续计划推 3B。<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“可能现在更多的是像一个大象对吧？”<cite class="fp-quote-cite">— 鞠少竹 (P106 · 01:05)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“红杉 2,000 亿/6,000 亿美元问题”系嘉宾引述红杉资本公开文章说明算力 ROI 压力。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q4 · How does DPPO (&#x27;exam prep&#x27;) stop catastrophic forgetting—and why reject brute-force &#x27;elephant&#x27; scaling?
+Core Answer：DPPO mimics exam prep: RL lets the model practice and surface weak spots, then SFT acts like a master tutor on the hardest problems—preventing forgetting. Facing crushing GPU bills and Sequoia&#x27;s $600B ROI question, they rejected brute-force &#x27;elephant&#x27; data stuffing and open-sourced both 72B and 7B models.
+- DPPO alternates RL self-exploration with targeted SFT tutoring—like exam error-drilling—avoiding catastrophic forgetting.
+- Rejecting inefficient &#x27;elephant&#x27; data gorging amid soaring GPU bills, they engineered high-efficiency training and open-sourced 72B, 7B, and planned 3B models.
+“可能现在更多的是像一个大象对吧？” — 鞠少竹 (P106 · 01:05)
+Boundary：References to Sequoia&#x27;s $200B/$600B AI revenue gap cite well-known public essays on compute ROI.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P91–P138 · 01:05</span><span class="fp-pill">DPPO</span><span class="fp-pill">Catastrophic Forgetting</span><span class="fp-pill">Compute ROI</span><span class="fp-pill">Open-Source 72B</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How does DPPO (&#x27;exam prep&#x27;) stop catastrophic forgetting—and why reject brute-force &#x27;elephant&#x27; scaling?</h3><p class="fp-answer"><strong>Core Answer：</strong>DPPO mimics exam prep: RL lets the model practice and surface weak spots, then SFT acts like a master tutor on the hardest problems—preventing forgetting. Facing crushing GPU bills and Sequoia&#x27;s $600B ROI question, they rejected brute-force &#x27;elephant&#x27; data stuffing and open-sourced both 72B and 7B models.</p><ul class="fp-points"><li>DPPO alternates RL self-exploration with targeted SFT tutoring—like exam error-drilling—avoiding catastrophic forgetting.<span class="fp-claim-tag">(C5)</span></li><li>Rejecting inefficient &#x27;elephant&#x27; data gorging amid soaring GPU bills, they engineered high-efficiency training and open-sourced 72B, 7B, and planned 3B models.<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“可能现在更多的是像一个大象对吧？”<p class="fp-quote-trans">Today&#x27;s training is too much like an elephant eating dozens of kilos of food a day just to gain a tiny bit of intelligence.</p><cite class="fp-quote-cite">— 鞠少竹 (P106 · 01:05)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>References to Sequoia&#x27;s $200B/$600B AI revenue gap cite well-known public essays on compute ROI.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q5 · 连 GPT-5 都判错的“夹寿司测试”说明什么？Pelican-VL 在长程规划与物理推理上强在哪？
+核心回应：在英伟达 Cosmos 具身基准测试中，机械手早已把锅里寿司夹出，连 GPT-5 都未判断出任务已完成，唯独 Pelican-VL 准确判出“Done”；此外它在多场景长程函数调用、中学级物理常识推理与三维轨迹定点预测上全面领先。
+- 基于 Qwen2.5-VL-72B 经 DPPO 打造，在 Cosmos 评测中唯一正确判断“夹寿司任务已完成”避免重复错抓。
+- 支持家庭/商超/实验室长程任务拆解与函数调用、物理常识推理（避让小鸭子、水洒判断）以及精准面包抓取放置轨迹预测。
+“那么只有我们的模型判断出来，就是说这个任务他已经完全的完成了” — Selina (P146 · 01:05)
+结论边界：与 GPT-5 对比系直播演示特定 Cosmos 测试样例，团队也坦承物理世界广阔、仍有大量未覆盖长尾难题。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P139–P195 · 01:05</span><span class="fp-pill">夹寿司测试</span><span class="fp-pill">Cosmos基准</span><span class="fp-pill">物理推理</span><span class="fp-pill">轨迹预测</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">连 GPT-5 都判错的“夹寿司测试”说明什么？Pelican-VL 在长程规划与物理推理上强在哪？</h3><p class="fp-answer"><strong>核心回应：</strong>在英伟达 Cosmos 具身基准测试中，机械手早已把锅里寿司夹出，连 GPT-5 都未判断出任务已完成，唯独 Pelican-VL 准确判出“Done”；此外它在多场景长程函数调用、中学级物理常识推理与三维轨迹定点预测上全面领先。</p><ul class="fp-points"><li>基于 Qwen2.5-VL-72B 经 DPPO 打造，在 Cosmos 评测中唯一正确判断“夹寿司任务已完成”避免重复错抓。<span class="fp-claim-tag">(C7)</span></li><li>支持家庭/商超/实验室长程任务拆解与函数调用、物理常识推理（避让小鸭子、水洒判断）以及精准面包抓取放置轨迹预测。<span class="fp-claim-tag">(C8)</span></li></ul><blockquote class="fp-quote">“那么只有我们的模型判断出来，就是说这个任务他已经完全的完成了”<cite class="fp-quote-cite">— Selina (P146 · 01:05)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>与 GPT-5 对比系直播演示特定 Cosmos 测试样例，团队也坦承物理世界广阔、仍有大量未覆盖长尾难题。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q5 · What did the &#x27;sushi completion test&#x27; (which tripped up GPT-5) reveal about Pelican-VL?
+Core Answer：On Nvidia&#x27;s Cosmos embodied benchmark, when a robot arm had already lifted sushi from a pot, even GPT-5 failed to recognize completion while Pelican-VL correctly answered &#x27;Done&#x27;—alongside strong gains in multi-scene function calling, physics reasoning, and 3D trajectory prediction.
+- Built on Qwen2.5-VL-72B via DPPO, Pelican-VL was the only tested model (beating GPT-5) to judge the sushi pickup &#x27;Done.&#x27;
+- Demonstrates cross-scene long-horizon function calling, physics commonsense reasoning, and accurate pick-and-place trajectory prediction.
+“那么只有我们的模型判断出来，就是说这个任务他已经完全的完成了” — Selina (P146 · 01:05)
+Boundary：The GPT-5 comparison reflects a specific Cosmos demo case; the team acknowledges many unseen physical edge cases remain.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P139–P195 · 01:05</span><span class="fp-pill">Sushi Test</span><span class="fp-pill">Cosmos Benchmark</span><span class="fp-pill">Physics Reasoning</span><span class="fp-pill">Trajectory</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What did the &#x27;sushi completion test&#x27; (which tripped up GPT-5) reveal about Pelican-VL?</h3><p class="fp-answer"><strong>Core Answer：</strong>On Nvidia&#x27;s Cosmos embodied benchmark, when a robot arm had already lifted sushi from a pot, even GPT-5 failed to recognize completion while Pelican-VL correctly answered &#x27;Done&#x27;—alongside strong gains in multi-scene function calling, physics reasoning, and 3D trajectory prediction.</p><ul class="fp-points"><li>Built on Qwen2.5-VL-72B via DPPO, Pelican-VL was the only tested model (beating GPT-5) to judge the sushi pickup &#x27;Done.&#x27;<span class="fp-claim-tag">(C7)</span></li><li>Demonstrates cross-scene long-horizon function calling, physics commonsense reasoning, and accurate pick-and-place trajectory prediction.<span class="fp-claim-tag">(C8)</span></li></ul><blockquote class="fp-quote">“那么只有我们的模型判断出来，就是说这个任务他已经完全的完成了”<p class="fp-quote-trans">Only our model correctly judged that the task was already completely finished.</p><cite class="fp-quote-cite">— Selina (P146 · 01:05)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The GPT-5 comparison reflects a specific Cosmos demo case; the team acknowledges many unseen physical edge cases remain.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q6 · 为什么抓软物体比抓硬物体难？“可供性”与“触觉记忆力控”如何破解 VLA 遥操短板？
+核心回应：关键在于“可供性（Affordance）”——按外形材质决定抓法（如装满水果的垃圾袋要托举而非两指拎）；遥操 VLA 毫无力感易暴力捏碎且换色就忘，而 Pelican 用大脑预估力度 + 手指触觉实时修正并写入 Memory，还能 24 小时自主采数反哺 VLA。
+- 引入 1977 年“可供性（Affordance）”概念与多视角 2D-to-3D 三角化，教会机器人按物体状态和开放词汇精准找抓取与放置点。
+- 克服遥操 VLA 暴力抓握与过拟合：大脑预估力度 + 触觉实时修正 + 存入 Memory 复用，并靠自主探索 24 小时采数反哺端侧小 VLA。
+“这边我们首先需要引入一个非常核心的自身智能的概念叫可控性” — 悠悠 (P196 · 01:05)
+结论边界：24 小时自主采数反哺 VLA 系团队正在协同推进的下一步演进方向。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P196–P235 · 01:05–53:15</span><span class="fp-pill">可供性Affordance</span><span class="fp-pill">触觉力控</span><span class="fp-pill">遥操局限</span><span class="fp-pill">自主采数</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么抓软物体比抓硬物体难？“可供性”与“触觉记忆力控”如何破解 VLA 遥操短板？</h3><p class="fp-answer"><strong>核心回应：</strong>关键在于“可供性（Affordance）”——按外形材质决定抓法（如装满水果的垃圾袋要托举而非两指拎）；遥操 VLA 毫无力感易暴力捏碎且换色就忘，而 Pelican 用大脑预估力度 + 手指触觉实时修正并写入 Memory，还能 24 小时自主采数反哺 VLA。</p><ul class="fp-points"><li>引入 1977 年“可供性（Affordance）”概念与多视角 2D-to-3D 三角化，教会机器人按物体状态和开放词汇精准找抓取与放置点。<span class="fp-claim-tag">(C9)</span></li><li>克服遥操 VLA 暴力抓握与过拟合：大脑预估力度 + 触觉实时修正 + 存入 Memory 复用，并靠自主探索 24 小时采数反哺端侧小 VLA。<span class="fp-claim-tag">(C10)</span></li></ul><blockquote class="fp-quote">“这边我们首先需要引入一个非常核心的自身智能的概念叫可控性”<cite class="fp-quote-cite">— 悠悠 (P196 · 01:05)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>24 小时自主采数反哺 VLA 系团队正在协同推进的下一步演进方向。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q6 · Why are soft objects so hard to grasp—and how do Affordance and tactile force-memory beat teleop VLAs?
+Core Answer：Soft and complex items require &#x27;Affordance&#x27;—knowing how shape and fullness dictate grip (cradling a full trash bag vs. pinching an empty one). Unlike force-blind, overfitting teleop VLAs, Pelican estimates grip force, refines it via tactile sensors into memory, and collects data 24/7 to teach VLAs.
+- Applies Gibson&#x27;s 1977 &#x27;Affordance&#x27; concept with multi-view 2D-to-3D triangulation and open-vocabulary targeting.
+- Replaces force-blind teleop overfitting with visual force estimation, live tactile correction saved to memory, and 24/7 self-collection feeding edge VLAs.
+“这边我们首先需要引入一个非常核心的自身智能的概念叫可控性” — 悠悠 (P196 · 01:05)
+Boundary：24/7 autonomous data collection feeding downstream VLAs is described as an active ongoing collaboration inside the center.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P196–P235 · 01:05–53:15</span><span class="fp-pill">Affordance</span><span class="fp-pill">Force Control</span><span class="fp-pill">Teleop Limits</span><span class="fp-pill">Self-Collection</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why are soft objects so hard to grasp—and how do Affordance and tactile force-memory beat teleop VLAs?</h3><p class="fp-answer"><strong>Core Answer：</strong>Soft and complex items require &#x27;Affordance&#x27;—knowing how shape and fullness dictate grip (cradling a full trash bag vs. pinching an empty one). Unlike force-blind, overfitting teleop VLAs, Pelican estimates grip force, refines it via tactile sensors into memory, and collects data 24/7 to teach VLAs.</p><ul class="fp-points"><li>Applies Gibson&#x27;s 1977 &#x27;Affordance&#x27; concept with multi-view 2D-to-3D triangulation and open-vocabulary targeting.<span class="fp-claim-tag">(C9)</span></li><li>Replaces force-blind teleop overfitting with visual force estimation, live tactile correction saved to memory, and 24/7 self-collection feeding edge VLAs.<span class="fp-claim-tag">(C10)</span></li></ul><blockquote class="fp-quote">“这边我们首先需要引入一个非常核心的自身智能的概念叫可控性”<p class="fp-quote-trans">Here we introduce a core concept in embodied intelligence: Affordance.</p><cite class="fp-quote-cite">— 悠悠 (P196 · 01:05)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>24/7 autonomous data collection feeding downstream VLAs is described as an active ongoing collaboration inside the center.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q7 · 180 万条数据量不算大，团队靠什么训出领先开源大脑？为何“实习生与女性工程师”成核心战力？
+核心回应：180 万条数据在业内属中等偏低，但胜在高占比长视频加上人机结合的极致清洗；北大研二实习生悠悠（竞赛出身、“最强代码手”）与三位优秀女性工程师扛起核心研发与数据精洗，打破科技前沿性别偏见并呼应行业“实习生第一生产力”趋势。
+- 仅 180 万条高占比长视频与多维精洗数据炼出开源 72B 具身大脑；北大研二实习生与女性科技工作者扛起核心代码与数据清洗重任。
+“算是中等偏低，相对来说我们应该和之前的支撑模型有两点区别” — 赵伟 (P238 · 53:15)
+结论边界：直播尾段提及现场彩蛋“天宫机器人互动”前的过渡内容，转写止于 P274。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P236–P274 · 53:15</span><span class="fp-pill">180万精洗数据</span><span class="fp-pill">长视频理解</span><span class="fp-pill">实习生生产力</span><span class="fp-pill">女性工程师</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">180 万条数据量不算大，团队靠什么训出领先开源大脑？为何“实习生与女性工程师”成核心战力？</h3><p class="fp-answer"><strong>核心回应：</strong>180 万条数据在业内属中等偏低，但胜在高占比长视频加上人机结合的极致清洗；北大研二实习生悠悠（竞赛出身、“最强代码手”）与三位优秀女性工程师扛起核心研发与数据精洗，打破科技前沿性别偏见并呼应行业“实习生第一生产力”趋势。</p><ul class="fp-points"><li>仅 180 万条高占比长视频与多维精洗数据炼出开源 72B 具身大脑；北大研二实习生与女性科技工作者扛起核心代码与数据清洗重任。<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“算是中等偏低，相对来说我们应该和之前的支撑模型有两点区别”<cite class="fp-quote-cite">— 赵伟 (P238 · 53:15)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>直播尾段提及现场彩蛋“天宫机器人互动”前的过渡内容，转写止于 P274。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q7 · How did a modest 1.8M-sample dataset produce a top open-source brain—and why do interns and women engineers lead?
+Core Answer：Though 1.8M samples is relatively lean, high long-video density and painstaking human-plus-model curation drove outsized gains. Peking University master&#x27;s intern Youyou and three female engineers led core coding and data cleaning—challenging tech gender stereotypes.
+- Just 1.8M video-rich, rigorously curated samples trained a leading 72B brain, powered by a Peking University intern and female engineers leading code and data curation.
+“算是中等偏低，相对来说我们应该和之前的支撑模型有两点区别” — 赵伟 (P238 · 53:15)
+Boundary：The transcript concludes at P274 just before the live demo segment with the Tiangong robot.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P236–P274 · 53:15</span><span class="fp-pill">Curated Dataset</span><span class="fp-pill">Long Video</span><span class="fp-pill">Intern Talent</span><span class="fp-pill">Women in AI</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How did a modest 1.8M-sample dataset produce a top open-source brain—and why do interns and women engineers lead?</h3><p class="fp-answer"><strong>Core Answer：</strong>Though 1.8M samples is relatively lean, high long-video density and painstaking human-plus-model curation drove outsized gains. Peking University master&#x27;s intern Youyou and three female engineers led core coding and data cleaning—challenging tech gender stereotypes.</p><ul class="fp-points"><li>Just 1.8M video-rich, rigorously curated samples trained a leading 72B brain, powered by a Peking University intern and female engineers leading code and data curation.<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“算是中等偏低，相对来说我们应该和之前的支撑模型有两点区别”<p class="fp-quote-trans">At 1.8 million samples, our dataset is actually on the smaller side for the industry—the key difference is video density and curation.</p><cite class="fp-quote-cite">— 赵伟 (P238 · 53:15)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The transcript concludes at P274 just before the live demo segment with the Tiangong robot.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="能写诗解物理题，却搭不好三块乐高：北京人形团队如何用“高考刷错题法（DPPO）”造具身大脑？
+世界顶尖大模型为什么一接上机器人就“失明胡说”？北京人形团队怎么在不靠蛮力堆卡的前提下破局？
+
+【起点】天宫机器人拿下马拉松冠军后，研发团队却发现早期 ACT 模仿学习只管埋头执行，有人捣乱也不懂思考；市场热炒的端到端 VLA 因缺三维具身数据，连“做早餐”都完不成。
+【阻力】这些能写诗、解高中物理题的大模型一接上机器人就开始靠语言先验胡说，甚至蒙住双眼照样编答案——二维互联网喂出来的模型，空间理解真不如两三岁小孩。
+【冲突】行业流行像“每天吃几十公斤食物的大象”那样蛮力堆数据，既面临红杉追问的 6,000 亿美元算力 ROI 压力，还会让小参数模型发生灾难性遗忘。
+【转折】先做好 VLM 大脑再接 Action Head，并让模型通过强化学习反复刷题暴露 20 道最不会的盲区，再由 SFT 精准点拨，逐级进阶且保留全部既有视觉能力。
+【发展】不拼大象食量而拼配方吸收率：72B 云脑扛家庭商业泛化，7B 服务固定工业与科研院所，让机器人的大脑第一次真正读懂三维空间与长程家务。
+
+Source: 《商业漫谈》× 北京人形机器人创新中心：开源具身大脑 Pelican-VL、VLM vs VLA 与 DPPO 训练全解密 (商业漫谈 · 施洁)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">北京人形机器人创新中心揭秘 Pelican-VL：乐高惨败、DPPO 刷错题、可供性力控与 180 万精洗数据</span><span class="fp-pill fp-pill--mono">← locomotion-to-embodied-brain</span><span class="fp-pill fp-pill--mono">← vlm-brain-vs-vla-cerebellum</span><span class="fp-pill fp-pill--mono">← why-top-vlms-fail-lego</span><span class="fp-pill fp-pill--mono">← dppo-gaokao-training-and-anti-elephant</span><span class="fp-pill">DPPO算法</span><span class="fp-pill">乐高实验</span><span class="fp-pill">具身大脑</span><span class="fp-pill">开源72B</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">能写诗解物理题，却搭不好三块乐高：北京人形团队如何用“高考刷错题法（DPPO）”造具身大脑？</h3><p class="fp-core-q">世界顶尖大模型为什么一接上机器人就“失明胡说”？北京人形团队怎么在不靠蛮力堆卡的前提下破局？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 人形机器人虽能跑马拉松，进家务场景模仿学习却秒变无情执行机器。</p><p class="fp-preview-row"><strong>阻力</strong> 更扎心的实测：顶尖大模型搭 3 块乐高积木，连最大一块都挑不出。</p><p class="fp-preview-row"><strong>冲突</strong> 直接猛怼数据，小模型会“学新忘旧”，算力账单更令人夜不能寐。</p><p class="fp-preview-row"><strong>转折</strong> 团队提出 DPPO：像高考先自主刷错题（RL），再名师一对一（SFT）。</p><p class="fp-preview-row"><strong>发展</strong> 仅用 180 万精洗数据炼出开源 72B 具身大脑 Pelican-VL 及 7B 端侧版。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C1, C2</span><p class="fp-stage-body">天宫机器人拿下马拉松冠军后，研发团队却发现早期 ACT 模仿学习只管埋头执行，有人捣乱也不懂思考；市场热炒的端到端 VLA 因缺三维具身数据，连“做早餐”都完不成。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C4</span><p class="fp-stage-body">这些能写诗、解高中物理题的大模型一接上机器人就开始靠语言先验胡说，甚至蒙住双眼照样编答案——二维互联网喂出来的模型，空间理解真不如两三岁小孩。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C5, C6</span><p class="fp-stage-body">行业流行像“每天吃几十公斤食物的大象”那样蛮力堆数据，既面临红杉追问的 6,000 亿美元算力 ROI 压力，还会让小参数模型发生灾难性遗忘。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C2, C5</span><p class="fp-stage-body">先做好 VLM 大脑再接 Action Head，并让模型通过强化学习反复刷题暴露 20 道最不会的盲区，再由 SFT 精准点拨，逐级进阶且保留全部既有视觉能力。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C3, C6, C11</span><p class="fp-stage-body">不拼大象食量而拼配方吸收率：72B 云脑扛家庭商业泛化，7B 服务固定工业与科研院所，让机器人的大脑第一次真正读懂三维空间与长程家务。</p></div></div><details class="fp-sources"><summary>查看原文溯源（7 条主张）</summary><p style="margin:6px 0 4px;">合并同场直播前后两段转写文稿并去除重叠部分（含少量术语 ASR 谐音，核验卡中已注明校正）。</p><ul><li><code>C1</code> · P21 · 01:05 · 鞠少竹（推断） — “强化学习的方法，战胜了这种传统的心理建模的方法，然后得到了比赛的第一名”</li><li><code>C2</code> · P35 · 01:05 · 赵伟（推断） — “我们通常把vom和VOA比喻成大脑和小脑”</li><li><code>C4</code> · P72 · 01:05 · 赵伟（推断） — “就算是简单的3块积木4块积木摞出来的形状，其实两三岁的小孩他就可以参考”</li><li><code>C5</code> · P91 · 01:05 · 赵伟（推断） — “我们自己有提出一个算法，它叫dppo这个算法的话它起源于人类的认知心理学”</li><li><code>C6</code> · P106 · 01:05 · 鞠少竹（推断） — “可能现在更多的是像一个大象对吧？”</li><li><code>C3</code> · P57 · 01:05 · 鞠少竹（推断） — “苹果对他来说就是一堆数字，它永远也不会是一个苹果”</li><li><code>C11</code> · P238 · 53:15 · 赵伟（推断） — “算是中等偏低，相对来说我们应该和之前的支撑模型有两点区别”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Writes Poetry, Fails 3 Lego Blocks: How DPPO &#x27;Exam Prep&#x27; Built an Embodied Brain
+Why do frontier VLMs fail basic Lego stacking on a real robot—and how did the Beijing Humanoid team solve it without brute-force compute?
+
+【Start】After Tiangong won the robot marathon, the team saw ACT imitation learning grind blindly through interference while hyped end-to-end VLAs failed tasks like making breakfast.
+【Obstacle】Trained on 2D web data, top models hallucinated from language priors even blindfolded, trailing a toddler in 3D spatial reasoning.
+【Conflict】Stuffing data like an &#x27;elephant eating dozens of kilos a day&#x27; crushes ROI and wipes out prior knowledge in smaller models.
+【Turn】Building a strong VLM brain first, RL exposes the hardest failures and SFT teaches only those gaps—advancing stepwise without forgetting.
+【Development】Efficiency beat brute scale: 72B handles open home/commercial generalization while 7B serves fixed industry and labs.
+
+Source: 《商业漫谈》× 北京人形机器人创新中心：开源具身大脑 Pelican-VL、VLM vs VLA 与 DPPO 训练全解密 (商业漫谈 · 施洁)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">北京人形机器人创新中心揭秘 Pelican-VL：乐高惨败、DPPO 刷错题、可供性力控与 180 万精洗数据</span><span class="fp-pill fp-pill--mono">← locomotion-to-embodied-brain</span><span class="fp-pill fp-pill--mono">← vlm-brain-vs-vla-cerebellum</span><span class="fp-pill fp-pill--mono">← why-top-vlms-fail-lego</span><span class="fp-pill fp-pill--mono">← dppo-gaokao-training-and-anti-elephant</span><span class="fp-pill">DPPO</span><span class="fp-pill">Lego Failure</span><span class="fp-pill">Embodied Brain</span><span class="fp-pill">Open-Source 72B</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Writes Poetry, Fails 3 Lego Blocks: How DPPO &#x27;Exam Prep&#x27; Built an Embodied Brain</h3><p class="fp-core-q">Why do frontier VLMs fail basic Lego stacking on a real robot—and how did the Beijing Humanoid team solve it without brute-force compute?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Humanoids can run marathons and flip, yet imitation learning turns blind when anything changes.</p><p class="fp-preview-row"><strong>Obstacle</strong> Worse, frontier VLMs that ace physics couldn&#x27;t copy a 3-block Lego stack—or pick the largest block.</p><p class="fp-preview-row"><strong>Conflict</strong> Brute-force data stuffing triggers catastrophic forgetting and terrifying GPU bills.</p><p class="fp-preview-row"><strong>Turn</strong> Inspired by exam prep, DPPO alternates RL error-drilling with targeted SFT master tutoring.</p><p class="fp-preview-row"><strong>Development</strong> Just 1.8M curated samples yielded open-source 72B and 7B Pelican-VL embodied brains.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C1, C2</span><p class="fp-stage-body">After Tiangong won the robot marathon, the team saw ACT imitation learning grind blindly through interference while hyped end-to-end VLAs failed tasks like making breakfast.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C4</span><p class="fp-stage-body">Trained on 2D web data, top models hallucinated from language priors even blindfolded, trailing a toddler in 3D spatial reasoning.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C5, C6</span><p class="fp-stage-body">Stuffing data like an &#x27;elephant eating dozens of kilos a day&#x27; crushes ROI and wipes out prior knowledge in smaller models.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C2, C5</span><p class="fp-stage-body">Building a strong VLM brain first, RL exposes the hardest failures and SFT teaches only those gaps—advancing stepwise without forgetting.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C3, C6, C11</span><p class="fp-stage-body">Efficiency beat brute scale: 72B handles open home/commercial generalization while 7B serves fixed industry and labs.</p></div></div><details class="fp-sources"><summary>Trace evidence (7 claims)</summary><p style="margin:6px 0 4px;">合并同场直播前后两段转写文稿并去除重叠部分（含少量术语 ASR 谐音，核验卡中已注明校正）。</p><ul><li><code>C1</code> · P21 · 01:05 · 鞠少竹（推断） — “强化学习的方法，战胜了这种传统的心理建模的方法，然后得到了比赛的第一名”</li><li><code>C2</code> · P35 · 01:05 · 赵伟（推断） — “我们通常把vom和VOA比喻成大脑和小脑”</li><li><code>C4</code> · P72 · 01:05 · 赵伟（推断） — “就算是简单的3块积木4块积木摞出来的形状，其实两三岁的小孩他就可以参考”</li><li><code>C5</code> · P91 · 01:05 · 赵伟（推断） — “我们自己有提出一个算法，它叫dppo这个算法的话它起源于人类的认知心理学”</li><li><code>C6</code> · P106 · 01:05 · 鞠少竹（推断） — “可能现在更多的是像一个大象对吧？”</li><li><code>C3</code> · P57 · 01:05 · 鞠少竹（推断） — “苹果对他来说就是一堆数字，它永远也不会是一个苹果”</li><li><code>C11</code> · P238 · 53:15 · 赵伟（推断） — “算是中等偏低，相对来说我们应该和之前的支撑模型有两点区别”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="连 GPT-5 都判错的“夹寿司测试”：可供性与触觉记忆力控如何让机器人不再“暴力捏碎一切”？
+为什么让机器人判断“任务完成了没有”、温柔抓起一个装满水果的软袋子，比写代码难这么多？
+
+【起点】普通人一眼看出任务已经结束，可实测中包括 GPT-5 在内的多款顶级大模型全数判错，唯独 Pelican-VL 准确打出“Done”——若判错，机器人就会把刚夹出的寿司再次抓坏。
+【阻力】人类靠遥操手柄采集 VLA 数据时毫无触觉反馈，往往不管什么东西一律暴力捏死；且 VLA 极易过拟合轨迹，物体换个颜色或形状立刻失忆。
+【冲突】空垃圾袋两指拎、满袋水果要托举、茶壶要握柄不握嘴——1977 年提出的“可供性（Affordance）”加上重力加速度物理常识，正是机器人跨过“暴力工具”门槛的核心。
+【转折】模型先凭开放词汇与多视角三维三角化找准抓取点，再由大脑按材质预估力度，手指触觉发现硬度不对立刻修正并写入 Memory，下次遇见同款物体瞬间精准轻拿。
+【发展】不必再靠人工反复遥操硬怼每一件物品，具备泛化理解的 VLM 大脑可持续自主探索采集高质量交互数据，让端侧小巧实时的 VLA 真正学会有温度地干活。
+
+Source: 《商业漫谈》× 北京人形机器人创新中心：开源具身大脑 Pelican-VL、VLM vs VLA 与 DPPO 训练全解密 (商业漫谈 · 施洁)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · ZH · r1</span><span class="fp-pill">北京人形机器人创新中心揭秘 Pelican-VL：乐高惨败、DPPO 刷错题、可供性力控与 180 万精洗数据</span><span class="fp-pill fp-pill--mono">← sushi-test-physics-and-trajectory</span><span class="fp-pill fp-pill--mono">← affordance-and-tactile-force-control</span><span class="fp-pill">夹寿司测试</span><span class="fp-pill">可供性Affordance</span><span class="fp-pill">触觉力控</span><span class="fp-pill">VLA反哺</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">连 GPT-5 都判错的“夹寿司测试”：可供性与触觉记忆力控如何让机器人不再“暴力捏碎一切”？</h3><p class="fp-core-q">为什么让机器人判断“任务完成了没有”、温柔抓起一个装满水果的软袋子，比写代码难这么多？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 英伟达 Cosmos 评测有道送分题：手已把寿司夹出锅，下一步该干嘛？</p><p class="fp-preview-row"><strong>阻力</strong> 比判断完工更难的是抓软物体：遥操 VLA 毫无力感，见啥都捏到底。</p><p class="fp-preview-row"><strong>冲突</strong> 本质缺口在物理常识与可供性：不懂杯倒水洒，机器人永远盲人摸象。</p><p class="fp-preview-row"><strong>转折</strong> Pelican 闭环解法：多视角可供性定位 + 预估力度 + 触觉修正存记忆。</p><p class="fp-preview-row"><strong>发展</strong> 更妙的是，VLM 大脑让机械臂变身“24 小时采数引擎”反哺端侧 VLA。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C7</span><p class="fp-stage-body">普通人一眼看出任务已经结束，可实测中包括 GPT-5 在内的多款顶级大模型全数判错，唯独 Pelican-VL 准确打出“Done”——若判错，机器人就会把刚夹出的寿司再次抓坏。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C10</span><p class="fp-stage-body">人类靠遥操手柄采集 VLA 数据时毫无触觉反馈，往往不管什么东西一律暴力捏死；且 VLA 极易过拟合轨迹，物体换个颜色或形状立刻失忆。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C8, C9</span><p class="fp-stage-body">空垃圾袋两指拎、满袋水果要托举、茶壶要握柄不握嘴——1977 年提出的“可供性（Affordance）”加上重力加速度物理常识，正是机器人跨过“暴力工具”门槛的核心。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C9, C10</span><p class="fp-stage-body">模型先凭开放词汇与多视角三维三角化找准抓取点，再由大脑按材质预估力度，手指触觉发现硬度不对立刻修正并写入 Memory，下次遇见同款物体瞬间精准轻拿。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C10</span><p class="fp-stage-body">不必再靠人工反复遥操硬怼每一件物品，具备泛化理解的 VLM 大脑可持续自主探索采集高质量交互数据，让端侧小巧实时的 VLA 真正学会有温度地干活。</p></div></div><details class="fp-sources"><summary>查看原文溯源（4 条主张）</summary><p style="margin:6px 0 4px;">合并同场直播前后两段转写文稿并去除重叠部分（含少量术语 ASR 谐音，核验卡中已注明校正）。</p><ul><li><code>C7</code> · P146 · 01:05 · Selina（推断） — “那么只有我们的模型判断出来，就是说这个任务他已经完全的完成了”</li><li><code>C10</code> · P210 · 01:05 · 悠悠（推断） — “大脑根据经验给一个预估的力量，同时立处那边的算法会根据手指的触觉”</li><li><code>C8</code> · P181 · 01:05 · 赵伟（推断） — “假如说现在你有个机机器人，他如果不知道杯子倒了水就洒了”</li><li><code>C9</code> · P196 · 01:05 · 悠悠（推断） — “这边我们首先需要引入一个非常核心的自身智能的概念叫可控性”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="The &#x27;Sushi Test&#x27; Even GPT-5 Failed: How Affordance &amp; Tactile Force Memory Tame Robot Grips
+Why is judging &#x27;is the sushi already picked up?&#x27; or gently lifting a full bag harder for AI than writing code?
+
+【Start】Only Pelican-VL correctly called &#x27;Done,&#x27; preventing a robot from re-grabbing and ruining completed work.
+【Obstacle】Human teleoperators grip blindly to the stop, and VLAs overfit trajectories—forgetting the moment an object changes color or shape.
+【Conflict】Pinching an empty trash bag vs. cradling a full one, or holding a teapot by its handle, requires grounding 3D Affordance and physical laws.
+【Turn】It locates grasp points via multi-view 3D triangulation, predicts force by material, refines grip via live tactile feedback, and stores the lesson in memory.
+【Development】Rather than endless human teleoperation per object, autonomous VLM exploration harvests diverse data to make compact edge VLAs genuinely gentle and general.
+
+Source: 《商业漫谈》× 北京人形机器人创新中心：开源具身大脑 Pelican-VL、VLM vs VLA 与 DPPO 训练全解密 (商业漫谈 · 施洁)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · EN · r1</span><span class="fp-pill">北京人形机器人创新中心揭秘 Pelican-VL：乐高惨败、DPPO 刷错题、可供性力控与 180 万精洗数据</span><span class="fp-pill fp-pill--mono">← sushi-test-physics-and-trajectory</span><span class="fp-pill fp-pill--mono">← affordance-and-tactile-force-control</span><span class="fp-pill">Sushi Test</span><span class="fp-pill">Affordance</span><span class="fp-pill">Tactile Force</span><span class="fp-pill">Self-Collection</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">The &#x27;Sushi Test&#x27; Even GPT-5 Failed: How Affordance &amp; Tactile Force Memory Tame Robot Grips</h3><p class="fp-core-q">Why is judging &#x27;is the sushi already picked up?&#x27; or gently lifting a full bag harder for AI than writing code?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> In Nvidia&#x27;s Cosmos test, an arm had already lifted sushi out—yet even GPT-5 missed it was done.</p><p class="fp-preview-row"><strong>Obstacle</strong> Grasping soft items is even harder: teleop VLAs have zero force feel and crush everything.</p><p class="fp-preview-row"><strong>Conflict</strong> The missing link is physics commonsense and &#x27;Affordance&#x27;—knowing how shape dictates grip.</p><p class="fp-preview-row"><strong>Turn</strong> Pelican closes the loop: multi-view Affordance, visual force estimation, and tactile memory.</p><p class="fp-preview-row"><strong>Development</strong> Better yet, a general VLM brain turns robots into 24/7 self-collectors that teach edge VLAs.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C7</span><p class="fp-stage-body">Only Pelican-VL correctly called &#x27;Done,&#x27; preventing a robot from re-grabbing and ruining completed work.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C10</span><p class="fp-stage-body">Human teleoperators grip blindly to the stop, and VLAs overfit trajectories—forgetting the moment an object changes color or shape.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C8, C9</span><p class="fp-stage-body">Pinching an empty trash bag vs. cradling a full one, or holding a teapot by its handle, requires grounding 3D Affordance and physical laws.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C9, C10</span><p class="fp-stage-body">It locates grasp points via multi-view 3D triangulation, predicts force by material, refines grip via live tactile feedback, and stores the lesson in memory.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C10</span><p class="fp-stage-body">Rather than endless human teleoperation per object, autonomous VLM exploration harvests diverse data to make compact edge VLAs genuinely gentle and general.</p></div></div><details class="fp-sources"><summary>Trace evidence (4 claims)</summary><p style="margin:6px 0 4px;">合并同场直播前后两段转写文稿并去除重叠部分（含少量术语 ASR 谐音，核验卡中已注明校正）。</p><ul><li><code>C7</code> · P146 · 01:05 · Selina（推断） — “那么只有我们的模型判断出来，就是说这个任务他已经完全的完成了”</li><li><code>C10</code> · P210 · 01:05 · 悠悠（推断） — “大脑根据经验给一个预估的力量，同时立处那边的算法会根据手指的触觉”</li><li><code>C8</code> · P181 · 01:05 · 赵伟（推断） — “假如说现在你有个机机器人，他如果不知道杯子倒了水就洒了”</li><li><code>C9</code> · P196 · 01:05 · 悠悠（推断） — “这边我们首先需要引入一个非常核心的自身智能的概念叫可控性”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="拒绝做“日吃几十公斤的大象”：180 万精洗数据与北大研二实习生如何炼出开源最大具身大脑？
+在巨头狂砸千亿算力的军备竞赛里，一家研发团队凭什么用偏小的数据量与年轻面孔做出开源第一？
+
+【起点】从红杉追问 2,000 亿到 6,000 亿美元算力回报，高昂算力与能源消耗已成每个厂商的沉重枷锁，创业与研究团队根本烧不起大象式蛮力。
+【阻力】刚拿到的视频、图像、边界框与问答数据混杂不堪，若无严苛筛选逻辑，盲目灌进去只会拉偏分布、甚至毁掉基础模型原有能力。
+【冲突】相比静态单图，大量长视频天然蕴含类似人类双眼的时序与空间相对位置；团队结合人眼审核与模型预估正向收益，逐条精洗每一份训练样本。
+【转折】被戏称“首席小工”的浙大数学本科、北大研二实习生悠悠扛起强化学习代码与清洗重担，与 Selina 等女性工程师一同撑起开源具身大脑的半边天。
+【发展】像人脑耗能极少却智商远超大象一样，靠 DPPO 高效配方与精洗长视频，小团队与实习生同样能在具身智能最前沿交出领跑世界的开源作品。
+
+Source: 《商业漫谈》× 北京人形机器人创新中心：开源具身大脑 Pelican-VL、VLM vs VLA 与 DPPO 训练全解密 (商业漫谈 · 施洁)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · ZH · r1</span><span class="fp-pill">北京人形机器人创新中心揭秘 Pelican-VL：乐高惨败、DPPO 刷错题、可供性力控与 180 万精洗数据</span><span class="fp-pill fp-pill--mono">← dppo-gaokao-training-and-anti-elephant</span><span class="fp-pill fp-pill--mono">← 1-8m-curated-data-and-intern-power</span><span class="fp-pill">算力ROI</span><span class="fp-pill">精洗数据</span><span class="fp-pill">实习生生产力</span><span class="fp-pill">女性工程师</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">拒绝做“日吃几十公斤的大象”：180 万精洗数据与北大研二实习生如何炼出开源最大具身大脑？</h3><p class="fp-core-q">在巨头狂砸千亿算力的军备竞赛里，一家研发团队凭什么用偏小的数据量与年轻面孔做出开源第一？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 眼下具身赛道流行“怼数据怼卡”，团队自己盯卡账单都晚上不敢睡。</p><p class="fp-preview-row"><strong>阻力</strong> 一旦压缩数据量，杂乱脏数据立刻毁掉模型——百万级清洗极易出错。</p><p class="fp-preview-row"><strong>冲突</strong> 团队反其道把总量控在 180 万，死磕两件事：高长视频密度与精洗。</p><p class="fp-preview-row"><strong>转折</strong> 揭秘核心代码的，竟是北大研二实习生“最强代码手”与三位女工程师。</p><p class="fp-preview-row"><strong>发展</strong> 用精雕配方取代蛮力、让年轻人挑大梁，正是下一代 AI 突围写照。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C6</span><p class="fp-stage-body">从红杉追问 2,000 亿到 6,000 亿美元算力回报，高昂算力与能源消耗已成每个厂商的沉重枷锁，创业与研究团队根本烧不起大象式蛮力。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C11</span><p class="fp-stage-body">刚拿到的视频、图像、边界框与问答数据混杂不堪，若无严苛筛选逻辑，盲目灌进去只会拉偏分布、甚至毁掉基础模型原有能力。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C6, C11</span><p class="fp-stage-body">相比静态单图，大量长视频天然蕴含类似人类双眼的时序与空间相对位置；团队结合人眼审核与模型预估正向收益，逐条精洗每一份训练样本。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C11</span><p class="fp-stage-body">被戏称“首席小工”的浙大数学本科、北大研二实习生悠悠扛起强化学习代码与清洗重担，与 Selina 等女性工程师一同撑起开源具身大脑的半边天。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C6, C11</span><p class="fp-stage-body">像人脑耗能极少却智商远超大象一样，靠 DPPO 高效配方与精洗长视频，小团队与实习生同样能在具身智能最前沿交出领跑世界的开源作品。</p></div></div><details class="fp-sources"><summary>查看原文溯源（2 条主张）</summary><p style="margin:6px 0 4px;">合并同场直播前后两段转写文稿并去除重叠部分（含少量术语 ASR 谐音，核验卡中已注明校正）。</p><ul><li><code>C6</code> · P106 · 01:05 · 鞠少竹（推断） — “可能现在更多的是像一个大象对吧？”</li><li><code>C11</code> · P238 · 53:15 · 赵伟（推断） — “算是中等偏低，相对来说我们应该和之前的支撑模型有两点区别”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Refusing the &#x27;Elephant&#x27; Compute Trap: How 1.8M Curated Samples &amp; Interns Built Pelican-VL
+In an era of billion-dollar compute arms races, how did a lean team with a modest dataset and student interns ship a top open-source embodied brain?
+
+【Start】As Sequoia&#x27;s AI ROI question escalated from $200B to $600B, brute &#x27;elephant&#x27; training became unsustainable for lean labs.
+【Obstacle】Raw mixes of video, bounding boxes, and Q&amp;A easily distort distributions unless vetted rigorously.
+【Conflict】Long video captures spatiotemporal structure like human stereo vision, refined through combined human and model value-filtering.
+【Turn】Competition-trained intern Youyou (&#x27;chief laborer&#x27; and strongest coder) and female engineers like Selina drove the open-source breakthrough.
+【Development】Just as a low-energy human brain outperforms a massive elephant, DPPO efficiency and curated video let lean teams lead the open-source frontier.
+
+Source: 《商业漫谈》× 北京人形机器人创新中心：开源具身大脑 Pelican-VL、VLM vs VLA 与 DPPO 训练全解密 (商业漫谈 · 施洁)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · EN · r1</span><span class="fp-pill">北京人形机器人创新中心揭秘 Pelican-VL：乐高惨败、DPPO 刷错题、可供性力控与 180 万精洗数据</span><span class="fp-pill fp-pill--mono">← dppo-gaokao-training-and-anti-elephant</span><span class="fp-pill fp-pill--mono">← 1-8m-curated-data-and-intern-power</span><span class="fp-pill">Compute ROI</span><span class="fp-pill">Data Curation</span><span class="fp-pill">Intern Talent</span><span class="fp-pill">Women in AI</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Refusing the &#x27;Elephant&#x27; Compute Trap: How 1.8M Curated Samples &amp; Interns Built Pelican-VL</h3><p class="fp-core-q">In an era of billion-dollar compute arms races, how did a lean team with a modest dataset and student interns ship a top open-source embodied brain?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Brute-force GPU stuffing dominates AI—leaving teams losing sleep over daily compute bills.</p><p class="fp-preview-row"><strong>Obstacle</strong> Yet trimming data volume raises the stakes: noisy multimodal samples quickly ruin training.</p><p class="fp-preview-row"><strong>Conflict</strong> They kept data lean at 1.8M samples—winning via high long-video density and ruthless curation.</p><p class="fp-preview-row"><strong>Turn</strong> Leading the core RL code and curation were a Peking University master&#x27;s intern and three women engineers.</p><p class="fp-preview-row"><strong>Development</strong> Sharp recipes over brute appetite—and empowering young talent—win the next wave of AI engineering.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C6</span><p class="fp-stage-body">As Sequoia&#x27;s AI ROI question escalated from $200B to $600B, brute &#x27;elephant&#x27; training became unsustainable for lean labs.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C11</span><p class="fp-stage-body">Raw mixes of video, bounding boxes, and Q&amp;A easily distort distributions unless vetted rigorously.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C6, C11</span><p class="fp-stage-body">Long video captures spatiotemporal structure like human stereo vision, refined through combined human and model value-filtering.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C11</span><p class="fp-stage-body">Competition-trained intern Youyou (&#x27;chief laborer&#x27; and strongest coder) and female engineers like Selina drove the open-source breakthrough.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C6, C11</span><p class="fp-stage-body">Just as a low-energy human brain outperforms a massive elephant, DPPO efficiency and curated video let lean teams lead the open-source frontier.</p></div></div><details class="fp-sources"><summary>Trace evidence (2 claims)</summary><p style="margin:6px 0 4px;">合并同场直播前后两段转写文稿并去除重叠部分（含少量术语 ASR 谐音，核验卡中已注明校正）。</p><ul><li><code>C6</code> · P106 · 01:05 · 鞠少竹（推断） — “可能现在更多的是像一个大象对吧？”</li><li><code>C11</code> · P238 · 53:15 · 赵伟（推断） — “算是中等偏低，相对来说我们应该和之前的支撑模型有两点区别”</li></ul></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = "复制失败";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

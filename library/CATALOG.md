@@ -1,6 +1,6 @@
 # Follow Podcast · 公共精选播客总表 / Curated Podcast Catalog
 
-> 更新时间：`2026-12-09T16:19:14+00:00` · 现货双语故事卡 **11** 期（**103** 组问题卡 · **32** 组五段叙事卡） · 可点播生成池 **154** 期
+> 更新时间：`2026-12-09T16:36:17+00:00` · 现货双语故事卡 **18** 期（**146** 组问题卡 · **49** 组五段叙事卡） · 可点播生成池 **154** 期
 >
 > 同步表格：[catalog.csv](catalog.csv)（7 列标准结构：`date, channel, title, url, note, status, cards`，与下表字段 1:1 对应；由脚本自动生成，请勿手工修改）。公共库仅保留核验故事卡与公开片单索引，不含第三方完整逐字稿。
 
@@ -8,6 +8,13 @@
 
 | 发布日期 | 频道 | 标题与原链接 | 看点 / 中文标题 | 状态 | 故事卡 |
 |---|---|---|---|---|---|
+| 2026-12-10 | 什么电台 | 《什么电台》网飞收购华纳与华纳兄弟百年编年史：从卖马放电影、有声革命到孤勇反纳粹 | 《什么电台》深扒网飞收购华纳与华纳兄弟百年史：卖马放电影、有声革命与孤勇反纳粹 | ✅ 已出故事卡 | [五段卡(3)](episodes/shenme-radio-warner-bros-history/stories.md) · [问题卡(8)](episodes/shenme-radio-warner-bros-history/units.md) · [HTML](episodes/shenme-radio-warner-bros-history/cards.html) |
+| 2026-12-10 | 沙拉看世界 Salad | 《沙拉看世界》Ep06：AI 能像我们一样看见和理解这个世界吗？Physical AI、空间智能与 LVMM 视觉记忆 | Physical AI 与空间智能深度漫谈：拆解世界模型 3D 记忆、LVMM 视觉记事本与《苦涩的教训》 | ✅ 已出故事卡 | [五段卡(3)](episodes/salad-ep06-physical-ai-lvmm/stories.md) · [问题卡(7)](episodes/salad-ep06-physical-ai-lvmm/units.md) · [HTML](episodes/salad-ep06-physical-ai-lvmm/cards.html) |
+| 2026-12-10 | AI 产业与投资访谈 | 共享蛋糕与 2026 AI 格局复盘：明浩谈 Agent 基础设施、多模态融合、五层蛋糕与投资方法论 | 明浩 2026 AI 格局复盘：Agent 基础设施、全模态融合、五层蛋糕模型与“西游记”团队投资法 | ✅ 已出故事卡 | [五段卡(3)](episodes/minghao-ai-2026-landscape-investing/stories.md) · [问题卡(9)](episodes/minghao-ai-2026-landscape-investing/units.md) · [HTML](episodes/minghao-ai-2026-landscape-investing/cards.html) |
+| 2026-12-10 | Lenny's Podcast | Lenny’s Podcast × 李飞飞（Fei-Fei Li）：从 ImageNet 到世界模型 Marble、空间智能与以人为本 AI | AI 教母李飞飞做客 Lenny：ImageNet 破局、World Labs 商业世界模型 Marble 与以人为本 AI | ✅ 已出故事卡 | [五段卡(3)](episodes/lenny-feifei-li-world-models/stories.md) · [问题卡(8)](episodes/lenny-feifei-li-world-models/units.md) · [HTML](episodes/lenny-feifei-li-world-models/cards.html) |
+| 2026-12-10 | 新春特辑播客（精选片段） | 新春特辑（下）：警惕你的“第六个愿望”——小精力人群如何用巴菲特 25/5 法则守住人生刀刃 | 新春特辑精华：警惕人生“第六个愿望”——小精力人群如何用巴菲特 25/5 法则守住核心目标 | ✅ 已出故事卡 | [五段卡(1)](episodes/buffett-sixth-wish-energy/stories.md) · [问题卡(2)](episodes/buffett-sixth-wish-energy/units.md) · [HTML](episodes/buffett-sixth-wish-energy/cards.html) |
+| 2026-12-10 | 商业漫谈 · 施洁 | 《商业漫谈》× 北京人形机器人创新中心：开源具身大脑 Pelican-VL、VLM vs VLA 与 DPPO 训练全解密 | 北京人形创新中心揭秘开源 72B 具身大脑 Pelican-VL：乐高惨案、DPPO 高考刷错题法与触觉力控 | ✅ 已出故事卡 | [五段卡(3)](episodes/beijing-humanoid-pelican-vl/stories.md) · [问题卡(7)](episodes/beijing-humanoid-pelican-vl/units.md) · [HTML](episodes/beijing-humanoid-pelican-vl/cards.html) |
+| 2026-12-10 | Acquired Founders Interview (Excerpt) | Acquired 创始人精华片段：打造爆款商业播客的三条铁律与“五年半 50/50 合伙人”信任观 | Acquired 创始人精华片段：打造爆款商业播客的三条选品铁律与“五年半 50/50 合伙人”信任观 | ✅ 已出故事卡 | [五段卡(1)](episodes/acquired-3-criteria-partnership/stories.md) · [问题卡(2)](episodes/acquired-3-criteria-partnership/units.md) · [HTML](episodes/acquired-3-criteria-partnership/cards.html) |
 | 2026-12-09 | 晚点聊 LateTalk | 《晚点聊》Anthropic 招股书解读与 AI 产业趋势分析（含 SpaceX S-1 附段） | 张璐深读 Anthropic S-1（NRR 900%、开源冲击、5亿美元账单）与 SpaceX 星舰 V3 三大板块 | ✅ 已出故事卡 | [五段卡(3)](episodes/wandian-zhanglu-anthropic-s1/stories.md) · [问题卡(9)](episodes/wandian-zhanglu-anthropic-s1/units.md) · [HTML](episodes/wandian-zhanglu-anthropic-s1/cards.html) |
 | 2026-12-09 | Harvard Business School Talk | TALK: How to Talk Gooder in Business and Life — 哈佛商学院沟通课程核心框架 | 哈佛商学院 Alison Wood Brooks 详解 TALK 四步框架、倾听三步法、话题金字塔与应对打断/贬损话术 | ✅ 已出故事卡 | [五段卡(3)](episodes/hbs-brooks-talk-framework/stories.md) · [问题卡(9)](episodes/hbs-brooks-talk-framework/units.md) · [HTML](episodes/hbs-brooks-talk-framework/cards.html) |
 | 2026-12-09 | 出海 AI 访谈录 | Ep. 64 中国公司怎么在美国卖 Token？（Gavin · Sunrise） | Gavin 拆解中国 AI 赴美卖 Token：中部 SMB 蓝海、美式 Premium、Kimi 翻车教训与 3 个月破冰手册 | ✅ 已出故事卡 | [五段卡(3)](episodes/gavin-sunrise-sell-tokens-us/stories.md) · [问题卡(10)](episodes/gavin-sunrise-sell-tokens-us/units.md) · [HTML](episodes/gavin-sunrise-sell-tokens-us/cards.html) |
@@ -183,5 +190,5 @@
 
 ## 全库热门关键词 / Top Tags
 
-`Anthropic招股书`, `哈佛商学院`, `AI出海`, `投资纪律`, `本体论`, `Vibe Coding`, `模型PM`, `产品起源`, `Claude用法`, `Agent vs Chatbot`, `创始人传播`, `企业级AI`, `沟通科学`, `卖Token`, `2015股灾`, `业务买单`, `AI Agent`, `Gemini`, `OpenClaw`, `太空数据`, `Airbnb AI`, `气场`, `客户留存`, `影响力`, `美国市场`, `场外杠杆`, `企业Agent`, `使用门槛`, `模型体感`, `消费级Agent`, `能力突破`, `交互设计`
+`网飞收购华纳`, `PhysicalAI`, `中美AI格局`, `李飞飞`, `精力管理`, `具身大脑`, `Acquired`, `Anthropic招股书`, `哈佛商学院`, `AI出海`, `投资纪律`, `本体论`, `Vibe Coding`, `模型PM`, `产品起源`, `Claude用法`, `Agent vs Chatbot`, `创始人传播`, `HBO`, `具身智能`, `NewLab`, `以人为本AI`, `第六个愿望`, `人形机器人`, `播客选题`, `企业级AI`, `沟通科学`, `卖Token`, `2015股灾`, `业务买单`, `AI Agent`, `Gemini`
 

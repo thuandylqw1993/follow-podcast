@@ -1,0 +1,1497 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "original_title": "共享蛋糕与 2026 AI 格局复盘：明浩谈 Agent 基础设施、多模态融合、五层蛋糕与投资方法论",
+      "platform": "AI 产业与投资访谈",
+      "source_origin": "local_transcript",
+      "source_url": null,
+      "transcript_url": null,
+      "source_published_at": "2026-12-10",
+      "kind": "auto_captions",
+      "caption_language": "zh",
+      "has_speaker_labels": false,
+      "material_scope": "full_episode",
+      "clock_note": "本地中文语音转写文稿（含少量科技名词 ASR 谐音，核验卡中已注明校正）。",
+      "participants": [
+        {
+          "name": "明浩",
+          "transcript_label": null,
+          "role": "Guest (AI 产业与投资观察者)"
+        },
+        {
+          "name": "主持人",
+          "transcript_label": null,
+          "role": "Host (播客主播)"
+        }
+      ]
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        1
+      ],
+      "reason": "intro_banter",
+      "note": "文稿标题行"
+    }
+  ],
+  "series": {
+    "series_id": "minghao-2026-ai-landscape-and-investing",
+    "series_title": "明浩深度复盘 2026 AI 全景：Agent 协议战、多模态合体、1% 估值定律与 AI 对手盘心法",
+    "source_id": "minghao-ai-2026-landscape-investing"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "claim": "中美 AI 生态走向不同赛道：美国资本将单一超大基座门槛拉到极限，反倒在 2025 Q4 催生一批前大厂研究员另起炉灶的“New Lab”赌新研发范式；而中国走开源、工程实施与多路径路线，头部公司用美国约 1% 量级资金做到 80–90 分并叠加具身与先进制造。",
+      "speaker": "明浩",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P8",
+      "excerpt": "他们都是大概用了可能我们还投入1%量级的钱，对，做到了可能80~90分的样子",
+      "condition": "嘉宾对比 2025 年底中美 AI 基础模型竞争格局（结合 P4–P9）。",
+      "asr_correction_note": "转写将 OpenAI 误识为“欧派”，New Lab 误识为“牛奶”，海外误识为“我们还”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "claim": "他用“看见”概括过去一年的用户体验跃迁：ChatGPT 让普通人看见电脑吐字、DeepSeek R1 让人看见模型思维链，而 Manus 首次让人看见 AI 像人一样打开网页、采集数据、做 PPT，打通了从语言到行动的直观震撼。",
+      "speaker": "明浩",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P17",
+      "excerpt": "这种应该让大家刺激感这么强的一个核心的关键词叫看见",
+      "condition": "嘉宾用“看见”串联 L1 聊天、L2 推理到 L3 Agent 的产品冲击（结合 P16–P24）。",
+      "asr_correction_note": "转写将 Manus 误识为“麦克斯/max”，DeepSeek 误识为“DC/dpc”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "claim": "2025 下半年 Agent 热度从表层转向基础设施（如 Browser Use 等 AI 浏览器、AI 身份认证与协议层）：与当年公有免费的 HTTP 协议不同，今天所有协议主导者都是要赚钱的商业公司，责权与入口博弈导致 Agent 落地逻辑上不可能一蹴而就。",
+      "speaker": "明浩",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P26",
+      "excerpt": "互联网的协议就已经存在了，就什么HTTP协议、FTP协议",
+      "condition": "嘉宾剖析 Agent 基础设施冰山下层的商业协议困局（结合 P25–P36）。",
+      "asr_correction_note": "转写将 Browser Use 误识为“brother又死”，MCP/A2A 协议误识为“sap协议”。",
+      "time": "06:30",
+      "start_sec": 390,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "claim": "2025 年最令他震撼的是多模态从“分车间拼接”走向“多模态进、多模态出”的一个盒子：他用 Google Nano Banana Pro / NotebookLM 给小学六年级儿子做 AI 科普 PPT，从《火影忍者》《蛋仔派对》切到《西游记》，模型竟自动把人类比作唐僧、AI 比作孙悟空、算力数据算法比作老君炼丹炉，在底层逻辑上彻底打通文本与可视化。",
+      "speaker": "明浩",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P59",
+      "excerpt": "你是唐僧，模型是孙悟空，你要用紧箍咒来控制它",
+      "condition": "嘉宾讲述用《西游记》给六年级孩子做 AI 科普 PPT 的震撼体验（结合 P55–P79）。",
+      "asr_correction_note": "转写将 Nano Banana Pro 误识为“number one/拿不到PRO/拿不拿”，NotebookLM 误识为“弄不开m”。",
+      "time": "15:59",
+      "start_sec": 959,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "claim": "在严肃信息整理场景里，Google 凭几十年搜索引擎的排序与收敛底蕴优势显著；而 ChatGPT 虽擅长提供情绪价值和恭维，却因没做过原生搜索而在严肃调研中更易露怯。",
+      "speaker": "明浩",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P69",
+      "excerpt": "搜索公司之前积累的能力在今天还是有用的",
+      "condition": "嘉宾对比 Google Gemini 与 ChatGPT 在严肃信息整合上的底层差异（结合 P68–P71）。",
+      "time": "15:59",
+      "start_sec": 959,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "claim": "美股巨头正按黄仁勋“五层蛋糕（芯片/数据中心/云/模型/应用）”被重新评分：xAI 收入仅约 5 亿美元却凭马斯克生态拿 2,300 亿估值；Meta 最痛苦在于没自家云业务却被迫砸千亿美金，团队震荡挖雇佣兵；反观 Google 五层全强最稳健，而 DeepSeek/幻方靠量化造血走出独特“独孤九剑”路径。",
+      "speaker": "明浩",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P78",
+      "excerpt": "第一名200亿美金收入，第二名90亿美金，第三名只有5亿美金收入",
+      "condition": "嘉宾对比 xAI、Meta、Google 与幻方/DeepSeek 的商业身位（结合 P73–P115）。",
+      "asr_correction_note": "转写将 xAI 误识为“SCI/s三”，Meta 误识为“麦卡/买它/贝塔”，Anthropic 误识为“三百零/稍微给”。",
+      "time": "15:59",
+      "start_sec": 959,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "claim": "他借精彩能源比喻拆解模型研发三代范式：预训练像“石油”（数据挖掘近八成，剩余靠谷歌式清洗工程），强化学习后训练像“新能源”（走了 40%–50%，靠资深专家标注与防作弊围栏），而 2026 年最受硅谷 New Labs 押注的在线持续学习（Online/Continual Learning）就像“核能”，一旦突破将彻底起飞。",
+      "speaker": "明浩",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P124",
+      "excerpt": "欲念像石油它很强很有用，但有限可能挖掘差不多了",
+      "condition": "嘉宾系统梳理基座模型三层迭代空间与 2026 研发重点（结合 P117–P127）。",
+      "asr_correction_note": "转写将“预训练”误识为“欲念”，Online/Continual Learning 误识为“奥兰认定/肯定的认定/荷兰的内蒙”，reward hacking 误识为“revoke”。",
+      "time": "15:59",
+      "start_sec": 959,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C8",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "claim": "破解“Token 成本每年降一个零，为何应用公司仍没毛利”的悖论：降价是静态的，一年后旧模型降到十分之一，但前沿应用总得换上更贵的新模型；直到今年部分场景能力收敛、能用更便宜的小模型才有望修复毛利，同时世界模型（物理派 vs 视频生成派）正成为具身与多模态新焦点。",
+      "speaker": "明浩",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P130",
+      "excerpt": "最好的模型永远都是最贵的，只不过因为模型能力提升",
+      "condition": "嘉宾解释 Token ROI、动态降本陷阱与世界模型两条路线（结合 P129–P155）。",
+      "time": "15:59",
+      "start_sec": 959,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C9",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "claim": "传统 IT 价值链应是应用最大、芯片最小的倒三角，如今却倒挂成英伟达 4 万亿最大的正三角；估值层面呈现“1% 定律”——中国头部模型与国产 GPU 既约用美国 1% 成本，估值也锚定在欧美巨头约 1%（如英伟达 4–5 万亿对应国产 GPU 约 3,000 亿人民币），且一二级市场把 2030 年预期一次打满，属于彻底右侧信仰投资。",
+      "speaker": "明浩",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P163",
+      "excerpt": "国产GPU的投资公司就是英伟达的1%",
+      "condition": "嘉宾总结中美 AI 估值锚定逻辑、倒三角价值链与右侧投资特征（结合 P160–P178）。",
+      "time": "15:59",
+      "start_sec": 959,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C10",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "claim": "2025 年底微软与 OpenAI 和平解除独家并参投 Anthropic、谷歌与苹果绑定，美股形成两大阵营：高杠杆新云（CoreWeave 等）与 Oracle 因现金流测算承压；国内大厂同样分化——阿里最饥渴激进抢入口，字节豆包组织稳健主打多模态，腾讯像苹果家底太厚偏稳但也在年底引入年轻科学家补上限。",
+      "speaker": "明浩",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P184",
+      "excerpt": "用那个说法就是晋西北乱成一锅粥",
+      "condition": "嘉宾全景梳理中美科技巨头结盟洗牌与创始人性格影响（结合 P184–P236）。",
+      "asr_correction_note": "转写将 CoreWeave/Nebius 误识为“口味/我乃表示/new club”，尧顺宇误识为“要顺序/尧舜禹”。",
+      "time": "15:59",
+      "start_sec": 959,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C11",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "claim": "关于 AI 是否泡沫，美股已走出“2023 七姐妹领涨 → 2025 非七姐妹（芯片/能源/软件/存储）跑赢”的轮动，中国滞后约一年；而且链条最尾端、素以冷静著称的台积电在深度调研“客户的客户”后，仍把明年 CapEx 从 490 亿大幅上调至 520–560 亿美元，印证真实产业需求仍在正向扩张——只是金融叙事叠加令股价波动远剧烈于产业本身。",
+      "speaker": "明浩",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P251",
+      "excerpt": "台积电董事长说我们要上调明年的KBS，原来预估的还要再往上调",
+      "condition": "嘉宾借美股轮动与台积电财报电话会判断 2026 泡沫争议（结合 P239–P260）。",
+      "asr_correction_note": "转写将 Mag 7 七姐妹误识为“卖7/麦肯锡”，CapEx 误识为“KBS”。",
+      "time": "15:59",
+      "start_sec": 959,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C12",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "claim": "给普通人三条极接地气的 AI 用法：一是凡一周重复超 5 次的事就交给 AI（翻译、整理、NotebookLM 可视化）；二是投资时别只头脑风暴，直接让 AI 当你的“对手盘”挑刺找盲区，但收敛决策和风险偏好仍须靠真金白银练出来；三是别堵孩子用 AI，带孩子去黑客松或 7 天 AI 拍片营亲身体验，比焦虑更有用。",
+      "speaker": "明浩",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P264",
+      "excerpt": "无论是工作还是生活中一周重复超过5次，你就应该试试用爱去解决",
+      "condition": "嘉宾分享个人高频 AI 工作流、投资对手盘训练与育儿观（结合 P264–P292）。",
+      "time": "15:59",
+      "start_sec": 959,
+      "jump_url": null
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "us-new-labs-vs-china-1pct",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        2,
+        14
+      ],
+      "locale": "zh",
+      "question": "2025 年底中美 AI 格局出现什么分化？为什么美国涌现高估值“New Lab”，中国却走出多路径？",
+      "core_answer": "美国资本把传统基座门槛推到极限，反倒在 2025 Q4 催生前大厂研究员另组“New Lab”赌新范式；中国则靠开源、工程实施与多场景路径，用美国约 1% 量级资金做出 80–90 分并叠家具身与先进制造。",
+      "discussion_points": [
+        {
+          "point": "美国大金融门槛倒逼“New Lab”涌现赌新研发范式；中国走开源与工程路线，约 1% 投入做出 80–90 分并叠加具身与制造。",
+          "claim_ids": [
+            "C1"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "他们都是大概用了可能我们还投入1%量级的钱，对，做到了可能80~90分的样子",
+        "paragraph": "P8",
+        "speaker": "明浩",
+        "translation": null
+      },
+      "boundary_note": "“1% 量级资金做到 80–90 分”系嘉宾粗略量级概括，非单家公司审计财务比值。",
+      "topic_tags": [
+        "中美AI格局",
+        "NewLab",
+        "开源工程",
+        "1%成本"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "us-new-labs-vs-china-1pct",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        2,
+        14
+      ],
+      "locale": "en",
+      "question": "How did US and China AI diverge in late 2025—why US 'New Labs' vs. China's 1%-cost path?",
+      "core_answer": "With US mega-scale costs pushed to extremes, ex-frontier researchers spun out 'New Labs' in Q4 2025 to bet on new paradigms. China leveraged open source and engineering execution to reach 80–90% performance at ~1% of US spend, with broader robotics and manufacturing paths.",
+      "discussion_points": [
+        {
+          "point": "Extreme US CapEx triggered Q4 2025 'New Labs' betting on new paradigms, while Chinese teams hit 80–90% quality at ~1% spend via open source and engineering.",
+          "claim_ids": [
+            "C1"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "他们都是大概用了可能我们还投入1%量级的钱，对，做到了可能80~90分的样子",
+        "paragraph": "P8",
+        "speaker": "明浩",
+        "translation": "Roughly speaking, they spent on the order of 1% of US capital to achieve an 80–90 out of 100 result."
+      },
+      "boundary_note": "The '1% spend for 80–90 score' is a rough order-of-magnitude heuristic rather than an audited ratio.",
+      "topic_tags": [
+        "US-China AI",
+        "New Labs",
+        "Open Source",
+        "Capital Efficiency"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "seeing-moment-and-agent-infra",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        15,
+        42
+      ],
+      "locale": "zh",
+      "question": "Manus 引爆的“看见”时刻之后，为什么 2025 下半年 Agent 热度转向了冰山下的基础设施与协议战？",
+      "core_answer": "ChatGPT 让人看见吐字、DeepSeek 让人看见思考、Manus 首次让人看见 AI 操作电脑干活；但 Agent 真正落地卡在冰山下的浏览器适配、身份验证与协议责权——今天协议背后全是商业公司，绝非当年公有免费的 HTTP。",
+      "discussion_points": [
+        {
+          "point": "“看见”是引爆普通用户体感的核心关键词：从看见吐字、看见思维链到 Manus 让人看见 AI 动手操作网页与 PPT。",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "point": "现有软件全为人设计，Agent 急需 AI 浏览器（如 Browser Use）、身份与协议层；但商业公司各自争利使协议统一远慢于早期互联网 HTTP。",
+          "claim_ids": [
+            "C3"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "这种应该让大家刺激感这么强的一个核心的关键词叫看见",
+        "paragraph": "P17",
+        "speaker": "明浩",
+        "translation": null
+      },
+      "boundary_note": "关于 Manus 后期被收购及行业协议博弈系嘉宾结合 2025 下半年公开新闻所作分析。",
+      "topic_tags": [
+        "Manus",
+        "看见时刻",
+        "Agent基础设施",
+        "协议之争"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "seeing-moment-and-agent-infra",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        15,
+        42
+      ],
+      "locale": "en",
+      "question": "After Manus's 'seeing' moment, why did Agent hype shift toward infrastructure and protocol wars?",
+      "core_answer": "Users first saw AI type (ChatGPT), think (DeepSeek), and act (Manus). Yet scaling agents hits the iceberg below: AI-native browsers, auth, and protocols—and unlike free public HTTP, today's protocol contenders are commercial rivals fighting over turf.",
+      "discussion_points": [
+        {
+          "point": "'Seeing' drove each leap: watching AI type, watching it reason, and watching Manus browse and build slides.",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "point": "Because existing software was built for humans, agents need AI browsers, identity, and protocols—slowed by commercial turf wars unlike public HTTP.",
+          "claim_ids": [
+            "C3"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "这种应该让大家刺激感这么强的一个核心的关键词叫看见",
+        "paragraph": "P17",
+        "speaker": "明浩",
+        "translation": "The core keyword behind why these breakthroughs hit users so strongly is 'seeing.'"
+      },
+      "boundary_note": "Commentary on Manus's trajectory and commercial protocol friction reflects late-2025 industry observations.",
+      "topic_tags": [
+        "Manus",
+        "Seeing Moment",
+        "Agent Infra",
+        "Protocol Wars"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "multimodal-box-and-xiyouji-ppt",
+      "episode_order": 3,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        43,
+        71
+      ],
+      "locale": "zh",
+      "question": "为什么嘉宾被“用《西游记》给小学生讲大模型”的 PPT 彻底震撼？多模态正在发生什么质变？",
+      "core_answer": "过去语言、图片、编程是三条平行车间拼接，如今正合为“多模态进、多模态出”的一个原生盒子：他用 Google 模型做科普 PPT，模型自动把人比作唐僧、AI 比作孙悟空、算力算法数据比作老君炼丹炉，证明底层逻辑与视觉已彻底融通。",
+      "discussion_points": [
+        {
+          "point": "用 Google 多模态模型给六年级孩子做《西游记》AI 科普 PPT，模型在底层逻辑上自动完成唐僧/悟空/炼丹炉映射并直接视觉化，展现“三进三出”原生融合。",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "point": "严肃信息搜集加工中 Google 凭原生搜索底蕴更强，而 ChatGPT 偏重情绪价值但缺原生搜索根基。",
+          "claim_ids": [
+            "C5"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "你是唐僧，模型是孙悟空，你要用紧箍咒来控制它",
+        "paragraph": "P59",
+        "speaker": "明浩",
+        "translation": null
+      },
+      "boundary_note": "嘉宾以个人测试 Google Nano Banana Pro / NotebookLM 与 ChatGPT 的体感对比为主，非标准评测集打分。",
+      "topic_tags": [
+        "多模态融合",
+        "西游记PPT",
+        "NotebookLM",
+        "搜索底蕴"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "06:30–15:59",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "multimodal-box-and-xiyouji-ppt",
+      "episode_order": 3,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        43,
+        71
+      ],
+      "locale": "en",
+      "question": "Why did a 'Journey to the West' AI slide deck stun Minghao—and what changed in multimodal models?",
+      "core_answer": "Text, vision, and code are merging from separate pipelines into one native multimodal-in/multimodal-out box. Tasked with explaining AI to 6th graders via Journey to the West, Google's model mapped humans to Tang Sanzang, AI to Monkey King, and training to Laozi's furnace—fusing logic and visuals natively.",
+      "discussion_points": [
+        {
+          "point": "Generating a 6th-grade AI deck via Journey to the West mapped Tang Sanzang, Monkey King, and Laozi's alchemy furnace seamlessly—proving unified multimodal-in/out reasoning.",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "point": "Google's native search DNA wins on serious research and synthesis, whereas ChatGPT leans harder on conversational warmth.",
+          "claim_ids": [
+            "C5"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "你是唐僧，模型是孙悟空，你要用紧箍咒来控制它",
+        "paragraph": "P59",
+        "speaker": "明浩",
+        "translation": "You are Tang Sanzang, the model is the Monkey King, and you use the golden headband to guide it."
+      },
+      "boundary_note": "Comparisons between Google multimodal tools and ChatGPT reflect hands-on personal testing rather than formal benchmarks.",
+      "topic_tags": [
+        "Multimodal Fusion",
+        "NotebookLM",
+        "Visual Reasoning",
+        "Search Moat"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "06:30–15:59",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "five-layer-cake-xai-meta-deepseek",
+      "episode_order": 4,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        72,
+        115
+      ],
+      "locale": "zh",
+      "question": "黄仁勋“五层蛋糕”下，xAI、Meta、Google 与 DeepSeek/幻方各处于什么身位？",
+      "core_answer": "巨头正按芯片、数据中心、云、模型、应用五层矩阵打分：Google 五层全强最稳；xAI 仅约 5 亿美元收入却靠马斯克生态拿到 2,300 亿估值；Meta 因缺少云业务硬砸千亿进退维谷；而幻方/DeepSeek 靠量化造血走出难以复制的独立路径。",
+      "discussion_points": [
+        {
+          "point": "xAI 凭马斯克宇宙拿高估值，Meta 缺云硬投千亿导致内部动荡，Google 五层全强，而幻方/DeepSeek 靠量化基金造血宛如“独孤九剑”。",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "第一名200亿美金收入，第二名90亿美金，第三名只有5亿美金收入",
+        "paragraph": "P78",
+        "speaker": "明浩",
+        "translation": null
+      },
+      "boundary_note": "OpenAI 200 亿、Anthropic 90 亿、xAI 5 亿美元收入及估值均为嘉宾口述当时一级市场流传估算值。",
+      "topic_tags": [
+        "五层蛋糕",
+        "xAI",
+        "Meta困境",
+        "DeepSeek"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "15:59",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "five-layer-cake-xai-meta-deepseek",
+      "episode_order": 4,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        72,
+        115
+      ],
+      "locale": "en",
+      "question": "Under Jensen Huang's '5-layer cake,' where do xAI, Meta, Google, and DeepSeek stand?",
+      "core_answer": "Markets now grade giants across five layers (chips, data centers, cloud, models, apps): Google leads across all five; xAI holds a $230B valuation on ~$500M revenue via Musk faith; Meta struggles spending $100B without a cloud; and DeepSeek's quant backing gives it a unique self-funded lane.",
+      "discussion_points": [
+        {
+          "point": "xAI rides Musk's ecosystem, Meta lacks cloud absorption for its $100B spend, Google excels across all five layers, and DeepSeek's quant parent funds an independent path.",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "第一名200亿美金收入，第二名90亿美金，第三名只有5亿美金收入",
+        "paragraph": "P78",
+        "speaker": "明浩",
+        "translation": "Number one makes $20B, number two makes $9B, and number three makes just $500M in revenue."
+      },
+      "boundary_note": "Revenue ($20B / $9B / $500M) and valuation figures reflect spoken market estimates cited at recording time.",
+      "topic_tags": [
+        "5-Layer Cake",
+        "xAI",
+        "Meta Cloud Gap",
+        "DeepSeek"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "15:59",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "oil-renewables-nuclear-and-token-paradox",
+      "episode_order": 5,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        116,
+        155
+      ],
+      "locale": "zh",
+      "question": "预训练、强化学习与在线学习走到哪了？为什么 Token 每年降十倍，AI 应用依然没毛利？",
+      "core_answer": "预训练像挖掘近尾声的“石油”、强化学习像走了一半的“新能源”、2026 年押注的在线持续学习则像“核能”；而 Token 降价是静态的——旧模型降价 10 倍，前沿应用却被迫追用更贵的新模型，直到能力收敛换用小模型才有望出毛利。",
+      "discussion_points": [
+        {
+          "point": "预训练（石油，剩余靠数据清洗工程）→ 强化学习（新能源，走 40%–50%，靠资深专家标注与防作弊围栏）→ 在线学习（核能，2026 New Lab 核心赌注）。",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "“每年降一个零”只是旧模型静态降价，前沿应用被迫追新导致毛利迟迟不回；同时多模态正合流，世界模型分物理派与视频生成派齐进。",
+          "claim_ids": [
+            "C8"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "最好的模型永远都是最贵的，只不过因为模型能力提升",
+        "paragraph": "P130",
+        "speaker": "明浩",
+        "translation": null
+      },
+      "boundary_note": "能源三阶段比喻与进展百分比（80%/40%–50%）系嘉宾援引硅谷研究圈共识所作形象估算。",
+      "topic_tags": [
+        "在线学习",
+        "强化学习",
+        "Token毛利悖论",
+        "世界模型"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "15:59",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "oil-renewables-nuclear-and-token-paradox",
+      "episode_order": 5,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        116,
+        155
+      ],
+      "locale": "en",
+      "question": "Where do pre-training, RL, and online learning stand—and why do AI apps lack margins even as token prices drop 10x/yr?",
+      "core_answer": "Pre-training is 'oil' (~80% tapped), RL post-training is 'renewables' (40%–50% in), and 2026's online continual learning is 'nuclear energy.' Token price drops are static: old models get 10x cheaper, yet frontier apps must keep paying top dollar for newer models until quality converges.",
+      "discussion_points": [
+        {
+          "point": "Pre-training ('oil') → RL post-training ('renewables,' ~40%–50% done via expert labels & anti-hacking) → Online Continual Learning ('nuclear,' 2026's frontier bet).",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "10x annual token drops apply only to static older models while frontier apps keep chasing pricey new ones; meanwhile world models split into physics vs. video camps.",
+          "claim_ids": [
+            "C8"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "最好的模型永远都是最贵的，只不过因为模型能力提升",
+        "paragraph": "P130",
+        "speaker": "明浩",
+        "translation": "The best model is always the most expensive—only older capability tiers get cheaper over time."
+      },
+      "boundary_note": "The oil/renewables/nuclear analogy and progress percentages are conceptual estimates from industry discussions.",
+      "topic_tags": [
+        "Online Learning",
+        "RL Post-Training",
+        "Token Margin Paradox",
+        "World Models"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "15:59",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "one-percent-rule-and-value-triangle",
+      "episode_order": 6,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        156,
+        178
+      ],
+      "locale": "zh",
+      "question": "AI 估值有什么潜规则？什么是“1% 定律”与“倒挂的价值三角”？",
+      "core_answer": "正常 IT 价值链应是应用层最大、芯片最小，如今倒挂成英伟达 4 万亿最大；中美估值隐现“1% 定律”——中国头部模型与国产 GPU 既约用美国 1% 成本，估值也锚定约 1%（约 3,000 亿人民币），且一二级市场把 2030 年预期一次打满，属于彻底右侧投资。",
+      "discussion_points": [
+        {
+          "point": "芯片最大、应用最小的价值链正三角亟待翻转；中美估值浮现“1% 定律”，且市场把 2030 年预期一次打满，已非左侧抄底而是纯粹右侧信仰。",
+          "claim_ids": [
+            "C9"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "国产GPU的投资公司就是英伟达的1%",
+        "paragraph": "P163",
+        "speaker": "明浩",
+        "translation": null
+      },
+      "boundary_note": "嘉宾明确声明全篇讨论仅为产业与估值逻辑拆解，绝不构成任何荐股或投资建议。",
+      "topic_tags": [
+        "1%定律",
+        "AI估值",
+        "右侧投资",
+        "倒三角价值链"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "15:59",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "one-percent-rule-and-value-triangle",
+      "episode_order": 6,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        156,
+        178
+      ],
+      "locale": "en",
+      "question": "What drives AI valuations today—the '1% Rule' and the inverted value triangle?",
+      "core_answer": "Normally apps outweigh chips, yet AI is inverted with $4T Nvidia at the base. Valuations follow a '1% Rule'—Chinese models and GPUs spend ~1% and trade near ~1% of US giants—while markets price 2030 projections upfront, making AI strictly momentum/conviction investing.",
+      "discussion_points": [
+        {
+          "point": "AI's value triangle is currently inverted (chips largest, apps smallest); China–US valuations track a '1% Rule' with 2030 expectations fully priced in upfront.",
+          "claim_ids": [
+            "C9"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "国产GPU的投资公司就是英伟达的1%",
+        "paragraph": "P163",
+        "speaker": "明浩",
+        "translation": "Domestic GPU leaders are basically valued at about 1% of Nvidia."
+      },
+      "boundary_note": "The speaker explicitly notes all valuation discussion is analytical commentary and not investment advice.",
+      "topic_tags": [
+        "1% Rule",
+        "AI Valuation",
+        "Momentum Investing",
+        "Value Chain"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "15:59",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "us-china-giants-alliances",
+      "episode_order": 7,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        179,
+        238
+      ],
+      "locale": "zh",
+      "question": "硅谷巨头结盟为何“乱成一锅粥”？国内阿里、字节、腾讯三家大厂心态有何不同？",
+      "core_answer": "微软与 OpenAI 和平解绑并参投 Anthropic、谷歌绑定苹果，高杠杆新云与 Oracle 现金流最先承压；国内阿里最饥渴激进抢入口，字节豆包组织稳健，腾讯像苹果家底太厚偏沉稳，但年底引入年轻科学家也透露出补上限的决心。",
+      "discussion_points": [
+        {
+          "point": "微软/OpenAI 分手、谷歌苹果结盟形成两大阵营，高杠杆新云与 Oracle 最敏感；国内阿里激进争入口、字节稳打多模态、腾讯家底厚兜底稳但同样开始加码年轻科学家。",
+          "claim_ids": [
+            "C10"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "用那个说法就是晋西北乱成一锅粥",
+        "paragraph": "P184",
+        "speaker": "明浩",
+        "translation": null
+      },
+      "boundary_note": "关于各科技巨头战略与创始人性格解读属嘉宾个人观察，非公司官方声明。",
+      "topic_tags": [
+        "巨头结盟",
+        "阿里千问",
+        "腾讯苹果类比",
+        "新云杠杆"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "15:59",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "us-china-giants-alliances",
+      "episode_order": 7,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        179,
+        238
+      ],
+      "locale": "en",
+      "question": "Why are Silicon Valley alliances in chaos—and how do Alibaba, ByteDance, and Tencent differ in AI posture?",
+      "core_answer": "Microsoft loosened OpenAI exclusivity to back Anthropic while Google teamed with Apple—leaving leveraged neoclouds and Oracle most exposed. In China, Alibaba pushes aggressively for entry points, ByteDance's Doubao executes steadily, and cash-rich Tencent mirrors Apple while hiring young AI scientists to raise its ceiling.",
+      "discussion_points": [
+        {
+          "point": "US giants split into rival camps leaving leveraged neoclouds exposed; in China, Alibaba chases super-entry points, ByteDance scales Doubao steadily, and Apple-like Tencent quietly upgrades AI leadership.",
+          "claim_ids": [
+            "C10"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "用那个说法就是晋西北乱成一锅粥",
+        "paragraph": "P184",
+        "speaker": "明浩",
+        "translation": "To borrow the famous meme, the whole alliance map has turned into total chaos."
+      },
+      "boundary_note": "Assessments of tech giant strategies and founder temperaments reflect personal industry commentary.",
+      "topic_tags": [
+        "Big Tech Alliances",
+        "Alibaba Qwen",
+        "Tencent vs Apple",
+        "Neocloud Risk"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "15:59",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "bubble-rotation-and-tsmc-capex",
+      "episode_order": 8,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        239,
+        261
+      ],
+      "locale": "zh",
+      "question": "2026 年 AI 是泡沫要崩了吗？为什么最冷静的台积电反而给出了最强定心丸？",
+      "core_answer": "美股已从七姐妹领涨轮动到芯片、能源、软件与存储（中国滞后约一年），科技股回调周期也大幅缩短；更关键的是链条最底端、素以冷静著称的台积电在深访“客户的客户”后，把明年 CapEx 猛调至 520–560 亿美元，印证产业底盘仍在正向扩张，但金融叙事会让股价剧烈波动。",
+      "discussion_points": [
+        {
+          "point": "美股走过七姐妹领涨 → 非七姐妹 AI 领涨轮动；冷静的台积电深访终端客户后将明年 CapEx 从 490 亿上调至 520–560 亿美元，佐证真实需求正向但金融波动难免。",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "台积电董事长说我们要上调明年的KBS，原来预估的还要再往上调",
+        "paragraph": "P251",
+        "speaker": "明浩",
+        "translation": null
+      },
+      "boundary_note": "嘉宾特意提醒“技术与公司越来越好”不等于“股价一定单边上涨”，须警惕金融叙事放大波动。",
+      "topic_tags": [
+        "AI泡沫争议",
+        "台积电CapEx",
+        "板块轮动",
+        "投资风险"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "15:59",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "bubble-rotation-and-tsmc-capex",
+      "episode_order": 8,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        239,
+        261
+      ],
+      "locale": "en",
+      "question": "Is AI a bubble about to pop in 2026—and why did cautious TSMC deliver the strongest demand signal?",
+      "core_answer": "US markets rotated from Mag 7 to non-Mag-7 AI winners (chips, power, software, memory) with shorter drawdown cycles. Most tellingly, ultra-cautious TSMC surveyed its 'customers' customers' and hiked CapEx from $49B to $52B–$56B—validating real demand even if financial hype creates volatile stocks.",
+      "discussion_points": [
+        {
+          "point": "Leadership rotated from Mag 7 to broader AI infrastructure/software; cautious TSMC raised CapEx to $52B–$56B after auditing end-customer demand, separating real industry health from financial volatility.",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "台积电董事长说我们要上调明年的KBS，原来预估的还要再往上调",
+        "paragraph": "P251",
+        "speaker": "明浩",
+        "translation": "TSMC's chairman announced they are raising next year's CapEx even higher than prior estimates."
+      },
+      "boundary_note": "The guest cautions that improving technology and real demand do not guarantee smooth stock returns amid financial narratives.",
+      "topic_tags": [
+        "AI Bubble Debate",
+        "TSMC CapEx",
+        "Sector Rotation",
+        "Market Volatility"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "15:59",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "personal-ai-sparring-partner-and-kids",
+      "episode_order": 9,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        262,
+        293
+      ],
+      "locale": "zh",
+      "question": "普通打工人、散户投资人与家长，当下最实操的 AI 使用心法是什么？",
+      "core_answer": "凡一周重复超 5 次的事就交给 AI（翻译、整理、NotebookLM 可视化）；做投资别只搞头脑风暴，直接让 AI 当你的“对手盘”反驳找盲区，但风险偏好仍须靠实战打磨；对孩子堵不如疏，早给工具并带去黑客松或 7 天 AI 拍片营亲身创作。",
+      "discussion_points": [
+        {
+          "point": "三条落地心法：一周重复超 5 次必用 AI；投资让 AI 扮演“对手盘”做思维压力测试，但收敛判断靠自己；别堵孩子用 AI，通过黑客松、AI 拍片营与语音助手趁早上手。",
+          "claim_ids": [
+            "C12"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "无论是工作还是生活中一周重复超过5次，你就应该试试用爱去解决",
+        "paragraph": "P264",
+        "speaker": "明浩",
+        "translation": null
+      },
+      "boundary_note": "育儿建议为嘉宾结合自己六年级儿子与幼儿园大班女儿实操体验的个人分享。",
+      "topic_tags": [
+        "AI对手盘",
+        "个人提效",
+        "AI育儿",
+        "投资方法论"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "15:59–01:22:37",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    },
+    {
+      "card_id": "personal-ai-sparring-partner-and-kids",
+      "episode_order": 9,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        262,
+        293
+      ],
+      "locale": "en",
+      "question": "What is the most practical AI playbook today for everyday workers, retail investors, and parents?",
+      "core_answer": "Automate any task repeated 5+ times a week (translation, NotebookLM visuals). For investing, skip lazy brainstorming and make AI your 'counterparty' to attack your thesis—while building conviction through real trades. For kids, don't ban AI: give access early and send them to hackathons or 7-day AI filmmaking camps.",
+      "discussion_points": [
+        {
+          "point": "Three habits: delegate 5x/week tasks to AI; use AI as an investing counterparty to expose blind spots while owning your own style; and let kids create early via hackathons and AI film camps.",
+          "claim_ids": [
+            "C12"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "无论是工作还是生活中一周重复超过5次，你就应该试试用爱去解决",
+        "paragraph": "P264",
+        "speaker": "明浩",
+        "translation": "If anything in work or life repeats more than five times a week, you should try solving it with AI."
+      },
+      "boundary_note": "Parenting tips reflect the guest's personal experience with his 6th-grade son and kindergarten daughter.",
+      "topic_tags": [
+        "AI Counterparty",
+        "Personal Productivity",
+        "Kids & AI",
+        "Investing"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "time_range": "15:59–01:22:37",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "minghao-seeing-agent-infra-and-xiyouji",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "从“看见思考”到用《西游记》讲大模型：为什么多模态合体与 Agent 协议战决定了 2026 胜负？",
+      "core_question": "过去一年 AI 到底跨过了哪道分水岭？为什么表面炫酷的 Agent 突然安静，而多模态却悄悄发生质变？",
+      "source_question_ids": [
+        "seeing-moment-and-agent-infra",
+        "multimodal-box-and-xiyouji-ppt"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "过去一年引爆体感的词是“看见”：看见吐字、看见思考、看见干活。",
+          "body": "从 ChatGPT 吐字、DeepSeek 点亮深度思考展示推理过程，到 Manus 首次让人亲眼看见 AI 自己打开网页、抓数据、做 PPT，视觉冲击力把 AI 从聊天拉向行动。",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "但 Manus 惊艳之后很快安静下来——大家低估了冰山下庞大的基础设施与协议利益战。",
+          "body": "现有浏览器、验证码与数据库全为人设计，Agent 急需专属浏览器、身份与协议层；但不同于当年免费公有的 HTTP，今天每个协议背后都是要争蛋糕的商业公司，落地注定慢下来。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "反倒是另一条线上，多模态悄悄从“三条平行车间”合体成了一个原生黑盒。",
+          "body": "过去做 PPT 要先写大纲再套模板分车间拼接，如今正合为“多模态进、多模态出”的一个统一盒子，彻底改写内容生产上限。",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "明浩让模型用《西游记》给六年级孩子讲 AI，结果被底层逻辑映射彻底震撼。",
+          "body": "他只丢给 Google 模型一句提示，模型竟自动把人比作唐僧、AI 比作孙悟空、算力算法数据比作老君炼丹炉，连国内冷门游戏《蛋仔派对》都秒懂——这不是画图，而是底层逻辑与视觉的原生打通。",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "2026 胜负手：严肃场景看搜索与多模态，Agent 等协议层跑通。",
+          "body": "像 Google 这类兼具原生搜索底蕴与“三进三出”多模态能力的巨头正占得先机，而真正大规模替人干活的 Agent 时代，将取决于基础设施与商业协议何时打通闭环。",
+          "claim_ids": [
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "看见时刻",
+        "多模态融合",
+        "Agent协议战",
+        "西游记PPT"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "series_id": "minghao-2026-ai-landscape-and-investing",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "minghao-seeing-agent-infra-and-xiyouji",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "From 'Seeing AI Think' to a Journey to the West Deck: Multimodal Fusion & Agent Protocol Wars",
+      "core_question": "What watershed did AI cross over the past year—why did flashy agents cool while multimodal models quietly leaped ahead?",
+      "source_question_ids": [
+        "seeing-moment-and-agent-infra",
+        "multimodal-box-and-xiyouji-ppt"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "The breakthrough word of the year was 'seeing': watching AI type, reason, and finally act.",
+          "body": "From ChatGPT's typing and DeepSeek's visible chain-of-thought to Manus browsing and building slides live, visual proof turned abstract AI into visceral action.",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Yet agent hype soon cooled as builders hit the massive iceberg of infra and commercial protocols.",
+          "body": "Websites, CAPTCHAs, and browsers were built for humans—and unlike free public HTTP, today's agent protocols are contested by commercial giants fighting over turf.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Meanwhile, multimodal AI quietly fused from separate assembly lines into one native box.",
+          "body": "Instead of bolting text outlines onto separate image templates, frontier systems now run native multimodal-in, multimodal-out reasoning.",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "A single prompt—'explain AI to 6th graders via Journey to the West'—left Minghao stunned.",
+          "body": "Google's model mapped humans to Tang Sanzang, AI to Monkey King, and training to Laozi's alchemy furnace natively—fusing deep conceptual logic with visual storytelling.",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "In 2026, native search-plus-multimodal leads now while mass agents await infra convergence.",
+          "body": "Search heritage and unified multimodal models already shine in serious work, while autonomous agents scale once browser, identity, and protocol layers settle.",
+          "claim_ids": [
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "Seeing Moment",
+        "Multimodal Fusion",
+        "Agent Protocols",
+        "NotebookLM"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "series_id": "minghao-2026-ai-landscape-and-investing",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "minghao-oil-renewables-nuclear-and-1pct",
+      "series_order": 2,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "预训练如石油、在线学习如核能：为什么 Token 年降十倍应用仍无毛利，且中美估值藏着“1% 定律”？",
+      "core_question": "AI 底层技术还能怎么突破？为什么成本狂降应用却不赚钱，中美巨头的估值又是怎么算出来的？",
+      "source_question_ids": [
+        "us-new-labs-vs-china-1pct",
+        "five-layer-cake-xai-meta-deepseek",
+        "oil-renewables-nuclear-and-token-paradox",
+        "one-percent-rule-and-value-triangle"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "预训练像挖近尾声的“石油”，硅谷涌现“New Lab”赌新范式。",
+          "body": "传统堆算力预训练的数据边际越来越少，虽然谷歌靠数据清洗工程又挖出空间，但单一超大金融门槛已逼到极限，2025 Q4 硅谷涌现一批新实验室押注下一代范式。",
+          "claim_ids": [
+            "C1",
+            "C7"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "技术路线正迈向三代能量跃迁：强化学习是“新能源”，在线持续学习才是“核能”。",
+          "body": "2025 年靠资深律师、医生标注与防作弊围栏推进的强化学习走了 40%–50%；2026 年大家真正押注的是能实时反馈进化的在线持续学习，一旦跑通将像核能一样引爆新一轮跃迁。",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "但商业侧藏着残酷悖论：Token 每年降一个零，AI 应用公司却始终赚不到毛利。",
+          "body": "原来降价只是针对旧模型的静态降价——一年后旧模型降到十分之一，但前沿应用永远被迫追用最贵的新模型，直到今年部分场景能力收敛、改用小模型才有望修复毛利。",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "资本定价更是反常识：芯片最大应用最小的倒挂三角下，中美竟跑出一条“1% 定律”。",
+          "body": "中国头部模型与国产 GPU 约用美国 1% 资金做到 80–90 分，估值也微妙锚定在欧美巨头约 1%（如英伟达 4–5 万亿对应国产 GPU 约 3,000 亿）；美股一二级更把 2030 年预期一次打满，成了纯右侧信仰战。",
+          "claim_ids": [
+            "C1",
+            "C6",
+            "C9"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "巨头比拼“五层蛋糕”：没云的 Meta 最痛，量化造血的幻方最特别。",
+          "body": "芯片、数据中心、云、模型、应用五层齐全的 Google 最从容，没云硬砸千亿的 Meta 进退两难，而幻方/DeepSeek 靠自有量化造血跳出纯烧钱叙事，成了中美都难以复制的“独孤九剑”。",
+          "claim_ids": [
+            "C6",
+            "C9"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "在线学习",
+        "Token毛利悖论",
+        "1%定律",
+        "五层蛋糕"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "series_id": "minghao-2026-ai-landscape-and-investing",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "minghao-oil-renewables-nuclear-and-1pct",
+      "series_order": 2,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "Pre-Training as Oil, Online Learning as Nuclear: The Token Margin Paradox & 1% Valuation Rule",
+      "core_question": "Where does the next model leap come from, why don't 10x token price drops create app margins, and how are US vs. China valuations anchored?",
+      "source_question_ids": [
+        "us-new-labs-vs-china-1pct",
+        "five-layer-cake-xai-meta-deepseek",
+        "oil-renewables-nuclear-and-token-paradox",
+        "one-percent-rule-and-value-triangle"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Pre-training is 'oil' ~80% tapped—pushing US mega-scale to extremes that sparked 'New Labs.'",
+          "body": "As raw pre-training data thins out, Google squeezed more via data-cleaning engineering, while sky-high CapEx drove frontier researchers to spin out New Labs in Q4 2025.",
+          "claim_ids": [
+            "C1",
+            "C7"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Next up: RL post-training ('renewables') is halfway there, while online learning is 'nuclear.'",
+          "body": "RL guided by senior doctors, lawyers, and anti-hacking guardrails sits 40%–50% along, leaving 2026's biggest upside to real-time continual online learning.",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Yet a brutal margin paradox persists: 10x yearly token drops still leave frontier apps margin-starved.",
+          "body": "Price drops only hit static older models; until quality converges enough to use cheaper small models, frontier apps stay stuck paying peak prices for each new flagship.",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Valuations invert the classic value triangle and reveal a striking China–US '1% Rule.'",
+          "body": "With $4T Nvidia outweighing apps, Chinese models and GPUs spend ~1% to reach 80–90% quality and trade near ~1% of US giants, while markets price 2030 targets upfront.",
+          "claim_ids": [
+            "C1",
+            "C6",
+            "C9"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Giants battle across all five layers—where cloud-less Meta hurts and quant-backed DeepSeek shines.",
+          "body": "Full-stack Google looks steadier, Meta struggles absorbing $100B without a cloud, and quant-funded DeepSeek carves a uniquely self-sustaining lane.",
+          "claim_ids": [
+            "C6",
+            "C9"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "Online Learning",
+        "Token Paradox",
+        "1% Rule",
+        "5-Layer Cake"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "series_id": "minghao-2026-ai-landscape-and-investing",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "minghao-tsmc-signal-and-sparring-partner",
+      "series_order": 3,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "从台积电上调 CapEx 到把 AI 当投资“对手盘”：2026 巨头混战下普通人的实战指南",
+      "core_question": "巨头结盟混战、泡沫争论不休，2026 年既不想踏空又怕接盘的普通人和家长到底该怎么做？",
+      "source_question_ids": [
+        "us-china-giants-alliances",
+        "bubble-rotation-and-tsmc-capex",
+        "personal-ai-sparring-partner-and-kids"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "2025 年底巨头结盟“乱成一锅粥”，泡沫质疑在循环融资高潮期一度冲上顶峰。",
+          "body": "微软与 OpenAI 和平解绑并参投 Anthropic、谷歌牵手苹果，高杠杆新云与 Oracle 现金流遭质疑；国内阿里激进抢入口、字节稳推豆包、腾讯则像苹果一样靠厚家底稳守。",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "所有人都在问泡沫会不会崩，可链条最冷血的台积电却交出了最强定心丸。",
+          "body": "在美股完成从“七姐妹”向非七姐妹芯片、能源、软件与存储轮动之际，素以克制著称的台积电深访“客户的客户”后，毅然将明年 CapEx 从 490 亿猛提至 520–560 亿美元，印证真实需求仍在扩张。",
+          "claim_ids": [
+            "C11"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "但嘉宾提醒：产业正向绝不等于股价单边上涨，金融叙事会让波动剧烈得多。",
+          "body": "公司越来越好用不代表买股票稳赚，回调周期虽在压缩，但散户绝不能靠刷宏大新闻标题或盲从热点来押注。",
+          "claim_ids": [
+            "C11",
+            "C12"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "落到个体，他给出最反常识却极好用的投资用法：把 AI 当你的“对手盘”。",
+          "body": "别只让 AI 做空泛头脑风暴——当你看好一只股票时，直接命令它“假设你是我的对手盘，怎么反驳我、我漏了什么因子”，用它倒逼思维盲区，再靠自己实战打磨风格与风控。",
+          "claim_ids": [
+            "C12"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "工作守住“一周重复 5 次必用 AI”，对孩子别封堵而要早早带进真实创作场。",
+          "body": "凡一周重复超过五次的事统统交给 AI 提效；对小学和幼儿园孩子则大方给工具，带去黑客松或 7 天 AI 电影营亲手拍片，用真实参与化解整个时代的焦虑。",
+          "claim_ids": [
+            "C12"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "台积电CapEx",
+        "AI对手盘",
+        "AI育儿",
+        "板块轮动"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "series_id": "minghao-2026-ai-landscape-and-investing",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "minghao-tsmc-signal-and-sparring-partner",
+      "series_order": 3,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "From TSMC's CapEx Signal to AI as Your Investing Counterparty: A 2026 Playbook",
+      "core_question": "Amid Big Tech alliance chaos and bubble fears, what actually works in 2026 for everyday investors, workers, and parents?",
+      "source_question_ids": [
+        "us-china-giants-alliances",
+        "bubble-rotation-and-tsmc-capex",
+        "personal-ai-sparring-partner-and-kids"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Late-2025 giant alliances turned chaotic as circular-financing bubble fears peaked.",
+          "body": "Microsoft loosened OpenAI exclusivity to back Anthropic while Google teamed with Apple, pressuring leveraged neoclouds—while Alibaba, ByteDance, and Apple-like Tencent split strategies in China.",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Yet ultra-cautious TSMC delivered the clearest reality check by hiking CapEx to $52B–$56B.",
+          "body": "As US markets rotated beyond Mag 7 into power, software, and memory, TSMC audited its 'customers' customers' and raised CapEx from $49B—confirming underlying demand remains intact.",
+          "claim_ids": [
+            "C11"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Even so, real industry progress does not guarantee smooth stock charts amid financial hype.",
+          "body": "Financial narratives amplify swings far beyond operational trends, making headline-chasing dangerous for retail investors.",
+          "claim_ids": [
+            "C11",
+            "C12"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "His sharpest investing hack: turn AI into your ruthless 'counterparty,' not a yes-man.",
+          "body": "Skip generic brainstorming—prompt AI to argue the opposing trade and surface factors you missed, while honing final conviction and risk tolerance through your own trades.",
+          "claim_ids": [
+            "C12"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Delegate 5x/week chores to AI—and let kids build early at hackathons and AI film camps.",
+          "body": "Automate weekly repetition for yourself, and replace parenting anxiety by letting kids create firsthand with AI tools and hands-on camps.",
+          "claim_ids": [
+            "C12"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "TSMC CapEx",
+        "AI Counterparty",
+        "Kids & AI",
+        "Sector Rotation"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "minghao-ai-2026-landscape-investing",
+      "status": "draft",
+      "series_id": "minghao-2026-ai-landscape-and-investing",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:41+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "C1: speaker '明浩' is inferred from unlabeled transcript (P8)",
+    "C2: speaker '明浩' is inferred from unlabeled transcript (P17)"
+  ],
+  "transcript_sha256": "9f9a2c09631ea5b521e777e4510b71333e3499eaacf980c41da4b3658c782bcd",
+  "library_meta": {
+    "episode_slug": "minghao-ai-2026-landscape-investing",
+    "added_at": "2026-12-09T16:36:17+00:00",
+    "week": "2026-W50",
+    "editor_note": "明浩 2026 AI 格局复盘：Agent 基础设施、全模态融合、五层蛋糕模型与“西游记”团队投资法",
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_run": "minghao-ai-2026-landscape-investing-full-r1"
+  }
+}

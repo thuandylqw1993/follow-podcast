@@ -1,0 +1,1334 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "beijing-humanoid-pelican-vl",
+      "original_title": "《商业漫谈》× 北京人形机器人创新中心：开源具身大脑 Pelican-VL、VLM vs VLA 与 DPPO 训练全解密",
+      "platform": "商业漫谈 · 施洁",
+      "source_origin": "local_transcript",
+      "source_url": null,
+      "transcript_url": null,
+      "source_published_at": "2026-12-10",
+      "kind": "auto_captions",
+      "caption_language": "zh",
+      "has_speaker_labels": false,
+      "material_scope": "full_episode",
+      "clock_note": "合并同场直播前后两段转写文稿并去除重叠部分（含少量术语 ASR 谐音，核验卡中已注明校正）。",
+      "participants": [
+        {
+          "name": "鞠少竹",
+          "transcript_label": null,
+          "role": "Guest (北京人形机器人创新中心具身大模型研发负责人)"
+        },
+        {
+          "name": "赵伟",
+          "transcript_label": null,
+          "role": "Guest (具身大模型与强化学习研究员)"
+        },
+        {
+          "name": "Selina",
+          "transcript_label": null,
+          "role": "Guest (多模态算法工程师)"
+        },
+        {
+          "name": "悠悠",
+          "transcript_label": null,
+          "role": "Guest (北大实习生 / 强化学习研发)"
+        },
+        {
+          "name": "施洁",
+          "transcript_label": null,
+          "role": "Host (《商业漫谈》主持人)"
+        }
+      ]
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        1
+      ],
+      "reason": "intro_banter",
+      "note": "文稿标题行"
+    }
+  ],
+  "series": {
+    "series_id": "beijing-humanoid-pelican-vl-brain",
+    "series_title": "北京人形机器人创新中心揭秘 Pelican-VL：乐高惨败、DPPO 刷错题、可供性力控与 180 万精洗数据",
+    "source_id": "beijing-humanoid-pelican-vl"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "claim": "2019 年美国 DARPA 挑战赛强化学习战胜传统机理建模后，机器人逐步攻克了跑跳翻跟头等运控难题；但 ACT 系列模仿学习只造出“没感情的任务执行机器”（有人捣乱也不懂停下思考），由此催生“为机器人造脑”热潮。",
+      "speaker": "鞠少竹",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P21",
+      "excerpt": "强化学习的方法，战胜了这种传统的心理建模的方法，然后得到了比赛的第一名",
+      "condition": "北京人形机器人创新中心具身大模型负责人鞠少竹回顾从运控迈向造脑的转折（结合 P19–P27）。",
+      "asr_correction_note": "转写将“机理建模”误识为“心理建模”，DARPA 误识为“大坝”，ACT 误识为“art”。",
+      "time": "01:05",
+      "start_sec": 65,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "claim": "VLM 是“大脑”负责感知环境、理解变化并输出高层可执行指令，VLA 是下游“小脑”执行动作；目前纯 VLA 因缺具身场景数据连“做早餐”都完不成，因此团队主张先做好 VLM 大脑、再接 Action Head 泛化出更强 VLA。",
+      "speaker": "赵伟",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P35",
+      "excerpt": "我们通常把vom和VOA比喻成大脑和小脑",
+      "condition": "具身强化学习研究员赵伟科普 VLM 与 VLA 技术分工（结合 P36–P49）。",
+      "asr_correction_note": "转写将 VLM 误识为“vom/CRM/vrm”，VLA 误识为“VOA/Bo a/VIP”。",
+      "time": "01:05",
+      "start_sec": 65,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "claim": "通用大模型虽能看图聊天，但要成为机器人大脑必须具备时序与空间智能、函数调用（Function Call）以及借身体与物理世界交互的能力——否则苹果与水杯永远只是数字；示范中 Pelican 还要根据双手状态规划“左臂开洗衣机门、右臂放衣服”并自检关门是否成功。",
+      "speaker": "鞠少竹",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P57",
+      "excerpt": "苹果对他来说就是一堆数字，它永远也不会是一个苹果",
+      "condition": "团队展示 Pelican 长程任务规划并解释通用模型与具身大脑的鸿沟（结合 P52–P70）。",
+      "asr_correction_note": "转写将 Function Call 误识为“防身扣/方式靠”，Pelican 误识为“拍了肯/派了可能”。",
+      "time": "01:05",
+      "start_sec": 65,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "claim": "过往 VLM 严重偏向语言先验（蒙上双眼照样靠语言幻觉编答案）；团队曾拿全球顶尖多模态模型接上机器人复现仅 3–4 块简单积木形状，结果能写诗解物理题的大模型连最大一块积木都挑不出来，印证二维互联网训练出的模型空间感知不及两三岁小孩。",
+      "speaker": "赵伟",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P72",
+      "excerpt": "就算是简单的3块积木4块积木摞出来的形状，其实两三岁的小孩他就可以参考",
+      "condition": "团队回顾“三层乐高积木”惨痛实测，与李飞飞空间智能数据集同步发现同一短板（结合 P71–P90）。",
+      "time": "01:05",
+      "start_sec": 65,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "claim": "为把通用模型炼成具身大脑又不遗忘旧能力，团队提出源自认知心理学的 DPPO 算法——如同高考学生先自主刷题找错题（RL 强化学习自我探索），再把 20 道死活不会的难题请“名师一对一讲解”（SFT 有监督微调），逐级进阶且不会像直接猛怼数据那样造成灾难性遗忘。",
+      "speaker": "赵伟",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P91",
+      "excerpt": "我们自己有提出一个算法，它叫dppo这个算法的话它起源于人类的认知心理学",
+      "condition": "赵伟详解 DPPO 的 RL+SFT 交替进阶训练机理（结合 P91–P96）。",
+      "time": "01:05",
+      "start_sec": 65,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "claim": "面对行业“狂怼数据与卡”的风气（红杉报告已从 2,000 亿追问到 6,000 亿美元 ROI 难题，团队每天盯卡账单晚上不敢睡），他们拒绝做“日吃几十公斤才长一点智商的大象”，而是精雕 DPPO 配方最大化数据效率；并同步开源 72B（家庭商业泛化云脑）与 7B（固定工业与科研端侧），计划再推 3B 赋能 VLA。",
+      "speaker": "鞠少竹",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P106",
+      "excerpt": "可能现在更多的是像一个大象对吧？",
+      "condition": "团队剖析算力 ROI 压力、高效数据配方与 7B/72B 开源策略（结合 P108–P138）。",
+      "time": "01:05",
+      "start_sec": 65,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "claim": "基于 Qwen2.5-VL-72B 经 DPPO 训练的 Pelican-VL 在多项具身基准全面刷新开源与闭源表现：在英伟达 Cosmos 物理常识推理测试中，机械手早已把锅里寿司夹出，连 GPT-5 在内的其他模型都判断失误，唯独 Pelican 准确判出任务已完成（Done），避免二次抓错。",
+      "speaker": "Selina",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P146",
+      "excerpt": "那么只有我们的模型判断出来，就是说这个任务他已经完全的完成了",
+      "condition": "多模态算法工程师 Selina 展示基准对比与“夹寿司完工判断”实测（结合 P139–P155）。",
+      "asr_correction_note": "转写将 Qwen2.5-VL 72B 误识为“千万别2.57 12b”，Cosmos 误识为“康复莫斯/cos模式”，Done 误识为“到”。",
+      "time": "01:05",
+      "start_sec": 65,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C8",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "claim": "除了通过函数调用拆解“上班前收鞋、扔垃圾、洗衣服”等跨家庭/商超/实验室长程任务外，模型还攻克高中物理常识推理（懂重力、加速度、电热规律才能预判避让突然跑出的小鸭子）以及三维空间定点与移动轨迹预测（精准把面包放进盘子中央）。",
+      "speaker": "赵伟",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P181",
+      "excerpt": "假如说现在你有个机机器人，他如果不知道杯子倒了水就洒了",
+      "condition": "团队演示长程函数调用、物理常识题评测与面包抓取轨迹预测（结合 P158–P195）。",
+      "time": "01:05",
+      "start_sec": 65,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C9",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "claim": "抓软物体和复杂工具的关键在 1977 年心理学提出的“可供性（Affordance）”——空垃圾袋两指拎、装满水果需托举、长条门把下压而圆形需拧、倒茶要握壶柄而非壶嘴；Pelican 结合多视角 2D-to-3D 三角化与开放词汇理解，自主输出精确边界框与最优交互点。",
+      "speaker": "悠悠",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P196",
+      "excerpt": "这边我们首先需要引入一个非常核心的自身智能的概念叫可控性",
+      "condition": "团队用生活实例拆解可供性（Affordance）及多视角三维抓取原理（结合 P196–P207）。",
+      "asr_correction_note": "转写将 Affordance（可供性）误识为“可控性/Of course/福尔登斯/阿佛顿”。",
+      "time": "01:05",
+      "start_sec": 65,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C10",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "claim": "针对力控难题，传统遥操 VLA 毫无力感（一律捏到底且换个颜色形状就过拟合失忆），而 Pelican 大脑先凭视觉与物理常识预估力度，再由手指触觉传感器实时修正并存入 Memory 模块供下次复用；且 VLM 自主探索还能 24 小时不间断采数据反哺端侧小巧的 VLA。",
+      "speaker": "悠悠",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P210",
+      "excerpt": "大脑根据经验给一个预估的力量，同时立处那边的算法会根据手指的触觉",
+      "condition": "团队对比大脑+触觉记忆闭环力控与遥操 VLA 的本质差异（结合 P209–P235）。",
+      "time": "01:05",
+      "start_sec": 65,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C11",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "claim": "Pelican-VL 仅用约 180 万条数据（行业中等偏低）就做到领先，秘诀是高占比长视频数据加人机结合的严苛精洗；被戏称“首席小工”的北大研二实习生悠悠（浙大数学本科、竞赛出身）与三位优秀女性工程师挑起核心代码与清洗大梁，印证“实习生与年轻力量正成大模型第一生产力”。",
+      "speaker": "赵伟",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P238",
+      "excerpt": "算是中等偏低，相对来说我们应该和之前的支撑模型有两点区别",
+      "condition": "团队揭秘 180 万精洗数据集构成及年轻工程师与女性科技工作者的关键贡献（结合 P238–P274）。",
+      "time": "53:15",
+      "start_sec": 3195,
+      "jump_url": null
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "locomotion-to-embodied-brain",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        2,
+        34
+      ],
+      "locale": "zh",
+      "question": "天宫马拉松冠军团队为何转向“为机器人造脑”？模仿学习为什么造不出真正聪明的机器人？",
+      "core_answer": "强化学习已帮人形机器人跨过“能跑能跳能翻跟头”的运控关，但纯模仿学习（ACT）只造出不管别人怎么捣乱都死板执行到底的无情机器；要让机器人真正进家庭工厂干活，必须赋予大脑级规划、理解与泛化能力。",
+      "discussion_points": [
+        {
+          "point": "2019 DARPA 强化学习胜出开启运控飞跃，而 ACT 模仿学习缺乏反思与泛化，倒逼行业全力攻克具身大模型大脑。",
+          "claim_ids": [
+            "C1"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "强化学习的方法，战胜了这种传统的心理建模的方法，然后得到了比赛的第一名",
+        "paragraph": "P21",
+        "speaker": "鞠少竹",
+        "translation": null
+      },
+      "boundary_note": "合并前后两段直播转写已去除中间约 17 分钟重复重叠部分；人名与术语 ASR 误差已在核验卡注明。",
+      "topic_tags": [
+        "具身大脑",
+        "人形机器人",
+        "运动控制",
+        "泛化性"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "00:08–01:05",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "locomotion-to-embodied-brain",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        2,
+        34
+      ],
+      "locale": "en",
+      "question": "Why did the Tiangong marathon-winning team pivot to building robot brains—and where does imitation learning fall short?",
+      "core_answer": "RL solved walking, running, and flips, yet pure imitation learning (ACT) builds rigid machines that keep grinding blindly even when someone interferes. Making robots genuinely useful requires brain-level reasoning, scene understanding, and generalization.",
+      "discussion_points": [
+        {
+          "point": "After RL unlocked locomotion post-2019 DARPA, blind ACT imitation learning exposed the urgent need for reasoning robot brains.",
+          "claim_ids": [
+            "C1"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "强化学习的方法，战胜了这种传统的心理建模的方法，然后得到了比赛的第一名",
+        "paragraph": "P21",
+        "speaker": "鞠少竹",
+        "translation": "Reinforcement learning beat traditional physics modeling and won first place in that challenge."
+      },
+      "boundary_note": "Merged from two overlapping livestream transcripts with duplicate overlap removed; ASR terminology quirks annotated.",
+      "topic_tags": [
+        "Embodied Brain",
+        "Humanoid Robots",
+        "Locomotion",
+        "Generalization"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "00:08–01:05",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "vlm-brain-vs-vla-cerebellum",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        35,
+        68
+      ],
+      "locale": "zh",
+      "question": "VLM 和 VLA 两条造脑路线到底怎么分工？为什么现在让纯 VLA 做早餐根本行不通？",
+      "core_answer": "VLM 是“大脑”负责感知万物、推理规划并下发高层指令，VLA 是下游“小脑”负责执行动作；因三维具身数据极稀缺，当下纯 VLA 完不成复杂任务，最稳妥路线是先炼好 VLM 大脑，再接 Action Head 泛化出更强 VLA。",
+      "discussion_points": [
+        {
+          "point": "VLM 与 VLA 如大脑配小脑，当下纯 VLA 缺复杂具身数据连做早餐都难完成，先做好 VLM 再接 Action Head 才能提升泛化。",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "point": "通用大模型变身具身大脑必须补齐时序空间感知、函数调用与真实物理交互（如双臂协同开洗衣机门放衣服并自检关门），否则苹果永远只是一堆数字。",
+          "claim_ids": [
+            "C3"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "我们通常把vom和VOA比喻成大脑和小脑",
+        "paragraph": "P35",
+        "speaker": "赵伟",
+        "translation": null
+      },
+      "boundary_note": "团队内部同时保留 VLM 与 VLA 两个互补小组，由大模型大脑向端侧小尺寸 VLA 输送泛化知识。",
+      "topic_tags": [
+        "VLM",
+        "VLA",
+        "大脑与小脑",
+        "函数调用"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "01:05",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "vlm-brain-vs-vla-cerebellum",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        35,
+        68
+      ],
+      "locale": "en",
+      "question": "How do VLM ('brain') and VLA ('cerebellum') divide work—and why can't today's VLAs make breakfast?",
+      "core_answer": "VLM acts as the brain perceiving scenes and issuing high-level plans while VLA acts as the cerebellum executing motor control. Because embodied data is scarce, pure VLAs fail multi-step tasks like making breakfast—making 'strong VLM + Action Head' the reliable path.",
+      "discussion_points": [
+        {
+          "point": "VLM perceives and plans while VLA executes; scarce embodied data favors building strong VLMs first and attaching an action head.",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "point": "General models need spatiotemporal grounding, function calling, and physical interaction—like coordinating left/right arms at a washer—or apples remain mere numbers.",
+          "claim_ids": [
+            "C3"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "我们通常把vom和VOA比喻成大脑和小脑",
+        "paragraph": "P35",
+        "speaker": "赵伟",
+        "translation": "We usually compare VLM and VLA to the cerebrum (brain) and the cerebellum."
+      },
+      "boundary_note": "The center runs complementary VLM and VLA teams, distilling general VLM understanding into smaller edge-ready VLAs.",
+      "topic_tags": [
+        "VLM",
+        "VLA",
+        "Brain vs Cerebellum",
+        "Function Calling"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "01:05",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "why-top-vlms-fail-lego",
+      "episode_order": 3,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        69,
+        90
+      ],
+      "locale": "zh",
+      "question": "为什么能写诗解物理题的世界顶尖大模型，接到机器人上却连三块乐高积木都搭不好？",
+      "core_answer": "过往 VLM 严重偏向语言先验，甚至蒙住双眼照样靠语言幻觉胡说；基于互联网二维图文训练的模型缺乏三维空间关系、尺寸比较与操作顺序规划，实测中连“挑出最大一块积木”都屡屡出错，空间感知确实不及两三岁小孩。",
+      "discussion_points": [
+        {
+          "point": "团队亲测顶级多模态模型接机器人搭 3–4 块积木惨败，甚至挑不出最大积木，暴露语言偏好幻觉与二维训练数据的三维空间盲区。",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "就算是简单的3块积木4块积木摞出来的形状，其实两三岁的小孩他就可以参考",
+        "paragraph": "P72",
+        "speaker": "赵伟",
+        "translation": null
+      },
+      "boundary_note": "该实验为团队研发 Pelican-VL 初期的内部实测复盘，未披露具体参测闭源模型版本号。",
+      "topic_tags": [
+        "空间感知",
+        "乐高实验",
+        "语言幻觉",
+        "三维理解"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "01:05",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "why-top-vlms-fail-lego",
+      "episode_order": 3,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        69,
+        90
+      ],
+      "locale": "en",
+      "question": "Why do frontier VLMs that write poetry and ace physics fail to stack three Lego blocks on a robot?",
+      "core_answer": "Legacy VLMs suffer severe language bias—hallucinating answers even blindfolded. Trained on 2D internet media, frontier models failed to pick out the biggest block or recreate a 3–4 block Lego stack, confirming their spatial perception trails a 3-year-old.",
+      "discussion_points": [
+        {
+          "point": "Connecting top VLMs to a real robot to copy a 3–4 block stack failed completely—exposing language-prior hallucinations and 2D-to-3D spatial blindness.",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "就算是简单的3块积木4块积木摞出来的形状，其实两三岁的小孩他就可以参考",
+        "paragraph": "P72",
+        "speaker": "赵伟",
+        "translation": "Even a simple stack of three or four blocks that a two- or three-year-old can easily copy tripped up top models."
+      },
+      "boundary_note": "The Lego test reflects an internal pre-release failure experiment without listing exact closed-model versions.",
+      "topic_tags": [
+        "Spatial Perception",
+        "Lego Test",
+        "Language Bias",
+        "3D Understanding"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "01:05",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "dppo-gaokao-training-and-anti-elephant",
+      "episode_order": 4,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        91,
+        138
+      ],
+      "locale": "zh",
+      "question": "DPPO“高考刷错题”训练法怎么防止模型学新忘旧？为什么团队拒绝做“日吃几十公斤的大象”？",
+      "core_answer": "DPPO 模仿高考备考：先靠强化学习（RL）自主刷题暴露错题，再请有监督微调（SFT）当名师一对一攻克难题，既提效又不遗忘旧能力；面对红杉追问的 6,000 亿美元算力 ROI 与惊人卡账单，团队拒绝大象式蛮力堆数据，同步开源 72B 云脑与 7B 端侧模型。",
+      "discussion_points": [
+        {
+          "point": "源自认知心理学的 DPPO 交替运用 RL 自我探索与 SFT 精准纠错，避免小模型猛怼数据引发“学新忘旧”的灾难性遗忘。",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "point": "算力账单惊人，团队拒绝“每天吃几十公斤食物的大象式低效吸收”，精雕配方并开源 72B（强泛化）与 7B（工业与科研）双版本，后续计划推 3B。",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "可能现在更多的是像一个大象对吧？",
+        "paragraph": "P106",
+        "speaker": "鞠少竹",
+        "translation": null
+      },
+      "boundary_note": "“红杉 2,000 亿/6,000 亿美元问题”系嘉宾引述红杉资本公开文章说明算力 ROI 压力。",
+      "topic_tags": [
+        "DPPO算法",
+        "灾难性遗忘",
+        "算力ROI",
+        "开源72B"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "01:05",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "dppo-gaokao-training-and-anti-elephant",
+      "episode_order": 4,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        91,
+        138
+      ],
+      "locale": "en",
+      "question": "How does DPPO ('exam prep') stop catastrophic forgetting—and why reject brute-force 'elephant' scaling?",
+      "core_answer": "DPPO mimics exam prep: RL lets the model practice and surface weak spots, then SFT acts like a master tutor on the hardest problems—preventing forgetting. Facing crushing GPU bills and Sequoia's $600B ROI question, they rejected brute-force 'elephant' data stuffing and open-sourced both 72B and 7B models.",
+      "discussion_points": [
+        {
+          "point": "DPPO alternates RL self-exploration with targeted SFT tutoring—like exam error-drilling—avoiding catastrophic forgetting.",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "point": "Rejecting inefficient 'elephant' data gorging amid soaring GPU bills, they engineered high-efficiency training and open-sourced 72B, 7B, and planned 3B models.",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "可能现在更多的是像一个大象对吧？",
+        "paragraph": "P106",
+        "speaker": "鞠少竹",
+        "translation": "Today's training is too much like an elephant eating dozens of kilos of food a day just to gain a tiny bit of intelligence."
+      },
+      "boundary_note": "References to Sequoia's $200B/$600B AI revenue gap cite well-known public essays on compute ROI.",
+      "topic_tags": [
+        "DPPO",
+        "Catastrophic Forgetting",
+        "Compute ROI",
+        "Open-Source 72B"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "01:05",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "sushi-test-physics-and-trajectory",
+      "episode_order": 5,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        139,
+        195
+      ],
+      "locale": "zh",
+      "question": "连 GPT-5 都判错的“夹寿司测试”说明什么？Pelican-VL 在长程规划与物理推理上强在哪？",
+      "core_answer": "在英伟达 Cosmos 具身基准测试中，机械手早已把锅里寿司夹出，连 GPT-5 都未判断出任务已完成，唯独 Pelican-VL 准确判出“Done”；此外它在多场景长程函数调用、中学级物理常识推理与三维轨迹定点预测上全面领先。",
+      "discussion_points": [
+        {
+          "point": "基于 Qwen2.5-VL-72B 经 DPPO 打造，在 Cosmos 评测中唯一正确判断“夹寿司任务已完成”避免重复错抓。",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "支持家庭/商超/实验室长程任务拆解与函数调用、物理常识推理（避让小鸭子、水洒判断）以及精准面包抓取放置轨迹预测。",
+          "claim_ids": [
+            "C8"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "那么只有我们的模型判断出来，就是说这个任务他已经完全的完成了",
+        "paragraph": "P146",
+        "speaker": "Selina",
+        "translation": null
+      },
+      "boundary_note": "与 GPT-5 对比系直播演示特定 Cosmos 测试样例，团队也坦承物理世界广阔、仍有大量未覆盖长尾难题。",
+      "topic_tags": [
+        "夹寿司测试",
+        "Cosmos基准",
+        "物理推理",
+        "轨迹预测"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "01:05",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "sushi-test-physics-and-trajectory",
+      "episode_order": 5,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        139,
+        195
+      ],
+      "locale": "en",
+      "question": "What did the 'sushi completion test' (which tripped up GPT-5) reveal about Pelican-VL?",
+      "core_answer": "On Nvidia's Cosmos embodied benchmark, when a robot arm had already lifted sushi from a pot, even GPT-5 failed to recognize completion while Pelican-VL correctly answered 'Done'—alongside strong gains in multi-scene function calling, physics reasoning, and 3D trajectory prediction.",
+      "discussion_points": [
+        {
+          "point": "Built on Qwen2.5-VL-72B via DPPO, Pelican-VL was the only tested model (beating GPT-5) to judge the sushi pickup 'Done.'",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "Demonstrates cross-scene long-horizon function calling, physics commonsense reasoning, and accurate pick-and-place trajectory prediction.",
+          "claim_ids": [
+            "C8"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "那么只有我们的模型判断出来，就是说这个任务他已经完全的完成了",
+        "paragraph": "P146",
+        "speaker": "Selina",
+        "translation": "Only our model correctly judged that the task was already completely finished."
+      },
+      "boundary_note": "The GPT-5 comparison reflects a specific Cosmos demo case; the team acknowledges many unseen physical edge cases remain.",
+      "topic_tags": [
+        "Sushi Test",
+        "Cosmos Benchmark",
+        "Physics Reasoning",
+        "Trajectory"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "01:05",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "affordance-and-tactile-force-control",
+      "episode_order": 6,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        196,
+        235
+      ],
+      "locale": "zh",
+      "question": "为什么抓软物体比抓硬物体难？“可供性”与“触觉记忆力控”如何破解 VLA 遥操短板？",
+      "core_answer": "关键在于“可供性（Affordance）”——按外形材质决定抓法（如装满水果的垃圾袋要托举而非两指拎）；遥操 VLA 毫无力感易暴力捏碎且换色就忘，而 Pelican 用大脑预估力度 + 手指触觉实时修正并写入 Memory，还能 24 小时自主采数反哺 VLA。",
+      "discussion_points": [
+        {
+          "point": "引入 1977 年“可供性（Affordance）”概念与多视角 2D-to-3D 三角化，教会机器人按物体状态和开放词汇精准找抓取与放置点。",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "point": "克服遥操 VLA 暴力抓握与过拟合：大脑预估力度 + 触觉实时修正 + 存入 Memory 复用，并靠自主探索 24 小时采数反哺端侧小 VLA。",
+          "claim_ids": [
+            "C10"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "这边我们首先需要引入一个非常核心的自身智能的概念叫可控性",
+        "paragraph": "P196",
+        "speaker": "悠悠",
+        "translation": null
+      },
+      "boundary_note": "24 小时自主采数反哺 VLA 系团队正在协同推进的下一步演进方向。",
+      "topic_tags": [
+        "可供性Affordance",
+        "触觉力控",
+        "遥操局限",
+        "自主采数"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "01:05–53:15",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "affordance-and-tactile-force-control",
+      "episode_order": 6,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        196,
+        235
+      ],
+      "locale": "en",
+      "question": "Why are soft objects so hard to grasp—and how do Affordance and tactile force-memory beat teleop VLAs?",
+      "core_answer": "Soft and complex items require 'Affordance'—knowing how shape and fullness dictate grip (cradling a full trash bag vs. pinching an empty one). Unlike force-blind, overfitting teleop VLAs, Pelican estimates grip force, refines it via tactile sensors into memory, and collects data 24/7 to teach VLAs.",
+      "discussion_points": [
+        {
+          "point": "Applies Gibson's 1977 'Affordance' concept with multi-view 2D-to-3D triangulation and open-vocabulary targeting.",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "point": "Replaces force-blind teleop overfitting with visual force estimation, live tactile correction saved to memory, and 24/7 self-collection feeding edge VLAs.",
+          "claim_ids": [
+            "C10"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "这边我们首先需要引入一个非常核心的自身智能的概念叫可控性",
+        "paragraph": "P196",
+        "speaker": "悠悠",
+        "translation": "Here we introduce a core concept in embodied intelligence: Affordance."
+      },
+      "boundary_note": "24/7 autonomous data collection feeding downstream VLAs is described as an active ongoing collaboration inside the center.",
+      "topic_tags": [
+        "Affordance",
+        "Force Control",
+        "Teleop Limits",
+        "Self-Collection"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "01:05–53:15",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "1-8m-curated-data-and-intern-power",
+      "episode_order": 7,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        236,
+        274
+      ],
+      "locale": "zh",
+      "question": "180 万条数据量不算大，团队靠什么训出领先开源大脑？为何“实习生与女性工程师”成核心战力？",
+      "core_answer": "180 万条数据在业内属中等偏低，但胜在高占比长视频加上人机结合的极致清洗；北大研二实习生悠悠（竞赛出身、“最强代码手”）与三位优秀女性工程师扛起核心研发与数据精洗，打破科技前沿性别偏见并呼应行业“实习生第一生产力”趋势。",
+      "discussion_points": [
+        {
+          "point": "仅 180 万条高占比长视频与多维精洗数据炼出开源 72B 具身大脑；北大研二实习生与女性科技工作者扛起核心代码与数据清洗重任。",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "算是中等偏低，相对来说我们应该和之前的支撑模型有两点区别",
+        "paragraph": "P238",
+        "speaker": "赵伟",
+        "translation": null
+      },
+      "boundary_note": "直播尾段提及现场彩蛋“天宫机器人互动”前的过渡内容，转写止于 P274。",
+      "topic_tags": [
+        "180万精洗数据",
+        "长视频理解",
+        "实习生生产力",
+        "女性工程师"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "53:15",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    },
+    {
+      "card_id": "1-8m-curated-data-and-intern-power",
+      "episode_order": 7,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        236,
+        274
+      ],
+      "locale": "en",
+      "question": "How did a modest 1.8M-sample dataset produce a top open-source brain—and why do interns and women engineers lead?",
+      "core_answer": "Though 1.8M samples is relatively lean, high long-video density and painstaking human-plus-model curation drove outsized gains. Peking University master's intern Youyou and three female engineers led core coding and data cleaning—challenging tech gender stereotypes.",
+      "discussion_points": [
+        {
+          "point": "Just 1.8M video-rich, rigorously curated samples trained a leading 72B brain, powered by a Peking University intern and female engineers leading code and data curation.",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "算是中等偏低，相对来说我们应该和之前的支撑模型有两点区别",
+        "paragraph": "P238",
+        "speaker": "赵伟",
+        "translation": "At 1.8 million samples, our dataset is actually on the smaller side for the industry—the key difference is video density and curation."
+      },
+      "boundary_note": "The transcript concludes at P274 just before the live demo segment with the Tiangong robot.",
+      "topic_tags": [
+        "Curated Dataset",
+        "Long Video",
+        "Intern Talent",
+        "Women in AI"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "time_range": "53:15",
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "pelican-lego-failure-to-dppo",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "能写诗解物理题，却搭不好三块乐高：北京人形团队如何用“高考刷错题法（DPPO）”造具身大脑？",
+      "core_question": "世界顶尖大模型为什么一接上机器人就“失明胡说”？北京人形团队怎么在不靠蛮力堆卡的前提下破局？",
+      "source_question_ids": [
+        "locomotion-to-embodied-brain",
+        "vlm-brain-vs-vla-cerebellum",
+        "why-top-vlms-fail-lego",
+        "dppo-gaokao-training-and-anti-elephant"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "人形机器人虽能跑马拉松，进家务场景模仿学习却秒变无情执行机器。",
+          "body": "天宫机器人拿下马拉松冠军后，研发团队却发现早期 ACT 模仿学习只管埋头执行，有人捣乱也不懂思考；市场热炒的端到端 VLA 因缺三维具身数据，连“做早餐”都完不成。",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "更扎心的实测：顶尖大模型搭 3 块乐高积木，连最大一块都挑不出。",
+          "body": "这些能写诗、解高中物理题的大模型一接上机器人就开始靠语言先验胡说，甚至蒙住双眼照样编答案——二维互联网喂出来的模型，空间理解真不如两三岁小孩。",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "直接猛怼数据，小模型会“学新忘旧”，算力账单更令人夜不能寐。",
+          "body": "行业流行像“每天吃几十公斤食物的大象”那样蛮力堆数据，既面临红杉追问的 6,000 亿美元算力 ROI 压力，还会让小参数模型发生灾难性遗忘。",
+          "claim_ids": [
+            "C5",
+            "C6"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "团队提出 DPPO：像高考先自主刷错题（RL），再名师一对一（SFT）。",
+          "body": "先做好 VLM 大脑再接 Action Head，并让模型通过强化学习反复刷题暴露 20 道最不会的盲区，再由 SFT 精准点拨，逐级进阶且保留全部既有视觉能力。",
+          "claim_ids": [
+            "C2",
+            "C5"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "仅用 180 万精洗数据炼出开源 72B 具身大脑 Pelican-VL 及 7B 端侧版。",
+          "body": "不拼大象食量而拼配方吸收率：72B 云脑扛家庭商业泛化，7B 服务固定工业与科研院所，让机器人的大脑第一次真正读懂三维空间与长程家务。",
+          "claim_ids": [
+            "C3",
+            "C6",
+            "C11"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "DPPO算法",
+        "乐高实验",
+        "具身大脑",
+        "开源72B"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "series_id": "beijing-humanoid-pelican-vl-brain",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "pelican-lego-failure-to-dppo",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "Writes Poetry, Fails 3 Lego Blocks: How DPPO 'Exam Prep' Built an Embodied Brain",
+      "core_question": "Why do frontier VLMs fail basic Lego stacking on a real robot—and how did the Beijing Humanoid team solve it without brute-force compute?",
+      "source_question_ids": [
+        "locomotion-to-embodied-brain",
+        "vlm-brain-vs-vla-cerebellum",
+        "why-top-vlms-fail-lego",
+        "dppo-gaokao-training-and-anti-elephant"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Humanoids can run marathons and flip, yet imitation learning turns blind when anything changes.",
+          "body": "After Tiangong won the robot marathon, the team saw ACT imitation learning grind blindly through interference while hyped end-to-end VLAs failed tasks like making breakfast.",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Worse, frontier VLMs that ace physics couldn't copy a 3-block Lego stack—or pick the largest block.",
+          "body": "Trained on 2D web data, top models hallucinated from language priors even blindfolded, trailing a toddler in 3D spatial reasoning.",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Brute-force data stuffing triggers catastrophic forgetting and terrifying GPU bills.",
+          "body": "Stuffing data like an 'elephant eating dozens of kilos a day' crushes ROI and wipes out prior knowledge in smaller models.",
+          "claim_ids": [
+            "C5",
+            "C6"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Inspired by exam prep, DPPO alternates RL error-drilling with targeted SFT master tutoring.",
+          "body": "Building a strong VLM brain first, RL exposes the hardest failures and SFT teaches only those gaps—advancing stepwise without forgetting.",
+          "claim_ids": [
+            "C2",
+            "C5"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Just 1.8M curated samples yielded open-source 72B and 7B Pelican-VL embodied brains.",
+          "body": "Efficiency beat brute scale: 72B handles open home/commercial generalization while 7B serves fixed industry and labs.",
+          "claim_ids": [
+            "C3",
+            "C6",
+            "C11"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "DPPO",
+        "Lego Failure",
+        "Embodied Brain",
+        "Open-Source 72B"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "series_id": "beijing-humanoid-pelican-vl-brain",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "pelican-sushi-test-and-affordance",
+      "series_order": 2,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "连 GPT-5 都判错的“夹寿司测试”：可供性与触觉记忆力控如何让机器人不再“暴力捏碎一切”？",
+      "core_question": "为什么让机器人判断“任务完成了没有”、温柔抓起一个装满水果的软袋子，比写代码难这么多？",
+      "source_question_ids": [
+        "sushi-test-physics-and-trajectory",
+        "affordance-and-tactile-force-control"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "英伟达 Cosmos 评测有道送分题：手已把寿司夹出锅，下一步该干嘛？",
+          "body": "普通人一眼看出任务已经结束，可实测中包括 GPT-5 在内的多款顶级大模型全数判错，唯独 Pelican-VL 准确打出“Done”——若判错，机器人就会把刚夹出的寿司再次抓坏。",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "比判断完工更难的是抓软物体：遥操 VLA 毫无力感，见啥都捏到底。",
+          "body": "人类靠遥操手柄采集 VLA 数据时毫无触觉反馈，往往不管什么东西一律暴力捏死；且 VLA 极易过拟合轨迹，物体换个颜色或形状立刻失忆。",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "本质缺口在物理常识与可供性：不懂杯倒水洒，机器人永远盲人摸象。",
+          "body": "空垃圾袋两指拎、满袋水果要托举、茶壶要握柄不握嘴——1977 年提出的“可供性（Affordance）”加上重力加速度物理常识，正是机器人跨过“暴力工具”门槛的核心。",
+          "claim_ids": [
+            "C8",
+            "C9"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Pelican 闭环解法：多视角可供性定位 + 预估力度 + 触觉修正存记忆。",
+          "body": "模型先凭开放词汇与多视角三维三角化找准抓取点，再由大脑按材质预估力度，手指触觉发现硬度不对立刻修正并写入 Memory，下次遇见同款物体瞬间精准轻拿。",
+          "claim_ids": [
+            "C9",
+            "C10"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "更妙的是，VLM 大脑让机械臂变身“24 小时采数引擎”反哺端侧 VLA。",
+          "body": "不必再靠人工反复遥操硬怼每一件物品，具备泛化理解的 VLM 大脑可持续自主探索采集高质量交互数据，让端侧小巧实时的 VLA 真正学会有温度地干活。",
+          "claim_ids": [
+            "C10"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "夹寿司测试",
+        "可供性Affordance",
+        "触觉力控",
+        "VLA反哺"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "series_id": "beijing-humanoid-pelican-vl-brain",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "pelican-sushi-test-and-affordance",
+      "series_order": 2,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "The 'Sushi Test' Even GPT-5 Failed: How Affordance & Tactile Force Memory Tame Robot Grips",
+      "core_question": "Why is judging 'is the sushi already picked up?' or gently lifting a full bag harder for AI than writing code?",
+      "source_question_ids": [
+        "sushi-test-physics-and-trajectory",
+        "affordance-and-tactile-force-control"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "In Nvidia's Cosmos test, an arm had already lifted sushi out—yet even GPT-5 missed it was done.",
+          "body": "Only Pelican-VL correctly called 'Done,' preventing a robot from re-grabbing and ruining completed work.",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Grasping soft items is even harder: teleop VLAs have zero force feel and crush everything.",
+          "body": "Human teleoperators grip blindly to the stop, and VLAs overfit trajectories—forgetting the moment an object changes color or shape.",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "The missing link is physics commonsense and 'Affordance'—knowing how shape dictates grip.",
+          "body": "Pinching an empty trash bag vs. cradling a full one, or holding a teapot by its handle, requires grounding 3D Affordance and physical laws.",
+          "claim_ids": [
+            "C8",
+            "C9"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Pelican closes the loop: multi-view Affordance, visual force estimation, and tactile memory.",
+          "body": "It locates grasp points via multi-view 3D triangulation, predicts force by material, refines grip via live tactile feedback, and stores the lesson in memory.",
+          "claim_ids": [
+            "C9",
+            "C10"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Better yet, a general VLM brain turns robots into 24/7 self-collectors that teach edge VLAs.",
+          "body": "Rather than endless human teleoperation per object, autonomous VLM exploration harvests diverse data to make compact edge VLAs genuinely gentle and general.",
+          "claim_ids": [
+            "C10"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "Sushi Test",
+        "Affordance",
+        "Tactile Force",
+        "Self-Collection"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "series_id": "beijing-humanoid-pelican-vl-brain",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "pelican-elephant-roi-and-interns",
+      "series_order": 3,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "拒绝做“日吃几十公斤的大象”：180 万精洗数据与北大研二实习生如何炼出开源最大具身大脑？",
+      "core_question": "在巨头狂砸千亿算力的军备竞赛里，一家研发团队凭什么用偏小的数据量与年轻面孔做出开源第一？",
+      "source_question_ids": [
+        "dppo-gaokao-training-and-anti-elephant",
+        "1-8m-curated-data-and-intern-power"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "眼下具身赛道流行“怼数据怼卡”，团队自己盯卡账单都晚上不敢睡。",
+          "body": "从红杉追问 2,000 亿到 6,000 亿美元算力回报，高昂算力与能源消耗已成每个厂商的沉重枷锁，创业与研究团队根本烧不起大象式蛮力。",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "一旦压缩数据量，杂乱脏数据立刻毁掉模型——百万级清洗极易出错。",
+          "body": "刚拿到的视频、图像、边界框与问答数据混杂不堪，若无严苛筛选逻辑，盲目灌进去只会拉偏分布、甚至毁掉基础模型原有能力。",
+          "claim_ids": [
+            "C11"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "团队反其道把总量控在 180 万，死磕两件事：高长视频密度与精洗。",
+          "body": "相比静态单图，大量长视频天然蕴含类似人类双眼的时序与空间相对位置；团队结合人眼审核与模型预估正向收益，逐条精洗每一份训练样本。",
+          "claim_ids": [
+            "C6",
+            "C11"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "揭秘核心代码的，竟是北大研二实习生“最强代码手”与三位女工程师。",
+          "body": "被戏称“首席小工”的浙大数学本科、北大研二实习生悠悠扛起强化学习代码与清洗重担，与 Selina 等女性工程师一同撑起开源具身大脑的半边天。",
+          "claim_ids": [
+            "C11"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "用精雕配方取代蛮力、让年轻人挑大梁，正是下一代 AI 突围写照。",
+          "body": "像人脑耗能极少却智商远超大象一样，靠 DPPO 高效配方与精洗长视频，小团队与实习生同样能在具身智能最前沿交出领跑世界的开源作品。",
+          "claim_ids": [
+            "C6",
+            "C11"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "算力ROI",
+        "精洗数据",
+        "实习生生产力",
+        "女性工程师"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "series_id": "beijing-humanoid-pelican-vl-brain",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "pelican-elephant-roi-and-interns",
+      "series_order": 3,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "Refusing the 'Elephant' Compute Trap: How 1.8M Curated Samples & Interns Built Pelican-VL",
+      "core_question": "In an era of billion-dollar compute arms races, how did a lean team with a modest dataset and student interns ship a top open-source embodied brain?",
+      "source_question_ids": [
+        "dppo-gaokao-training-and-anti-elephant",
+        "1-8m-curated-data-and-intern-power"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Brute-force GPU stuffing dominates AI—leaving teams losing sleep over daily compute bills.",
+          "body": "As Sequoia's AI ROI question escalated from $200B to $600B, brute 'elephant' training became unsustainable for lean labs.",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Yet trimming data volume raises the stakes: noisy multimodal samples quickly ruin training.",
+          "body": "Raw mixes of video, bounding boxes, and Q&A easily distort distributions unless vetted rigorously.",
+          "claim_ids": [
+            "C11"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "They kept data lean at 1.8M samples—winning via high long-video density and ruthless curation.",
+          "body": "Long video captures spatiotemporal structure like human stereo vision, refined through combined human and model value-filtering.",
+          "claim_ids": [
+            "C6",
+            "C11"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Leading the core RL code and curation were a Peking University master's intern and three women engineers.",
+          "body": "Competition-trained intern Youyou ('chief laborer' and strongest coder) and female engineers like Selina drove the open-source breakthrough.",
+          "claim_ids": [
+            "C11"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Sharp recipes over brute appetite—and empowering young talent—win the next wave of AI engineering.",
+          "body": "Just as a low-energy human brain outperforms a massive elephant, DPPO efficiency and curated video let lean teams lead the open-source frontier.",
+          "claim_ids": [
+            "C6",
+            "C11"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "Compute ROI",
+        "Data Curation",
+        "Intern Talent",
+        "Women in AI"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "beijing-humanoid-pelican-vl",
+      "status": "draft",
+      "series_id": "beijing-humanoid-pelican-vl-brain",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:35:48+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [],
+  "transcript_sha256": "927dd7a821aabbdf818fa006415d77cfc2d1178e771263ce75dd9678fc19f060",
+  "library_meta": {
+    "episode_slug": "beijing-humanoid-pelican-vl",
+    "added_at": "2026-12-09T16:36:17+00:00",
+    "week": "2026-W50",
+    "editor_note": "北京人形创新中心揭秘开源 72B 具身大脑 Pelican-VL：乐高惨案、DPPO 高考刷错题法与触觉力控",
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_run": "beijing-humanoid-pelican-vl-full-r1"
+  }
+}

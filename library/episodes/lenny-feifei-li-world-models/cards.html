@@ -1,0 +1,777 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lenny’s Podcast × 李飞飞（Fei-Fei Li）：从 ImageNet 到世界模型 Marble、空间智能与以人为本 AI · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1a1917;     /* 主文字 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片边框 */
+  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
+  --accent-soft: #eff6ff;      /* 主强调浅底 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.35rem;       /* 故事卡标题字号 */
+  --body-size: 0.96rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #121211;
+    --bg-card: #1c1b19;
+    --bg-subtle: #252420;
+    --bg-pill: #2c2a26;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b2a8;
+    --text-muted: #8e887e;
+    --border-color: #312f2a;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --pot-high-bg: #14532d;
+    --pot-high-fg: #bbf7d0;
+    --pot-medium-bg: #78350f;
+    --pot-medium-fg: #fde68a;
+    --pot-low-bg: #292524;
+    --pot-low-fg: #d6d3d1;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #121211;
+  --bg-card: #1c1b19;
+  --bg-subtle: #252420;
+  --bg-pill: #2c2a26;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b2a8;
+  --text-muted: #8e887e;
+  --border-color: #312f2a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --pot-high-bg: #14532d;
+  --pot-high-fg: #bbf7d0;
+  --pot-medium-bg: #78350f;
+  --pot-medium-fg: #fde68a;
+  --pot-low-bg: #292524;
+  --pot-low-fg: #d6d3d1;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 8px 0;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fp-section {
+  margin-bottom: 36px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: 1fr;
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"] {
+  display: none;
+}
+
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+.fp-pill--jump {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fp-card-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 4px 0 4px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+
+/* ============================================================================
+   Theme Preset: warm-editorial（暖纸编辑风 · 默认）
+   适合：深度访谈精读、人物故事、双语知识卡片
+   ============================================================================ */
+:root {
+  --bg-page: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-pill: #ece9e1;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-color: #e4e0d8;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+
+  --stage-start: #0f766e;
+  --stage-obstacle: #b45309;
+  --stage-conflict: #be123c;
+  --stage-turn: #6d28d9;
+  --stage-development: #1d4ed8;
+
+  --card-radius: 16px;
+  --inner-radius: 10px;
+}
+
+.fp-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <h1 class="fp-episode-title">
+        <a href="#" target="_blank" rel="noopener noreferrer">Lenny’s Podcast × 李飞飞（Fei-Fei Li）：从 ImageNet 到世界模型 Marble、空间智能与以人为本 AI</a>
+      </h1>
+      <p class="fp-episode-meta">Lenny&#x27;s Podcast · 李飞飞（Guest (World Labs 联合创始人 / 斯坦福大学教授)）、Lenny Rachitsky（Host (Lenny&#x27;s Podcast)） · 2026-12-10 · 本次核对范围 / Reviewed range · P1–P160</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-btn-group"><button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button></div></nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (8)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · 为什么李飞飞说自己不是乌托邦主义者而是人本主义者？“AI 没有什么是人造的”意味着什么？
+核心回应：她并不否认 AI 会冲击就业或带来双刃剑风险，但坚信技术走向完全取决于人类是否担当负责任的个体；AI 源于人、由人造、终将影响人，因此每个人都必须关心并参与塑造它的方向。
+- 拒绝“乌托邦乐观”标签，以人本主义看待 AI 双刃剑：若社会与个体不做好选择，同样可能把事情搞砸。
+- 国会名言“AI 没有什么是人造的”，20 年来成为她送给每位毕业生的嘱托。
+“首先我要说清楚我不是一个乌托邦主义者” — 李飞飞 (P18)
+结论边界：P2–P15 为节目开场高光剪辑与嘉宾履历介绍，核心问答自 P16 正式展开。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P2–P25</span><span class="fp-pill">李飞飞</span><span class="fp-pill">以人为本AI</span><span class="fp-pill">人本主义</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么李飞飞说自己不是乌托邦主义者而是人本主义者？“AI 没有什么是人造的”意味着什么？</h3><p class="fp-answer"><strong>核心回应：</strong>她并不否认 AI 会冲击就业或带来双刃剑风险，但坚信技术走向完全取决于人类是否担当负责任的个体；AI 源于人、由人造、终将影响人，因此每个人都必须关心并参与塑造它的方向。</p><ul class="fp-points"><li>拒绝“乌托邦乐观”标签，以人本主义看待 AI 双刃剑：若社会与个体不做好选择，同样可能把事情搞砸。<span class="fp-claim-tag">(C1)</span></li><li>国会名言“AI 没有什么是人造的”，20 年来成为她送给每位毕业生的嘱托。<span class="fp-claim-tag">(C2)</span></li></ul><blockquote class="fp-quote">“首先我要说清楚我不是一个乌托邦主义者”<cite class="fp-quote-cite">— 李飞飞 (P18)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>P2–P15 为节目开场高光剪辑与嘉宾履历介绍，核心问答自 P16 正式展开。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · Why does Fei-Fei Li call herself a humanist rather than a utopian—and what does &#x27;nothing artificial about AI&#x27; mean?
+Core Answer：She never claims AI is risk-free—every technology is double-edged—but as a humanist she insists AI&#x27;s future depends entirely on humans acting responsibly, because AI is inspired by, created by, and impacts humanity.
+- Rejecting blind utopianism, her humanism stresses that technology is double-edged and outcomes depend on responsible human choices.
+- Her congressional line—&#x27;there is nothing artificial about AI&#x27;—is the reminder she gives every graduating student.
+“首先我要说清楚我不是一个乌托邦主义者” — 李飞飞 (P18)
+Boundary：P2–P15 contains the highlight reel and host intro; the main interview begins at P16.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P2–P25</span><span class="fp-pill">Fei-Fei Li</span><span class="fp-pill">Human-Centered AI</span><span class="fp-pill">Humanism</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why does Fei-Fei Li call herself a humanist rather than a utopian—and what does &#x27;nothing artificial about AI&#x27; mean?</h3><p class="fp-answer"><strong>Core Answer：</strong>She never claims AI is risk-free—every technology is double-edged—but as a humanist she insists AI&#x27;s future depends entirely on humans acting responsibly, because AI is inspired by, created by, and impacts humanity.</p><ul class="fp-points"><li>Rejecting blind utopianism, her humanism stresses that technology is double-edged and outcomes depend on responsible human choices.<span class="fp-claim-tag">(C1)</span></li><li>Her congressional line—&#x27;there is nothing artificial about AI&#x27;—is the reminder she gives every graduating student.<span class="fp-claim-tag">(C2)</span></li></ul><blockquote class="fp-quote">“首先我要说清楚我不是一个乌托邦主义者”<p class="fp-quote-trans">First, let me be clear: I am not a utopian—I am a humanist.</p><cite class="fp-quote-cite">— 李飞飞 (P18)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>P2–P15 contains the highlight reel and host intro; the main interview begins at P16.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · ImageNet 如何走出 AI 寒冬？为什么说 2016 年硅谷甚至还把“AI”当成不敢提的脏词？
+核心回应：2006 年李飞飞押注“大数据”构建 1,500 万张图的 ImageNet，2012 年 Hinton 团队用它配两块游戏显卡验证了“大数据 + 神经网络 + GPU”黄金配方；可直到 2016 年，硅谷公司仍因害怕被笑话而回避“AI”二字。
+- 从人类和动物靠海量经验进化中悟出大数据缺失，历时多年筛选 1,500 万张图、22,000 类概念开源 ImageNet。
+- 2012 年 Hinton 团队用 ImageNet + 两块游戏 GPU 打破僵局，确立沿用至 ChatGPT 的三要素黄金配方，并直接启发了 Scale AI。
+- 2015–2016 年不少科技公司仍避谈“AI”，约 2017 年才开始敢自称 AI 公司；她强调 AI 是 70 年几代人接力而非一人之功。
+“大数据神经网络和GPU这三者的技术组合，可以说是现代人工智能的黄金配方” — 李飞飞 (P42)
+结论边界：文稿系中文译配语音转写，少量英文人名与项目名存在谐音误差，均已在核验卡注明原拼写。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P26–P54</span><span class="fp-pill">ImageNet</span><span class="fp-pill">AI寒冬</span><span class="fp-pill">深度学习</span><span class="fp-pill">黄金配方</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">ImageNet 如何走出 AI 寒冬？为什么说 2016 年硅谷甚至还把“AI”当成不敢提的脏词？</h3><p class="fp-answer"><strong>核心回应：</strong>2006 年李飞飞押注“大数据”构建 1,500 万张图的 ImageNet，2012 年 Hinton 团队用它配两块游戏显卡验证了“大数据 + 神经网络 + GPU”黄金配方；可直到 2016 年，硅谷公司仍因害怕被笑话而回避“AI”二字。</p><ul class="fp-points"><li>从人类和动物靠海量经验进化中悟出大数据缺失，历时多年筛选 1,500 万张图、22,000 类概念开源 ImageNet。<span class="fp-claim-tag">(C3)</span></li><li>2012 年 Hinton 团队用 ImageNet + 两块游戏 GPU 打破僵局，确立沿用至 ChatGPT 的三要素黄金配方，并直接启发了 Scale AI。<span class="fp-claim-tag">(C4)</span></li><li>2015–2016 年不少科技公司仍避谈“AI”，约 2017 年才开始敢自称 AI 公司；她强调 AI 是 70 年几代人接力而非一人之功。<span class="fp-claim-tag">(C5)</span></li></ul><blockquote class="fp-quote">“大数据神经网络和GPU这三者的技术组合，可以说是现代人工智能的黄金配方”<cite class="fp-quote-cite">— 李飞飞 (P42)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>文稿系中文译配语音转写，少量英文人名与项目名存在谐音误差，均已在核验卡注明原拼写。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · How did ImageNet break the AI winter—and why was &#x27;AI&#x27; treated like a &#x27;dirty word&#x27; in Silicon Valley as recently as 2016?
+Core Answer：Betting on data during the AI winter, Fei-Fei Li built the 15M-image ImageNet; in 2012 Hinton&#x27;s team paired it with two gaming GPUs to prove the golden recipe (big data + neural nets + GPUs). Yet until 2016–2017, tech companies avoided saying &#x27;AI&#x27; for fear it sounded like a brand killer.
+- Inspired by how humans and animals learn from massive experience, she curated 15M images across 22,000 categories for ImageNet.
+- Hinton&#x27;s 2012 team used ImageNet + two gaming GPUs to prove the golden recipe (big data + neural nets + GPUs) still powering LLMs—and inspiring Scale AI.
+- As late as 2016 firms avoided the term &#x27;AI&#x27; as a dirty word; she reminds us AI spans 70 years and generations of researchers.
+“大数据神经网络和GPU这三者的技术组合，可以说是现代人工智能的黄金配方” — 李飞飞 (P42)
+Boundary：This local transcript is Chinese-dubbed ASR with minor proper-noun transcription noise, annotated in claims.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P26–P54</span><span class="fp-pill">ImageNet</span><span class="fp-pill">AI Winter</span><span class="fp-pill">Deep Learning</span><span class="fp-pill">Golden Recipe</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How did ImageNet break the AI winter—and why was &#x27;AI&#x27; treated like a &#x27;dirty word&#x27; in Silicon Valley as recently as 2016?</h3><p class="fp-answer"><strong>Core Answer：</strong>Betting on data during the AI winter, Fei-Fei Li built the 15M-image ImageNet; in 2012 Hinton&#x27;s team paired it with two gaming GPUs to prove the golden recipe (big data + neural nets + GPUs). Yet until 2016–2017, tech companies avoided saying &#x27;AI&#x27; for fear it sounded like a brand killer.</p><ul class="fp-points"><li>Inspired by how humans and animals learn from massive experience, she curated 15M images across 22,000 categories for ImageNet.<span class="fp-claim-tag">(C3)</span></li><li>Hinton&#x27;s 2012 team used ImageNet + two gaming GPUs to prove the golden recipe (big data + neural nets + GPUs) still powering LLMs—and inspiring Scale AI.<span class="fp-claim-tag">(C4)</span></li><li>As late as 2016 firms avoided the term &#x27;AI&#x27; as a dirty word; she reminds us AI spans 70 years and generations of researchers.<span class="fp-claim-tag">(C5)</span></li></ul><blockquote class="fp-quote">“大数据神经网络和GPU这三者的技术组合，可以说是现代人工智能的黄金配方”<p class="fp-quote-trans">Big data, neural networks, and GPUs—this trio is the golden recipe of modern AI.</p><cite class="fp-quote-cite">— 李飞飞 (P42)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>This local transcript is Chinese-dubbed ASR with minor proper-noun transcription noise, annotated in claims.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q3 · 为什么李飞飞觉得 AGI 更像营销词？今天的顶尖 AI 离真正科学突破还差多远？
+核心回应：她认为 AGI 定义混乱更近营销术语，仅靠规模法则堆更多数据和 GPU 远远不够——今天的 AI 看完办公室视频连椅子数量都数不对，给足现代观测数据也推不出 17 世纪牛顿运动定律，更缺乏导师式的深层情商。
+- 认为 AGI 更像营销词而非科学词；AI 仍是最年轻学科之一，连小学生都会的“看视频数办公室椅子”今天都做不到。
+- 即便把现代精密天体数据全喂给最前沿 AI，它仍推不出 17 世纪牛顿运动方程，亟需超越纯堆算力的新范式创新。
+“我感觉 GI更像一个营销术语，而不是科学术语” — 李飞飞 (P58)
+结论边界：牛顿定律与爱因斯坦发现检验属思想实验式能力标尺，反映嘉宾截至访谈时的前沿判断。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P55–P64</span><span class="fp-pill">AGI批判</span><span class="fp-pill">规模法则</span><span class="fp-pill">牛顿定律</span><span class="fp-pill">空间短板</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么李飞飞觉得 AGI 更像营销词？今天的顶尖 AI 离真正科学突破还差多远？</h3><p class="fp-answer"><strong>核心回应：</strong>她认为 AGI 定义混乱更近营销术语，仅靠规模法则堆更多数据和 GPU 远远不够——今天的 AI 看完办公室视频连椅子数量都数不对，给足现代观测数据也推不出 17 世纪牛顿运动定律，更缺乏导师式的深层情商。</p><ul class="fp-points"><li>认为 AGI 更像营销词而非科学词；AI 仍是最年轻学科之一，连小学生都会的“看视频数办公室椅子”今天都做不到。<span class="fp-claim-tag">(C6)</span></li><li>即便把现代精密天体数据全喂给最前沿 AI，它仍推不出 17 世纪牛顿运动方程，亟需超越纯堆算力的新范式创新。<span class="fp-claim-tag">(C7)</span></li></ul><blockquote class="fp-quote">“我感觉 GI更像一个营销术语，而不是科学术语”<cite class="fp-quote-cite">— 李飞飞 (P58)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>牛顿定律与爱因斯坦发现检验属思想实验式能力标尺，反映嘉宾截至访谈时的前沿判断。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q3 · Why does Fei-Fei Li view &#x27;AGI&#x27; as marketing—and how far is today&#x27;s AI from real scientific abstraction?
+Core Answer：Calling AGI a marketing term rather than science, she stresses scaling alone isn&#x27;t enough: today&#x27;s models can&#x27;t reliably count chairs in an office video, lack true mentor-level emotional intelligence, and can&#x27;t derive Newton&#x27;s 17th-century laws even with modern data.
+- Dismisses &#x27;AGI&#x27; as marketing; scaling alone won&#x27;t solve basic tasks like counting chairs in an office video or true emotional mentoring.
+- Even fed modern astronomical measurements, frontier models cannot derive Newton&#x27;s 17th-century laws of motion.
+“我感觉 GI更像一个营销术语，而不是科学术语” — 李飞飞 (P58)
+Boundary：The Newton/Einstein derivation benchmark is a conceptual test reflecting the guest&#x27;s current assessment.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P55–P64</span><span class="fp-pill">AGI Critique</span><span class="fp-pill">Scaling Laws</span><span class="fp-pill">Newton&#x27;s Laws</span><span class="fp-pill">Spatial Gap</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why does Fei-Fei Li view &#x27;AGI&#x27; as marketing—and how far is today&#x27;s AI from real scientific abstraction?</h3><p class="fp-answer"><strong>Core Answer：</strong>Calling AGI a marketing term rather than science, she stresses scaling alone isn&#x27;t enough: today&#x27;s models can&#x27;t reliably count chairs in an office video, lack true mentor-level emotional intelligence, and can&#x27;t derive Newton&#x27;s 17th-century laws even with modern data.</p><ul class="fp-points"><li>Dismisses &#x27;AGI&#x27; as marketing; scaling alone won&#x27;t solve basic tasks like counting chairs in an office video or true emotional mentoring.<span class="fp-claim-tag">(C6)</span></li><li>Even fed modern astronomical measurements, frontier models cannot derive Newton&#x27;s 17th-century laws of motion.<span class="fp-claim-tag">(C7)</span></li></ul><blockquote class="fp-quote">“我感觉 GI更像一个营销术语，而不是科学术语”<p class="fp-quote-trans">I feel &#x27;AGI&#x27; is more of a marketing term than a scientific term.</p><cite class="fp-quote-cite">— 李飞飞 (P58)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The Newton/Einstein derivation benchmark is a conceptual test reflecting the guest&#x27;s current assessment.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q4 · 什么是世界模型与空间智能？为什么它不仅属于机器人，也关乎人类创造与科学发现？
+核心回应：世界模型让用户或智能体凭一句话或一张图创造可交互、可推理的 3D 世界；从火灾急救到建筑设计，乃至科学家凭二维 X 射线照片在三维空间推导出 DNA 双螺旋，空间智能是人类与具身 AI 共同不可或缺的基石。
+- 急救现场光靠语言灭不了火，世界模型让 AI 与作为具身智能体的人类都能创造、交互并推理三维世界。
+- DNA 双螺旋的发现正是科学家从二维 X 射线衍射照片在三维空间中推理的典范，证明空间智能对科学发现至关重要。
+“世界模型是一个基础，你可以用它来推理交互和创造世界” — 李飞飞 (P76)
+结论边界：访谈中提及 a16z 的 Ben Horowitz 亦为 World Labs 投资人，并引出后续关于《苦涩的教训》的提问。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P65–P89</span><span class="fp-pill">世界模型</span><span class="fp-pill">空间智能</span><span class="fp-pill">DNA双螺旋</span><span class="fp-pill">科学发现</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">什么是世界模型与空间智能？为什么它不仅属于机器人，也关乎人类创造与科学发现？</h3><p class="fp-answer"><strong>核心回应：</strong>世界模型让用户或智能体凭一句话或一张图创造可交互、可推理的 3D 世界；从火灾急救到建筑设计，乃至科学家凭二维 X 射线照片在三维空间推导出 DNA 双螺旋，空间智能是人类与具身 AI 共同不可或缺的基石。</p><ul class="fp-points"><li>急救现场光靠语言灭不了火，世界模型让 AI 与作为具身智能体的人类都能创造、交互并推理三维世界。<span class="fp-claim-tag">(C8)</span></li><li>DNA 双螺旋的发现正是科学家从二维 X 射线衍射照片在三维空间中推理的典范，证明空间智能对科学发现至关重要。<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“世界模型是一个基础，你可以用它来推理交互和创造世界”<cite class="fp-quote-cite">— 李飞飞 (P76)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>访谈中提及 a16z 的 Ben Horowitz 亦为 World Labs 投资人，并引出后续关于《苦涩的教训》的提问。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q4 · What are World Models and Spatial Intelligence—and why do they empower humans and science, not just robots?
+Core Answer：World models let humans or agents generate interactive, navigable 3D worlds from text or images for reasoning and creation. From disaster rescue and architecture to deriving DNA&#x27;s 3D double helix from a 2D X-ray photo, spatial intelligence amplifies humans just as much as robots.
+- In chaotic emergencies language alone isn&#x27;t enough; world models provide a foundation to create, interact with, and reason in 3D—augmenting humans as well as robots.
+- Discovering DNA&#x27;s 3D double helix from Rosalind Franklin&#x27;s 2D X-ray photo proves spatial intelligence drives scientific breakthroughs.
+“世界模型是一个基础，你可以用它来推理交互和创造世界” — 李飞飞 (P76)
+Boundary：The host notes a16z&#x27;s Ben Horowitz is a World Labs investor, setting up the next question on the Bitter Lesson.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P65–P89</span><span class="fp-pill">World Models</span><span class="fp-pill">Spatial Intelligence</span><span class="fp-pill">DNA Discovery</span><span class="fp-pill">Human Augmentation</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What are World Models and Spatial Intelligence—and why do they empower humans and science, not just robots?</h3><p class="fp-answer"><strong>Core Answer：</strong>World models let humans or agents generate interactive, navigable 3D worlds from text or images for reasoning and creation. From disaster rescue and architecture to deriving DNA&#x27;s 3D double helix from a 2D X-ray photo, spatial intelligence amplifies humans just as much as robots.</p><ul class="fp-points"><li>In chaotic emergencies language alone isn&#x27;t enough; world models provide a foundation to create, interact with, and reason in 3D—augmenting humans as well as robots.<span class="fp-claim-tag">(C8)</span></li><li>Discovering DNA&#x27;s 3D double helix from Rosalind Franklin&#x27;s 2D X-ray photo proves spatial intelligence drives scientific breakthroughs.<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“世界模型是一个基础，你可以用它来推理交互和创造世界”<p class="fp-quote-trans">A world model is a foundation you can use to reason, interact, and create worlds.</p><cite class="fp-quote-cite">— 李飞飞 (P76)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The host notes a16z&#x27;s Ben Horowitz is a World Labs investor, setting up the next question on the Bitter Lesson.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q5 · Ben Horowitz 提问：为什么单靠《苦涩的教训》堆数据在机器人领域还不够？
+核心回应：语言模型训练与输出都是文字完美对齐，机器人却缺三维世界动作数据（像方钉塞圆孔）；且机器人属物理系统更像自动驾驶——二维避障的 Waymo 走了 20 年仍未完工，三维触物的机器人只会更难，令人无比敬畏 20 瓦人脑。
+- 对李飞飞而言《苦涩的教训》实为“甜蜜的经验”，但机器人缺乏三维动作数据，须靠遥操、合成数据与世界模型补齐，尚待验证。
+- 从 2005/2006 DARPA 到今天旧金山 Waymo 历时 20 年仍未全解；三维主动接触的机器人更难，而人脑仅靠 20 瓦功耗便做到一切。
+“机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型” — 李飞飞 (P97)
+结论边界：嘉宾肯定深度学习正在加速机器人大脑演进，但提醒产业化同时受限于供应链与硬件成熟度。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P90–P101</span><span class="fp-pill">苦涩的教训</span><span class="fp-pill">机器人学</span><span class="fp-pill">Waymo</span><span class="fp-pill">20瓦人脑</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">Ben Horowitz 提问：为什么单靠《苦涩的教训》堆数据在机器人领域还不够？</h3><p class="fp-answer"><strong>核心回应：</strong>语言模型训练与输出都是文字完美对齐，机器人却缺三维世界动作数据（像方钉塞圆孔）；且机器人属物理系统更像自动驾驶——二维避障的 Waymo 走了 20 年仍未完工，三维触物的机器人只会更难，令人无比敬畏 20 瓦人脑。</p><ul class="fp-points"><li>对李飞飞而言《苦涩的教训》实为“甜蜜的经验”，但机器人缺乏三维动作数据，须靠遥操、合成数据与世界模型补齐，尚待验证。<span class="fp-claim-tag">(C10)</span></li><li>从 2005/2006 DARPA 到今天旧金山 Waymo 历时 20 年仍未全解；三维主动接触的机器人更难，而人脑仅靠 20 瓦功耗便做到一切。<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型”<cite class="fp-quote-cite">— 李飞飞 (P97)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾肯定深度学习正在加速机器人大脑演进，但提醒产业化同时受限于供应链与硬件成熟度。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q5 · Ben Horowitz asks: Why isn&#x27;t the &#x27;Bitter Lesson&#x27; of scaling data enough on its own for robotics?
+Core Answer：Unlike LLMs where text inputs match text outputs, robotics lacks 3D action data (&#x27;a square peg in a round hole&#x27;). Worse, robots are physical systems closer to self-driving cars—and 2D non-contact Waymo took 20 years and still isn&#x27;t finished, deepening awe for our 20-watt human brain.
+- While Li calls the Bitter Lesson a &#x27;sweet lesson,&#x27; robotics lacks 3D action data, requiring teleoperation, synthetic data, and world models.
+- Self-driving cars (2D metal boxes avoiding contact) took 20 years from DARPA to Waymo; 3D contact-rich robotics deepens reverence for our 20-watt brain.
+“机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型” — 李飞飞 (P97)
+Boundary：Li agrees deep learning accelerates robot brains while cautioning that hardware and supply-chain maturity remain major hurdles.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P90–P101</span><span class="fp-pill">Bitter Lesson</span><span class="fp-pill">Robotics</span><span class="fp-pill">Waymo</span><span class="fp-pill">20-Watt Brain</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Ben Horowitz asks: Why isn&#x27;t the &#x27;Bitter Lesson&#x27; of scaling data enough on its own for robotics?</h3><p class="fp-answer"><strong>Core Answer：</strong>Unlike LLMs where text inputs match text outputs, robotics lacks 3D action data (&#x27;a square peg in a round hole&#x27;). Worse, robots are physical systems closer to self-driving cars—and 2D non-contact Waymo took 20 years and still isn&#x27;t finished, deepening awe for our 20-watt human brain.</p><ul class="fp-points"><li>While Li calls the Bitter Lesson a &#x27;sweet lesson,&#x27; robotics lacks 3D action data, requiring teleoperation, synthetic data, and world models.<span class="fp-claim-tag">(C10)</span></li><li>Self-driving cars (2D metal boxes avoiding contact) took 20 years from DARPA to Waymo; 3D contact-rich robotics deepens reverence for our 20-watt brain.<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型”<p class="fp-quote-trans">Robots are physical systems, so robotics is much closer to self-driving cars than to large language models.</p><cite class="fp-quote-cite">— 李飞飞 (P97)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Li agrees deep learning accelerates robot brains while cautioning that hardware and supply-chain maturity remain major hurdles.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q6 · World Labs 首发产品 Marble 到底能做什么？它与 Sora 类视频模型本质区别在哪？
+核心回应：Marble 是全球首个“提示词到世界”产品，已帮索尼合作虚拟制片提速 40 倍，并落地游戏、机器人仿真与心理暴露疗法；借柏拉图洞穴寓言，视频只是墙上的二维影子，世界模型重建的是可交互的三维/四维结构空间。
+- 4 位联合创始人历时一年多推出首个 Prompt-to-World 产品 Marble，支持 VR 漫步，点云过渡特效为刻意设计的愉悦可视化。
+- 已验证用例：索尼合作虚拟制片提速 40 倍、网格导出做游戏、机器人仿真合成数据，以及心理学暴露疗法（如恐高症）。
+- 以柏拉图洞穴寓言区分 Sora 类视频模型：视频是墙上二维投影，空间智能生成可交互、可按导演轨迹导出的真实三维结构世界。
+“他们说这儿把他们的制作时间缩短了40倍” — 李飞飞 (P119)
+结论边界：40 倍制片提速系合作虚拟制片团队反馈的特定项目时间压缩；Marble 当时仍处非常早期公开版本。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P102–P134</span><span class="fp-pill">WorldLabs</span><span class="fp-pill">Marble</span><span class="fp-pill">虚拟制片</span><span class="fp-pill">柏拉图洞穴</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">World Labs 首发产品 Marble 到底能做什么？它与 Sora 类视频模型本质区别在哪？</h3><p class="fp-answer"><strong>核心回应：</strong>Marble 是全球首个“提示词到世界”产品，已帮索尼合作虚拟制片提速 40 倍，并落地游戏、机器人仿真与心理暴露疗法；借柏拉图洞穴寓言，视频只是墙上的二维影子，世界模型重建的是可交互的三维/四维结构空间。</p><ul class="fp-points"><li>4 位联合创始人历时一年多推出首个 Prompt-to-World 产品 Marble，支持 VR 漫步，点云过渡特效为刻意设计的愉悦可视化。<span class="fp-claim-tag">(C12)</span></li><li>已验证用例：索尼合作虚拟制片提速 40 倍、网格导出做游戏、机器人仿真合成数据，以及心理学暴露疗法（如恐高症）。<span class="fp-claim-tag">(C13)</span></li><li>以柏拉图洞穴寓言区分 Sora 类视频模型：视频是墙上二维投影，空间智能生成可交互、可按导演轨迹导出的真实三维结构世界。<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“他们说这儿把他们的制作时间缩短了40倍”<cite class="fp-quote-cite">— 李飞飞 (P119)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>40 倍制片提速系合作虚拟制片团队反馈的特定项目时间压缩；Marble 当时仍处非常早期公开版本。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q6 · What can World Labs&#x27; Marble do today—and how does Plato&#x27;s Cave separate it from video models like Sora?
+Core Answer：Marble is the first &#x27;Prompt to World&#x27; product—cutting virtual film production time by 40x with Sony, while powering games, robot sim, and exposure-therapy research. By Plato&#x27;s Cave, video models paint 2D shadows on the wall, whereas Marble creates navigable 3D/4D structural worlds.
+- Built over a year by four co-founders, Marble pioneers Prompt-to-World (even in VR), with its beloved point-cloud loading reveal intentionally crafted.
+- Real use cases: 40x faster virtual production with Sony, exportable game meshes, synthetic robot training, and psychological exposure therapy (e.g., acrophobia).
+- Via Plato&#x27;s Cave: video generators output flat 2D wall shadows, whereas Marble creates navigable 3D/4D worlds that can also export directed camera video.
+“他们说这儿把他们的制作时间缩短了40倍” — 李飞飞 (P119)
+Boundary：The 40x speedup cites feedback from a specific virtual-production collaboration; Marble is noted as an early public release.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P102–P134</span><span class="fp-pill">World Labs</span><span class="fp-pill">Marble</span><span class="fp-pill">Virtual Production</span><span class="fp-pill">Plato&#x27;s Cave</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What can World Labs&#x27; Marble do today—and how does Plato&#x27;s Cave separate it from video models like Sora?</h3><p class="fp-answer"><strong>Core Answer：</strong>Marble is the first &#x27;Prompt to World&#x27; product—cutting virtual film production time by 40x with Sony, while powering games, robot sim, and exposure-therapy research. By Plato&#x27;s Cave, video models paint 2D shadows on the wall, whereas Marble creates navigable 3D/4D structural worlds.</p><ul class="fp-points"><li>Built over a year by four co-founders, Marble pioneers Prompt-to-World (even in VR), with its beloved point-cloud loading reveal intentionally crafted.<span class="fp-claim-tag">(C12)</span></li><li>Real use cases: 40x faster virtual production with Sony, exportable game meshes, synthetic robot training, and psychological exposure therapy (e.g., acrophobia).<span class="fp-claim-tag">(C13)</span></li><li>Via Plato&#x27;s Cave: video generators output flat 2D wall shadows, whereas Marble creates navigable 3D/4D worlds that can also export directed camera video.<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“他们说这儿把他们的制作时间缩短了40倍”<p class="fp-quote-trans">The technical artists and directors told us it cut their production time by 40x.</p><cite class="fp-quote-cite">— 李飞飞 (P119)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The 40x speedup cites feedback from a specific virtual-production collaboration; Marble is noted as an early public release.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q7 · 造出 Marble 需要多大团队？19 岁开过干洗店的李飞飞，创办 World Labs 后最意外的是什么？
+核心回应：仅约 30 人团队（研究员、工程师加产品设计）在 18 个月内就交出 Marble；尽管她 19 岁开过干洗店、曾执掌谷歌云 AI 与斯坦福 HAI，但当下 AI 模型与天价人才争夺的白热化烈度仍令她震惊并时刻保持警觉。
+- 约 30 人深科技与产品融合团队 18 个月推出 Marble；尽管创业准备充分，但 AI 模型竞争与天价抢人大战的烈度仍令她高度警惕。
+“我们现在团队大概有30人左右，主要由研究员和研究工程师组成” — 李飞飞 (P138)
+结论边界：嘉宾未披露具体 GPU 数量细节，仅确认消耗大量算力与团队约 30 人脑力。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P135–P145</span><span class="fp-pill">WorldLabs创业</span><span class="fp-pill">精干团队</span><span class="fp-pill">AI人才战</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">造出 Marble 需要多大团队？19 岁开过干洗店的李飞飞，创办 World Labs 后最意外的是什么？</h3><p class="fp-answer"><strong>核心回应：</strong>仅约 30 人团队（研究员、工程师加产品设计）在 18 个月内就交出 Marble；尽管她 19 岁开过干洗店、曾执掌谷歌云 AI 与斯坦福 HAI，但当下 AI 模型与天价人才争夺的白热化烈度仍令她震惊并时刻保持警觉。</p><ul class="fp-points"><li>约 30 人深科技与产品融合团队 18 个月推出 Marble；尽管创业准备充分，但 AI 模型竞争与天价抢人大战的烈度仍令她高度警惕。<span class="fp-claim-tag">(C15)</span></li></ul><blockquote class="fp-quote">“我们现在团队大概有30人左右，主要由研究员和研究工程师组成”<cite class="fp-quote-cite">— 李飞飞 (P138)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾未披露具体 GPU 数量细节，仅确认消耗大量算力与团队约 30 人脑力。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q7 · How big is the team behind Marble—and what surprised Fei-Fei Li most after founding World Labs?
+Core Answer：A lean ~30-person team built Marble in ~18 months. Even having run a dry cleaner at 19, led Google Cloud AI, and founded Stanford HAI, Li admits the intensity of today&#x27;s AI competition and astronomical talent wars still surprises her.
+- A ~30-person research-plus-product team shipped Marble in 18 months; even as a seasoned builder, Li stays vigilant amid unprecedented AI talent wars.
+“我们现在团队大概有30人左右，主要由研究员和研究工程师组成” — 李飞飞 (P138)
+Boundary：Exact GPU cluster counts are kept private; Li highlights lean headcount (~30) alongside heavy compute.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P135–P145</span><span class="fp-pill">Startup Building</span><span class="fp-pill">Lean Team</span><span class="fp-pill">AI Talent War</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How big is the team behind Marble—and what surprised Fei-Fei Li most after founding World Labs?</h3><p class="fp-answer"><strong>Core Answer：</strong>A lean ~30-person team built Marble in ~18 months. Even having run a dry cleaner at 19, led Google Cloud AI, and founded Stanford HAI, Li admits the intensity of today&#x27;s AI competition and astronomical talent wars still surprises her.</p><ul class="fp-points"><li>A ~30-person research-plus-product team shipped Marble in 18 months; even as a seasoned builder, Li stays vigilant amid unprecedented AI talent wars.<span class="fp-claim-tag">(C15)</span></li></ul><blockquote class="fp-quote">“我们现在团队大概有30人左右，主要由研究员和研究工程师组成”<p class="fp-quote-trans">Our team is around 30 people right now, mostly researchers and research engineers.</p><cite class="fp-quote-cite">— 李飞飞 (P138)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Exact GPU cluster counts are kept private; Li highlights lean headcount (~30) alongside heavy compute.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q8 · 为什么李飞飞总能站在时代突破的中心？她给被 FOMO 裹挟的 AI 年轻人什么择业建议？
+核心回应：贯穿她职业生涯的底色是“智力无畏”——敢放弃普林斯顿触手可及的终身教职奔赴斯坦福与使命；面对信息过载的 AI 年轻人，她建议抛开细枝末节，只问三点：热情、使命认同与团队信任，并坚持以人为本的 HAI 初心。
+- 靠“智力无畏”不断跨界：放弃普林斯顿近在咫尺的终身教职转赴斯坦福、执掌 SAIL、加盟谷歌云再创 World Labs，不为所有潜在失败裹足不前。
+- 导师式忠告 AI 年轻人：别把择业算成无数微小变量的复杂方程，聚焦热情、使命与团队信任；并以 2018 年创立斯坦福 HAI 重申以人为本的文明初心。
+“我在智力上是一个非常无畏的人，我必须说我招聘年轻人的时候也会寻找这种特质” — 李飞飞 (P150)
+结论边界：转写结尾于 P160 讲述创立斯坦福 HAI 的历史脉络处自然收束。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P146–P160</span><span class="fp-pill">智力无畏</span><span class="fp-pill">AI择业</span><span class="fp-pill">斯坦福HAI</span><span class="fp-pill">克服FOMO</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么李飞飞总能站在时代突破的中心？她给被 FOMO 裹挟的 AI 年轻人什么择业建议？</h3><p class="fp-answer"><strong>核心回应：</strong>贯穿她职业生涯的底色是“智力无畏”——敢放弃普林斯顿触手可及的终身教职奔赴斯坦福与使命；面对信息过载的 AI 年轻人，她建议抛开细枝末节，只问三点：热情、使命认同与团队信任，并坚持以人为本的 HAI 初心。</p><ul class="fp-points"><li>靠“智力无畏”不断跨界：放弃普林斯顿近在咫尺的终身教职转赴斯坦福、执掌 SAIL、加盟谷歌云再创 World Labs，不为所有潜在失败裹足不前。<span class="fp-claim-tag">(C16)</span></li><li>导师式忠告 AI 年轻人：别把择业算成无数微小变量的复杂方程，聚焦热情、使命与团队信任；并以 2018 年创立斯坦福 HAI 重申以人为本的文明初心。<span class="fp-claim-tag">(C17)</span></li></ul><blockquote class="fp-quote">“我在智力上是一个非常无畏的人，我必须说我招聘年轻人的时候也会寻找这种特质”<cite class="fp-quote-cite">— 李飞飞 (P150)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>转写结尾于 P160 讲述创立斯坦福 HAI 的历史脉络处自然收束。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q8 · How has Fei-Fei Li stayed at the center of every AI breakthrough—and what is her advice to FOMO-stressed builders?
+Core Answer：The thread across her career is &#x27;intellectual fearlessness&#x27;—leaving near-certain tenure at Princeton to chase great people and bold missions at Stanford, Google, and World Labs. To FOMO-stressed young talent, she advises focusing on passion, mission alignment, and team trust.
+- &#x27;Intellectual fearlessness&#x27;—risking tenure to join Stanford SAIL, Google Cloud, and World Labs without over-fixating on everything that could go wrong.
+- Career advice amid AI FOMO: ignore minor equation variables and focus on passion, mission, and team trust—anchored by Stanford HAI&#x27;s human-centered ethos.
+“我在智力上是一个非常无畏的人，我必须说我招聘年轻人的时候也会寻找这种特质” — 李飞飞 (P150)
+Boundary：The transcript concludes at P160 while recounting the 2018 founding of Stanford HAI.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P146–P160</span><span class="fp-pill">Intellectual Fearlessness</span><span class="fp-pill">Career Advice</span><span class="fp-pill">Stanford HAI</span><span class="fp-pill">Beating FOMO</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How has Fei-Fei Li stayed at the center of every AI breakthrough—and what is her advice to FOMO-stressed builders?</h3><p class="fp-answer"><strong>Core Answer：</strong>The thread across her career is &#x27;intellectual fearlessness&#x27;—leaving near-certain tenure at Princeton to chase great people and bold missions at Stanford, Google, and World Labs. To FOMO-stressed young talent, she advises focusing on passion, mission alignment, and team trust.</p><ul class="fp-points"><li>&#x27;Intellectual fearlessness&#x27;—risking tenure to join Stanford SAIL, Google Cloud, and World Labs without over-fixating on everything that could go wrong.<span class="fp-claim-tag">(C16)</span></li><li>Career advice amid AI FOMO: ignore minor equation variables and focus on passion, mission, and team trust—anchored by Stanford HAI&#x27;s human-centered ethos.<span class="fp-claim-tag">(C17)</span></li></ul><blockquote class="fp-quote">“我在智力上是一个非常无畏的人，我必须说我招聘年轻人的时候也会寻找这种特质”<p class="fp-quote-trans">I am intellectually fearless—and that&#x27;s a trait I actively look for when hiring young people.</p><cite class="fp-quote-cite">— 李飞飞 (P150)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The transcript concludes at P160 while recounting the 2018 founding of Stanford HAI.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="从“AI 曾是脏词”到两块游戏显卡：李飞飞亲述 ImageNet 如何点燃深度学习革命
+仅仅十年前硅谷还羞于提 AI，一场看似“笨重”的标注实验如何确立了沿用至今的 AI 黄金配方？
+
+【起点】李飞飞回忆，2015–2016 年间不少硅谷公司刻意回避 AI 这个词，担心它听起来像“脏词”；更早的 2000 年她进加州理工读博时，整个领域更深陷无人问津的 AI 寒冬。
+【阻力】选择以“物体识别”为北极星后，她从人类靠海量经验学习、动物靠体验世界进化中悟出破局点——欠缺的是互联网规模的高质量标注数据，于是 2006 年启动了几乎没人看好的 ImageNet。
+【冲突】Geoffrey Hinton 带领团队拿开源 ImageNet（1,500 万张图、22,000 类）配两块普通英伟达游戏显卡一战封神，确立了“大数据 + 神经网络 + GPU”黄金配方——至今驱动 ChatGPT 的仍是这三件套，还直接启发了 Scale AI。
+【转折】李飞飞直言 AGI 更像营销词而非科学词：今天最强的模型看一段办公室视频连椅子数量都数不对，把现代精密天体数据全喂给它，也推不出 17 世纪牛顿运动方程。
+【发展】AI 只有 70 年历史，是人类最年轻的学科之一。正如当年没有 ImageNet 就没有今天，光靠把旧架构做得更大远远不够，真正的下一跃迁来自直面当前 AI 做不到的硬骨头。
+
+Source: Lenny’s Podcast × 李飞飞（Fei-Fei Li）：从 ImageNet 到世界模型 Marble、空间智能与以人为本 AI (Lenny&#x27;s Podcast)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">Lenny’s Podcast 深访李飞飞：从 ImageNet 到世界模型 Marble、苦涩的教训与智力无畏</span><span class="fp-pill fp-pill--mono">← imagenet-two-gpus-and-dirty-word</span><span class="fp-pill fp-pill--mono">← agi-marketing-and-newtons-laws</span><span class="fp-pill">ImageNet</span><span class="fp-pill">AI寒冬</span><span class="fp-pill">黄金配方</span><span class="fp-pill">AGI批判</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">从“AI 曾是脏词”到两块游戏显卡：李飞飞亲述 ImageNet 如何点燃深度学习革命</h3><p class="fp-core-q">仅仅十年前硅谷还羞于提 AI，一场看似“笨重”的标注实验如何确立了沿用至今的 AI 黄金配方？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 仅仅九到十年前的硅谷，科技公司自称“AI 公司”几乎等于给品牌判死刑。</p><p class="fp-preview-row"><strong>阻力</strong> 当时学界一门心思死磕精巧算法，却忽视了一个致命问题：模型根本没数据吃。</p><p class="fp-preview-row"><strong>冲突</strong> 直到 2012 年，多伦多团队仅用两块商店买的游戏显卡，引爆了现代 AI 革命。</p><p class="fp-preview-row"><strong>转折</strong> 但当今天人人高喊 AGI 已近在眼前时，这位“教母”却泼了一盆冷静冷水。</p><p class="fp-preview-row"><strong>发展</strong> 走出寒冬靠敢补数据短板，迈向下一代同样需要超越纯堆算力的范式创新。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C3, C5</span><p class="fp-stage-body">李飞飞回忆，2015–2016 年间不少硅谷公司刻意回避 AI 这个词，担心它听起来像“脏词”；更早的 2000 年她进加州理工读博时，整个领域更深陷无人问津的 AI 寒冬。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C3</span><p class="fp-stage-body">选择以“物体识别”为北极星后，她从人类靠海量经验学习、动物靠体验世界进化中悟出破局点——欠缺的是互联网规模的高质量标注数据，于是 2006 年启动了几乎没人看好的 ImageNet。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C4</span><p class="fp-stage-body">Geoffrey Hinton 带领团队拿开源 ImageNet（1,500 万张图、22,000 类）配两块普通英伟达游戏显卡一战封神，确立了“大数据 + 神经网络 + GPU”黄金配方——至今驱动 ChatGPT 的仍是这三件套，还直接启发了 Scale AI。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C6, C7</span><p class="fp-stage-body">李飞飞直言 AGI 更像营销词而非科学词：今天最强的模型看一段办公室视频连椅子数量都数不对，把现代精密天体数据全喂给它，也推不出 17 世纪牛顿运动方程。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C5, C6, C7</span><p class="fp-stage-body">AI 只有 70 年历史，是人类最年轻的学科之一。正如当年没有 ImageNet 就没有今天，光靠把旧架构做得更大远远不够，真正的下一跃迁来自直面当前 AI 做不到的硬骨头。</p></div></div><details class="fp-sources"><summary>查看原文溯源（5 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C3</code> · P39 · 李飞飞（推断） — “人类通过海量的经验持续学习，而如果你看时间的尺度，动物也是通过体验世界”</li><li><code>C5</code> · P49 · 李飞飞（推断） — “大概在2015年中到2016年中那会儿，我在一次谈话中得知”</li><li><code>C4</code> · P42 · 李飞飞（推断） — “大数据神经网络和GPU这三者的技术组合，可以说是现代人工智能的黄金配方”</li><li><code>C6</code> · P58 · 李飞飞（推断） — “我感觉 GI更像一个营销术语，而不是科学术语”</li><li><code>C7</code> · P64 · 李飞飞（推断） — “只要求AI创建出17世纪那套关于物体运动定律的方程组，今天的人工智能都做不到”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="When &#x27;AI&#x27; Was a Dirty Word: Fei-Fei Li on ImageNet, Two Gaming GPUs &amp; Real Limits
+Just ten years ago Silicon Valley avoided saying &#x27;AI.&#x27; How did a data-labeling bet forge today&#x27;s golden AI recipe—and where are its limits?
+
+【Start】Fei-Fei Li recalls firms avoiding the &#x27;dirty word&#x27; AI in 2015–2016—and back in 2000 at Caltech, the entire field sat frozen in an AI winter.
+【Obstacle】Inspired by how humans and animals learn from massive experience, she launched ImageNet in 2006–2007 to curate 15M labeled images across 22,000 concepts.
+【Conflict】That win proved the golden recipe—big data, neural nets, and GPUs—still powering ChatGPT today and inspiring companies like Scale AI.
+【Turn】Calling AGI a marketing term, she notes frontier models still can&#x27;t reliably count chairs in an office video or derive Newton&#x27;s 17th-century laws from modern data.
+【Development】AI is a 70-year collective relay; just as ImageNet unlocked vision, true progress requires tackling spatial and scientific reasoning head-on.
+
+Source: Lenny’s Podcast × 李飞飞（Fei-Fei Li）：从 ImageNet 到世界模型 Marble、空间智能与以人为本 AI (Lenny&#x27;s Podcast)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">Lenny’s Podcast 深访李飞飞：从 ImageNet 到世界模型 Marble、苦涩的教训与智力无畏</span><span class="fp-pill fp-pill--mono">← imagenet-two-gpus-and-dirty-word</span><span class="fp-pill fp-pill--mono">← agi-marketing-and-newtons-laws</span><span class="fp-pill">ImageNet</span><span class="fp-pill">AI Winter</span><span class="fp-pill">Golden Recipe</span><span class="fp-pill">AGI Critique</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">When &#x27;AI&#x27; Was a Dirty Word: Fei-Fei Li on ImageNet, Two Gaming GPUs &amp; Real Limits</h3><p class="fp-core-q">Just ten years ago Silicon Valley avoided saying &#x27;AI.&#x27; How did a data-labeling bet forge today&#x27;s golden AI recipe—and where are its limits?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> As recently as 2016, calling yourself an &#x27;AI company&#x27; in Silicon Valley felt like brand suicide.</p><p class="fp-preview-row"><strong>Obstacle</strong> While peers obsessed over mathematical models, she saw the glaring bottleneck: zero data.</p><p class="fp-preview-row"><strong>Conflict</strong> In 2012, Hinton&#x27;s team paired ImageNet with two store-bought gaming GPUs—igniting modern AI.</p><p class="fp-preview-row"><strong>Turn</strong> Yet amid today&#x27;s AGI hype, the &#x27;Godmother of AI&#x27; delivers a calm reality check.</p><p class="fp-preview-row"><strong>Development</strong> Breaking the next frontier takes fresh paradigms—not just bigger versions of old recipes.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C3, C5</span><p class="fp-stage-body">Fei-Fei Li recalls firms avoiding the &#x27;dirty word&#x27; AI in 2015–2016—and back in 2000 at Caltech, the entire field sat frozen in an AI winter.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C3</span><p class="fp-stage-body">Inspired by how humans and animals learn from massive experience, she launched ImageNet in 2006–2007 to curate 15M labeled images across 22,000 concepts.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C4</span><p class="fp-stage-body">That win proved the golden recipe—big data, neural nets, and GPUs—still powering ChatGPT today and inspiring companies like Scale AI.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C6, C7</span><p class="fp-stage-body">Calling AGI a marketing term, she notes frontier models still can&#x27;t reliably count chairs in an office video or derive Newton&#x27;s 17th-century laws from modern data.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C5, C6, C7</span><p class="fp-stage-body">AI is a 70-year collective relay; just as ImageNet unlocked vision, true progress requires tackling spatial and scientific reasoning head-on.</p></div></div><details class="fp-sources"><summary>Trace evidence (5 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C3</code> · P39 · 李飞飞（推断） — “人类通过海量的经验持续学习，而如果你看时间的尺度，动物也是通过体验世界”</li><li><code>C5</code> · P49 · 李飞飞（推断） — “大概在2015年中到2016年中那会儿，我在一次谈话中得知”</li><li><code>C4</code> · P42 · 李飞飞（推断） — “大数据神经网络和GPU这三者的技术组合，可以说是现代人工智能的黄金配方”</li><li><code>C6</code> · P58 · 李飞飞（推断） — “我感觉 GI更像一个营销术语，而不是科学术语”</li><li><code>C7</code> · P64 · 李飞飞（推断） — “只要求AI创建出17世纪那套关于物体运动定律的方程组，今天的人工智能都做不到”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="不止是视频生成：李飞飞详解世界模型 Marble（提速 40 倍制片）与柏拉图洞穴寓言
+世界模型和 Sora 类视频工具有什么本质区别？一个 30 人团队 18 个月造出的 Marble 已经改写了哪些场景？
+
+【起点】2022 年起她便深思语言之外的另一半人类智能——从急救协同、建筑设计，到科学家凭二维 X 射线照片推导出 DNA 三维双螺旋，世界本质上是三维空间的，光靠文字远远不够。
+【阻力】她借柏拉图洞穴寓言一语道破：视频模型只是把戏剧影子投射在二维洞壁上，看一段就过去了；空间智能要的是真正重建、可交互、可推理的三维甚至四维结构世界。
+【冲突】一句提示词或一张图即可生成中土夏尔或任意沉浸式 3D 空间，连戴上 VR 走进去之前的点云过渡动画，都是工程师特意雕琢的惊喜；同时还支持按导演镜头轨迹导出视频。
+【转折】与索尼合作的虚拟制片团队借 Marble 将制作周期压缩 40 倍；游戏团队直接导出网格；机器人研究者拿它生成合成训练环境；更有心理学家用来做暴露疗法场景，连她朋友都立刻来电问能否治恐高症。
+【发展】正如当年 ChatGPT 首发被当成酷玩具，30 人小团队在激烈 AI 人才战中率先迈出的 Prompt-to-World 第一步，正在把三维世界的创造权交到每个创作者、科学家与智能体手中。
+
+Source: Lenny’s Podcast × 李飞飞（Fei-Fei Li）：从 ImageNet 到世界模型 Marble、空间智能与以人为本 AI (Lenny&#x27;s Podcast)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · ZH · r1</span><span class="fp-pill">Lenny’s Podcast 深访李飞飞：从 ImageNet 到世界模型 Marble、苦涩的教训与智力无畏</span><span class="fp-pill fp-pill--mono">← world-models-and-dna-spatial-intelligence</span><span class="fp-pill fp-pill--mono">← marble-40x-vfx-and-platos-cave</span><span class="fp-pill fp-pill--mono">← 30-person-team-and-talent-war</span><span class="fp-pill">WorldLabs</span><span class="fp-pill">Marble</span><span class="fp-pill">柏拉图洞穴</span><span class="fp-pill">空间智能</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">不止是视频生成：李飞飞详解世界模型 Marble（提速 40 倍制片）与柏拉图洞穴寓言</h3><p class="fp-core-q">世界模型和 Sora 类视频工具有什么本质区别？一个 30 人团队 18 个月造出的 Marble 已经改写了哪些场景？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 大模型风靡时，李飞飞却盯着混乱的急救现场：光靠语言救不了火。</p><p class="fp-preview-row"><strong>阻力</strong> 世界模型与 Sora 类视频模型之间，隔着一道“维度鸿沟”。</p><p class="fp-preview-row"><strong>冲突</strong> 仅 30 人团队历时一年多，World Labs 交出首个“提示词到世界”产品 Marble。</p><p class="fp-preview-row"><strong>转折</strong> 一上线便惊艳四方：虚拟制片提速 40 倍，连心理医生都来找它治恐高。</p><p class="fp-preview-row"><strong>发展</strong> 从酷玩具到基础设施：空间智能正准备同时增强机器人与人类自身。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C8, C9</span><p class="fp-stage-body">2022 年起她便深思语言之外的另一半人类智能——从急救协同、建筑设计，到科学家凭二维 X 射线照片推导出 DNA 三维双螺旋，世界本质上是三维空间的，光靠文字远远不够。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C14</span><p class="fp-stage-body">她借柏拉图洞穴寓言一语道破：视频模型只是把戏剧影子投射在二维洞壁上，看一段就过去了；空间智能要的是真正重建、可交互、可推理的三维甚至四维结构世界。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C12, C14, C15</span><p class="fp-stage-body">一句提示词或一张图即可生成中土夏尔或任意沉浸式 3D 空间，连戴上 VR 走进去之前的点云过渡动画，都是工程师特意雕琢的惊喜；同时还支持按导演镜头轨迹导出视频。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C13</span><p class="fp-stage-body">与索尼合作的虚拟制片团队借 Marble 将制作周期压缩 40 倍；游戏团队直接导出网格；机器人研究者拿它生成合成训练环境；更有心理学家用来做暴露疗法场景，连她朋友都立刻来电问能否治恐高症。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C8, C15</span><p class="fp-stage-body">正如当年 ChatGPT 首发被当成酷玩具，30 人小团队在激烈 AI 人才战中率先迈出的 Prompt-to-World 第一步，正在把三维世界的创造权交到每个创作者、科学家与智能体手中。</p></div></div><details class="fp-sources"><summary>查看原文溯源（6 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C8</code> · P76 · 李飞飞（推断） — “世界模型是一个基础，你可以用它来推理交互和创造世界”</li><li><code>C9</code> · P83 · 李飞飞（推断） — “你无法在二维平面上思考并推导出那个结构，你必须在三维空间中思考”</li><li><code>C14</code> · P132 · 李飞飞（推断） — “空间智能对我而言是创造、推理、交互、理解、深度、空间世界的能力”</li><li><code>C12</code> · P106 · 李飞飞（推断） — “也是世界上第一个允许人们通过提示词来生成世界的产品，我们称之为提示词到世界”</li><li><code>C15</code> · P138 · 李飞飞（推断） — “我们现在团队大概有30人左右，主要由研究员和研究工程师组成”</li><li><code>C13</code> · P119 · 李飞飞（推断） — “他们说这儿把他们的制作时间缩短了40倍”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Beyond Video Generation: Fei-Fei Li on Marble&#x27;s 40x Film Speedup &amp; Plato&#x27;s Cave
+How does a true world model differ from Sora-like video generators—and what has a 30-person team already unlocked with Marble?
+
+【Start】From emergency response and architecture to deriving DNA&#x27;s 3D double helix from a 2D X-ray, half of human intelligence lives in 3D space beyond language.
+【Obstacle】Video tools like Sora paint flat 2D shadows on a cave wall, whereas spatial intelligence creates navigable, interactive 3D/4D worlds you can reason inside—and still export as directed video.
+【Conflict】From a single prompt or image, users explore persistent 3D worlds even in VR—complete with a deliberate, Matrix-like point-cloud reveal before textures snap in.
+【Turn】Virtual-production teams working with Sony cut timelines 40x; game devs export meshes; roboticists generate synthetic rooms; and psychologists explore Marble for treating phobias like acrophobia.
+【Development】World models aren&#x27;t only for robots—as embodied agents ourselves, humans stand to be massively augmented in design, science, and creativity.
+
+Source: Lenny’s Podcast × 李飞飞（Fei-Fei Li）：从 ImageNet 到世界模型 Marble、空间智能与以人为本 AI (Lenny&#x27;s Podcast)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · EN · r1</span><span class="fp-pill">Lenny’s Podcast 深访李飞飞：从 ImageNet 到世界模型 Marble、苦涩的教训与智力无畏</span><span class="fp-pill fp-pill--mono">← world-models-and-dna-spatial-intelligence</span><span class="fp-pill fp-pill--mono">← marble-40x-vfx-and-platos-cave</span><span class="fp-pill fp-pill--mono">← 30-person-team-and-talent-war</span><span class="fp-pill">World Labs</span><span class="fp-pill">Marble</span><span class="fp-pill">Plato&#x27;s Cave</span><span class="fp-pill">Spatial Intelligence</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Beyond Video Generation: Fei-Fei Li on Marble&#x27;s 40x Film Speedup &amp; Plato&#x27;s Cave</h3><p class="fp-core-q">How does a true world model differ from Sora-like video generators—and what has a 30-person team already unlocked with Marble?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> While chatbots boomed, Fei-Fei Li looked at chaotic fire rescues: words alone can&#x27;t put out fires.</p><p class="fp-preview-row"><strong>Obstacle</strong> Plato&#x27;s Cave draws the bright line between video generators and true world models.</p><p class="fp-preview-row"><strong>Conflict</strong> In ~18 months, a 30-person team at World Labs shipped Marble—the first &#x27;Prompt to World.&#x27;</p><p class="fp-preview-row"><strong>Turn</strong> Early adoption stunned even its creators: 40x faster film VFX and exposure-therapy requests.</p><p class="fp-preview-row"><strong>Development</strong> Like early ChatGPT, what looks playful today is becoming foundational infrastructure for humans and robots.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C8, C9</span><p class="fp-stage-body">From emergency response and architecture to deriving DNA&#x27;s 3D double helix from a 2D X-ray, half of human intelligence lives in 3D space beyond language.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C14</span><p class="fp-stage-body">Video tools like Sora paint flat 2D shadows on a cave wall, whereas spatial intelligence creates navigable, interactive 3D/4D worlds you can reason inside—and still export as directed video.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C12, C14, C15</span><p class="fp-stage-body">From a single prompt or image, users explore persistent 3D worlds even in VR—complete with a deliberate, Matrix-like point-cloud reveal before textures snap in.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C13</span><p class="fp-stage-body">Virtual-production teams working with Sony cut timelines 40x; game devs export meshes; roboticists generate synthetic rooms; and psychologists explore Marble for treating phobias like acrophobia.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C8, C15</span><p class="fp-stage-body">World models aren&#x27;t only for robots—as embodied agents ourselves, humans stand to be massively augmented in design, science, and creativity.</p></div></div><details class="fp-sources"><summary>Trace evidence (6 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C8</code> · P76 · 李飞飞（推断） — “世界模型是一个基础，你可以用它来推理交互和创造世界”</li><li><code>C9</code> · P83 · 李飞飞（推断） — “你无法在二维平面上思考并推导出那个结构，你必须在三维空间中思考”</li><li><code>C14</code> · P132 · 李飞飞（推断） — “空间智能对我而言是创造、推理、交互、理解、深度、空间世界的能力”</li><li><code>C12</code> · P106 · 李飞飞（推断） — “也是世界上第一个允许人们通过提示词来生成世界的产品，我们称之为提示词到世界”</li><li><code>C15</code> · P138 · 李飞飞（推断） — “我们现在团队大概有30人左右，主要由研究员和研究工程师组成”</li><li><code>C13</code> · P119 · 李飞飞（推断） — “他们说这儿把他们的制作时间缩短了40倍”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="为什么机器人难过自动驾驶？从“20 瓦人脑”的敬畏到李飞飞的“智力无畏”择业观
+面对机器人狂热与 AI 职场 FOMO，这位跨越学界、谷歌云与创业的“AI 教母”给出哪些清醒锚点？
+
+【起点】大语言模型享有完美设定——输入文字、输出文字；可机器人学缺乏三维动作训练数据，就像硬要把方钉子塞进圆孔里，必须借遥操与合成数据摸索前行。
+【阻力】李飞飞点醒众人：机器人是物理系统而非纯软件。自动驾驶只是在二维平面尽量不碰东西的金属盒子，从 2005/2006 DARPA 到今天已走 20 年；三维世界主动触物的机器人只会更漫长。
+【冲突】人脑比房间里的灯泡还暗，却能优雅完成走动、抓握与共情。这让她始终自称人本主义者而非乌托邦主义者——AI 没有什么是人造的，它由人而生，必须由负责任的个体守护方向。
+【转折】当年她敢放弃普林斯顿触手可及的终身教职转赴斯坦福，敢执掌 SAIL、进谷歌云、创 HAI 再办 World Labs，靠的就是不为潜在失败画地为牢，始终奔赴顶尖同伴与科学北极星。
+【发展】别被铺天盖地的热度和复杂职业等式困住：找到真正点燃你的北极星、认同的使命和值得托付的团队，既对技术怀抱智力无畏，也对人类福祉保持敬畏与担当。
+
+Source: Lenny’s Podcast × 李飞飞（Fei-Fei Li）：从 ImageNet 到世界模型 Marble、空间智能与以人为本 AI (Lenny&#x27;s Podcast)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · ZH · r1</span><span class="fp-pill">Lenny’s Podcast 深访李飞飞：从 ImageNet 到世界模型 Marble、苦涩的教训与智力无畏</span><span class="fp-pill fp-pill--mono">← humanist-not-utopian-ai</span><span class="fp-pill fp-pill--mono">← bitter-lesson-waymo-and-20w-brain</span><span class="fp-pill fp-pill--mono">← intellectual-fearlessness-and-hai</span><span class="fp-pill">苦涩的教训</span><span class="fp-pill">智力无畏</span><span class="fp-pill">20瓦人脑</span><span class="fp-pill">AI择业</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么机器人难过自动驾驶？从“20 瓦人脑”的敬畏到李飞飞的“智力无畏”择业观</h3><p class="fp-core-q">面对机器人狂热与 AI 职场 FOMO，这位跨越学界、谷歌云与创业的“AI 教母”给出哪些清醒锚点？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> Ben Horowitz 追问：为何单靠《苦涩的教训》堆数据在机器人还不够？</p><p class="fp-preview-row"><strong>阻力</strong> 更残酷的参照是自动驾驶：二维平面避障的 Waymo 走了 20 年仍未全解。</p><p class="fp-preview-row"><strong>冲突</strong> 越是深入造机器，她越被功耗仅 20 瓦的人脑震撼，也越坚定“以人为本”。</p><p class="fp-preview-row"><strong>转折</strong> 而个人如何穿越漫长技术浪潮？她的答案是贯穿一生的四个字：智力无畏。</p><p class="fp-preview-row"><strong>发展</strong> 给 FOMO 焦虑的 AI 年轻人三把尺子：抛开琐碎算计，只盯热情、使命与团队信任。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C10</span><p class="fp-stage-body">大语言模型享有完美设定——输入文字、输出文字；可机器人学缺乏三维动作训练数据，就像硬要把方钉子塞进圆孔里，必须借遥操与合成数据摸索前行。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C11</span><p class="fp-stage-body">李飞飞点醒众人：机器人是物理系统而非纯软件。自动驾驶只是在二维平面尽量不碰东西的金属盒子，从 2005/2006 DARPA 到今天已走 20 年；三维世界主动触物的机器人只会更漫长。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C1, C2, C11</span><p class="fp-stage-body">人脑比房间里的灯泡还暗，却能优雅完成走动、抓握与共情。这让她始终自称人本主义者而非乌托邦主义者——AI 没有什么是人造的，它由人而生，必须由负责任的个体守护方向。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C16</span><p class="fp-stage-body">当年她敢放弃普林斯顿触手可及的终身教职转赴斯坦福，敢执掌 SAIL、进谷歌云、创 HAI 再办 World Labs，靠的就是不为潜在失败画地为牢，始终奔赴顶尖同伴与科学北极星。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C1, C17</span><p class="fp-stage-body">别被铺天盖地的热度和复杂职业等式困住：找到真正点燃你的北极星、认同的使命和值得托付的团队，既对技术怀抱智力无畏，也对人类福祉保持敬畏与担当。</p></div></div><details class="fp-sources"><summary>查看原文溯源（6 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C10</code> · P95 · 李飞飞（推断） — “你希望机器人能输出动作，但你的训练数据缺少三维世界中的动作”</li><li><code>C11</code> · P97 · 李飞飞（推断） — “机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型”</li><li><code>C1</code> · P18 · 李飞飞（推断） — “首先我要说清楚我不是一个乌托邦主义者”</li><li><code>C2</code> · P21 · 李飞飞（推断） — “你们的领域虽然叫人工智能，而且非说你谈了这次，但他没有什么是真正人造的”</li><li><code>C16</code> · P150 · 李飞飞（推断） — “我在智力上是一个非常无畏的人，我必须说我招聘年轻人的时候也会寻找这种特质”</li><li><code>C17</code> · P156 · 李飞飞（推断） — “最重要的事情是你的热情在哪里，你是否认同这个使命”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Why Robotics Beats Waymo in Difficulty—and Fei-Fei Li&#x27;s &#x27;Intellectual Fearlessness&#x27;
+Amid robotics hype and AI career FOMO, what timeless anchors does Fei-Fei Li offer builders and young talent?
+
+【Start】LLMs enjoy text-in, text-out alignment, whereas robotics lacks 3D action data—&#x27;forcing a square peg into a round hole&#x27; until teleoperation and synthetic worlds bridge the gap.
+【Obstacle】Because robots are physical systems making 3D contact rather than 2D metal boxes avoiding obstacles, hardware, supply chains, and safety make the journey far steeper than LLMs.
+【Conflict】Dimmer than a room lightbulb yet vastly more capable, the human brain anchors her conviction that &#x27;nothing is artificial about AI&#x27; and responsible humans must steer this double-edged tech.
+【Turn】She risked near-certain tenure to chase great people and bold missions—refusing to let lists of possible failures paralyze creation.
+【Development】Stay fearless in pursuing bold frontiers while grounding every choice in people you trust and human-centered impact.
+
+Source: Lenny’s Podcast × 李飞飞（Fei-Fei Li）：从 ImageNet 到世界模型 Marble、空间智能与以人为本 AI (Lenny&#x27;s Podcast)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · EN · r1</span><span class="fp-pill">Lenny’s Podcast 深访李飞飞：从 ImageNet 到世界模型 Marble、苦涩的教训与智力无畏</span><span class="fp-pill fp-pill--mono">← humanist-not-utopian-ai</span><span class="fp-pill fp-pill--mono">← bitter-lesson-waymo-and-20w-brain</span><span class="fp-pill fp-pill--mono">← intellectual-fearlessness-and-hai</span><span class="fp-pill">Bitter Lesson</span><span class="fp-pill">Intellectual Fearlessness</span><span class="fp-pill">20-Watt Brain</span><span class="fp-pill">Career Advice</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why Robotics Beats Waymo in Difficulty—and Fei-Fei Li&#x27;s &#x27;Intellectual Fearlessness&#x27;</h3><p class="fp-core-q">Amid robotics hype and AI career FOMO, what timeless anchors does Fei-Fei Li offer builders and young talent?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Ben Horowitz asked the sharpest robotics question: why isn&#x27;t scaling data enough yet?</p><p class="fp-preview-row"><strong>Obstacle</strong> Even simpler 2D self-driving cars took 20 years from DARPA to Waymo—and aren&#x27;t done.</p><p class="fp-preview-row"><strong>Conflict</strong> Building machines only deepened her awe for our 20-watt brain—and her humanist ethos.</p><p class="fp-preview-row"><strong>Turn</strong> Across Princeton, Stanford SAIL, Google Cloud, and World Labs, one trait guided her: intellectual fearlessness.</p><p class="fp-preview-row"><strong>Development</strong> Her cure for AI career FOMO: drop micro-calculations and optimize for passion, mission, and team trust.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C10</span><p class="fp-stage-body">LLMs enjoy text-in, text-out alignment, whereas robotics lacks 3D action data—&#x27;forcing a square peg into a round hole&#x27; until teleoperation and synthetic worlds bridge the gap.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C11</span><p class="fp-stage-body">Because robots are physical systems making 3D contact rather than 2D metal boxes avoiding obstacles, hardware, supply chains, and safety make the journey far steeper than LLMs.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C1, C2, C11</span><p class="fp-stage-body">Dimmer than a room lightbulb yet vastly more capable, the human brain anchors her conviction that &#x27;nothing is artificial about AI&#x27; and responsible humans must steer this double-edged tech.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C16</span><p class="fp-stage-body">She risked near-certain tenure to chase great people and bold missions—refusing to let lists of possible failures paralyze creation.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C1, C17</span><p class="fp-stage-body">Stay fearless in pursuing bold frontiers while grounding every choice in people you trust and human-centered impact.</p></div></div><details class="fp-sources"><summary>Trace evidence (6 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C10</code> · P95 · 李飞飞（推断） — “你希望机器人能输出动作，但你的训练数据缺少三维世界中的动作”</li><li><code>C11</code> · P97 · 李飞飞（推断） — “机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型”</li><li><code>C1</code> · P18 · 李飞飞（推断） — “首先我要说清楚我不是一个乌托邦主义者”</li><li><code>C2</code> · P21 · 李飞飞（推断） — “你们的领域虽然叫人工智能，而且非说你谈了这次，但他没有什么是真正人造的”</li><li><code>C16</code> · P150 · 李飞飞（推断） — “我在智力上是一个非常无畏的人，我必须说我招聘年轻人的时候也会寻找这种特质”</li><li><code>C17</code> · P156 · 李飞飞（推断） — “最重要的事情是你的热情在哪里，你是否认同这个使命”</li></ul></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = "复制失败";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

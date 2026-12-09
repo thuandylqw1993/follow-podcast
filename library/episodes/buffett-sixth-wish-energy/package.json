@@ -1,0 +1,435 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "buffett-sixth-wish-energy",
+      "original_title": "新春特辑（下）：警惕你的“第六个愿望”——小精力人群如何用巴菲特 25/5 法则守住人生刀刃",
+      "platform": "新春特辑播客（精选片段）",
+      "source_origin": "local_transcript",
+      "source_url": null,
+      "transcript_url": null,
+      "source_published_at": "2026-12-10",
+      "kind": "auto_captions",
+      "caption_language": "zh",
+      "has_speaker_labels": false,
+      "material_scope": "excerpt",
+      "clock_note": "本地中文口播精华转写（已去除文稿中重复粘贴的第二遍副本）。",
+      "participants": [
+        {
+          "name": "主讲人",
+          "transcript_label": null,
+          "role": "Host (播客主讲人)"
+        }
+      ]
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        2
+      ],
+      "reason": "intro_banter",
+      "note": "文稿标题与简介行"
+    }
+  ],
+  "series": {
+    "series_id": "buffett-sixth-wish-energy-management",
+    "series_title": "警惕你的“第六个愿望”：小精力人群用巴菲特 25/5 法则守住人生刀刃",
+    "source_id": "buffett-sixth-wish-energy"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "buffett-sixth-wish-energy",
+      "claim": "引用巴菲特对飞行员的 25/5 精力管理故事：写下人生最重要的 25 件事，圈出死也要完成的前 5 个，其余 20 个绝非“抽空慢慢做”，而是必须像躲瘟疫一样碰都不要碰的“第六个愿望”。",
+      "speaker": "主讲人",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P7",
+      "excerpt": "剩下20个是应该你像躲瘟疫一样躲开碰都不要碰的",
+      "condition": "主讲人阐释 2021 年以来坚持的精力管理原则（结合 P3–P6）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "buffett-sixth-wish-energy",
+      "claim": "作为“小精力人群”，她 2023 年上恋综时因精致打扮不在前 5 愿望里而坦然接受素朴，拒绝强求做“六边形战士”；如今穿搭变好看并非精力暴涨，而是形象管理随台前工作自然排进了新的前 5，她依然只守护这 5 件事。",
+      "speaker": "主讲人",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P8",
+      "excerpt": "把时间和钱都花在了刀刃上，刀背粗糙点就粗糙点，毕竟我们是靠刀刃来破局的",
+      "condition": "主讲人以 2023 年上恋综与当下形象变化为例，阐释动态前 5 排序（结合 P7）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "buffett-sixth-wish-energy",
+      "claim": "站在陌生行业峰会上也不自卑——能站在这里全靠前 5 件事做得够好，无需拿别人吃饭的本事对比自己的业余生活；把读书、网球放回像喝奶茶一样的纯消遣，大方拒绝“别人眼中的标配”与年度焦虑 Flag。",
+      "speaker": "主讲人",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P9",
+      "excerpt": "既然前5个已经占满了我的奋斗额度，剩下的时间当然就心安理得的浪费享受",
+      "condition": "主讲人分享治愈知识焦虑与年终 Flag 焦虑的心法（结合 P8–P11）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "buffett-25-5-and-blade-focus",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        3,
+        7
+      ],
+      "locale": "zh",
+      "question": "什么是巴菲特“第六个愿望”精力管理法？小精力人群为何要“守住刀刃、允许刀背粗糙”？",
+      "core_answer": "写下人生最重要的 25 件事并只圈前 5 个死守，剩下 20 个不是抽空补课，而是必须像躲瘟疫一样避开的干扰项；普通人是活人不是六边形战士，把有限时间与钱砸在破局的“刀刃”上，前 5 愿望可随人生阶段动态替换。",
+      "discussion_points": [
+        {
+          "point": "巴菲特 25/5 法则：前 5 个愿望死守完成，其余 20 个（哪怕像打网球、读书这类好习惯）若不服务前 5，必须像躲瘟疫一样避开。",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "小精力人群拒绝做六边形战士，把资源全花在破局的“刀刃”上，前 5 项随工作阶段动态更新而非贪多叠加。",
+          "claim_ids": [
+            "C2"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "把时间和钱都花在了刀刃上，刀背粗糙点就粗糙点，毕竟我们是靠刀刃来破局的",
+        "paragraph": "P8",
+        "speaker": "主讲人",
+        "translation": null
+      },
+      "boundary_note": "原上传文稿包含“网球课”与“读书”两版几乎一致的口播副本，预处理已去重保留完整主版。",
+      "topic_tags": [
+        "精力管理",
+        "第六个愿望",
+        "巴菲特25/5",
+        "反内卷"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "buffett-sixth-wish-energy",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:34:37+00:00"
+    },
+    {
+      "card_id": "buffett-25-5-and-blade-focus",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        3,
+        7
+      ],
+      "locale": "en",
+      "question": "What is Buffett's 'Sixth Wish' rule—and why should low-energy people guard the blade and leave the back rough?",
+      "core_answer": "List your top 25 life goals, circle only the top 5, and avoid the other 20 like the plague—never treat them as 'spare-time' chores. Real humans aren't flawless all-rounders: pour scarce energy into the sharp blade that moves your life forward, updating your top 5 only as priorities genuinely shift.",
+      "discussion_points": [
+        {
+          "point": "Buffett's 25/5 rule: guard your top 5 goals fiercely and avoid #6–#25 like the plague—even appealing habits like tennis or reading.",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "Low-energy people skip trying to be flawless all-rounders, investing in their sharp breakthrough 'blade' while letting non-core areas stay rough.",
+          "claim_ids": [
+            "C2"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "把时间和钱都花在了刀刃上，刀背粗糙点就粗糙点，毕竟我们是靠刀刃来破局的",
+        "paragraph": "P8",
+        "speaker": "主讲人",
+        "translation": "Put your time and money on the blade's edge; let the back of the blade stay rough—the edge is what breaks through."
+      },
+      "boundary_note": "The uploaded file contained two near-identical monologue takes (tennis vs. reading opener); deduplicated cleanly to the primary version.",
+      "topic_tags": [
+        "Energy Management",
+        "Sixth Wish",
+        "Buffett 25/5",
+        "Focus"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "buffett-sixth-wish-energy",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:34:37+00:00"
+    },
+    {
+      "card_id": "ditching-flag-anxiety-and-comparison",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        8,
+        11
+      ],
+      "locale": "zh",
+      "question": "为什么在陌生行业峰会不必自卑？把读书和兴趣放回“消遣”如何治好新年 Flag 焦虑？",
+      "core_answer": "能站上舞台靠的是前 5 愿望做得够好，无需拿别人安身立命的专业对比自己的业余短板；前 5 项已占满奋斗额度，剩下的时间就该心安理得享受，把读书当喝奶茶一样的消遣，大方说出“这很好，但我不需要”。",
+      "discussion_points": [
+        {
+          "point": "不拿别人吃饭的本事比自己的业余短板；前 5 项占满奋斗额度后，把读书还原成喝奶茶般的消遣，大方扔掉未完成的焦虑 Flag。",
+          "claim_ids": [
+            "C3"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "既然前5个已经占满了我的奋斗额度，剩下的时间当然就心安理得的浪费享受",
+        "paragraph": "P9",
+        "speaker": "主讲人",
+        "translation": null
+      },
+      "boundary_note": "片段侧重个人心理调适与自我接纳视角，适合精力有限、易陷入多目标内耗的听众参考。",
+      "topic_tags": [
+        "拒绝焦虑",
+        "新年Flag",
+        "自我接纳",
+        "小精力人群"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "buffett-sixth-wish-energy",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:34:37+00:00"
+    },
+    {
+      "card_id": "ditching-flag-anxiety-and-comparison",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        8,
+        11
+      ],
+      "locale": "en",
+      "question": "Why stop feeling inferior outside your field—and how does treating reading as pure leisure cure goal anxiety?",
+      "core_answer": "You earned your seat through excellence in your top 5—never compare someone else's profession against your hobby. Once your top 5 fill your ambition quota, enjoy the rest guilt-free, treat reading like bubble tea, and gladly say 'that's great, but I don't need it.'",
+      "discussion_points": [
+        {
+          "point": "Never compare others' livelihoods to your hobbies; once your top 5 fill your effort budget, treat books like leisure and toss anxious flags in the trash.",
+          "claim_ids": [
+            "C3"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "既然前5个已经占满了我的奋斗额度，剩下的时间当然就心安理得的浪费享受",
+        "paragraph": "P9",
+        "speaker": "主讲人",
+        "translation": "Since my top five already fill my ambition quota, I enjoy wasting the rest of my time guilt-free."
+      },
+      "boundary_note": "A personal mindset reflection geared toward audiences prone to multi-goal burnout and comparison anxiety.",
+      "topic_tags": [
+        "Anti-Anxiety",
+        "New Year Goals",
+        "Self-Acceptance",
+        "Mindset"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "buffett-sixth-wish-energy",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:34:37+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "buffett-sixth-wish-blade-focus",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "别再当六边形战士了：用巴菲特“第六个愿望”法则守住人生刀刃，大方扔掉焦虑 Flag",
+      "core_question": "为什么别人都在打网球、卷年度必读书单，你却越逼自己变完美越焦虑内耗？",
+      "source_question_ids": [
+        "buffett-25-5-and-blade-focus",
+        "ditching-flag-anxiety-and-comparison"
+      ],
+      "topic_tags": [
+        "第六个愿望",
+        "精力管理",
+        "巴菲特25/5",
+        "反焦虑"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "年初立满网球、读书、变美 Flag，年底却只剩没完成的愧疚。",
+          "body": "很多人焦虑不是因为不够努力，而是看见别人都在打网球、刷年度必读书单，生怕自己落后，一口气背上二三十个“应该变好”的目标。",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "外界对一个人的期待永远超过 25 项，普通人却只是精力有限的活人。",
+          "body": "就像 2023 年上恋综时观众对女嘉宾的期待有 25 个以上，小精力人群根本不可能面面俱到，硬逼自己做六边形战士只会把精力撕得粉碎。",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "最大的陷阱恰恰是那些听起来很棒、却不服务核心目标的“第六个愿望”。",
+          "body": "巴菲特告诉飞行员：圈出人生最重要的前 5 件事后，剩下 20 件绝不是“抽空慢慢做”，而是最容易偷走你注意力的“第六个愿望”，必须像躲瘟疫一样远离。",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "把时间与钱全砸在破局“刀刃”上，允许刀背粗糙，只动态更新前 5。",
+          "body": "主讲人当年接受素朴打扮，如今穿搭变好也只因台前工作把形象排进了前 5——她始终只护 5 件事；站上陌生行业峰会更不自卑，绝不拿别人吃饭的本事比自己的业余。",
+          "claim_ids": [
+            "C2",
+            "C3"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "前 5 项占满奋斗额度，把读书还给消遣，大方说“这很好，但我不需要”。",
+          "body": "人生不只有 KPI 还有开心。把未完成的 Flag 扔进垃圾桶，像喝奶茶一样随心翻书，坦然允许自己错过“标配”——守住属于你的前 5 件事就足够闪亮。",
+          "claim_ids": [
+            "C3"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "buffett-sixth-wish-energy",
+      "status": "draft",
+      "series_id": "buffett-sixth-wish-energy-management",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:34:37+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "buffett-sixth-wish-blade-focus",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "Stop Chasing All-Rounder Perfection: Guard Your Sharp 'Blade' With Buffett's Sixth-Wish Rule",
+      "core_question": "Why does trying to keep up with everyone else's reading lists and hobbies leave low-energy people exhausted—and how do you break free?",
+      "source_question_ids": [
+        "buffett-25-5-and-blade-focus",
+        "ditching-flag-anxiety-and-comparison"
+      ],
+      "topic_tags": [
+        "Sixth Wish",
+        "Energy Management",
+        "Buffett 25/5",
+        "Anti-Anxiety"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Every year people pile on tennis, reading, and glow-up goals—and end up anxious.",
+          "body": "Anxiety rarely stems from laziness; it comes from watching everyone else level up and loading yourself with 25 'must-do' self-improvement flags.",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Others hold 25+ expectations for you, yet real humans—especially low-energy ones—can only nail 5.",
+          "body": "Just as dating-show viewers expect perfection across dozens of dimensions, trying to be a flawless all-rounder shatters scarce personal energy.",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "The deadliest distraction is the appealing 'Sixth Wish'—goals #6 through #25.",
+          "body": "In Buffett's 25/5 story, goals #6–#25 aren't 'spare-time projects'; they're traps that drain your top 5 and must be avoided like the plague.",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Invest everything in your breakthrough 'blade,' let the back stay rough, and swap your top 5 only when life shifts.",
+          "body": "Style improved later only because on-camera work moved appearance into her top 5—not because she gained extra energy. And at unfamiliar summits, she refuses to compare others' professions to her hobbies.",
+          "claim_ids": [
+            "C2",
+            "C3"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Once your top 5 fill your effort budget, turn reading back into bubble-tea leisure and toss anxious flags.",
+          "body": "Life isn't only KPIs. Say 'that's wonderful, but I don't need it,' skip mandatory reading lists guilt-free, and fiercely protect the five things you chose.",
+          "claim_ids": [
+            "C3"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "buffett-sixth-wish-energy",
+      "status": "draft",
+      "series_id": "buffett-sixth-wish-energy-management",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:34:37+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "C1: speaker '主讲人' is inferred from unlabeled transcript (P7)",
+    "C2: speaker '主讲人' is inferred from unlabeled transcript (P8)",
+    "C3: speaker '主讲人' is inferred from unlabeled transcript (P9)"
+  ],
+  "transcript_sha256": "5f6f978ad4eb85b15b83c6fdc6d0259867edc0b1a26c8a2d38b9f52b10b9fa10",
+  "library_meta": {
+    "episode_slug": "buffett-sixth-wish-energy",
+    "added_at": "2026-12-09T16:36:17+00:00",
+    "week": "2026-W50",
+    "editor_note": "新春特辑精华：警惕人生“第六个愿望”——小精力人群如何用巴菲特 25/5 法则守住核心目标",
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_run": "buffett-sixth-wish-energy-full-r1"
+  }
+}

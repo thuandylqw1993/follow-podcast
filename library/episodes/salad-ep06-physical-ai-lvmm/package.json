@@ -1,0 +1,1405 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "original_title": "《沙拉看世界》Ep06：AI 能像我们一样看见和理解这个世界吗？Physical AI、空间智能与 LVMM 视觉记忆",
+      "platform": "沙拉看世界 Salad",
+      "source_origin": "local_transcript",
+      "source_url": null,
+      "transcript_url": null,
+      "source_published_at": "2026-12-10",
+      "kind": "auto_captions",
+      "caption_language": "zh",
+      "has_speaker_labels": false,
+      "material_scope": "full_episode",
+      "clock_note": "本地原创播客全案与完整文稿（含 2026 CES 锚点、苦涩教训与 Thought Partner 结尾思辨）。",
+      "participants": [
+        {
+          "name": "Andy",
+          "transcript_label": null,
+          "role": "Host (《沙拉看世界》主播)"
+        },
+        {
+          "name": "Sunyi",
+          "transcript_label": null,
+          "role": "Host (《沙拉看世界》主播)"
+        }
+      ]
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        1
+      ],
+      "reason": "intro_banter",
+      "note": "节目主标题行"
+    }
+  ],
+  "series": {
+    "series_id": "salad-ep06-physical-ai-and-lvmm",
+    "series_title": "《沙拉看世界》Ep06：从像素到世界——Physical AI、空间智能、LVMM 视觉记忆与人类思考主权",
+    "source_id": "salad-ep06-physical-ai-lvmm"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "2026 CES 上三位大佬发出共振信号：黄仁勋宣布把 CUDA-X 与 Physical AI 整合进西门子并称“未来工厂本质上是巨大机器人”，苏姿丰宣告算力迈向 10,000 倍的 Yottaflop 时代，李飞飞强调空间与物理智能是 AI 下一前沿。",
+      "speaker": "Andy",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P6",
+      "excerpt": "未来的工厂本质上将是巨大的机器人",
+      "condition": "开场援引 2026 CES 三段核心金句锚点（结合 P5–P12）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "概念分层上，Physical AI 是让 AI 理解、模拟并与物理世界交互的大范畴（涵括智能工厂、自动驾驶与机器人）；具身智能（Embodied AI）则是其核心子路径，强调必须借物理实体在真实交互中理解重力与摩擦力。",
+      "speaker": "Andy",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P18",
+      "excerpt": "这些技术正在把 AI 从“只会写诗的文青”变成“能下地干活的壮劳力”",
+      "condition": "主播拆解 Physical AI 与具身智能的包含关系（结合 P18–P25）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "从 2006 年李飞飞用 167 国 5 万人标注 1,400 万张图建 ImageNet，到 2024 年创办超 10 亿美元估值的 World Labs，世界模型与空间智能成为 Physical AI 底座——不仅识别物体，还能预测动作后的物理因果变化。",
+      "speaker": "Andy",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P35",
+      "excerpt": "世界模型支撑Physical AI的底座",
+      "condition": "主播串联 ImageNet 到 World Labs 空间智能的技术演进（结合 P28、P34–P37）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "VLM 像“大脑”负责看图说话、理解环境并下发指令，VLA 像“小脑”直接输出机械臂坐标与力度；因三维动作训练数据极度稀缺，当下市面纯 VLA 能力有限，更务实的路线是“先做好 VLM 大脑，再接 Action Head”。",
+      "speaker": "Sunyi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P44",
+      "excerpt": "所以现在更务实的技术路线是：先把VLM做好，再加action head",
+      "condition": "主播区分 VLM 与 VLA 并给出当前更务实的工程路线（结合 P39–P44、P67–P71）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "前 Meta Ray-Ban 智能眼镜视觉核心成员 Shawn Shen 与 Ben Zhou 创办 Memories.ai，直击视觉 AI“每 5 分钟清空记忆”的痛点：GPT-4o 上下文有限、Gemini 工业成本高、RAG 只是静态“图书馆式快照”，而 LVMM 做的是有时间、空间与上下文的“情节记忆”。",
+      "speaker": "Andy",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P30",
+      "excerpt": "他们在那段经历里发现了一个根本性的问题：AI能看，但它不记得",
+      "condition": "主播对比大厂通用方案与 Memories.ai 提出的 LVMM 情节记忆（结合 P29–P32、P45–P53）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "LVMM 2.0 将连续视频流压缩为语义锚点并支持亚秒级自然语言检索，2025 年底已联手高通跑在端侧（解决隐私与延迟）、并接入英伟达 Cosmos-Reason 2 与 Metropolis；主播判断其真正护城河不是模型而是真实设备积累的数据飞轮，堪称 Physical AI 时代的下一个 ImageNet 时刻。",
+      "speaker": "Andy",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P56",
+      "excerpt": "LVMM 2.0做的不是\"存储更多帧\"，而是把连续视频流转化成结构化的",
+      "condition": "主播拆解 LVMM 2.0 端侧合作、英伟达生态闭环与数据飞轮护城河（结合 P55–P63）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "通用多模态模型与具身大脑之间存在本质鸿沟：不借机器人身体与物理世界持续接触，苹果和水杯永远只是一堆数字；真正具身规划必须走完“视觉识别 → 视觉记忆与分析 → 时序空间全局规划”三步。",
+      "speaker": "Sunyi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P74",
+      "excerpt": "苹果对他来说就是一堆数字，它永远也不会是一个苹果",
+      "condition": "主播补充通用模型迈向具身智能大脑的核心差距（结合 P72–P74）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C8",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "英伟达与 AMD 集体押注 Physical AI 源于三大驱动：文本算力红利见顶而物理交互数据无限；从省白领工资转向石油炼化、矿井、高压电等数万亿美元蓝领高危替代市场；英伟达借 Cosmos/Omniverse/Isaac Sim/Jetson 通吃全链条并同步投资 World Labs 买期权，AMD 则投 World Labs 试图以 MI300X 打破硬件绑定。",
+      "speaker": "Andy",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P83",
+      "excerpt": "互联网上的文本数据快被大模型吃光了。但物理世界的交互数据是无限的",
+      "condition": "主播剖析两大芯片巨头在 Physical AI 领域的战略博弈（结合 P80–P88）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C9",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "节目提炼出四条可落地商业路径：一是千亿美元级 3D 内容生成工具（独立游戏用 Marble 降本 10 倍）；二是可穿戴设备嵌入层（类似 ARM 不做手机却进每台设备）；三是激活 600 亿美元监控存量市场（当前 AI 化不足 10%）；四是机器人仿真训练数据“卖水”生意。",
+      "speaker": "Andy",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P93",
+      "excerpt": "大公司做通用基础模型 → 创业公司在垂直场景做深 → 用专业化打败通用化",
+      "condition": "主播系统梳理 Physical AI 四大变现路径与创业定位公式（结合 P91–P105）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C10",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "2026 年 1 月 World Labs API 刚发布、具身智能处于“iPhone 1”早期窗口；中国拥有宇树、智元、银河通用、傅利叶等极速迭代的硬件厂商、全球最密集制造业与老龄化刚需，但普遍缺成熟视觉感知与记忆层，且语言文化政策构成硅谷团队难以独自跨过的壁垒。",
+      "speaker": "Andy",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P108",
+      "excerpt": "中国的具身智能赛道是2025-2030的国家战略级方向",
+      "condition": "主播指出被硅谷低估的中国具身智能生态战略窗口期（结合 P107–P110）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C11",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "引用图灵奖得主 Richard Sutton 的《苦涩的教训》与李飞飞反思：大语言模型训练数据与输出同为文字完美对齐，但机器人训练缺少三维动作数据，如同“把方钉子塞进圆孔”，必须借遥操与合成数据补课。",
+      "speaker": "Sunyi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P115",
+      "excerpt": "你希望机器人能输出动作，但你的训练数据缺少三维世界中的动作",
+      "condition": "主播转述李飞飞对机器人学“苦涩的教训”的第一重难点分析（结合 P112–P114）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C12",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "第二重现实是机器人属物理系统而非纯软件：自动驾驶只是二维平面不碰物体的金属盒子，从 2005/2006 DARPA 到今天 Waymo 上路都走了 20 年仍未完全搞定；三维世界要主动接触物体的机器人只会更难，反倒让人更敬畏功耗仅 20 瓦却无所不能的人脑。",
+      "speaker": "Sunyi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P116",
+      "excerpt": "机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型",
+      "condition": "主播以 Waymo 20 年历程对比三维机器人挑战与 20 瓦人脑（结合 P116–P120）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C13",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "面对拥有世界观与超强记忆的 AI，人绝不能放弃独立思考与自己打草稿的能力：只有像批阅论文的老师一样心中有方向、能独立做出及格版本，才能有效筛选 AI 产出，把 AI 定位为“思考伙伴（Thought Partner）”而非发号施令的“指挥官（Commander）”。",
+      "speaker": "Sunyi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P126",
+      "excerpt": "希望AI是一个我的thought partner而不是一个commander",
+      "condition": "结尾思辨：人类在使用强记忆 AI 时的主体性边界（结合 P124–P126）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C14",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "claim": "节目以三层反效率洞察收尾：过度追求效率会杀伤深度思考；心理咨询师反对 AI 即时秒回安抚，因为人需要沉浸感受情绪而非被瞬间消解；AI 只能从过往数据外推，而真正创新（写出截然不同的新故事）需要“不可预测性”——它恰恰是效率的敌人。",
+      "speaker": "Sunyi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P127",
+      "excerpt": "效率有时候反而是深度思考的敌人",
+      "condition": "主播借心理咨询与作家创作反思效率崇拜，并为下期 OpenClaw 效率焦虑埋伏笔（结合 P128–P132）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "ces-2026-physical-ai-vs-embodied",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        2,
+        25
+      ],
+      "locale": "zh",
+      "question": "2026 CES 上黄仁勋、苏姿丰、李飞飞为何同时聚焦 Physical AI？它和具身智能谁是谁的子集？",
+      "core_answer": "三巨头共同指向把 AI 从“只会写诗的文青”变成“能下地干活的壮劳力”；Physical AI 是涵盖智能工厂、自动驾驶与机器人的大范畴，具身智能则是其强调拥有物理实体、从真实触碰交互中学习的核心子路径。",
+      "discussion_points": [
+        {
+          "point": "2026 CES 三段锚点：黄仁勋把 Physical AI 整合进西门子工厂、苏姿丰提出 10,000 倍 Yottaflop 算力目标、李飞飞指出空间与物理智能是下一前沿。",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "Physical AI 是大范畴，具身智能是核心路径：不通过物理实体交互，AI 永远无法真正理解重力或摩擦力。",
+          "claim_ids": [
+            "C2"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "这些技术正在把 AI 从“只会写诗的文青”变成“能下地干活的壮劳力”",
+        "paragraph": "P18",
+        "speaker": "Andy",
+        "translation": null
+      },
+      "boundary_note": "开场金句为节目摘引 2026 CES 公开演讲片段整理。",
+      "topic_tags": [
+        "PhysicalAI",
+        "具身智能",
+        "CES2026",
+        "空间智能"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "ces-2026-physical-ai-vs-embodied",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        2,
+        25
+      ],
+      "locale": "en",
+      "question": "Why did Jensen Huang, Lisa Su, and Fei-Fei Li all spotlight Physical AI at CES 2026—and how does it differ from Embodied AI?",
+      "core_answer": "All three leaders point to turning AI from digital text generators into real-world workers. Physical AI is the umbrella covering smart factories, AVs, and robots, while Embodied AI is its core subset requiring a physical body to learn gravity and friction through interaction.",
+      "discussion_points": [
+        {
+          "point": "CES 2026 triad: Jensen Huang integrates Physical AI with Siemens factories, Lisa Su targets 10,000x Yottaflop compute, and Fei-Fei Li highlights spatial/physical intelligence.",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "Physical AI spans factories, AVs, and robots; Embodied AI is the subset insisting on a physical body to learn physics via real-world contact.",
+          "claim_ids": [
+            "C2"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "这些技术正在把 AI 从“只会写诗的文青”变成“能下地干活的壮劳力”",
+        "paragraph": "P18",
+        "speaker": "Andy",
+        "translation": "These technologies are turning AI from a poetry-writing aesthete into a hands-on physical worker."
+      },
+      "boundary_note": "Opening quotes summarize public 2026 CES keynote and interview highlights.",
+      "topic_tags": [
+        "Physical AI",
+        "Embodied AI",
+        "CES 2026",
+        "Spatial Intelligence"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "world-models-vlm-vs-vla",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        26,
+        44
+      ],
+      "locale": "zh",
+      "question": "世界模型、VLM 与 VLA 怎么分工？为什么眼下“先做好 VLM 再接 Action Head”更务实？",
+      "core_answer": "世界模型提供预测物理因果的空间底座；VLM 是“大脑”负责看懂环境并下指令，VLA 是“小脑”直接输出机械臂动作；由于三维动作训练数据极度稀缺，先做好 VLM 大脑再接动作头比空谈端到端 VLA 更务实。",
+      "discussion_points": [
+        {
+          "point": "从 2006 年 ImageNet 到 2024 年 World Labs，世界模型让 AI 不只识物更能预测动作引发的空间因果变化。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "VLM 输出文本逻辑（观察员/大脑），VLA 直接输出机械臂坐标与力度（小脑）；动作数据稀缺使“VLM + Action Head”成为当下务实路线。",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "所以现在更务实的技术路线是：先把VLM做好，再加action head",
+        "paragraph": "P44",
+        "speaker": "Sunyi",
+        "translation": null
+      },
+      "boundary_note": "关于市面纯 VLA 能力有限系主播综合业内专家访谈观察。",
+      "topic_tags": [
+        "世界模型",
+        "VLM",
+        "VLA",
+        "具身大脑"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "world-models-vlm-vs-vla",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        26,
+        44
+      ],
+      "locale": "en",
+      "question": "How do World Models, VLM, and VLA divide labor—and why is 'VLM + Action Head' more practical today?",
+      "core_answer": "World models provide causal 3D simulation; VLM acts as the 'brain' perceiving scenes and planning, while VLA acts as the 'cerebellum' outputting motor actions. Because 3D action data is scarce, building strong VLMs plus an action head beats immature end-to-end VLAs.",
+      "discussion_points": [
+        {
+          "point": "From ImageNet to World Labs, world models elevate AI from object recognition to predicting 3D physical cause-and-effect.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "VLM perceives and plans while VLA outputs motor controls; scarce 3D action data makes 'VLM + action head' today's pragmatic path.",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "所以现在更务实的技术路线是：先把VLM做好，再加action head",
+        "paragraph": "P44",
+        "speaker": "Sunyi",
+        "translation": "Today's more pragmatic technical route is to nail the VLM first, then attach an action head."
+      },
+      "boundary_note": "Observations on current VLA limitations reflect interviews with robotics practitioners.",
+      "topic_tags": [
+        "World Models",
+        "VLM",
+        "VLA",
+        "Embodied Brain"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "lvmm-memories-ai-visual-memory",
+      "episode_order": 3,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        45,
+        74
+      ],
+      "locale": "zh",
+      "question": "视觉 AI 为何像“金鱼看完就忘”？Memories.ai 的 LVMM 视觉记忆为何可能是下一个 ImageNet 时刻？",
+      "core_answer": "通用模型上下文有限且 RAG 只是静态快照，导致 AI 能看却不记得；前 Meta 智能眼镜团队打造的 LVMM 2.0 把连续视频压缩为可亚秒检索的“情节记忆”，已联手高通跑端侧并接入英伟达生态，靠真实设备积累的数据飞轮构建护城河。",
+      "discussion_points": [
+        {
+          "point": "前 Meta Ray-Ban 视觉团队创办 Memories.ai，针对“AI 能看但不记得”提出具备时间、空间、上下文的“情节记忆”以取代静态 RAG 快照。",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "point": "LVMM 2.0 将视频编码为语义锚点，联手高通端侧落地并接入英伟达 Cosmos/Metropolis，真实穿戴与机器人积累的数据飞轮才是深护城河。",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "point": "通用模型迈向具身大脑必须补齐“视觉识别 → 视觉记忆 → 时序空间规划”三步，否则苹果与水杯永远只是数字。",
+          "claim_ids": [
+            "C7"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "他们在那段经历里发现了一个根本性的问题：AI能看，但它不记得",
+        "paragraph": "P30",
+        "speaker": "Andy",
+        "translation": null
+      },
+      "boundary_note": "“无限视频上下文”与“下一个 ImageNet 时刻”属 Memories.ai 公开宣称及主播原创产业判断。",
+      "topic_tags": [
+        "LVMM",
+        "视觉记忆",
+        "MemoriesAI",
+        "数据飞轮"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "lvmm-memories-ai-visual-memory",
+      "episode_order": 3,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        45,
+        74
+      ],
+      "locale": "en",
+      "question": "Why do vision AIs forget like goldfish—and why could Memories.ai's LVMM be the next ImageNet moment?",
+      "core_answer": "General models have finite windows and RAG only fetches static snapshots. Built by ex-Meta Ray-Ban AI engineers, Memories.ai's LVMM 2.0 turns video streams into sub-second episodic memory—running on-device with Qualcomm and plugged into Nvidia to build an uncopiable real-world data flywheel.",
+      "discussion_points": [
+        {
+          "point": "Founded by ex-Meta Ray-Ban vision leads, Memories.ai tackles 'AI sees but forgets' with episodic memory (time, space, context) beyond static RAG.",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "point": "LVMM 2.0 encodes streams into semantic anchors, runs on-device via Qualcomm, integrates with Nvidia Cosmos/Metropolis, and builds a real-world data flywheel.",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "point": "Turning general models into robot brains requires vision → visual memory → spatiotemporal planning so objects aren't just abstract numbers.",
+          "claim_ids": [
+            "C7"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "他们在那段经历里发现了一个根本性的问题：AI能看，但它不记得",
+        "paragraph": "P30",
+        "speaker": "Andy",
+        "translation": "Through that experience they uncovered a fundamental flaw: AI can see, but it cannot remember."
+      },
+      "boundary_note": "'Infinite video context' reflects company claims; calling it 'the next ImageNet moment' is the hosts' analytical judgment.",
+      "topic_tags": [
+        "LVMM",
+        "Visual Memory",
+        "Memories.ai",
+        "Data Flywheel"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "nvidia-amd-all-in-physical-ai",
+      "episode_order": 4,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        75,
+        88
+      ],
+      "locale": "zh",
+      "question": "为什么英伟达和 AMD 今年集体“梭哈” Physical AI？两大巨头打法有何不同？",
+      "core_answer": "互联网文本快被吃光、物理交互数据却无限，且 Physical AI 直指万亿美元蓝领与高危重工业替代市场；英伟达自建全栈闭环同时投资 World Labs 两边买期权，AMD 则投 World Labs 试图用 MI300X 侧翼打破硬件绑定。",
+      "discussion_points": [
+        {
+          "point": "文本算力红利见顶，物理交互数据无限且切入石油、矿井、高压电等数万亿蓝领高危市场；英伟达全栈通吃+双边押注，AMD 借投 World Labs 侧翼突围。",
+          "claim_ids": [
+            "C8"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "互联网上的文本数据快被大模型吃光了。但物理世界的交互数据是无限的",
+        "paragraph": "P83",
+        "speaker": "Andy",
+        "translation": null
+      },
+      "boundary_note": "“文本算力红利快到头”与巨头博弈分析系节目核心推演观点。",
+      "topic_tags": [
+        "英伟达",
+        "AMD",
+        "物理数据",
+        "算力引擎"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "nvidia-amd-all-in-physical-ai",
+      "episode_order": 4,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        75,
+        88
+      ],
+      "locale": "en",
+      "question": "Why are Nvidia and AMD both going all-in on Physical AI—and how do their strategies diverge?",
+      "core_answer": "Internet text is running out while physical interaction data is infinite—unlocking a multi-trillion-dollar heavy-industry labor market. Nvidia builds an end-to-end closed stack while also investing in World Labs to hedge both sides; AMD backs World Labs to run world models on MI300X and break Nvidia lock-in.",
+      "discussion_points": [
+        {
+          "point": "With text data peaking, infinite physical interaction data powers a multi-trillion heavy-industry market; Nvidia owns the full stack and hedges via World Labs, while AMD backs World Labs on MI300X.",
+          "claim_ids": [
+            "C8"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "互联网上的文本数据快被大模型吃光了。但物理世界的交互数据是无限的",
+        "paragraph": "P83",
+        "speaker": "Andy",
+        "translation": "Internet text data is nearly exhausted by LLMs—but physical-world interaction data is infinite."
+      },
+      "boundary_note": "Strategic framing of Nvidia vs. AMD hedging is the hosts' industry analysis.",
+      "topic_tags": [
+        "Nvidia",
+        "AMD",
+        "Physical Data",
+        "Compute Engine"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "four-business-paths-and-china-window",
+      "episode_order": 5,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        89,
+        110
+      ],
+      "locale": "zh",
+      "question": "Physical AI 最务实的四条商业路径是什么？为什么说中国市场是硅谷忽视的战略窗口？",
+      "core_answer": "遵循“大厂做通用、创业用专业化打败通用化”，四条路径分别是 3D 工具化（游戏降本 10 倍）、可穿戴 ARM 式嵌入层、激活 600 亿视频监控存量与机器人仿真卖水；中国坐拥宇树/智元等硬件极速迭代与最密制造业，却急缺视觉感知与记忆层。",
+      "discussion_points": [
+        {
+          "point": "四条落地路径：千亿 3D 工具（独立游戏降本 10 倍）、可穿戴 ARM 平台层、600 亿监控存量激活（AI 化不足 10%）、机器人仿真数据卖水。",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "point": "中国将具身智能列为 2025–2030 国家战略，宇树/智元/银河通用/傅利叶硬件狂奔却普遍缺视觉记忆层，且语言文化政策形成天然护城河。",
+          "claim_ids": [
+            "C10"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "大公司做通用基础模型 → 创业公司在垂直场景做深 → 用专业化打败通用化",
+        "paragraph": "P93",
+        "speaker": "Andy",
+        "translation": null
+      },
+      "boundary_note": "2030 年千亿 3D 市场、600 亿监控市场及独立游戏降本 10 倍系节目引述的行业预测与案例估算。",
+      "topic_tags": [
+        "商业路径",
+        "ARM模式",
+        "视频监控",
+        "中国具身智能"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "four-business-paths-and-china-window",
+      "episode_order": 5,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        89,
+        110
+      ],
+      "locale": "en",
+      "question": "What are the four most practical Physical AI business paths—and why is China an overlooked strategic window?",
+      "core_answer": "Following 'giants build general models, startups win verticals,' four paths stand out: 3D creation tools (10x cheaper game scenes), ARM-like wearable layers, activating $60B legacy surveillance cameras (<10% AI-penetrated), and sim-data 'water selling.' China's fast-iterating robotics firms urgently need vision/memory layers.",
+      "discussion_points": [
+        {
+          "point": "Four commercial paths: $100B 3D tools (10x game savings), ARM-like wearable layers, upgrading $60B surveillance (<10% AI), and sim training data.",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "point": "China treats Embodied AI as a 2025–2030 national strategy: fast hardware makers (Unitree, Agibot, Galbot, Fourier) lack mature vision/memory layers inside a localized moat.",
+          "claim_ids": [
+            "C10"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "大公司做通用基础模型 → 创业公司在垂直场景做深 → 用专业化打败通用化",
+        "paragraph": "P93",
+        "speaker": "Andy",
+        "translation": "Big tech builds general foundation models; startups go deep in verticals and beat generality with specialization."
+      },
+      "boundary_note": "Market-size projections ($100B 3D, $60B surveillance) and 10x game savings are directional industry estimates cited in the script.",
+      "topic_tags": [
+        "Business Models",
+        "ARM Model",
+        "Video AI",
+        "China Robotics"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "bitter-lesson-and-waymo-20-years",
+      "episode_order": 6,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        111,
+        120
+      ],
+      "locale": "zh",
+      "question": "为什么具身智能比语言模型难得多？“苦涩的教训”和 Waymo 20 年长征带来什么警醒？",
+      "core_answer": "语言模型训练数据与输出同为文字，而机器人缺乏三维动作数据如同“方钉塞圆孔”；且机器人属物理系统，连二维平面不碰东西的自动驾驶 Waymo 都走了 20 年仍未完全搞定，三维主动接触物体的机器人更需敬畏 20 瓦人脑。",
+      "discussion_points": [
+        {
+          "point": "引用 Sutton《苦涩的教训》与李飞飞分析：机器人缺乏三维世界动作数据，须靠遥操与合成数据补足，大数据范式在机器人领域尚未彻底验证。",
+          "claim_ids": [
+            "C11"
+          ]
+        },
+        {
+          "point": "自动驾驶只是二维平面避免碰撞的金属盒子，从 2005/2006 DARPA 到 Waymo 走了 20 年；三维主动接触的机器人更复杂，反衬出 20 瓦人脑之奇迹。",
+          "claim_ids": [
+            "C12"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型",
+        "paragraph": "P116",
+        "speaker": "Sunyi",
+        "translation": null
+      },
+      "boundary_note": "本节核心论点主要转述自李飞飞关于《苦涩的教训》与自动驾驶 20 年历史的公开访谈。",
+      "topic_tags": [
+        "苦涩的教训",
+        "Waymo",
+        "数据缺口",
+        "20瓦人脑"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "bitter-lesson-and-waymo-20-years",
+      "episode_order": 6,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        111,
+        120
+      ],
+      "locale": "en",
+      "question": "Why is Embodied AI far harder than LLMs—what do the 'Bitter Lesson' and Waymo's 20-year road warn?",
+      "core_answer": "LLMs align text inputs with text outputs, whereas robotics lacks 3D action data—'forcing a square peg into a round hole.' As physical systems, even 2D non-contact autonomous cars (Waymo) took 20 years and aren't fully solved; 3D contact-rich robots make our 20-watt human brain all the more awe-inspiring.",
+      "discussion_points": [
+        {
+          "point": "Citing Sutton's Bitter Lesson and Fei-Fei Li: lacking 3D action training data forces teleoperation and synthetic data—whether pure scaling suffices remains unproven.",
+          "claim_ids": [
+            "C11"
+          ]
+        },
+        {
+          "point": "Autonomous driving (2D metal boxes avoiding contact) took 20 years from DARPA to Waymo; 3D contact-rich robotics highlights the miracle of our 20-watt brain.",
+          "claim_ids": [
+            "C12"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型",
+        "paragraph": "P116",
+        "speaker": "Sunyi",
+        "translation": "Robots are physical systems—far closer to self-driving cars than to large language models."
+      },
+      "boundary_note": "This section largely synthesizes Dr. Fei-Fei Li's public commentary on the Bitter Lesson and Waymo's 20-year arc.",
+      "topic_tags": [
+        "Bitter Lesson",
+        "Waymo",
+        "Action Data Gap",
+        "20-Watt Brain"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "thought-partner-and-efficiency-enemy",
+      "episode_order": 7,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        121,
+        135
+      ],
+      "locale": "zh",
+      "question": "当 AI 拥有世界观与超强记忆，人还剩下什么？为什么“效率”反而是深度思考与创新的敌人？",
+      "core_answer": "人类须保住独立打草稿与筛选判断的能力，把 AI 当“思考伙伴（Thought Partner）”而非指挥官；过度迷信效率会扼杀深度思考、阻断情绪疗愈所需的沉浸体验，并抹杀依赖“不可预测性”的真正创新。",
+      "discussion_points": [
+        {
+          "point": "用 AI 前先有独立思考并保有独立完成草稿的能力，才能像批论文的老师一样筛选 AI，让它做 Thought Partner 而非 Commander。",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "point": "效率并非越高越好：它会伤害深度思考；AI 秒回安抚阻断心理疗愈的情绪沉浸；AI 只能从过去数据外推，而创新恰恰需要与效率对立的“不可预测性”。",
+          "claim_ids": [
+            "C14"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "希望AI是一个我的thought partner而不是一个commander",
+        "paragraph": "P126",
+        "speaker": "Sunyi",
+        "translation": null
+      },
+      "boundary_note": "结尾同时提及 OpenClaw 等高效率工具带来的生活失控焦虑，作为节目下期选题铺垫。",
+      "topic_tags": [
+        "ThoughtPartner",
+        "效率陷阱",
+        "深度思考",
+        "人类创新"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    },
+    {
+      "card_id": "thought-partner-and-efficiency-enemy",
+      "episode_order": 7,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        121,
+        135
+      ],
+      "locale": "en",
+      "question": "When AI gains a worldview and perfect memory, what remains uniquely human—and why can efficiency hurt deep thought?",
+      "core_answer": "Humans must preserve the ability to draft independently and judge outputs—treating AI as a 'thought partner,' not a commander. Obsessing over efficiency erodes deep thinking, short-circuits emotional processing in therapy, and kills true innovation that relies on unpredictability.",
+      "discussion_points": [
+        {
+          "point": "Keep independent judgment and the ability to write a draft yourself—acting like a teacher grading papers so AI stays a thought partner, not a commander.",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "point": "Efficiency can be the enemy of deep thought, emotional immersion (why therapists resist instant AI soothing), and true innovation—which requires unpredictability beyond past data.",
+          "claim_ids": [
+            "C14"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "希望AI是一个我的thought partner而不是一个commander",
+        "paragraph": "P126",
+        "speaker": "Sunyi",
+        "translation": "So I much prefer AI to be my thought partner rather than my commander."
+      },
+      "boundary_note": "The closing also flags anxiety over ultra-efficient tools like OpenClaw disrupting life rhythm as a teaser for the next episode.",
+      "topic_tags": [
+        "Thought Partner",
+        "Efficiency Trap",
+        "Deep Thinking",
+        "Human Creativity"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "salad-lvmm-visual-memory-gap",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "AI 能看却“像金鱼看完就忘”：Memories.ai 的 LVMM 视觉记忆为何可能是下一个 ImageNet 时刻？",
+      "core_question": "为什么通用大模型已经能看图聊天，可穿戴眼镜和机器人却依然在真实世界寸步难行？",
+      "source_question_ids": [
+        "world-models-vlm-vs-vla",
+        "lvmm-memories-ai-visual-memory"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "前 Meta 智能眼镜视觉工程师撞见盲区：AI 能看却不记得。",
+          "body": "Shawn Shen 与 Ben Zhou 在 Meta 打造 Ray-Ban 智能眼镜视觉系统时发现，戴着眼镜出门看见猫、朋友和路牌，五分钟后对 AI 来说全消失了——每一帧都是孤立快照，没有连续性与上下文。",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "长上下文和 RAG 只是静态快照，工业成本和延迟全扛不住。",
+          "body": "GPT-4o 看完视频就忘，Gemini 长上下文在工业部署里太贵太慢，而“RAG + 向量检索”本质是静态快照检索，根本不是连续经历；与此同时，纯 VLA 也因缺乏三维动作数据只能退回“先做好 VLM 再加 Action Head”。",
+          "claim_ids": [
+            "C4",
+            "C5"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "没有连续视觉记忆，机器人永远无法理解时间线和做全局规划。",
+          "body": "就像人每隔 5 分钟清空记忆就无法在陌生空间导航一样，没有记忆层的视觉 AI 只是把苹果和水杯当成一串数字，根本记不住“之前看到了什么、东西放在哪”。",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "LVMM 2.0 建起“情节记忆”，联手高通跑端侧并接入英伟达闭环。",
+          "body": "LVMM 2.0 不靠死存视频帧，而是编码压缩成语义锚点实现亚秒级自然语言回溯；2025 年底更联手高通跑在设备端解决隐私与延迟，同时接入英伟达 Cosmos-Reason 2 与 Metropolis 闭环感知、记忆、推理与行动。",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "真正护城河是真实设备数据飞轮，堪称物理 AI 的下个 ImageNet。",
+          "body": "正如李飞飞当年在人人拼算法时押注 ImageNet 数据，当越来越多 AR 眼镜和机器人跑着 LVMM 在真实世界积累连续视觉记忆，这套实验室造不出来的数据飞轮，正成为大厂雷达盲区里的基础设施。",
+          "claim_ids": [
+            "C3",
+            "C6"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "LVMM",
+        "视觉记忆",
+        "MemoriesAI",
+        "数据飞轮"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "series_id": "salad-ep06-physical-ai-and-lvmm",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "salad-lvmm-visual-memory-gap",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "AI Can See But Forgets Like a Goldfish: Why Memories.ai's LVMM Could Be the Next ImageNet",
+      "core_question": "If frontier models can already chat about images, why do smart glasses and robots still stumble in real spaces?",
+      "source_question_ids": [
+        "world-models-vlm-vs-vla",
+        "lvmm-memories-ai-visual-memory"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Two ex-Meta Ray-Ban AI engineers spotted a fatal blind spot: AI sees, but never remembers.",
+          "body": "While building vision for Meta's Ray-Ban smart glasses, Shawn Shen and Ben Zhou saw every frame vanish five minutes later—leaving isolated snapshots with zero continuity.",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Finite context windows and static RAG snapshots fail in real-world industrial latency and cost.",
+          "body": "GPT-4o forgets after a clip, Gemini's long context is too slow and pricey for edge ops, and vector RAG only fetches static snapshots—while scarce 3D data forces robotics into 'VLM + action head.'",
+          "claim_ids": [
+            "C4",
+            "C5"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Without continuous visual memory, robots treat apples as numbers and cannot plan across time.",
+          "body": "Just as a human losing memory every five minutes couldn't navigate an unfamiliar building, embodied agents need visual memory bridging perception and spatial planning.",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Memories.ai's LVMM 2.0 builds episodic memory on-device with Qualcomm and links into Nvidia.",
+          "body": "Instead of storing raw frames, LVMM 2.0 compresses video into sub-second semantic anchors—running locally via Qualcomm for privacy/speed and integrating with Nvidia Cosmos-Reason 2 and Metropolis.",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Its real moat is a real-world data flywheel—potentially Physical AI's next ImageNet moment.",
+          "body": "Echoing Fei-Fei Li's bet on data over algorithms, every AR glass and robot running LVMM harvests irreplaceable real-world visual memory data no lab can replicate.",
+          "claim_ids": [
+            "C3",
+            "C6"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "LVMM",
+        "Visual Memory",
+        "Memories.ai",
+        "Data Flywheel"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "series_id": "salad-ep06-physical-ai-and-lvmm",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "salad-nvidia-amd-physical-ai-bet",
+      "series_order": 2,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "文本数据快被吃光了：为什么英伟达和 AMD 同时“梭哈”Physical AI 与四条变现路径？",
+      "core_question": "为什么连芯片双雄和西门子都在 2026 CES 紧张起来？普通创业者在 Physical AI 里最务实的切口在哪？",
+      "source_question_ids": [
+        "ces-2026-physical-ai-vs-embodied",
+        "nvidia-amd-all-in-physical-ai",
+        "four-business-paths-and-china-window",
+        "bitter-lesson-and-waymo-20-years"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "2026 CES 上黄仁勋喊出“未来工厂是巨大机器人”，苏姿丰誓言把算力拉升一万倍。",
+          "body": "从英伟达深度整合西门子、AMD 喊出 Yottaflop 时代，到李飞飞断言空间智能是下一前沿，科技与重工业巨头正齐齐转向把 AI 从“写诗文青”变成“下地壮劳力”。",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "背后是残酷现实：互联网文本快被大模型吃光，物理世界的交互数据却取之不尽。",
+          "body": "文本时代的算力红利眼看触顶，唯有传感器读数、机械臂轨迹与三维环境能提供无限训练素材，并切入石油炼化、矿井、高压电等数万亿美元蓝领与高危替代市场。",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "但机器人绝非大模型翻版：缺三维动作数据，连二维自动驾驶 Waymo 都苦熬了 20 年。",
+          "body": "对照《苦涩的教训》，机器人像“方钉塞圆孔”一样缺三维动作数据，且涉及物理本体与安全，比在二维平面避障的 Waymo 难上数倍，注定是漫长硬仗。",
+          "claim_ids": [
+            "C11",
+            "C12"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "巨头各有算盘，创业者则有四条已验证或正落地的“专业化”路径。",
+          "body": "英伟达借 Cosmos/Isaac Sim/Jetson 通吃全链还顺手投 World Labs 买期权，AMD 投 World Labs 用 MI300X 突围；创业团队则聚焦千亿 3D 工具（游戏降本 10 倍）、可穿戴 ARM 嵌入层、激活 600 亿存量监控与仿真数据卖水。",
+          "claim_ids": [
+            "C8",
+            "C9"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "眼下正值“iPhone 1”窗口期，中国密集制造业与硬件潮反成硅谷难触达的独特战场。",
+          "body": "随着 World Labs API 发布，宇树、智元、银河通用等国内硬件厂商飞速迭代却普遍缺视觉感知与记忆层，谁先补齐这块拼图并扎根本土场景，谁就能抢占 Physical AI 中国先机。",
+          "claim_ids": [
+            "C10"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "PhysicalAI",
+        "芯片巨头博弈",
+        "商业路径",
+        "中国窗口"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "series_id": "salad-ep06-physical-ai-and-lvmm",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "salad-nvidia-amd-physical-ai-bet",
+      "series_order": 2,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "Out of Text Data: Why Nvidia & AMD Bet Big on Physical AI—and 4 Real Business Paths",
+      "core_question": "Why did Nvidia, AMD, and Siemens all converge on Physical AI at CES 2026—and where can startups actually make money?",
+      "source_question_ids": [
+        "ces-2026-physical-ai-vs-embodied",
+        "nvidia-amd-all-in-physical-ai",
+        "four-business-paths-and-china-window",
+        "bitter-lesson-and-waymo-20-years"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "At CES 2026, Jensen Huang called future factories 'giant robots' as Lisa Su eyed 10,000x compute.",
+          "body": "Nvidia's Siemens push, AMD's Yottaflop ambition, and Fei-Fei Li's spatial-intelligence thesis all aim to move AI from writing text to doing physical work.",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Internet text is nearly exhausted, whereas physical interaction data is infinite and unlocks trillions.",
+          "body": "Text-era GPU demand faces limits; sensors, robot trajectories, and high-risk heavy industries (oil, mining, power) unlock a multi-trillion labor-replacement market.",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Yet robots aren't chatbots: lacking 3D action data, even 2D Waymo took 20 years.",
+          "body": "Under the Bitter Lesson, missing 3D action data and physical safety constraints make robotics far closer to Waymo's 20-year grind than to pure software LLMs.",
+          "claim_ids": [
+            "C11",
+            "C12"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "While chip giants hedge stacks, startups win via four specialized, practical business models.",
+          "body": "Nvidia locks the full stack and hedges in World Labs while AMD bets on MI300X; startups win in 3D tools (10x game savings), ARM-like wearable layers, upgrading $60B cameras, and sim training data.",
+          "claim_ids": [
+            "C8",
+            "C9"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "In this 'iPhone 1' window, China's fast robotics hardware boom urgently needs vision and memory.",
+          "body": "With Unitree, Agibot, and Galbot scaling hardware rapidly inside dense manufacturing and local moats, partners solving visual perception and memory hold a prime strategic opening.",
+          "claim_ids": [
+            "C10"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "Physical AI",
+        "Nvidia vs AMD",
+        "Business Paths",
+        "China Window"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "series_id": "salad-ep06-physical-ai-and-lvmm",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "salad-thought-partner-vs-efficiency",
+      "series_order": 3,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "当 AI 拥有世界观与超强记忆：为什么“效率越高”反而是深度思考与创新的敌人？",
+      "core_question": "在连 OpenClaw 都让人感到生活节奏失控的效率狂潮里，人该如何守住思考主权与真正创造力？",
+      "source_question_ids": [
+        "bitter-lesson-and-waymo-20-years",
+        "thought-partner-and-efficiency-enemy"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "聊完从像素到机器人，节目最后追问：AI 都有记忆了，人还剩什么？",
+          "body": "Physical AI 如同 19 世纪刚开始转动的蒸汽机，从看图、记事到走进现实，AI 越来越全能；但越研究机器人，连李飞飞都越敬畏功耗仅 20 瓦却无比精妙的人脑。",
+          "claim_ids": [
+            "C12",
+            "C13"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "把思考全盘外包给高效工具，反而会让人失去生活和工作节奏掌控。",
+          "body": "AI 几分钟就能写完一本书、秒回所有情绪倾诉，让人忍不住事事交给它拍板；但过度依赖后，人反而容易失去对工作与生活节奏的掌控，沦为被 AI 操纵的执行者。",
+          "claim_ids": [
+            "C13",
+            "C14"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "更隐蔽的危机是：极致效率正在杀伤深度思考、情绪沉浸与真正创新。",
+          "body": "第一，效率有时是深度思考的敌人；第二，心理咨询师反对 AI 随时秒回安抚，因为情绪需要沉浸感受而非被瞬间消解；第三，AI 只能从过往数据点外推，而真正创新需要打破惯例的“不可预测性”。",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "保住独立打草稿的能力，让 AI 做思考伙伴而非指挥官。",
+          "body": "在向 AI 提问前先自己思考，确保哪怕慢一点你也能独立做出一个及格版本——只有这样，你才能像批阅论文的老师一样辨别方向、筛选真伪，让 AI 做思考伙伴而非指挥官。",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "守住慢思考、真实情绪与“不可预测性”，才是人类不可替代的锋芒。",
+          "body": "AI 可以几分钟复刻过往套路，但作家花数年甚至一生去写“屋里的花、远方的海、天空之外的世界”的那份不可预测，恰恰是机器永远算不出来的人类独特性。",
+          "claim_ids": [
+            "C13",
+            "C14"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "ThoughtPartner",
+        "效率反思",
+        "深度思考",
+        "人类独特性"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "series_id": "salad-ep06-physical-ai-and-lvmm",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "salad-thought-partner-vs-efficiency",
+      "series_order": 3,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "When AI Has a Worldview & Memory: Why Chasing Efficiency Hurts Deep Thought & Creativity",
+      "core_question": "As hyper-efficient AI tools accelerate work to breathless speeds, how do humans protect judgment, emotional depth, and true originality?",
+      "source_question_ids": [
+        "bitter-lesson-and-waymo-20-years",
+        "thought-partner-and-efficiency-enemy"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "After tracing AI from pixels to embodied robots, the hosts ask: what remains uniquely human?",
+          "body": "Physical AI is like an early steam engine just starting to spin—yet studying robotics only deepens awe for our 20-watt human brain.",
+          "claim_ids": [
+            "C12",
+            "C13"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Outsourcing judgment to hyper-efficient tools risks letting AI dictate our pace of life.",
+          "body": "When AI drafts books in minutes and soothes every feeling instantly, over-reliance quietly turns users from drivers into passengers.",
+          "claim_ids": [
+            "C13",
+            "C14"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Relentless efficiency threatens deep reflection, emotional healing, and true originality.",
+          "body": "Therapists warn instant AI soothing short-circuits necessary emotional immersion, while AI's reliance on past data clashes with true creativity—which requires unpredictable leaps.",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Keep the skill to draft solo so AI stays a 'thought partner,' never a 'commander.'",
+          "body": "Think before prompting and maintain the craft to produce a decent version yourself—acting like a professor grading papers to filter AI's output with real conviction.",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Protecting slow thought, felt emotion, and unpredictability is humanity's lasting edge.",
+          "body": "AI replicates past patterns in seconds, but spending years writing something wholly unexpected remains the irreplaceable human spark.",
+          "claim_ids": [
+            "C13",
+            "C14"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "Thought Partner",
+        "Efficiency Trap",
+        "Deep Thinking",
+        "Human Uniqueness"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "salad-ep06-physical-ai-lvmm",
+      "status": "draft",
+      "series_id": "salad-ep06-physical-ai-and-lvmm",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:40+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "C1: speaker 'Andy' is inferred from unlabeled transcript (P6)",
+    "C2: speaker 'Andy' is inferred from unlabeled transcript (P18)",
+    "C3: speaker 'Andy' is inferred from unlabeled transcript (P35)",
+    "C4: speaker 'Sunyi' is inferred from unlabeled transcript (P44)",
+    "C5: speaker 'Andy' is inferred from unlabeled transcript (P30)",
+    "C6: speaker 'Andy' is inferred from unlabeled transcript (P56)",
+    "C7: speaker 'Sunyi' is inferred from unlabeled transcript (P74)",
+    "C8: speaker 'Andy' is inferred from unlabeled transcript (P83)",
+    "C9: speaker 'Andy' is inferred from unlabeled transcript (P93)",
+    "C10: speaker 'Andy' is inferred from unlabeled transcript (P108)",
+    "C11: speaker 'Sunyi' is inferred from unlabeled transcript (P115)",
+    "C12: speaker 'Sunyi' is inferred from unlabeled transcript (P116)",
+    "C13: speaker 'Sunyi' is inferred from unlabeled transcript (P126)",
+    "C14: speaker 'Sunyi' is inferred from unlabeled transcript (P127)"
+  ],
+  "transcript_sha256": "02ae43cacad038d2fd5538a558021c076a995009e539ff9c2d68642764bb8213",
+  "library_meta": {
+    "episode_slug": "salad-ep06-physical-ai-lvmm",
+    "added_at": "2026-12-09T16:36:17+00:00",
+    "week": "2026-W50",
+    "editor_note": "Physical AI 与空间智能深度漫谈：拆解世界模型 3D 记忆、LVMM 视觉记事本与《苦涩的教训》",
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_run": "salad-ep06-physical-ai-lvmm-full-r1"
+  }
+}

@@ -1,0 +1,1569 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "lenny-feifei-li-world-models",
+      "original_title": "Lenny’s Podcast × 李飞飞（Fei-Fei Li）：从 ImageNet 到世界模型 Marble、空间智能与以人为本 AI",
+      "platform": "Lenny's Podcast",
+      "source_origin": "local_transcript",
+      "source_url": null,
+      "transcript_url": null,
+      "source_published_at": "2026-12-10",
+      "kind": "auto_captions",
+      "caption_language": "zh",
+      "has_speaker_labels": false,
+      "material_scope": "full_episode",
+      "clock_note": "本地中文译配语音转写文稿（含少量专有名词 ASR 谐音，核验卡中已注明校正）。",
+      "participants": [
+        {
+          "name": "李飞飞",
+          "transcript_label": null,
+          "role": "Guest (World Labs 联合创始人 / 斯坦福大学教授)"
+        },
+        {
+          "name": "Lenny Rachitsky",
+          "transcript_label": null,
+          "role": "Host (Lenny's Podcast)"
+        }
+      ]
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        1
+      ],
+      "reason": "intro_banter",
+      "note": "文稿标题行"
+    }
+  ],
+  "series": {
+    "series_id": "lenny-feifei-li-spatial-intelligence",
+    "series_title": "Lenny’s Podcast 深访李飞飞：从 ImageNet 到世界模型 Marble、苦涩的教训与智力无畏",
+    "source_id": "lenny-feifei-li-world-models"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "被称为“AI 教母”的李飞飞澄清自己并非乌托邦主义者，而是“人本主义者”：科技在文明长河中总体利大于弊，但每一项技术都是双刃剑，AI 走向何方完全取决于人类自己能否做负责任的个体。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P18",
+      "excerpt": "首先我要说清楚我不是一个乌托邦主义者",
+      "condition": "嘉宾回应“AI 乐观主义者”标签并阐明人本主义立场（结合 P5–P6、P18–P25）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "她在国会演讲中提出名言“人工智能没有什么是人造的——它的灵感源于人类，由人类创造，最重要的是它影响着人类”，20 年来每届实验室学生毕业时她都会反复叮嘱这句话。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P21",
+      "excerpt": "你们的领域虽然叫人工智能，而且非说你谈了这次，但他没有什么是真正人造的",
+      "condition": "嘉宾重申国会演讲金句（结合 P4、P20–P21）。",
+      "asr_correction_note": "转写将 Artificial Intelligence 误识为“而且非说你谈了这次”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "2000 年在加州理工读博深陷 AI 寒冬时，她以物体识别为北极星，反直觉地意识到全领域过度迷信精巧数学模型却缺少大数据；2006–2007 年启动 ImageNet，精选 1,500 万张图片、构建 22,000 类体系并开源办赛。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P39",
+      "excerpt": "人类通过海量的经验持续学习，而如果你看时间的尺度，动物也是通过体验世界",
+      "condition": "嘉宾亲述从 AI 寒冬走向 ImageNet 的科研直觉（结合 P34–P41）。",
+      "asr_correction_note": "转写将 ImageNet 误识为“emission net/imitate/mnj net”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "2012 年 Geoffrey Hinton 带领多伦多大学团队用 ImageNet 大数据加上两块游戏商店买来的英伟达 GPU 赢得挑战赛，验证了“大数据 + 神经网络 + GPU”黄金配方——至今驱动 ChatGPT 的仍是这三大要素；连 Scale AI 创始人 Alexandr Wang 早期创业也曾发邮件致谢 ImageNet 的启发。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P42",
+      "excerpt": "大数据神经网络和GPU这三者的技术组合，可以说是现代人工智能的黄金配方",
+      "condition": "嘉宾回顾 2012 AlexNet 时刻并指出它与今日大模型的一脉相承（结合 P42–P46）。",
+      "asr_correction_note": "转写将 Geoffrey Hinton 误识为“杰弗森腾”，Scale AI Alexandr Wang 误识为“SQL的Alex one”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "仅仅九到十年前（2015–2016 年），硅谷不少科技公司还刻意回避“AI”一词，担心它像“脏词”一样给品牌判死刑，直到 2017 年前后才开始有公司自称 AI 公司；同时她谦逊提醒 AI 是 70 年几代人接力的结果，不应归功于某一人。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P49",
+      "excerpt": "大概在2015年中到2016年中那会儿，我在一次谈话中得知",
+      "condition": "嘉宾回顾硅谷对 AI 称谓的戏剧性反转并强调群体贡献（结合 P2–P3、P49–P54）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "面对铺天盖地的 AGI 喧嚣，李飞飞直言 AGI 定义模糊更像营销词而非科学词，她的北极星始终是图灵 1940 年代提出的原初问题 AI；纯靠堆算力与现有架构远远不够，AI 至今连看办公室视频数清椅子数量都做不到。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P58",
+      "excerpt": "我感觉 GI更像一个营销术语，而不是科学术语",
+      "condition": "嘉宾剖析 AGI 概念泡沫并指出当下模型在基础空间与情感智能上的明显短板（结合 P56–P62）。",
+      "asr_correction_note": "转写将 AGI 误识为“API/hr/GI”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "呼应 Demis Hassabis 关于“能否推出爱因斯坦发现”的检验，她进一步指出：哪怕把现代精密天体观测数据全喂给最前沿 AI，它今天连 17 世纪牛顿运动定律方程组都推导不出来，可见距离真正抽象创造力还差得远。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P64",
+      "excerpt": "只要求AI创建出17世纪那套关于物体运动定律的方程组，今天的人工智能都做不到",
+      "condition": "嘉宾以牛顿定律为例界定当下 AI 与人类科学抽象能力的距离（结合 P63–P64）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C8",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "面对混乱火灾急救现场，光靠语言救不了火——连接视觉、语言与具身行动的关键正是空间智能与世界模型：用户凭一句话或一张图就能创造可自由行走、交互和推理的 3D 世界，不仅赋能机器人，也极大增强作为具身智能体的人类自身。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P76",
+      "excerpt": "世界模型是一个基础，你可以用它来推理交互和创造世界",
+      "condition": "嘉宾阐释世界模型的本质与超越机器人的广阔价值（结合 P69–P78）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C9",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "除机器人、游戏与建筑设计外，她举出科学史经典例证：当年科学家正是凭 Rosalind Franklin 拍下的二维 X 射线衍射照片，运用三维空间智能推理出 DNA 双螺旋结构，证明空间智能对科学发现同样不可或缺。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P83",
+      "excerpt": "你无法在二维平面上思考并推导出那个结构，你必须在三维空间中思考",
+      "condition": "嘉宾用 DNA 双螺旋发现史证明三维空间智能对科学的决定性作用。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C10",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "回答 Ben Horowitz 抛出的“为何单靠 Richard Sutton 的《苦涩的教训》在机器人领域还不够”：大语言模型输入输出同为文字完美对齐，而机器人缺少三维动作数据如同“把方钉子塞进圆孔”，必须借助遥操与合成数据（含世界模型生成环境）探索突破。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P95",
+      "excerpt": "你希望机器人能输出动作，但你的训练数据缺少三维世界中的动作",
+      "condition": "嘉宾回应 Ben Horowitz 提问，拆解机器人学数据瓶颈（结合 P91–P96）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C11",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "她给出极其冷静的产业参照：自动驾驶只是二维平面避免碰物的金属盒子，从 2005/2006 斯坦福 DARPA 冠军到今天旧金山街头的 Waymo 已走了 20 年仍未完全搞定；三维世界要主动接触物体的机器人只会更复杂，而功耗仅 20 瓦的人脑却能轻松胜任，让她越做 AI 越敬畏人类。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P97",
+      "excerpt": "机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型",
+      "condition": "嘉宾以 Waymo 20 年历程校准机器人产业预期并赞叹 20 瓦人脑（结合 P97–P101）。",
+      "asr_correction_note": "转写将 Sebastian Thrun 误识为“塞巴斯托尔”，Waymo 误识为“威猛”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C12",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "她与 Justin Johnson、Christoph Lassner、Ben Mildenhall 历时一年多推出首个“提示词到世界（Prompt to World）”产品 Marble：一句提示或一张图即可生成可自由漫步甚至戴 VR 进入的 3D 世界，连加载前的点云漫游特效也是工程师特意设计的愉悦可视化。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P106",
+      "excerpt": "也是世界上第一个允许人们通过提示词来生成世界的产品，我们称之为提示词到世界",
+      "condition": "嘉宾发布并介绍 World Labs 首个产品 Marble 的核心体验（结合 P103–P112）。",
+      "asr_correction_note": "转写将 World Labs 误识为“沃尔德莱普斯/world last/Word laps”，Marble 误识为“马波/摩尔博/马宝/玩儿不/抹布/猫狗”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C13",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "Marble 已涌现四大真实场景：与索尼合作的虚拟制片团队借它将视觉特效制作提速 40 倍；游戏开发者导出网格搭建 VR/小游戏；科研人员生成多样化机器人仿真环境；还有心理学家申请用于搭建暴露疗法沉浸场景（甚至朋友立刻致电问能否治恐高症）。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P119",
+      "excerpt": "他们说这儿把他们的制作时间缩短了40倍",
+      "condition": "嘉宾列举 Marble 上线前后的真实商业与科研用例（结合 P116–P122）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C14",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "回应“与 Sora 类视频模型有何区别”时，她引用柏拉图洞穴寓言：视频只是投射在洞穴墙壁上的二维平面影子，而空间智能是真正重建、推理与交互的三维/四维结构世界（同时 Marble 也可按导演轨迹导出视频，团队亦展示过单块 H100 实时视频生成）。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P132",
+      "excerpt": "空间智能对我而言是创造、推理、交互、理解、深度、空间世界的能力",
+      "condition": "嘉宾以柏拉图洞穴寓言精准区分世界模型与视频生成模型（结合 P124–P134）。",
+      "asr_correction_note": "转写将 Sora 误识为“索尔”。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C15",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "打造出 Marble 的 World Labs 成立约 18 个月、仅约 30 人（研究员、工程师加产品设计师）；这位 19 岁就开过干洗店、曾建谷歌云 AI 与斯坦福 HAI 的创始人坦言，最令她惊讶甚至保持高度警觉的，仍是当下 AI 领域白热化的模型与天价人才争夺战。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P138",
+      "excerpt": "我们现在团队大概有30人左右，主要由研究员和研究工程师组成",
+      "condition": "嘉宾分享 World Labs 团队规模与 18 个月创业复盘（结合 P132–P144）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C16",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "回顾自己放弃普林斯顿触手可及的终身教职转赴斯坦福、担任 SAIL 首位女性主任、赴谷歌云再创 World Labs 的共同线索，她归结为“智力上的无畏（intellectual fearlessness）”——不为无数可能出错的细节裹足不前，去奔赴最顶尖的人群与使命。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P150",
+      "excerpt": "我在智力上是一个非常无畏的人，我必须说我招聘年轻人的时候也会寻找这种特质",
+      "condition": "嘉宾总结自己屡次站在时代创新中心的人生底色（结合 P147–P150）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    },
+    {
+      "claim_id": "C17",
+      "source_id": "lenny-feifei-li-world-models",
+      "claim": "面对被 FOMO 和无数细枝末节裹挟的 AI 年轻求职者，她以导师心态忠告：别沉迷算清等式里的每个微小条件，只需盯紧三件事——热情所在、使命认同与团队信任；最后她回溯 2018 年创立斯坦福 HAI 的初心：AI 是文明级技术，必须以人类福祉为根基。",
+      "speaker": "李飞飞",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P156",
+      "excerpt": "最重要的事情是你的热情在哪里，你是否认同这个使命",
+      "condition": "嘉宾给 AI 年轻人的择业建议与创立斯坦福 HAI 的历史初心（结合 P153–P160）。",
+      "time": null,
+      "start_sec": null,
+      "jump_url": null
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "humanist-not-utopian-ai",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        2,
+        25
+      ],
+      "locale": "zh",
+      "question": "为什么李飞飞说自己不是乌托邦主义者而是人本主义者？“AI 没有什么是人造的”意味着什么？",
+      "core_answer": "她并不否认 AI 会冲击就业或带来双刃剑风险，但坚信技术走向完全取决于人类是否担当负责任的个体；AI 源于人、由人造、终将影响人，因此每个人都必须关心并参与塑造它的方向。",
+      "discussion_points": [
+        {
+          "point": "拒绝“乌托邦乐观”标签，以人本主义看待 AI 双刃剑：若社会与个体不做好选择，同样可能把事情搞砸。",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "国会名言“AI 没有什么是人造的”，20 年来成为她送给每位毕业生的嘱托。",
+          "claim_ids": [
+            "C2"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "首先我要说清楚我不是一个乌托邦主义者",
+        "paragraph": "P18",
+        "speaker": "李飞飞",
+        "translation": null
+      },
+      "boundary_note": "P2–P15 为节目开场高光剪辑与嘉宾履历介绍，核心问答自 P16 正式展开。",
+      "topic_tags": [
+        "李飞飞",
+        "以人为本AI",
+        "人本主义"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "humanist-not-utopian-ai",
+      "episode_order": 1,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        2,
+        25
+      ],
+      "locale": "en",
+      "question": "Why does Fei-Fei Li call herself a humanist rather than a utopian—and what does 'nothing artificial about AI' mean?",
+      "core_answer": "She never claims AI is risk-free—every technology is double-edged—but as a humanist she insists AI's future depends entirely on humans acting responsibly, because AI is inspired by, created by, and impacts humanity.",
+      "discussion_points": [
+        {
+          "point": "Rejecting blind utopianism, her humanism stresses that technology is double-edged and outcomes depend on responsible human choices.",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "Her congressional line—'there is nothing artificial about AI'—is the reminder she gives every graduating student.",
+          "claim_ids": [
+            "C2"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "首先我要说清楚我不是一个乌托邦主义者",
+        "paragraph": "P18",
+        "speaker": "李飞飞",
+        "translation": "First, let me be clear: I am not a utopian—I am a humanist."
+      },
+      "boundary_note": "P2–P15 contains the highlight reel and host intro; the main interview begins at P16.",
+      "topic_tags": [
+        "Fei-Fei Li",
+        "Human-Centered AI",
+        "Humanism"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "imagenet-two-gpus-and-dirty-word",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        26,
+        54
+      ],
+      "locale": "zh",
+      "question": "ImageNet 如何走出 AI 寒冬？为什么说 2016 年硅谷甚至还把“AI”当成不敢提的脏词？",
+      "core_answer": "2006 年李飞飞押注“大数据”构建 1,500 万张图的 ImageNet，2012 年 Hinton 团队用它配两块游戏显卡验证了“大数据 + 神经网络 + GPU”黄金配方；可直到 2016 年，硅谷公司仍因害怕被笑话而回避“AI”二字。",
+      "discussion_points": [
+        {
+          "point": "从人类和动物靠海量经验进化中悟出大数据缺失，历时多年筛选 1,500 万张图、22,000 类概念开源 ImageNet。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "2012 年 Hinton 团队用 ImageNet + 两块游戏 GPU 打破僵局，确立沿用至 ChatGPT 的三要素黄金配方，并直接启发了 Scale AI。",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "point": "2015–2016 年不少科技公司仍避谈“AI”，约 2017 年才开始敢自称 AI 公司；她强调 AI 是 70 年几代人接力而非一人之功。",
+          "claim_ids": [
+            "C5"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "大数据神经网络和GPU这三者的技术组合，可以说是现代人工智能的黄金配方",
+        "paragraph": "P42",
+        "speaker": "李飞飞",
+        "translation": null
+      },
+      "boundary_note": "文稿系中文译配语音转写，少量英文人名与项目名存在谐音误差，均已在核验卡注明原拼写。",
+      "topic_tags": [
+        "ImageNet",
+        "AI寒冬",
+        "深度学习",
+        "黄金配方"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "imagenet-two-gpus-and-dirty-word",
+      "episode_order": 2,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        26,
+        54
+      ],
+      "locale": "en",
+      "question": "How did ImageNet break the AI winter—and why was 'AI' treated like a 'dirty word' in Silicon Valley as recently as 2016?",
+      "core_answer": "Betting on data during the AI winter, Fei-Fei Li built the 15M-image ImageNet; in 2012 Hinton's team paired it with two gaming GPUs to prove the golden recipe (big data + neural nets + GPUs). Yet until 2016–2017, tech companies avoided saying 'AI' for fear it sounded like a brand killer.",
+      "discussion_points": [
+        {
+          "point": "Inspired by how humans and animals learn from massive experience, she curated 15M images across 22,000 categories for ImageNet.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "Hinton's 2012 team used ImageNet + two gaming GPUs to prove the golden recipe (big data + neural nets + GPUs) still powering LLMs—and inspiring Scale AI.",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "point": "As late as 2016 firms avoided the term 'AI' as a dirty word; she reminds us AI spans 70 years and generations of researchers.",
+          "claim_ids": [
+            "C5"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "大数据神经网络和GPU这三者的技术组合，可以说是现代人工智能的黄金配方",
+        "paragraph": "P42",
+        "speaker": "李飞飞",
+        "translation": "Big data, neural networks, and GPUs—this trio is the golden recipe of modern AI."
+      },
+      "boundary_note": "This local transcript is Chinese-dubbed ASR with minor proper-noun transcription noise, annotated in claims.",
+      "topic_tags": [
+        "ImageNet",
+        "AI Winter",
+        "Deep Learning",
+        "Golden Recipe"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "agi-marketing-and-newtons-laws",
+      "episode_order": 3,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        55,
+        64
+      ],
+      "locale": "zh",
+      "question": "为什么李飞飞觉得 AGI 更像营销词？今天的顶尖 AI 离真正科学突破还差多远？",
+      "core_answer": "她认为 AGI 定义混乱更近营销术语，仅靠规模法则堆更多数据和 GPU 远远不够——今天的 AI 看完办公室视频连椅子数量都数不对，给足现代观测数据也推不出 17 世纪牛顿运动定律，更缺乏导师式的深层情商。",
+      "discussion_points": [
+        {
+          "point": "认为 AGI 更像营销词而非科学词；AI 仍是最年轻学科之一，连小学生都会的“看视频数办公室椅子”今天都做不到。",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "point": "即便把现代精密天体数据全喂给最前沿 AI，它仍推不出 17 世纪牛顿运动方程，亟需超越纯堆算力的新范式创新。",
+          "claim_ids": [
+            "C7"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "我感觉 GI更像一个营销术语，而不是科学术语",
+        "paragraph": "P58",
+        "speaker": "李飞飞",
+        "translation": null
+      },
+      "boundary_note": "牛顿定律与爱因斯坦发现检验属思想实验式能力标尺，反映嘉宾截至访谈时的前沿判断。",
+      "topic_tags": [
+        "AGI批判",
+        "规模法则",
+        "牛顿定律",
+        "空间短板"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "agi-marketing-and-newtons-laws",
+      "episode_order": 3,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        55,
+        64
+      ],
+      "locale": "en",
+      "question": "Why does Fei-Fei Li view 'AGI' as marketing—and how far is today's AI from real scientific abstraction?",
+      "core_answer": "Calling AGI a marketing term rather than science, she stresses scaling alone isn't enough: today's models can't reliably count chairs in an office video, lack true mentor-level emotional intelligence, and can't derive Newton's 17th-century laws even with modern data.",
+      "discussion_points": [
+        {
+          "point": "Dismisses 'AGI' as marketing; scaling alone won't solve basic tasks like counting chairs in an office video or true emotional mentoring.",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "point": "Even fed modern astronomical measurements, frontier models cannot derive Newton's 17th-century laws of motion.",
+          "claim_ids": [
+            "C7"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "我感觉 GI更像一个营销术语，而不是科学术语",
+        "paragraph": "P58",
+        "speaker": "李飞飞",
+        "translation": "I feel 'AGI' is more of a marketing term than a scientific term."
+      },
+      "boundary_note": "The Newton/Einstein derivation benchmark is a conceptual test reflecting the guest's current assessment.",
+      "topic_tags": [
+        "AGI Critique",
+        "Scaling Laws",
+        "Newton's Laws",
+        "Spatial Gap"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "world-models-and-dna-spatial-intelligence",
+      "episode_order": 4,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        65,
+        89
+      ],
+      "locale": "zh",
+      "question": "什么是世界模型与空间智能？为什么它不仅属于机器人，也关乎人类创造与科学发现？",
+      "core_answer": "世界模型让用户或智能体凭一句话或一张图创造可交互、可推理的 3D 世界；从火灾急救到建筑设计，乃至科学家凭二维 X 射线照片在三维空间推导出 DNA 双螺旋，空间智能是人类与具身 AI 共同不可或缺的基石。",
+      "discussion_points": [
+        {
+          "point": "急救现场光靠语言灭不了火，世界模型让 AI 与作为具身智能体的人类都能创造、交互并推理三维世界。",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "point": "DNA 双螺旋的发现正是科学家从二维 X 射线衍射照片在三维空间中推理的典范，证明空间智能对科学发现至关重要。",
+          "claim_ids": [
+            "C9"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "世界模型是一个基础，你可以用它来推理交互和创造世界",
+        "paragraph": "P76",
+        "speaker": "李飞飞",
+        "translation": null
+      },
+      "boundary_note": "访谈中提及 a16z 的 Ben Horowitz 亦为 World Labs 投资人，并引出后续关于《苦涩的教训》的提问。",
+      "topic_tags": [
+        "世界模型",
+        "空间智能",
+        "DNA双螺旋",
+        "科学发现"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "world-models-and-dna-spatial-intelligence",
+      "episode_order": 4,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        65,
+        89
+      ],
+      "locale": "en",
+      "question": "What are World Models and Spatial Intelligence—and why do they empower humans and science, not just robots?",
+      "core_answer": "World models let humans or agents generate interactive, navigable 3D worlds from text or images for reasoning and creation. From disaster rescue and architecture to deriving DNA's 3D double helix from a 2D X-ray photo, spatial intelligence amplifies humans just as much as robots.",
+      "discussion_points": [
+        {
+          "point": "In chaotic emergencies language alone isn't enough; world models provide a foundation to create, interact with, and reason in 3D—augmenting humans as well as robots.",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "point": "Discovering DNA's 3D double helix from Rosalind Franklin's 2D X-ray photo proves spatial intelligence drives scientific breakthroughs.",
+          "claim_ids": [
+            "C9"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "世界模型是一个基础，你可以用它来推理交互和创造世界",
+        "paragraph": "P76",
+        "speaker": "李飞飞",
+        "translation": "A world model is a foundation you can use to reason, interact, and create worlds."
+      },
+      "boundary_note": "The host notes a16z's Ben Horowitz is a World Labs investor, setting up the next question on the Bitter Lesson.",
+      "topic_tags": [
+        "World Models",
+        "Spatial Intelligence",
+        "DNA Discovery",
+        "Human Augmentation"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "bitter-lesson-waymo-and-20w-brain",
+      "episode_order": 5,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        90,
+        101
+      ],
+      "locale": "zh",
+      "question": "Ben Horowitz 提问：为什么单靠《苦涩的教训》堆数据在机器人领域还不够？",
+      "core_answer": "语言模型训练与输出都是文字完美对齐，机器人却缺三维世界动作数据（像方钉塞圆孔）；且机器人属物理系统更像自动驾驶——二维避障的 Waymo 走了 20 年仍未完工，三维触物的机器人只会更难，令人无比敬畏 20 瓦人脑。",
+      "discussion_points": [
+        {
+          "point": "对李飞飞而言《苦涩的教训》实为“甜蜜的经验”，但机器人缺乏三维动作数据，须靠遥操、合成数据与世界模型补齐，尚待验证。",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "point": "从 2005/2006 DARPA 到今天旧金山 Waymo 历时 20 年仍未全解；三维主动接触的机器人更难，而人脑仅靠 20 瓦功耗便做到一切。",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型",
+        "paragraph": "P97",
+        "speaker": "李飞飞",
+        "translation": null
+      },
+      "boundary_note": "嘉宾肯定深度学习正在加速机器人大脑演进，但提醒产业化同时受限于供应链与硬件成熟度。",
+      "topic_tags": [
+        "苦涩的教训",
+        "机器人学",
+        "Waymo",
+        "20瓦人脑"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "bitter-lesson-waymo-and-20w-brain",
+      "episode_order": 5,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        90,
+        101
+      ],
+      "locale": "en",
+      "question": "Ben Horowitz asks: Why isn't the 'Bitter Lesson' of scaling data enough on its own for robotics?",
+      "core_answer": "Unlike LLMs where text inputs match text outputs, robotics lacks 3D action data ('a square peg in a round hole'). Worse, robots are physical systems closer to self-driving cars—and 2D non-contact Waymo took 20 years and still isn't finished, deepening awe for our 20-watt human brain.",
+      "discussion_points": [
+        {
+          "point": "While Li calls the Bitter Lesson a 'sweet lesson,' robotics lacks 3D action data, requiring teleoperation, synthetic data, and world models.",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "point": "Self-driving cars (2D metal boxes avoiding contact) took 20 years from DARPA to Waymo; 3D contact-rich robotics deepens reverence for our 20-watt brain.",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型",
+        "paragraph": "P97",
+        "speaker": "李飞飞",
+        "translation": "Robots are physical systems, so robotics is much closer to self-driving cars than to large language models."
+      },
+      "boundary_note": "Li agrees deep learning accelerates robot brains while cautioning that hardware and supply-chain maturity remain major hurdles.",
+      "topic_tags": [
+        "Bitter Lesson",
+        "Robotics",
+        "Waymo",
+        "20-Watt Brain"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "marble-40x-vfx-and-platos-cave",
+      "episode_order": 6,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        102,
+        134
+      ],
+      "locale": "zh",
+      "question": "World Labs 首发产品 Marble 到底能做什么？它与 Sora 类视频模型本质区别在哪？",
+      "core_answer": "Marble 是全球首个“提示词到世界”产品，已帮索尼合作虚拟制片提速 40 倍，并落地游戏、机器人仿真与心理暴露疗法；借柏拉图洞穴寓言，视频只是墙上的二维影子，世界模型重建的是可交互的三维/四维结构空间。",
+      "discussion_points": [
+        {
+          "point": "4 位联合创始人历时一年多推出首个 Prompt-to-World 产品 Marble，支持 VR 漫步，点云过渡特效为刻意设计的愉悦可视化。",
+          "claim_ids": [
+            "C12"
+          ]
+        },
+        {
+          "point": "已验证用例：索尼合作虚拟制片提速 40 倍、网格导出做游戏、机器人仿真合成数据，以及心理学暴露疗法（如恐高症）。",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "point": "以柏拉图洞穴寓言区分 Sora 类视频模型：视频是墙上二维投影，空间智能生成可交互、可按导演轨迹导出的真实三维结构世界。",
+          "claim_ids": [
+            "C14"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "他们说这儿把他们的制作时间缩短了40倍",
+        "paragraph": "P119",
+        "speaker": "李飞飞",
+        "translation": null
+      },
+      "boundary_note": "40 倍制片提速系合作虚拟制片团队反馈的特定项目时间压缩；Marble 当时仍处非常早期公开版本。",
+      "topic_tags": [
+        "WorldLabs",
+        "Marble",
+        "虚拟制片",
+        "柏拉图洞穴"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "marble-40x-vfx-and-platos-cave",
+      "episode_order": 6,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        102,
+        134
+      ],
+      "locale": "en",
+      "question": "What can World Labs' Marble do today—and how does Plato's Cave separate it from video models like Sora?",
+      "core_answer": "Marble is the first 'Prompt to World' product—cutting virtual film production time by 40x with Sony, while powering games, robot sim, and exposure-therapy research. By Plato's Cave, video models paint 2D shadows on the wall, whereas Marble creates navigable 3D/4D structural worlds.",
+      "discussion_points": [
+        {
+          "point": "Built over a year by four co-founders, Marble pioneers Prompt-to-World (even in VR), with its beloved point-cloud loading reveal intentionally crafted.",
+          "claim_ids": [
+            "C12"
+          ]
+        },
+        {
+          "point": "Real use cases: 40x faster virtual production with Sony, exportable game meshes, synthetic robot training, and psychological exposure therapy (e.g., acrophobia).",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "point": "Via Plato's Cave: video generators output flat 2D wall shadows, whereas Marble creates navigable 3D/4D worlds that can also export directed camera video.",
+          "claim_ids": [
+            "C14"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "他们说这儿把他们的制作时间缩短了40倍",
+        "paragraph": "P119",
+        "speaker": "李飞飞",
+        "translation": "The technical artists and directors told us it cut their production time by 40x."
+      },
+      "boundary_note": "The 40x speedup cites feedback from a specific virtual-production collaboration; Marble is noted as an early public release.",
+      "topic_tags": [
+        "World Labs",
+        "Marble",
+        "Virtual Production",
+        "Plato's Cave"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "30-person-team-and-talent-war",
+      "episode_order": 7,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        135,
+        145
+      ],
+      "locale": "zh",
+      "question": "造出 Marble 需要多大团队？19 岁开过干洗店的李飞飞，创办 World Labs 后最意外的是什么？",
+      "core_answer": "仅约 30 人团队（研究员、工程师加产品设计）在 18 个月内就交出 Marble；尽管她 19 岁开过干洗店、曾执掌谷歌云 AI 与斯坦福 HAI，但当下 AI 模型与天价人才争夺的白热化烈度仍令她震惊并时刻保持警觉。",
+      "discussion_points": [
+        {
+          "point": "约 30 人深科技与产品融合团队 18 个月推出 Marble；尽管创业准备充分，但 AI 模型竞争与天价抢人大战的烈度仍令她高度警惕。",
+          "claim_ids": [
+            "C15"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "我们现在团队大概有30人左右，主要由研究员和研究工程师组成",
+        "paragraph": "P138",
+        "speaker": "李飞飞",
+        "translation": null
+      },
+      "boundary_note": "嘉宾未披露具体 GPU 数量细节，仅确认消耗大量算力与团队约 30 人脑力。",
+      "topic_tags": [
+        "WorldLabs创业",
+        "精干团队",
+        "AI人才战"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "30-person-team-and-talent-war",
+      "episode_order": 7,
+      "revision": 1,
+      "narrative_potential": "medium",
+      "paragraph_range": [
+        135,
+        145
+      ],
+      "locale": "en",
+      "question": "How big is the team behind Marble—and what surprised Fei-Fei Li most after founding World Labs?",
+      "core_answer": "A lean ~30-person team built Marble in ~18 months. Even having run a dry cleaner at 19, led Google Cloud AI, and founded Stanford HAI, Li admits the intensity of today's AI competition and astronomical talent wars still surprises her.",
+      "discussion_points": [
+        {
+          "point": "A ~30-person research-plus-product team shipped Marble in 18 months; even as a seasoned builder, Li stays vigilant amid unprecedented AI talent wars.",
+          "claim_ids": [
+            "C15"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "我们现在团队大概有30人左右，主要由研究员和研究工程师组成",
+        "paragraph": "P138",
+        "speaker": "李飞飞",
+        "translation": "Our team is around 30 people right now, mostly researchers and research engineers."
+      },
+      "boundary_note": "Exact GPU cluster counts are kept private; Li highlights lean headcount (~30) alongside heavy compute.",
+      "topic_tags": [
+        "Startup Building",
+        "Lean Team",
+        "AI Talent War"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "intellectual-fearlessness-and-hai",
+      "episode_order": 8,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        146,
+        160
+      ],
+      "locale": "zh",
+      "question": "为什么李飞飞总能站在时代突破的中心？她给被 FOMO 裹挟的 AI 年轻人什么择业建议？",
+      "core_answer": "贯穿她职业生涯的底色是“智力无畏”——敢放弃普林斯顿触手可及的终身教职奔赴斯坦福与使命；面对信息过载的 AI 年轻人，她建议抛开细枝末节，只问三点：热情、使命认同与团队信任，并坚持以人为本的 HAI 初心。",
+      "discussion_points": [
+        {
+          "point": "靠“智力无畏”不断跨界：放弃普林斯顿近在咫尺的终身教职转赴斯坦福、执掌 SAIL、加盟谷歌云再创 World Labs，不为所有潜在失败裹足不前。",
+          "claim_ids": [
+            "C16"
+          ]
+        },
+        {
+          "point": "导师式忠告 AI 年轻人：别把择业算成无数微小变量的复杂方程，聚焦热情、使命与团队信任；并以 2018 年创立斯坦福 HAI 重申以人为本的文明初心。",
+          "claim_ids": [
+            "C17"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "我在智力上是一个非常无畏的人，我必须说我招聘年轻人的时候也会寻找这种特质",
+        "paragraph": "P150",
+        "speaker": "李飞飞",
+        "translation": null
+      },
+      "boundary_note": "转写结尾于 P160 讲述创立斯坦福 HAI 的历史脉络处自然收束。",
+      "topic_tags": [
+        "智力无畏",
+        "AI择业",
+        "斯坦福HAI",
+        "克服FOMO"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    },
+    {
+      "card_id": "intellectual-fearlessness-and-hai",
+      "episode_order": 8,
+      "revision": 1,
+      "narrative_potential": "high",
+      "paragraph_range": [
+        146,
+        160
+      ],
+      "locale": "en",
+      "question": "How has Fei-Fei Li stayed at the center of every AI breakthrough—and what is her advice to FOMO-stressed builders?",
+      "core_answer": "The thread across her career is 'intellectual fearlessness'—leaving near-certain tenure at Princeton to chase great people and bold missions at Stanford, Google, and World Labs. To FOMO-stressed young talent, she advises focusing on passion, mission alignment, and team trust.",
+      "discussion_points": [
+        {
+          "point": "'Intellectual fearlessness'—risking tenure to join Stanford SAIL, Google Cloud, and World Labs without over-fixating on everything that could go wrong.",
+          "claim_ids": [
+            "C16"
+          ]
+        },
+        {
+          "point": "Career advice amid AI FOMO: ignore minor equation variables and focus on passion, mission, and team trust—anchored by Stanford HAI's human-centered ethos.",
+          "claim_ids": [
+            "C17"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "我在智力上是一个非常无畏的人，我必须说我招聘年轻人的时候也会寻找这种特质",
+        "paragraph": "P150",
+        "speaker": "李飞飞",
+        "translation": "I am intellectually fearless—and that's a trait I actively look for when hiring young people."
+      },
+      "boundary_note": "The transcript concludes at P160 while recounting the 2018 founding of Stanford HAI.",
+      "topic_tags": [
+        "Intellectual Fearlessness",
+        "Career Advice",
+        "Stanford HAI",
+        "Beating FOMO"
+      ],
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "time_range": null,
+      "jump_url": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "feifei-imagenet-to-dirty-word",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "从“AI 曾是脏词”到两块游戏显卡：李飞飞亲述 ImageNet 如何点燃深度学习革命",
+      "core_question": "仅仅十年前硅谷还羞于提 AI，一场看似“笨重”的标注实验如何确立了沿用至今的 AI 黄金配方？",
+      "source_question_ids": [
+        "imagenet-two-gpus-and-dirty-word",
+        "agi-marketing-and-newtons-laws"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "仅仅九到十年前的硅谷，科技公司自称“AI 公司”几乎等于给品牌判死刑。",
+          "body": "李飞飞回忆，2015–2016 年间不少硅谷公司刻意回避 AI 这个词，担心它听起来像“脏词”；更早的 2000 年她进加州理工读博时，整个领域更深陷无人问津的 AI 寒冬。",
+          "claim_ids": [
+            "C3",
+            "C5"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "当时学界一门心思死磕精巧算法，却忽视了一个致命问题：模型根本没数据吃。",
+          "body": "选择以“物体识别”为北极星后，她从人类靠海量经验学习、动物靠体验世界进化中悟出破局点——欠缺的是互联网规模的高质量标注数据，于是 2006 年启动了几乎没人看好的 ImageNet。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "直到 2012 年，多伦多团队仅用两块商店买的游戏显卡，引爆了现代 AI 革命。",
+          "body": "Geoffrey Hinton 带领团队拿开源 ImageNet（1,500 万张图、22,000 类）配两块普通英伟达游戏显卡一战封神，确立了“大数据 + 神经网络 + GPU”黄金配方——至今驱动 ChatGPT 的仍是这三件套，还直接启发了 Scale AI。",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "但当今天人人高喊 AGI 已近在眼前时，这位“教母”却泼了一盆冷静冷水。",
+          "body": "李飞飞直言 AGI 更像营销词而非科学词：今天最强的模型看一段办公室视频连椅子数量都数不对，把现代精密天体数据全喂给它，也推不出 17 世纪牛顿运动方程。",
+          "claim_ids": [
+            "C6",
+            "C7"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "走出寒冬靠敢补数据短板，迈向下一代同样需要超越纯堆算力的范式创新。",
+          "body": "AI 只有 70 年历史，是人类最年轻的学科之一。正如当年没有 ImageNet 就没有今天，光靠把旧架构做得更大远远不够，真正的下一跃迁来自直面当前 AI 做不到的硬骨头。",
+          "claim_ids": [
+            "C5",
+            "C6",
+            "C7"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "ImageNet",
+        "AI寒冬",
+        "黄金配方",
+        "AGI批判"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "series_id": "lenny-feifei-li-spatial-intelligence",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "feifei-imagenet-to-dirty-word",
+      "series_order": 1,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "When 'AI' Was a Dirty Word: Fei-Fei Li on ImageNet, Two Gaming GPUs & Real Limits",
+      "core_question": "Just ten years ago Silicon Valley avoided saying 'AI.' How did a data-labeling bet forge today's golden AI recipe—and where are its limits?",
+      "source_question_ids": [
+        "imagenet-two-gpus-and-dirty-word",
+        "agi-marketing-and-newtons-laws"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "As recently as 2016, calling yourself an 'AI company' in Silicon Valley felt like brand suicide.",
+          "body": "Fei-Fei Li recalls firms avoiding the 'dirty word' AI in 2015–2016—and back in 2000 at Caltech, the entire field sat frozen in an AI winter.",
+          "claim_ids": [
+            "C3",
+            "C5"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "While peers obsessed over mathematical models, she saw the glaring bottleneck: zero data.",
+          "body": "Inspired by how humans and animals learn from massive experience, she launched ImageNet in 2006–2007 to curate 15M labeled images across 22,000 concepts.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "In 2012, Hinton's team paired ImageNet with two store-bought gaming GPUs—igniting modern AI.",
+          "body": "That win proved the golden recipe—big data, neural nets, and GPUs—still powering ChatGPT today and inspiring companies like Scale AI.",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Yet amid today's AGI hype, the 'Godmother of AI' delivers a calm reality check.",
+          "body": "Calling AGI a marketing term, she notes frontier models still can't reliably count chairs in an office video or derive Newton's 17th-century laws from modern data.",
+          "claim_ids": [
+            "C6",
+            "C7"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Breaking the next frontier takes fresh paradigms—not just bigger versions of old recipes.",
+          "body": "AI is a 70-year collective relay; just as ImageNet unlocked vision, true progress requires tackling spatial and scientific reasoning head-on.",
+          "claim_ids": [
+            "C5",
+            "C6",
+            "C7"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "ImageNet",
+        "AI Winter",
+        "Golden Recipe",
+        "AGI Critique"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "series_id": "lenny-feifei-li-spatial-intelligence",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "feifei-world-models-and-marble",
+      "series_order": 2,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "不止是视频生成：李飞飞详解世界模型 Marble（提速 40 倍制片）与柏拉图洞穴寓言",
+      "core_question": "世界模型和 Sora 类视频工具有什么本质区别？一个 30 人团队 18 个月造出的 Marble 已经改写了哪些场景？",
+      "source_question_ids": [
+        "world-models-and-dna-spatial-intelligence",
+        "marble-40x-vfx-and-platos-cave",
+        "30-person-team-and-talent-war"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "大模型风靡时，李飞飞却盯着混乱的急救现场：光靠语言救不了火。",
+          "body": "2022 年起她便深思语言之外的另一半人类智能——从急救协同、建筑设计，到科学家凭二维 X 射线照片推导出 DNA 三维双螺旋，世界本质上是三维空间的，光靠文字远远不够。",
+          "claim_ids": [
+            "C8",
+            "C9"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "世界模型与 Sora 类视频模型之间，隔着一道“维度鸿沟”。",
+          "body": "她借柏拉图洞穴寓言一语道破：视频模型只是把戏剧影子投射在二维洞壁上，看一段就过去了；空间智能要的是真正重建、可交互、可推理的三维甚至四维结构世界。",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "仅 30 人团队历时一年多，World Labs 交出首个“提示词到世界”产品 Marble。",
+          "body": "一句提示词或一张图即可生成中土夏尔或任意沉浸式 3D 空间，连戴上 VR 走进去之前的点云过渡动画，都是工程师特意雕琢的惊喜；同时还支持按导演镜头轨迹导出视频。",
+          "claim_ids": [
+            "C12",
+            "C14",
+            "C15"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "一上线便惊艳四方：虚拟制片提速 40 倍，连心理医生都来找它治恐高。",
+          "body": "与索尼合作的虚拟制片团队借 Marble 将制作周期压缩 40 倍；游戏团队直接导出网格；机器人研究者拿它生成合成训练环境；更有心理学家用来做暴露疗法场景，连她朋友都立刻来电问能否治恐高症。",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "从酷玩具到基础设施：空间智能正准备同时增强机器人与人类自身。",
+          "body": "正如当年 ChatGPT 首发被当成酷玩具，30 人小团队在激烈 AI 人才战中率先迈出的 Prompt-to-World 第一步，正在把三维世界的创造权交到每个创作者、科学家与智能体手中。",
+          "claim_ids": [
+            "C8",
+            "C15"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "WorldLabs",
+        "Marble",
+        "柏拉图洞穴",
+        "空间智能"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "series_id": "lenny-feifei-li-spatial-intelligence",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "feifei-world-models-and-marble",
+      "series_order": 2,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "Beyond Video Generation: Fei-Fei Li on Marble's 40x Film Speedup & Plato's Cave",
+      "core_question": "How does a true world model differ from Sora-like video generators—and what has a 30-person team already unlocked with Marble?",
+      "source_question_ids": [
+        "world-models-and-dna-spatial-intelligence",
+        "marble-40x-vfx-and-platos-cave",
+        "30-person-team-and-talent-war"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "While chatbots boomed, Fei-Fei Li looked at chaotic fire rescues: words alone can't put out fires.",
+          "body": "From emergency response and architecture to deriving DNA's 3D double helix from a 2D X-ray, half of human intelligence lives in 3D space beyond language.",
+          "claim_ids": [
+            "C8",
+            "C9"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Plato's Cave draws the bright line between video generators and true world models.",
+          "body": "Video tools like Sora paint flat 2D shadows on a cave wall, whereas spatial intelligence creates navigable, interactive 3D/4D worlds you can reason inside—and still export as directed video.",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "In ~18 months, a 30-person team at World Labs shipped Marble—the first 'Prompt to World.'",
+          "body": "From a single prompt or image, users explore persistent 3D worlds even in VR—complete with a deliberate, Matrix-like point-cloud reveal before textures snap in.",
+          "claim_ids": [
+            "C12",
+            "C14",
+            "C15"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Early adoption stunned even its creators: 40x faster film VFX and exposure-therapy requests.",
+          "body": "Virtual-production teams working with Sony cut timelines 40x; game devs export meshes; roboticists generate synthetic rooms; and psychologists explore Marble for treating phobias like acrophobia.",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Like early ChatGPT, what looks playful today is becoming foundational infrastructure for humans and robots.",
+          "body": "World models aren't only for robots—as embodied agents ourselves, humans stand to be massively augmented in design, science, and creativity.",
+          "claim_ids": [
+            "C8",
+            "C15"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "World Labs",
+        "Marble",
+        "Plato's Cave",
+        "Spatial Intelligence"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "series_id": "lenny-feifei-li-spatial-intelligence",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "feifei-bitter-lesson-and-fearlessness",
+      "series_order": 3,
+      "revision": 1,
+      "locale": "zh",
+      "editorial_title": "为什么机器人难过自动驾驶？从“20 瓦人脑”的敬畏到李飞飞的“智力无畏”择业观",
+      "core_question": "面对机器人狂热与 AI 职场 FOMO，这位跨越学界、谷歌云与创业的“AI 教母”给出哪些清醒锚点？",
+      "source_question_ids": [
+        "humanist-not-utopian-ai",
+        "bitter-lesson-waymo-and-20w-brain",
+        "intellectual-fearlessness-and-hai"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Ben Horowitz 追问：为何单靠《苦涩的教训》堆数据在机器人还不够？",
+          "body": "大语言模型享有完美设定——输入文字、输出文字；可机器人学缺乏三维动作训练数据，就像硬要把方钉子塞进圆孔里，必须借遥操与合成数据摸索前行。",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "更残酷的参照是自动驾驶：二维平面避障的 Waymo 走了 20 年仍未全解。",
+          "body": "李飞飞点醒众人：机器人是物理系统而非纯软件。自动驾驶只是在二维平面尽量不碰东西的金属盒子，从 2005/2006 DARPA 到今天已走 20 年；三维世界主动触物的机器人只会更漫长。",
+          "claim_ids": [
+            "C11"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "越是深入造机器，她越被功耗仅 20 瓦的人脑震撼，也越坚定“以人为本”。",
+          "body": "人脑比房间里的灯泡还暗，却能优雅完成走动、抓握与共情。这让她始终自称人本主义者而非乌托邦主义者——AI 没有什么是人造的，它由人而生，必须由负责任的个体守护方向。",
+          "claim_ids": [
+            "C1",
+            "C2",
+            "C11"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "而个人如何穿越漫长技术浪潮？她的答案是贯穿一生的四个字：智力无畏。",
+          "body": "当年她敢放弃普林斯顿触手可及的终身教职转赴斯坦福，敢执掌 SAIL、进谷歌云、创 HAI 再办 World Labs，靠的就是不为潜在失败画地为牢，始终奔赴顶尖同伴与科学北极星。",
+          "claim_ids": [
+            "C16"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "给 FOMO 焦虑的 AI 年轻人三把尺子：抛开琐碎算计，只盯热情、使命与团队信任。",
+          "body": "别被铺天盖地的热度和复杂职业等式困住：找到真正点燃你的北极星、认同的使命和值得托付的团队，既对技术怀抱智力无畏，也对人类福祉保持敬畏与担当。",
+          "claim_ids": [
+            "C1",
+            "C17"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "苦涩的教训",
+        "智力无畏",
+        "20瓦人脑",
+        "AI择业"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "series_id": "lenny-feifei-li-spatial-intelligence",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "feifei-bitter-lesson-and-fearlessness",
+      "series_order": 3,
+      "revision": 1,
+      "locale": "en",
+      "editorial_title": "Why Robotics Beats Waymo in Difficulty—and Fei-Fei Li's 'Intellectual Fearlessness'",
+      "core_question": "Amid robotics hype and AI career FOMO, what timeless anchors does Fei-Fei Li offer builders and young talent?",
+      "source_question_ids": [
+        "humanist-not-utopian-ai",
+        "bitter-lesson-waymo-and-20w-brain",
+        "intellectual-fearlessness-and-hai"
+      ],
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Ben Horowitz asked the sharpest robotics question: why isn't scaling data enough yet?",
+          "body": "LLMs enjoy text-in, text-out alignment, whereas robotics lacks 3D action data—'forcing a square peg into a round hole' until teleoperation and synthetic worlds bridge the gap.",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Even simpler 2D self-driving cars took 20 years from DARPA to Waymo—and aren't done.",
+          "body": "Because robots are physical systems making 3D contact rather than 2D metal boxes avoiding obstacles, hardware, supply chains, and safety make the journey far steeper than LLMs.",
+          "claim_ids": [
+            "C11"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Building machines only deepened her awe for our 20-watt brain—and her humanist ethos.",
+          "body": "Dimmer than a room lightbulb yet vastly more capable, the human brain anchors her conviction that 'nothing is artificial about AI' and responsible humans must steer this double-edged tech.",
+          "claim_ids": [
+            "C1",
+            "C2",
+            "C11"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Across Princeton, Stanford SAIL, Google Cloud, and World Labs, one trait guided her: intellectual fearlessness.",
+          "body": "She risked near-certain tenure to chase great people and bold missions—refusing to let lists of possible failures paralyze creation.",
+          "claim_ids": [
+            "C16"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Her cure for AI career FOMO: drop micro-calculations and optimize for passion, mission, and team trust.",
+          "body": "Stay fearless in pursuing bold frontiers while grounding every choice in people you trust and human-centered impact.",
+          "claim_ids": [
+            "C1",
+            "C17"
+          ]
+        }
+      ],
+      "topic_tags": [
+        "Bitter Lesson",
+        "Intellectual Fearlessness",
+        "20-Watt Brain",
+        "Career Advice"
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-feifei-li-world-models",
+      "status": "draft",
+      "series_id": "lenny-feifei-li-spatial-intelligence",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T16:29:59+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "C1: speaker '李飞飞' is inferred from unlabeled transcript (P18)",
+    "C2: speaker '李飞飞' is inferred from unlabeled transcript (P21)",
+    "C3: speaker '李飞飞' is inferred from unlabeled transcript (P39)",
+    "C4: speaker '李飞飞' is inferred from unlabeled transcript (P42)",
+    "C5: speaker '李飞飞' is inferred from unlabeled transcript (P49)",
+    "C6: speaker '李飞飞' is inferred from unlabeled transcript (P58)",
+    "C7: speaker '李飞飞' is inferred from unlabeled transcript (P64)",
+    "C8: speaker '李飞飞' is inferred from unlabeled transcript (P76)",
+    "C9: speaker '李飞飞' is inferred from unlabeled transcript (P83)",
+    "C10: speaker '李飞飞' is inferred from unlabeled transcript (P95)",
+    "C11: speaker '李飞飞' is inferred from unlabeled transcript (P97)",
+    "C12: speaker '李飞飞' is inferred from unlabeled transcript (P106)",
+    "C13: speaker '李飞飞' is inferred from unlabeled transcript (P119)",
+    "C14: speaker '李飞飞' is inferred from unlabeled transcript (P132)",
+    "C15: speaker '李飞飞' is inferred from unlabeled transcript (P138)",
+    "C16: speaker '李飞飞' is inferred from unlabeled transcript (P150)",
+    "C17: speaker '李飞飞' is inferred from unlabeled transcript (P156)"
+  ],
+  "transcript_sha256": "a5e776e5a4ba8b9c6848c5857f90c07d007fb1467abc96f512ba8145a28948f3",
+  "library_meta": {
+    "episode_slug": "lenny-feifei-li-world-models",
+    "added_at": "2026-12-09T16:36:17+00:00",
+    "week": "2026-W50",
+    "editor_note": "AI 教母李飞飞做客 Lenny：ImageNet 破局、World Labs 商业世界模型 Marble 与以人为本 AI",
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_run": "lenny-feifei-li-world-models-full-r1"
+  }
+}

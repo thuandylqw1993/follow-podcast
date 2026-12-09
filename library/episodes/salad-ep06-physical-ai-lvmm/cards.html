@@ -1,0 +1,763 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>《沙拉看世界》Ep06：AI 能像我们一样看见和理解这个世界吗？Physical AI、空间智能与 LVMM 视觉记忆 · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1a1917;     /* 主文字 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片边框 */
+  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
+  --accent-soft: #eff6ff;      /* 主强调浅底 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.35rem;       /* 故事卡标题字号 */
+  --body-size: 0.96rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #121211;
+    --bg-card: #1c1b19;
+    --bg-subtle: #252420;
+    --bg-pill: #2c2a26;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b2a8;
+    --text-muted: #8e887e;
+    --border-color: #312f2a;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --pot-high-bg: #14532d;
+    --pot-high-fg: #bbf7d0;
+    --pot-medium-bg: #78350f;
+    --pot-medium-fg: #fde68a;
+    --pot-low-bg: #292524;
+    --pot-low-fg: #d6d3d1;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #121211;
+  --bg-card: #1c1b19;
+  --bg-subtle: #252420;
+  --bg-pill: #2c2a26;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b2a8;
+  --text-muted: #8e887e;
+  --border-color: #312f2a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --pot-high-bg: #14532d;
+  --pot-high-fg: #bbf7d0;
+  --pot-medium-bg: #78350f;
+  --pot-medium-fg: #fde68a;
+  --pot-low-bg: #292524;
+  --pot-low-fg: #d6d3d1;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 8px 0;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fp-section {
+  margin-bottom: 36px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: 1fr;
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"] {
+  display: none;
+}
+
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+.fp-pill--jump {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fp-card-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 4px 0 4px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+
+/* ============================================================================
+   Theme Preset: warm-editorial（暖纸编辑风 · 默认）
+   适合：深度访谈精读、人物故事、双语知识卡片
+   ============================================================================ */
+:root {
+  --bg-page: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-pill: #ece9e1;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-color: #e4e0d8;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+
+  --stage-start: #0f766e;
+  --stage-obstacle: #b45309;
+  --stage-conflict: #be123c;
+  --stage-turn: #6d28d9;
+  --stage-development: #1d4ed8;
+
+  --card-radius: 16px;
+  --inner-radius: 10px;
+}
+
+.fp-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <h1 class="fp-episode-title">
+        <a href="#" target="_blank" rel="noopener noreferrer">《沙拉看世界》Ep06：AI 能像我们一样看见和理解这个世界吗？Physical AI、空间智能与 LVMM 视觉记忆</a>
+      </h1>
+      <p class="fp-episode-meta">沙拉看世界 Salad · Andy（Host (《沙拉看世界》主播)）、Sunyi（Host (《沙拉看世界》主播)） · 2026-12-10 · 本次核对范围 / Reviewed range · P1–P135</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-btn-group"><button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button></div></nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (7)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · 2026 CES 上黄仁勋、苏姿丰、李飞飞为何同时聚焦 Physical AI？它和具身智能谁是谁的子集？
+核心回应：三巨头共同指向把 AI 从“只会写诗的文青”变成“能下地干活的壮劳力”；Physical AI 是涵盖智能工厂、自动驾驶与机器人的大范畴，具身智能则是其强调拥有物理实体、从真实触碰交互中学习的核心子路径。
+- 2026 CES 三段锚点：黄仁勋把 Physical AI 整合进西门子工厂、苏姿丰提出 10,000 倍 Yottaflop 算力目标、李飞飞指出空间与物理智能是下一前沿。
+- Physical AI 是大范畴，具身智能是核心路径：不通过物理实体交互，AI 永远无法真正理解重力或摩擦力。
+“这些技术正在把 AI 从“只会写诗的文青”变成“能下地干活的壮劳力”” — Andy (P18)
+结论边界：开场金句为节目摘引 2026 CES 公开演讲片段整理。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P2–P25</span><span class="fp-pill">PhysicalAI</span><span class="fp-pill">具身智能</span><span class="fp-pill">CES2026</span><span class="fp-pill">空间智能</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">2026 CES 上黄仁勋、苏姿丰、李飞飞为何同时聚焦 Physical AI？它和具身智能谁是谁的子集？</h3><p class="fp-answer"><strong>核心回应：</strong>三巨头共同指向把 AI 从“只会写诗的文青”变成“能下地干活的壮劳力”；Physical AI 是涵盖智能工厂、自动驾驶与机器人的大范畴，具身智能则是其强调拥有物理实体、从真实触碰交互中学习的核心子路径。</p><ul class="fp-points"><li>2026 CES 三段锚点：黄仁勋把 Physical AI 整合进西门子工厂、苏姿丰提出 10,000 倍 Yottaflop 算力目标、李飞飞指出空间与物理智能是下一前沿。<span class="fp-claim-tag">(C1)</span></li><li>Physical AI 是大范畴，具身智能是核心路径：不通过物理实体交互，AI 永远无法真正理解重力或摩擦力。<span class="fp-claim-tag">(C2)</span></li></ul><blockquote class="fp-quote">“这些技术正在把 AI 从“只会写诗的文青”变成“能下地干活的壮劳力””<cite class="fp-quote-cite">— Andy (P18)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>开场金句为节目摘引 2026 CES 公开演讲片段整理。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · Why did Jensen Huang, Lisa Su, and Fei-Fei Li all spotlight Physical AI at CES 2026—and how does it differ from Embodied AI?
+Core Answer：All three leaders point to turning AI from digital text generators into real-world workers. Physical AI is the umbrella covering smart factories, AVs, and robots, while Embodied AI is its core subset requiring a physical body to learn gravity and friction through interaction.
+- CES 2026 triad: Jensen Huang integrates Physical AI with Siemens factories, Lisa Su targets 10,000x Yottaflop compute, and Fei-Fei Li highlights spatial/physical intelligence.
+- Physical AI spans factories, AVs, and robots; Embodied AI is the subset insisting on a physical body to learn physics via real-world contact.
+“这些技术正在把 AI 从“只会写诗的文青”变成“能下地干活的壮劳力”” — Andy (P18)
+Boundary：Opening quotes summarize public 2026 CES keynote and interview highlights.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><span class="fp-pill fp-pill--mono">P2–P25</span><span class="fp-pill">Physical AI</span><span class="fp-pill">Embodied AI</span><span class="fp-pill">CES 2026</span><span class="fp-pill">Spatial Intelligence</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why did Jensen Huang, Lisa Su, and Fei-Fei Li all spotlight Physical AI at CES 2026—and how does it differ from Embodied AI?</h3><p class="fp-answer"><strong>Core Answer：</strong>All three leaders point to turning AI from digital text generators into real-world workers. Physical AI is the umbrella covering smart factories, AVs, and robots, while Embodied AI is its core subset requiring a physical body to learn gravity and friction through interaction.</p><ul class="fp-points"><li>CES 2026 triad: Jensen Huang integrates Physical AI with Siemens factories, Lisa Su targets 10,000x Yottaflop compute, and Fei-Fei Li highlights spatial/physical intelligence.<span class="fp-claim-tag">(C1)</span></li><li>Physical AI spans factories, AVs, and robots; Embodied AI is the subset insisting on a physical body to learn physics via real-world contact.<span class="fp-claim-tag">(C2)</span></li></ul><blockquote class="fp-quote">“这些技术正在把 AI 从“只会写诗的文青”变成“能下地干活的壮劳力””<p class="fp-quote-trans">These technologies are turning AI from a poetry-writing aesthete into a hands-on physical worker.</p><cite class="fp-quote-cite">— Andy (P18)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Opening quotes summarize public 2026 CES keynote and interview highlights.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · 世界模型、VLM 与 VLA 怎么分工？为什么眼下“先做好 VLM 再接 Action Head”更务实？
+核心回应：世界模型提供预测物理因果的空间底座；VLM 是“大脑”负责看懂环境并下指令，VLA 是“小脑”直接输出机械臂动作；由于三维动作训练数据极度稀缺，先做好 VLM 大脑再接动作头比空谈端到端 VLA 更务实。
+- 从 2006 年 ImageNet 到 2024 年 World Labs，世界模型让 AI 不只识物更能预测动作引发的空间因果变化。
+- VLM 输出文本逻辑（观察员/大脑），VLA 直接输出机械臂坐标与力度（小脑）；动作数据稀缺使“VLM + Action Head”成为当下务实路线。
+“所以现在更务实的技术路线是：先把VLM做好，再加action head” — Sunyi (P44)
+结论边界：关于市面纯 VLA 能力有限系主播综合业内专家访谈观察。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P26–P44</span><span class="fp-pill">世界模型</span><span class="fp-pill">VLM</span><span class="fp-pill">VLA</span><span class="fp-pill">具身大脑</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">世界模型、VLM 与 VLA 怎么分工？为什么眼下“先做好 VLM 再接 Action Head”更务实？</h3><p class="fp-answer"><strong>核心回应：</strong>世界模型提供预测物理因果的空间底座；VLM 是“大脑”负责看懂环境并下指令，VLA 是“小脑”直接输出机械臂动作；由于三维动作训练数据极度稀缺，先做好 VLM 大脑再接动作头比空谈端到端 VLA 更务实。</p><ul class="fp-points"><li>从 2006 年 ImageNet 到 2024 年 World Labs，世界模型让 AI 不只识物更能预测动作引发的空间因果变化。<span class="fp-claim-tag">(C3)</span></li><li>VLM 输出文本逻辑（观察员/大脑），VLA 直接输出机械臂坐标与力度（小脑）；动作数据稀缺使“VLM + Action Head”成为当下务实路线。<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“所以现在更务实的技术路线是：先把VLM做好，再加action head”<cite class="fp-quote-cite">— Sunyi (P44)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>关于市面纯 VLA 能力有限系主播综合业内专家访谈观察。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · How do World Models, VLM, and VLA divide labor—and why is &#x27;VLM + Action Head&#x27; more practical today?
+Core Answer：World models provide causal 3D simulation; VLM acts as the &#x27;brain&#x27; perceiving scenes and planning, while VLA acts as the &#x27;cerebellum&#x27; outputting motor actions. Because 3D action data is scarce, building strong VLMs plus an action head beats immature end-to-end VLAs.
+- From ImageNet to World Labs, world models elevate AI from object recognition to predicting 3D physical cause-and-effect.
+- VLM perceives and plans while VLA outputs motor controls; scarce 3D action data makes &#x27;VLM + action head&#x27; today&#x27;s pragmatic path.
+“所以现在更务实的技术路线是：先把VLM做好，再加action head” — Sunyi (P44)
+Boundary：Observations on current VLA limitations reflect interviews with robotics practitioners.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P26–P44</span><span class="fp-pill">World Models</span><span class="fp-pill">VLM</span><span class="fp-pill">VLA</span><span class="fp-pill">Embodied Brain</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How do World Models, VLM, and VLA divide labor—and why is &#x27;VLM + Action Head&#x27; more practical today?</h3><p class="fp-answer"><strong>Core Answer：</strong>World models provide causal 3D simulation; VLM acts as the &#x27;brain&#x27; perceiving scenes and planning, while VLA acts as the &#x27;cerebellum&#x27; outputting motor actions. Because 3D action data is scarce, building strong VLMs plus an action head beats immature end-to-end VLAs.</p><ul class="fp-points"><li>From ImageNet to World Labs, world models elevate AI from object recognition to predicting 3D physical cause-and-effect.<span class="fp-claim-tag">(C3)</span></li><li>VLM perceives and plans while VLA outputs motor controls; scarce 3D action data makes &#x27;VLM + action head&#x27; today&#x27;s pragmatic path.<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“所以现在更务实的技术路线是：先把VLM做好，再加action head”<p class="fp-quote-trans">Today&#x27;s more pragmatic technical route is to nail the VLM first, then attach an action head.</p><cite class="fp-quote-cite">— Sunyi (P44)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Observations on current VLA limitations reflect interviews with robotics practitioners.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q3 · 视觉 AI 为何像“金鱼看完就忘”？Memories.ai 的 LVMM 视觉记忆为何可能是下一个 ImageNet 时刻？
+核心回应：通用模型上下文有限且 RAG 只是静态快照，导致 AI 能看却不记得；前 Meta 智能眼镜团队打造的 LVMM 2.0 把连续视频压缩为可亚秒检索的“情节记忆”，已联手高通跑端侧并接入英伟达生态，靠真实设备积累的数据飞轮构建护城河。
+- 前 Meta Ray-Ban 视觉团队创办 Memories.ai，针对“AI 能看但不记得”提出具备时间、空间、上下文的“情节记忆”以取代静态 RAG 快照。
+- LVMM 2.0 将视频编码为语义锚点，联手高通端侧落地并接入英伟达 Cosmos/Metropolis，真实穿戴与机器人积累的数据飞轮才是深护城河。
+- 通用模型迈向具身大脑必须补齐“视觉识别 → 视觉记忆 → 时序空间规划”三步，否则苹果与水杯永远只是数字。
+“他们在那段经历里发现了一个根本性的问题：AI能看，但它不记得” — Andy (P30)
+结论边界：“无限视频上下文”与“下一个 ImageNet 时刻”属 Memories.ai 公开宣称及主播原创产业判断。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P45–P74</span><span class="fp-pill">LVMM</span><span class="fp-pill">视觉记忆</span><span class="fp-pill">MemoriesAI</span><span class="fp-pill">数据飞轮</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">视觉 AI 为何像“金鱼看完就忘”？Memories.ai 的 LVMM 视觉记忆为何可能是下一个 ImageNet 时刻？</h3><p class="fp-answer"><strong>核心回应：</strong>通用模型上下文有限且 RAG 只是静态快照，导致 AI 能看却不记得；前 Meta 智能眼镜团队打造的 LVMM 2.0 把连续视频压缩为可亚秒检索的“情节记忆”，已联手高通跑端侧并接入英伟达生态，靠真实设备积累的数据飞轮构建护城河。</p><ul class="fp-points"><li>前 Meta Ray-Ban 视觉团队创办 Memories.ai，针对“AI 能看但不记得”提出具备时间、空间、上下文的“情节记忆”以取代静态 RAG 快照。<span class="fp-claim-tag">(C5)</span></li><li>LVMM 2.0 将视频编码为语义锚点，联手高通端侧落地并接入英伟达 Cosmos/Metropolis，真实穿戴与机器人积累的数据飞轮才是深护城河。<span class="fp-claim-tag">(C6)</span></li><li>通用模型迈向具身大脑必须补齐“视觉识别 → 视觉记忆 → 时序空间规划”三步，否则苹果与水杯永远只是数字。<span class="fp-claim-tag">(C7)</span></li></ul><blockquote class="fp-quote">“他们在那段经历里发现了一个根本性的问题：AI能看，但它不记得”<cite class="fp-quote-cite">— Andy (P30)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“无限视频上下文”与“下一个 ImageNet 时刻”属 Memories.ai 公开宣称及主播原创产业判断。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q3 · Why do vision AIs forget like goldfish—and why could Memories.ai&#x27;s LVMM be the next ImageNet moment?
+Core Answer：General models have finite windows and RAG only fetches static snapshots. Built by ex-Meta Ray-Ban AI engineers, Memories.ai&#x27;s LVMM 2.0 turns video streams into sub-second episodic memory—running on-device with Qualcomm and plugged into Nvidia to build an uncopiable real-world data flywheel.
+- Founded by ex-Meta Ray-Ban vision leads, Memories.ai tackles &#x27;AI sees but forgets&#x27; with episodic memory (time, space, context) beyond static RAG.
+- LVMM 2.0 encodes streams into semantic anchors, runs on-device via Qualcomm, integrates with Nvidia Cosmos/Metropolis, and builds a real-world data flywheel.
+- Turning general models into robot brains requires vision → visual memory → spatiotemporal planning so objects aren&#x27;t just abstract numbers.
+“他们在那段经历里发现了一个根本性的问题：AI能看，但它不记得” — Andy (P30)
+Boundary：&#x27;Infinite video context&#x27; reflects company claims; calling it &#x27;the next ImageNet moment&#x27; is the hosts&#x27; analytical judgment.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P45–P74</span><span class="fp-pill">LVMM</span><span class="fp-pill">Visual Memory</span><span class="fp-pill">Memories.ai</span><span class="fp-pill">Data Flywheel</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why do vision AIs forget like goldfish—and why could Memories.ai&#x27;s LVMM be the next ImageNet moment?</h3><p class="fp-answer"><strong>Core Answer：</strong>General models have finite windows and RAG only fetches static snapshots. Built by ex-Meta Ray-Ban AI engineers, Memories.ai&#x27;s LVMM 2.0 turns video streams into sub-second episodic memory—running on-device with Qualcomm and plugged into Nvidia to build an uncopiable real-world data flywheel.</p><ul class="fp-points"><li>Founded by ex-Meta Ray-Ban vision leads, Memories.ai tackles &#x27;AI sees but forgets&#x27; with episodic memory (time, space, context) beyond static RAG.<span class="fp-claim-tag">(C5)</span></li><li>LVMM 2.0 encodes streams into semantic anchors, runs on-device via Qualcomm, integrates with Nvidia Cosmos/Metropolis, and builds a real-world data flywheel.<span class="fp-claim-tag">(C6)</span></li><li>Turning general models into robot brains requires vision → visual memory → spatiotemporal planning so objects aren&#x27;t just abstract numbers.<span class="fp-claim-tag">(C7)</span></li></ul><blockquote class="fp-quote">“他们在那段经历里发现了一个根本性的问题：AI能看，但它不记得”<p class="fp-quote-trans">Through that experience they uncovered a fundamental flaw: AI can see, but it cannot remember.</p><cite class="fp-quote-cite">— Andy (P30)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>&#x27;Infinite video context&#x27; reflects company claims; calling it &#x27;the next ImageNet moment&#x27; is the hosts&#x27; analytical judgment.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q4 · 为什么英伟达和 AMD 今年集体“梭哈” Physical AI？两大巨头打法有何不同？
+核心回应：互联网文本快被吃光、物理交互数据却无限，且 Physical AI 直指万亿美元蓝领与高危重工业替代市场；英伟达自建全栈闭环同时投资 World Labs 两边买期权，AMD 则投 World Labs 试图用 MI300X 侧翼打破硬件绑定。
+- 文本算力红利见顶，物理交互数据无限且切入石油、矿井、高压电等数万亿蓝领高危市场；英伟达全栈通吃+双边押注，AMD 借投 World Labs 侧翼突围。
+“互联网上的文本数据快被大模型吃光了。但物理世界的交互数据是无限的” — Andy (P83)
+结论边界：“文本算力红利快到头”与巨头博弈分析系节目核心推演观点。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P75–P88</span><span class="fp-pill">英伟达</span><span class="fp-pill">AMD</span><span class="fp-pill">物理数据</span><span class="fp-pill">算力引擎</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么英伟达和 AMD 今年集体“梭哈” Physical AI？两大巨头打法有何不同？</h3><p class="fp-answer"><strong>核心回应：</strong>互联网文本快被吃光、物理交互数据却无限，且 Physical AI 直指万亿美元蓝领与高危重工业替代市场；英伟达自建全栈闭环同时投资 World Labs 两边买期权，AMD 则投 World Labs 试图用 MI300X 侧翼打破硬件绑定。</p><ul class="fp-points"><li>文本算力红利见顶，物理交互数据无限且切入石油、矿井、高压电等数万亿蓝领高危市场；英伟达全栈通吃+双边押注，AMD 借投 World Labs 侧翼突围。<span class="fp-claim-tag">(C8)</span></li></ul><blockquote class="fp-quote">“互联网上的文本数据快被大模型吃光了。但物理世界的交互数据是无限的”<cite class="fp-quote-cite">— Andy (P83)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>“文本算力红利快到头”与巨头博弈分析系节目核心推演观点。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q4 · Why are Nvidia and AMD both going all-in on Physical AI—and how do their strategies diverge?
+Core Answer：Internet text is running out while physical interaction data is infinite—unlocking a multi-trillion-dollar heavy-industry labor market. Nvidia builds an end-to-end closed stack while also investing in World Labs to hedge both sides; AMD backs World Labs to run world models on MI300X and break Nvidia lock-in.
+- With text data peaking, infinite physical interaction data powers a multi-trillion heavy-industry market; Nvidia owns the full stack and hedges via World Labs, while AMD backs World Labs on MI300X.
+“互联网上的文本数据快被大模型吃光了。但物理世界的交互数据是无限的” — Andy (P83)
+Boundary：Strategic framing of Nvidia vs. AMD hedging is the hosts&#x27; industry analysis.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P75–P88</span><span class="fp-pill">Nvidia</span><span class="fp-pill">AMD</span><span class="fp-pill">Physical Data</span><span class="fp-pill">Compute Engine</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why are Nvidia and AMD both going all-in on Physical AI—and how do their strategies diverge?</h3><p class="fp-answer"><strong>Core Answer：</strong>Internet text is running out while physical interaction data is infinite—unlocking a multi-trillion-dollar heavy-industry labor market. Nvidia builds an end-to-end closed stack while also investing in World Labs to hedge both sides; AMD backs World Labs to run world models on MI300X and break Nvidia lock-in.</p><ul class="fp-points"><li>With text data peaking, infinite physical interaction data powers a multi-trillion heavy-industry market; Nvidia owns the full stack and hedges via World Labs, while AMD backs World Labs on MI300X.<span class="fp-claim-tag">(C8)</span></li></ul><blockquote class="fp-quote">“互联网上的文本数据快被大模型吃光了。但物理世界的交互数据是无限的”<p class="fp-quote-trans">Internet text data is nearly exhausted by LLMs—but physical-world interaction data is infinite.</p><cite class="fp-quote-cite">— Andy (P83)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Strategic framing of Nvidia vs. AMD hedging is the hosts&#x27; industry analysis.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q5 · Physical AI 最务实的四条商业路径是什么？为什么说中国市场是硅谷忽视的战略窗口？
+核心回应：遵循“大厂做通用、创业用专业化打败通用化”，四条路径分别是 3D 工具化（游戏降本 10 倍）、可穿戴 ARM 式嵌入层、激活 600 亿视频监控存量与机器人仿真卖水；中国坐拥宇树/智元等硬件极速迭代与最密制造业，却急缺视觉感知与记忆层。
+- 四条落地路径：千亿 3D 工具（独立游戏降本 10 倍）、可穿戴 ARM 平台层、600 亿监控存量激活（AI 化不足 10%）、机器人仿真数据卖水。
+- 中国将具身智能列为 2025–2030 国家战略，宇树/智元/银河通用/傅利叶硬件狂奔却普遍缺视觉记忆层，且语言文化政策形成天然护城河。
+“大公司做通用基础模型 → 创业公司在垂直场景做深 → 用专业化打败通用化” — Andy (P93)
+结论边界：2030 年千亿 3D 市场、600 亿监控市场及独立游戏降本 10 倍系节目引述的行业预测与案例估算。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P89–P110</span><span class="fp-pill">商业路径</span><span class="fp-pill">ARM模式</span><span class="fp-pill">视频监控</span><span class="fp-pill">中国具身智能</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">Physical AI 最务实的四条商业路径是什么？为什么说中国市场是硅谷忽视的战略窗口？</h3><p class="fp-answer"><strong>核心回应：</strong>遵循“大厂做通用、创业用专业化打败通用化”，四条路径分别是 3D 工具化（游戏降本 10 倍）、可穿戴 ARM 式嵌入层、激活 600 亿视频监控存量与机器人仿真卖水；中国坐拥宇树/智元等硬件极速迭代与最密制造业，却急缺视觉感知与记忆层。</p><ul class="fp-points"><li>四条落地路径：千亿 3D 工具（独立游戏降本 10 倍）、可穿戴 ARM 平台层、600 亿监控存量激活（AI 化不足 10%）、机器人仿真数据卖水。<span class="fp-claim-tag">(C9)</span></li><li>中国将具身智能列为 2025–2030 国家战略，宇树/智元/银河通用/傅利叶硬件狂奔却普遍缺视觉记忆层，且语言文化政策形成天然护城河。<span class="fp-claim-tag">(C10)</span></li></ul><blockquote class="fp-quote">“大公司做通用基础模型 → 创业公司在垂直场景做深 → 用专业化打败通用化”<cite class="fp-quote-cite">— Andy (P93)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>2030 年千亿 3D 市场、600 亿监控市场及独立游戏降本 10 倍系节目引述的行业预测与案例估算。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q5 · What are the four most practical Physical AI business paths—and why is China an overlooked strategic window?
+Core Answer：Following &#x27;giants build general models, startups win verticals,&#x27; four paths stand out: 3D creation tools (10x cheaper game scenes), ARM-like wearable layers, activating $60B legacy surveillance cameras (&lt;10% AI-penetrated), and sim-data &#x27;water selling.&#x27; China&#x27;s fast-iterating robotics firms urgently need vision/memory layers.
+- Four commercial paths: $100B 3D tools (10x game savings), ARM-like wearable layers, upgrading $60B surveillance (&lt;10% AI), and sim training data.
+- China treats Embodied AI as a 2025–2030 national strategy: fast hardware makers (Unitree, Agibot, Galbot, Fourier) lack mature vision/memory layers inside a localized moat.
+“大公司做通用基础模型 → 创业公司在垂直场景做深 → 用专业化打败通用化” — Andy (P93)
+Boundary：Market-size projections ($100B 3D, $60B surveillance) and 10x game savings are directional industry estimates cited in the script.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P89–P110</span><span class="fp-pill">Business Models</span><span class="fp-pill">ARM Model</span><span class="fp-pill">Video AI</span><span class="fp-pill">China Robotics</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What are the four most practical Physical AI business paths—and why is China an overlooked strategic window?</h3><p class="fp-answer"><strong>Core Answer：</strong>Following &#x27;giants build general models, startups win verticals,&#x27; four paths stand out: 3D creation tools (10x cheaper game scenes), ARM-like wearable layers, activating $60B legacy surveillance cameras (&lt;10% AI-penetrated), and sim-data &#x27;water selling.&#x27; China&#x27;s fast-iterating robotics firms urgently need vision/memory layers.</p><ul class="fp-points"><li>Four commercial paths: $100B 3D tools (10x game savings), ARM-like wearable layers, upgrading $60B surveillance (&lt;10% AI), and sim training data.<span class="fp-claim-tag">(C9)</span></li><li>China treats Embodied AI as a 2025–2030 national strategy: fast hardware makers (Unitree, Agibot, Galbot, Fourier) lack mature vision/memory layers inside a localized moat.<span class="fp-claim-tag">(C10)</span></li></ul><blockquote class="fp-quote">“大公司做通用基础模型 → 创业公司在垂直场景做深 → 用专业化打败通用化”<p class="fp-quote-trans">Big tech builds general foundation models; startups go deep in verticals and beat generality with specialization.</p><cite class="fp-quote-cite">— Andy (P93)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Market-size projections ($100B 3D, $60B surveillance) and 10x game savings are directional industry estimates cited in the script.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q6 · 为什么具身智能比语言模型难得多？“苦涩的教训”和 Waymo 20 年长征带来什么警醒？
+核心回应：语言模型训练数据与输出同为文字，而机器人缺乏三维动作数据如同“方钉塞圆孔”；且机器人属物理系统，连二维平面不碰东西的自动驾驶 Waymo 都走了 20 年仍未完全搞定，三维主动接触物体的机器人更需敬畏 20 瓦人脑。
+- 引用 Sutton《苦涩的教训》与李飞飞分析：机器人缺乏三维世界动作数据，须靠遥操与合成数据补足，大数据范式在机器人领域尚未彻底验证。
+- 自动驾驶只是二维平面避免碰撞的金属盒子，从 2005/2006 DARPA 到 Waymo 走了 20 年；三维主动接触的机器人更复杂，反衬出 20 瓦人脑之奇迹。
+“机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型” — Sunyi (P116)
+结论边界：本节核心论点主要转述自李飞飞关于《苦涩的教训》与自动驾驶 20 年历史的公开访谈。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P111–P120</span><span class="fp-pill">苦涩的教训</span><span class="fp-pill">Waymo</span><span class="fp-pill">数据缺口</span><span class="fp-pill">20瓦人脑</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么具身智能比语言模型难得多？“苦涩的教训”和 Waymo 20 年长征带来什么警醒？</h3><p class="fp-answer"><strong>核心回应：</strong>语言模型训练数据与输出同为文字，而机器人缺乏三维动作数据如同“方钉塞圆孔”；且机器人属物理系统，连二维平面不碰东西的自动驾驶 Waymo 都走了 20 年仍未完全搞定，三维主动接触物体的机器人更需敬畏 20 瓦人脑。</p><ul class="fp-points"><li>引用 Sutton《苦涩的教训》与李飞飞分析：机器人缺乏三维世界动作数据，须靠遥操与合成数据补足，大数据范式在机器人领域尚未彻底验证。<span class="fp-claim-tag">(C11)</span></li><li>自动驾驶只是二维平面避免碰撞的金属盒子，从 2005/2006 DARPA 到 Waymo 走了 20 年；三维主动接触的机器人更复杂，反衬出 20 瓦人脑之奇迹。<span class="fp-claim-tag">(C12)</span></li></ul><blockquote class="fp-quote">“机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型”<cite class="fp-quote-cite">— Sunyi (P116)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>本节核心论点主要转述自李飞飞关于《苦涩的教训》与自动驾驶 20 年历史的公开访谈。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q6 · Why is Embodied AI far harder than LLMs—what do the &#x27;Bitter Lesson&#x27; and Waymo&#x27;s 20-year road warn?
+Core Answer：LLMs align text inputs with text outputs, whereas robotics lacks 3D action data—&#x27;forcing a square peg into a round hole.&#x27; As physical systems, even 2D non-contact autonomous cars (Waymo) took 20 years and aren&#x27;t fully solved; 3D contact-rich robots make our 20-watt human brain all the more awe-inspiring.
+- Citing Sutton&#x27;s Bitter Lesson and Fei-Fei Li: lacking 3D action training data forces teleoperation and synthetic data—whether pure scaling suffices remains unproven.
+- Autonomous driving (2D metal boxes avoiding contact) took 20 years from DARPA to Waymo; 3D contact-rich robotics highlights the miracle of our 20-watt brain.
+“机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型” — Sunyi (P116)
+Boundary：This section largely synthesizes Dr. Fei-Fei Li&#x27;s public commentary on the Bitter Lesson and Waymo&#x27;s 20-year arc.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P111–P120</span><span class="fp-pill">Bitter Lesson</span><span class="fp-pill">Waymo</span><span class="fp-pill">Action Data Gap</span><span class="fp-pill">20-Watt Brain</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why is Embodied AI far harder than LLMs—what do the &#x27;Bitter Lesson&#x27; and Waymo&#x27;s 20-year road warn?</h3><p class="fp-answer"><strong>Core Answer：</strong>LLMs align text inputs with text outputs, whereas robotics lacks 3D action data—&#x27;forcing a square peg into a round hole.&#x27; As physical systems, even 2D non-contact autonomous cars (Waymo) took 20 years and aren&#x27;t fully solved; 3D contact-rich robots make our 20-watt human brain all the more awe-inspiring.</p><ul class="fp-points"><li>Citing Sutton&#x27;s Bitter Lesson and Fei-Fei Li: lacking 3D action training data forces teleoperation and synthetic data—whether pure scaling suffices remains unproven.<span class="fp-claim-tag">(C11)</span></li><li>Autonomous driving (2D metal boxes avoiding contact) took 20 years from DARPA to Waymo; 3D contact-rich robotics highlights the miracle of our 20-watt brain.<span class="fp-claim-tag">(C12)</span></li></ul><blockquote class="fp-quote">“机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型”<p class="fp-quote-trans">Robots are physical systems—far closer to self-driving cars than to large language models.</p><cite class="fp-quote-cite">— Sunyi (P116)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>This section largely synthesizes Dr. Fei-Fei Li&#x27;s public commentary on the Bitter Lesson and Waymo&#x27;s 20-year arc.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q7 · 当 AI 拥有世界观与超强记忆，人还剩下什么？为什么“效率”反而是深度思考与创新的敌人？
+核心回应：人类须保住独立打草稿与筛选判断的能力，把 AI 当“思考伙伴（Thought Partner）”而非指挥官；过度迷信效率会扼杀深度思考、阻断情绪疗愈所需的沉浸体验，并抹杀依赖“不可预测性”的真正创新。
+- 用 AI 前先有独立思考并保有独立完成草稿的能力，才能像批论文的老师一样筛选 AI，让它做 Thought Partner 而非 Commander。
+- 效率并非越高越好：它会伤害深度思考；AI 秒回安抚阻断心理疗愈的情绪沉浸；AI 只能从过去数据外推，而创新恰恰需要与效率对立的“不可预测性”。
+“希望AI是一个我的thought partner而不是一个commander” — Sunyi (P126)
+结论边界：结尾同时提及 OpenClaw 等高效率工具带来的生活失控焦虑，作为节目下期选题铺垫。
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P121–P135</span><span class="fp-pill">ThoughtPartner</span><span class="fp-pill">效率陷阱</span><span class="fp-pill">深度思考</span><span class="fp-pill">人类创新</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">当 AI 拥有世界观与超强记忆，人还剩下什么？为什么“效率”反而是深度思考与创新的敌人？</h3><p class="fp-answer"><strong>核心回应：</strong>人类须保住独立打草稿与筛选判断的能力，把 AI 当“思考伙伴（Thought Partner）”而非指挥官；过度迷信效率会扼杀深度思考、阻断情绪疗愈所需的沉浸体验，并抹杀依赖“不可预测性”的真正创新。</p><ul class="fp-points"><li>用 AI 前先有独立思考并保有独立完成草稿的能力，才能像批论文的老师一样筛选 AI，让它做 Thought Partner 而非 Commander。<span class="fp-claim-tag">(C13)</span></li><li>效率并非越高越好：它会伤害深度思考；AI 秒回安抚阻断心理疗愈的情绪沉浸；AI 只能从过去数据外推，而创新恰恰需要与效率对立的“不可预测性”。<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“希望AI是一个我的thought partner而不是一个commander”<cite class="fp-quote-cite">— Sunyi (P126)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>结尾同时提及 OpenClaw 等高效率工具带来的生活失控焦虑，作为节目下期选题铺垫。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q7 · When AI gains a worldview and perfect memory, what remains uniquely human—and why can efficiency hurt deep thought?
+Core Answer：Humans must preserve the ability to draft independently and judge outputs—treating AI as a &#x27;thought partner,&#x27; not a commander. Obsessing over efficiency erodes deep thinking, short-circuits emotional processing in therapy, and kills true innovation that relies on unpredictability.
+- Keep independent judgment and the ability to write a draft yourself—acting like a teacher grading papers so AI stays a thought partner, not a commander.
+- Efficiency can be the enemy of deep thought, emotional immersion (why therapists resist instant AI soothing), and true innovation—which requires unpredictability beyond past data.
+“希望AI是一个我的thought partner而不是一个commander” — Sunyi (P126)
+Boundary：The closing also flags anxiety over ultra-efficient tools like OpenClaw disrupting life rhythm as a teaser for the next episode.
+Source: "><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><span class="fp-pill fp-pill--mono">P121–P135</span><span class="fp-pill">Thought Partner</span><span class="fp-pill">Efficiency Trap</span><span class="fp-pill">Deep Thinking</span><span class="fp-pill">Human Creativity</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">When AI gains a worldview and perfect memory, what remains uniquely human—and why can efficiency hurt deep thought?</h3><p class="fp-answer"><strong>Core Answer：</strong>Humans must preserve the ability to draft independently and judge outputs—treating AI as a &#x27;thought partner,&#x27; not a commander. Obsessing over efficiency erodes deep thinking, short-circuits emotional processing in therapy, and kills true innovation that relies on unpredictability.</p><ul class="fp-points"><li>Keep independent judgment and the ability to write a draft yourself—acting like a teacher grading papers so AI stays a thought partner, not a commander.<span class="fp-claim-tag">(C13)</span></li><li>Efficiency can be the enemy of deep thought, emotional immersion (why therapists resist instant AI soothing), and true innovation—which requires unpredictability beyond past data.<span class="fp-claim-tag">(C14)</span></li></ul><blockquote class="fp-quote">“希望AI是一个我的thought partner而不是一个commander”<p class="fp-quote-trans">So I much prefer AI to be my thought partner rather than my commander.</p><cite class="fp-quote-cite">— Sunyi (P126)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The closing also flags anxiety over ultra-efficient tools like OpenClaw disrupting life rhythm as a teaser for the next episode.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="AI 能看却“像金鱼看完就忘”：Memories.ai 的 LVMM 视觉记忆为何可能是下一个 ImageNet 时刻？
+为什么通用大模型已经能看图聊天，可穿戴眼镜和机器人却依然在真实世界寸步难行？
+
+【起点】Shawn Shen 与 Ben Zhou 在 Meta 打造 Ray-Ban 智能眼镜视觉系统时发现，戴着眼镜出门看见猫、朋友和路牌，五分钟后对 AI 来说全消失了——每一帧都是孤立快照，没有连续性与上下文。
+【阻力】GPT-4o 看完视频就忘，Gemini 长上下文在工业部署里太贵太慢，而“RAG + 向量检索”本质是静态快照检索，根本不是连续经历；与此同时，纯 VLA 也因缺乏三维动作数据只能退回“先做好 VLM 再加 Action Head”。
+【冲突】就像人每隔 5 分钟清空记忆就无法在陌生空间导航一样，没有记忆层的视觉 AI 只是把苹果和水杯当成一串数字，根本记不住“之前看到了什么、东西放在哪”。
+【转折】LVMM 2.0 不靠死存视频帧，而是编码压缩成语义锚点实现亚秒级自然语言回溯；2025 年底更联手高通跑在设备端解决隐私与延迟，同时接入英伟达 Cosmos-Reason 2 与 Metropolis 闭环感知、记忆、推理与行动。
+【发展】正如李飞飞当年在人人拼算法时押注 ImageNet 数据，当越来越多 AR 眼镜和机器人跑着 LVMM 在真实世界积累连续视觉记忆，这套实验室造不出来的数据飞轮，正成为大厂雷达盲区里的基础设施。
+
+Source: 《沙拉看世界》Ep06：AI 能像我们一样看见和理解这个世界吗？Physical AI、空间智能与 LVMM 视觉记忆 (沙拉看世界 Salad)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">《沙拉看世界》Ep06：从像素到世界——Physical AI、空间智能、LVMM 视觉记忆与人类思考主权</span><span class="fp-pill fp-pill--mono">← world-models-vlm-vs-vla</span><span class="fp-pill fp-pill--mono">← lvmm-memories-ai-visual-memory</span><span class="fp-pill">LVMM</span><span class="fp-pill">视觉记忆</span><span class="fp-pill">MemoriesAI</span><span class="fp-pill">数据飞轮</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">AI 能看却“像金鱼看完就忘”：Memories.ai 的 LVMM 视觉记忆为何可能是下一个 ImageNet 时刻？</h3><p class="fp-core-q">为什么通用大模型已经能看图聊天，可穿戴眼镜和机器人却依然在真实世界寸步难行？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 前 Meta 智能眼镜视觉工程师撞见盲区：AI 能看却不记得。</p><p class="fp-preview-row"><strong>阻力</strong> 长上下文和 RAG 只是静态快照，工业成本和延迟全扛不住。</p><p class="fp-preview-row"><strong>冲突</strong> 没有连续视觉记忆，机器人永远无法理解时间线和做全局规划。</p><p class="fp-preview-row"><strong>转折</strong> LVMM 2.0 建起“情节记忆”，联手高通跑端侧并接入英伟达闭环。</p><p class="fp-preview-row"><strong>发展</strong> 真正护城河是真实设备数据飞轮，堪称物理 AI 的下个 ImageNet。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C5</span><p class="fp-stage-body">Shawn Shen 与 Ben Zhou 在 Meta 打造 Ray-Ban 智能眼镜视觉系统时发现，戴着眼镜出门看见猫、朋友和路牌，五分钟后对 AI 来说全消失了——每一帧都是孤立快照，没有连续性与上下文。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C4, C5</span><p class="fp-stage-body">GPT-4o 看完视频就忘，Gemini 长上下文在工业部署里太贵太慢，而“RAG + 向量检索”本质是静态快照检索，根本不是连续经历；与此同时，纯 VLA 也因缺乏三维动作数据只能退回“先做好 VLM 再加 Action Head”。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C7</span><p class="fp-stage-body">就像人每隔 5 分钟清空记忆就无法在陌生空间导航一样，没有记忆层的视觉 AI 只是把苹果和水杯当成一串数字，根本记不住“之前看到了什么、东西放在哪”。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C6</span><p class="fp-stage-body">LVMM 2.0 不靠死存视频帧，而是编码压缩成语义锚点实现亚秒级自然语言回溯；2025 年底更联手高通跑在设备端解决隐私与延迟，同时接入英伟达 Cosmos-Reason 2 与 Metropolis 闭环感知、记忆、推理与行动。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C3, C6</span><p class="fp-stage-body">正如李飞飞当年在人人拼算法时押注 ImageNet 数据，当越来越多 AR 眼镜和机器人跑着 LVMM 在真实世界积累连续视觉记忆，这套实验室造不出来的数据飞轮，正成为大厂雷达盲区里的基础设施。</p></div></div><details class="fp-sources"><summary>查看原文溯源（5 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C5</code> · P30 · Andy（推断） — “他们在那段经历里发现了一个根本性的问题：AI能看，但它不记得”</li><li><code>C4</code> · P44 · Sunyi（推断） — “所以现在更务实的技术路线是：先把VLM做好，再加action head”</li><li><code>C7</code> · P74 · Sunyi（推断） — “苹果对他来说就是一堆数字，它永远也不会是一个苹果”</li><li><code>C6</code> · P56 · Andy（推断） — “LVMM 2.0做的不是&quot;存储更多帧&quot;，而是把连续视频流转化成结构化的”</li><li><code>C3</code> · P35 · Andy（推断） — “世界模型支撑Physical AI的底座”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="AI Can See But Forgets Like a Goldfish: Why Memories.ai&#x27;s LVMM Could Be the Next ImageNet
+If frontier models can already chat about images, why do smart glasses and robots still stumble in real spaces?
+
+【Start】While building vision for Meta&#x27;s Ray-Ban smart glasses, Shawn Shen and Ben Zhou saw every frame vanish five minutes later—leaving isolated snapshots with zero continuity.
+【Obstacle】GPT-4o forgets after a clip, Gemini&#x27;s long context is too slow and pricey for edge ops, and vector RAG only fetches static snapshots—while scarce 3D data forces robotics into &#x27;VLM + action head.&#x27;
+【Conflict】Just as a human losing memory every five minutes couldn&#x27;t navigate an unfamiliar building, embodied agents need visual memory bridging perception and spatial planning.
+【Turn】Instead of storing raw frames, LVMM 2.0 compresses video into sub-second semantic anchors—running locally via Qualcomm for privacy/speed and integrating with Nvidia Cosmos-Reason 2 and Metropolis.
+【Development】Echoing Fei-Fei Li&#x27;s bet on data over algorithms, every AR glass and robot running LVMM harvests irreplaceable real-world visual memory data no lab can replicate.
+
+Source: 《沙拉看世界》Ep06：AI 能像我们一样看见和理解这个世界吗？Physical AI、空间智能与 LVMM 视觉记忆 (沙拉看世界 Salad)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">《沙拉看世界》Ep06：从像素到世界——Physical AI、空间智能、LVMM 视觉记忆与人类思考主权</span><span class="fp-pill fp-pill--mono">← world-models-vlm-vs-vla</span><span class="fp-pill fp-pill--mono">← lvmm-memories-ai-visual-memory</span><span class="fp-pill">LVMM</span><span class="fp-pill">Visual Memory</span><span class="fp-pill">Memories.ai</span><span class="fp-pill">Data Flywheel</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">AI Can See But Forgets Like a Goldfish: Why Memories.ai&#x27;s LVMM Could Be the Next ImageNet</h3><p class="fp-core-q">If frontier models can already chat about images, why do smart glasses and robots still stumble in real spaces?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Two ex-Meta Ray-Ban AI engineers spotted a fatal blind spot: AI sees, but never remembers.</p><p class="fp-preview-row"><strong>Obstacle</strong> Finite context windows and static RAG snapshots fail in real-world industrial latency and cost.</p><p class="fp-preview-row"><strong>Conflict</strong> Without continuous visual memory, robots treat apples as numbers and cannot plan across time.</p><p class="fp-preview-row"><strong>Turn</strong> Memories.ai&#x27;s LVMM 2.0 builds episodic memory on-device with Qualcomm and links into Nvidia.</p><p class="fp-preview-row"><strong>Development</strong> Its real moat is a real-world data flywheel—potentially Physical AI&#x27;s next ImageNet moment.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C5</span><p class="fp-stage-body">While building vision for Meta&#x27;s Ray-Ban smart glasses, Shawn Shen and Ben Zhou saw every frame vanish five minutes later—leaving isolated snapshots with zero continuity.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C4, C5</span><p class="fp-stage-body">GPT-4o forgets after a clip, Gemini&#x27;s long context is too slow and pricey for edge ops, and vector RAG only fetches static snapshots—while scarce 3D data forces robotics into &#x27;VLM + action head.&#x27;</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C7</span><p class="fp-stage-body">Just as a human losing memory every five minutes couldn&#x27;t navigate an unfamiliar building, embodied agents need visual memory bridging perception and spatial planning.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C6</span><p class="fp-stage-body">Instead of storing raw frames, LVMM 2.0 compresses video into sub-second semantic anchors—running locally via Qualcomm for privacy/speed and integrating with Nvidia Cosmos-Reason 2 and Metropolis.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C3, C6</span><p class="fp-stage-body">Echoing Fei-Fei Li&#x27;s bet on data over algorithms, every AR glass and robot running LVMM harvests irreplaceable real-world visual memory data no lab can replicate.</p></div></div><details class="fp-sources"><summary>Trace evidence (5 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C5</code> · P30 · Andy（推断） — “他们在那段经历里发现了一个根本性的问题：AI能看，但它不记得”</li><li><code>C4</code> · P44 · Sunyi（推断） — “所以现在更务实的技术路线是：先把VLM做好，再加action head”</li><li><code>C7</code> · P74 · Sunyi（推断） — “苹果对他来说就是一堆数字，它永远也不会是一个苹果”</li><li><code>C6</code> · P56 · Andy（推断） — “LVMM 2.0做的不是&quot;存储更多帧&quot;，而是把连续视频流转化成结构化的”</li><li><code>C3</code> · P35 · Andy（推断） — “世界模型支撑Physical AI的底座”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="文本数据快被吃光了：为什么英伟达和 AMD 同时“梭哈”Physical AI 与四条变现路径？
+为什么连芯片双雄和西门子都在 2026 CES 紧张起来？普通创业者在 Physical AI 里最务实的切口在哪？
+
+【起点】从英伟达深度整合西门子、AMD 喊出 Yottaflop 时代，到李飞飞断言空间智能是下一前沿，科技与重工业巨头正齐齐转向把 AI 从“写诗文青”变成“下地壮劳力”。
+【阻力】文本时代的算力红利眼看触顶，唯有传感器读数、机械臂轨迹与三维环境能提供无限训练素材，并切入石油炼化、矿井、高压电等数万亿美元蓝领与高危替代市场。
+【冲突】对照《苦涩的教训》，机器人像“方钉塞圆孔”一样缺三维动作数据，且涉及物理本体与安全，比在二维平面避障的 Waymo 难上数倍，注定是漫长硬仗。
+【转折】英伟达借 Cosmos/Isaac Sim/Jetson 通吃全链还顺手投 World Labs 买期权，AMD 投 World Labs 用 MI300X 突围；创业团队则聚焦千亿 3D 工具（游戏降本 10 倍）、可穿戴 ARM 嵌入层、激活 600 亿存量监控与仿真数据卖水。
+【发展】随着 World Labs API 发布，宇树、智元、银河通用等国内硬件厂商飞速迭代却普遍缺视觉感知与记忆层，谁先补齐这块拼图并扎根本土场景，谁就能抢占 Physical AI 中国先机。
+
+Source: 《沙拉看世界》Ep06：AI 能像我们一样看见和理解这个世界吗？Physical AI、空间智能与 LVMM 视觉记忆 (沙拉看世界 Salad)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · ZH · r1</span><span class="fp-pill">《沙拉看世界》Ep06：从像素到世界——Physical AI、空间智能、LVMM 视觉记忆与人类思考主权</span><span class="fp-pill fp-pill--mono">← ces-2026-physical-ai-vs-embodied</span><span class="fp-pill fp-pill--mono">← nvidia-amd-all-in-physical-ai</span><span class="fp-pill fp-pill--mono">← four-business-paths-and-china-window</span><span class="fp-pill fp-pill--mono">← bitter-lesson-and-waymo-20-years</span><span class="fp-pill">PhysicalAI</span><span class="fp-pill">芯片巨头博弈</span><span class="fp-pill">商业路径</span><span class="fp-pill">中国窗口</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">文本数据快被吃光了：为什么英伟达和 AMD 同时“梭哈”Physical AI 与四条变现路径？</h3><p class="fp-core-q">为什么连芯片双雄和西门子都在 2026 CES 紧张起来？普通创业者在 Physical AI 里最务实的切口在哪？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 2026 CES 上黄仁勋喊出“未来工厂是巨大机器人”，苏姿丰誓言把算力拉升一万倍。</p><p class="fp-preview-row"><strong>阻力</strong> 背后是残酷现实：互联网文本快被大模型吃光，物理世界的交互数据却取之不尽。</p><p class="fp-preview-row"><strong>冲突</strong> 但机器人绝非大模型翻版：缺三维动作数据，连二维自动驾驶 Waymo 都苦熬了 20 年。</p><p class="fp-preview-row"><strong>转折</strong> 巨头各有算盘，创业者则有四条已验证或正落地的“专业化”路径。</p><p class="fp-preview-row"><strong>发展</strong> 眼下正值“iPhone 1”窗口期，中国密集制造业与硬件潮反成硅谷难触达的独特战场。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C1, C2</span><p class="fp-stage-body">从英伟达深度整合西门子、AMD 喊出 Yottaflop 时代，到李飞飞断言空间智能是下一前沿，科技与重工业巨头正齐齐转向把 AI 从“写诗文青”变成“下地壮劳力”。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C8</span><p class="fp-stage-body">文本时代的算力红利眼看触顶，唯有传感器读数、机械臂轨迹与三维环境能提供无限训练素材，并切入石油炼化、矿井、高压电等数万亿美元蓝领与高危替代市场。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C11, C12</span><p class="fp-stage-body">对照《苦涩的教训》，机器人像“方钉塞圆孔”一样缺三维动作数据，且涉及物理本体与安全，比在二维平面避障的 Waymo 难上数倍，注定是漫长硬仗。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C8, C9</span><p class="fp-stage-body">英伟达借 Cosmos/Isaac Sim/Jetson 通吃全链还顺手投 World Labs 买期权，AMD 投 World Labs 用 MI300X 突围；创业团队则聚焦千亿 3D 工具（游戏降本 10 倍）、可穿戴 ARM 嵌入层、激活 600 亿存量监控与仿真数据卖水。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C10</span><p class="fp-stage-body">随着 World Labs API 发布，宇树、智元、银河通用等国内硬件厂商飞速迭代却普遍缺视觉感知与记忆层，谁先补齐这块拼图并扎根本土场景，谁就能抢占 Physical AI 中国先机。</p></div></div><details class="fp-sources"><summary>查看原文溯源（7 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P6 · Andy（推断） — “未来的工厂本质上将是巨大的机器人”</li><li><code>C2</code> · P18 · Andy（推断） — “这些技术正在把 AI 从“只会写诗的文青”变成“能下地干活的壮劳力””</li><li><code>C8</code> · P83 · Andy（推断） — “互联网上的文本数据快被大模型吃光了。但物理世界的交互数据是无限的”</li><li><code>C11</code> · P115 · Sunyi（推断） — “你希望机器人能输出动作，但你的训练数据缺少三维世界中的动作”</li><li><code>C12</code> · P116 · Sunyi（推断） — “机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型”</li><li><code>C9</code> · P93 · Andy（推断） — “大公司做通用基础模型 → 创业公司在垂直场景做深 → 用专业化打败通用化”</li><li><code>C10</code> · P108 · Andy（推断） — “中国的具身智能赛道是2025-2030的国家战略级方向”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Out of Text Data: Why Nvidia &amp; AMD Bet Big on Physical AI—and 4 Real Business Paths
+Why did Nvidia, AMD, and Siemens all converge on Physical AI at CES 2026—and where can startups actually make money?
+
+【Start】Nvidia&#x27;s Siemens push, AMD&#x27;s Yottaflop ambition, and Fei-Fei Li&#x27;s spatial-intelligence thesis all aim to move AI from writing text to doing physical work.
+【Obstacle】Text-era GPU demand faces limits; sensors, robot trajectories, and high-risk heavy industries (oil, mining, power) unlock a multi-trillion labor-replacement market.
+【Conflict】Under the Bitter Lesson, missing 3D action data and physical safety constraints make robotics far closer to Waymo&#x27;s 20-year grind than to pure software LLMs.
+【Turn】Nvidia locks the full stack and hedges in World Labs while AMD bets on MI300X; startups win in 3D tools (10x game savings), ARM-like wearable layers, upgrading $60B cameras, and sim training data.
+【Development】With Unitree, Agibot, and Galbot scaling hardware rapidly inside dense manufacturing and local moats, partners solving visual perception and memory hold a prime strategic opening.
+
+Source: 《沙拉看世界》Ep06：AI 能像我们一样看见和理解这个世界吗？Physical AI、空间智能与 LVMM 视觉记忆 (沙拉看世界 Salad)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · EN · r1</span><span class="fp-pill">《沙拉看世界》Ep06：从像素到世界——Physical AI、空间智能、LVMM 视觉记忆与人类思考主权</span><span class="fp-pill fp-pill--mono">← ces-2026-physical-ai-vs-embodied</span><span class="fp-pill fp-pill--mono">← nvidia-amd-all-in-physical-ai</span><span class="fp-pill fp-pill--mono">← four-business-paths-and-china-window</span><span class="fp-pill fp-pill--mono">← bitter-lesson-and-waymo-20-years</span><span class="fp-pill">Physical AI</span><span class="fp-pill">Nvidia vs AMD</span><span class="fp-pill">Business Paths</span><span class="fp-pill">China Window</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Out of Text Data: Why Nvidia &amp; AMD Bet Big on Physical AI—and 4 Real Business Paths</h3><p class="fp-core-q">Why did Nvidia, AMD, and Siemens all converge on Physical AI at CES 2026—and where can startups actually make money?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> At CES 2026, Jensen Huang called future factories &#x27;giant robots&#x27; as Lisa Su eyed 10,000x compute.</p><p class="fp-preview-row"><strong>Obstacle</strong> Internet text is nearly exhausted, whereas physical interaction data is infinite and unlocks trillions.</p><p class="fp-preview-row"><strong>Conflict</strong> Yet robots aren&#x27;t chatbots: lacking 3D action data, even 2D Waymo took 20 years.</p><p class="fp-preview-row"><strong>Turn</strong> While chip giants hedge stacks, startups win via four specialized, practical business models.</p><p class="fp-preview-row"><strong>Development</strong> In this &#x27;iPhone 1&#x27; window, China&#x27;s fast robotics hardware boom urgently needs vision and memory.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C1, C2</span><p class="fp-stage-body">Nvidia&#x27;s Siemens push, AMD&#x27;s Yottaflop ambition, and Fei-Fei Li&#x27;s spatial-intelligence thesis all aim to move AI from writing text to doing physical work.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C8</span><p class="fp-stage-body">Text-era GPU demand faces limits; sensors, robot trajectories, and high-risk heavy industries (oil, mining, power) unlock a multi-trillion labor-replacement market.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C11, C12</span><p class="fp-stage-body">Under the Bitter Lesson, missing 3D action data and physical safety constraints make robotics far closer to Waymo&#x27;s 20-year grind than to pure software LLMs.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C8, C9</span><p class="fp-stage-body">Nvidia locks the full stack and hedges in World Labs while AMD bets on MI300X; startups win in 3D tools (10x game savings), ARM-like wearable layers, upgrading $60B cameras, and sim training data.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C10</span><p class="fp-stage-body">With Unitree, Agibot, and Galbot scaling hardware rapidly inside dense manufacturing and local moats, partners solving visual perception and memory hold a prime strategic opening.</p></div></div><details class="fp-sources"><summary>Trace evidence (7 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C1</code> · P6 · Andy（推断） — “未来的工厂本质上将是巨大的机器人”</li><li><code>C2</code> · P18 · Andy（推断） — “这些技术正在把 AI 从“只会写诗的文青”变成“能下地干活的壮劳力””</li><li><code>C8</code> · P83 · Andy（推断） — “互联网上的文本数据快被大模型吃光了。但物理世界的交互数据是无限的”</li><li><code>C11</code> · P115 · Sunyi（推断） — “你希望机器人能输出动作，但你的训练数据缺少三维世界中的动作”</li><li><code>C12</code> · P116 · Sunyi（推断） — “机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型”</li><li><code>C9</code> · P93 · Andy（推断） — “大公司做通用基础模型 → 创业公司在垂直场景做深 → 用专业化打败通用化”</li><li><code>C10</code> · P108 · Andy（推断） — “中国的具身智能赛道是2025-2030的国家战略级方向”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="当 AI 拥有世界观与超强记忆：为什么“效率越高”反而是深度思考与创新的敌人？
+在连 OpenClaw 都让人感到生活节奏失控的效率狂潮里，人该如何守住思考主权与真正创造力？
+
+【起点】Physical AI 如同 19 世纪刚开始转动的蒸汽机，从看图、记事到走进现实，AI 越来越全能；但越研究机器人，连李飞飞都越敬畏功耗仅 20 瓦却无比精妙的人脑。
+【阻力】AI 几分钟就能写完一本书、秒回所有情绪倾诉，让人忍不住事事交给它拍板；但过度依赖后，人反而容易失去对工作与生活节奏的掌控，沦为被 AI 操纵的执行者。
+【冲突】第一，效率有时是深度思考的敌人；第二，心理咨询师反对 AI 随时秒回安抚，因为情绪需要沉浸感受而非被瞬间消解；第三，AI 只能从过往数据点外推，而真正创新需要打破惯例的“不可预测性”。
+【转折】在向 AI 提问前先自己思考，确保哪怕慢一点你也能独立做出一个及格版本——只有这样，你才能像批阅论文的老师一样辨别方向、筛选真伪，让 AI 做思考伙伴而非指挥官。
+【发展】AI 可以几分钟复刻过往套路，但作家花数年甚至一生去写“屋里的花、远方的海、天空之外的世界”的那份不可预测，恰恰是机器永远算不出来的人类独特性。
+
+Source: 《沙拉看世界》Ep06：AI 能像我们一样看见和理解这个世界吗？Physical AI、空间智能与 LVMM 视觉记忆 (沙拉看世界 Salad)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · ZH · r1</span><span class="fp-pill">《沙拉看世界》Ep06：从像素到世界——Physical AI、空间智能、LVMM 视觉记忆与人类思考主权</span><span class="fp-pill fp-pill--mono">← bitter-lesson-and-waymo-20-years</span><span class="fp-pill fp-pill--mono">← thought-partner-and-efficiency-enemy</span><span class="fp-pill">ThoughtPartner</span><span class="fp-pill">效率反思</span><span class="fp-pill">深度思考</span><span class="fp-pill">人类独特性</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">当 AI 拥有世界观与超强记忆：为什么“效率越高”反而是深度思考与创新的敌人？</h3><p class="fp-core-q">在连 OpenClaw 都让人感到生活节奏失控的效率狂潮里，人该如何守住思考主权与真正创造力？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 聊完从像素到机器人，节目最后追问：AI 都有记忆了，人还剩什么？</p><p class="fp-preview-row"><strong>阻力</strong> 把思考全盘外包给高效工具，反而会让人失去生活和工作节奏掌控。</p><p class="fp-preview-row"><strong>冲突</strong> 更隐蔽的危机是：极致效率正在杀伤深度思考、情绪沉浸与真正创新。</p><p class="fp-preview-row"><strong>转折</strong> 保住独立打草稿的能力，让 AI 做思考伙伴而非指挥官。</p><p class="fp-preview-row"><strong>发展</strong> 守住慢思考、真实情绪与“不可预测性”，才是人类不可替代的锋芒。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C12, C13</span><p class="fp-stage-body">Physical AI 如同 19 世纪刚开始转动的蒸汽机，从看图、记事到走进现实，AI 越来越全能；但越研究机器人，连李飞飞都越敬畏功耗仅 20 瓦却无比精妙的人脑。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C13, C14</span><p class="fp-stage-body">AI 几分钟就能写完一本书、秒回所有情绪倾诉，让人忍不住事事交给它拍板；但过度依赖后，人反而容易失去对工作与生活节奏的掌控，沦为被 AI 操纵的执行者。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C14</span><p class="fp-stage-body">第一，效率有时是深度思考的敌人；第二，心理咨询师反对 AI 随时秒回安抚，因为情绪需要沉浸感受而非被瞬间消解；第三，AI 只能从过往数据点外推，而真正创新需要打破惯例的“不可预测性”。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C13</span><p class="fp-stage-body">在向 AI 提问前先自己思考，确保哪怕慢一点你也能独立做出一个及格版本——只有这样，你才能像批阅论文的老师一样辨别方向、筛选真伪，让 AI 做思考伙伴而非指挥官。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C13, C14</span><p class="fp-stage-body">AI 可以几分钟复刻过往套路，但作家花数年甚至一生去写“屋里的花、远方的海、天空之外的世界”的那份不可预测，恰恰是机器永远算不出来的人类独特性。</p></div></div><details class="fp-sources"><summary>查看原文溯源（3 条主张）</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C12</code> · P116 · Sunyi（推断） — “机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型”</li><li><code>C13</code> · P126 · Sunyi（推断） — “希望AI是一个我的thought partner而不是一个commander”</li><li><code>C14</code> · P127 · Sunyi（推断） — “效率有时候反而是深度思考的敌人”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="When AI Has a Worldview &amp; Memory: Why Chasing Efficiency Hurts Deep Thought &amp; Creativity
+As hyper-efficient AI tools accelerate work to breathless speeds, how do humans protect judgment, emotional depth, and true originality?
+
+【Start】Physical AI is like an early steam engine just starting to spin—yet studying robotics only deepens awe for our 20-watt human brain.
+【Obstacle】When AI drafts books in minutes and soothes every feeling instantly, over-reliance quietly turns users from drivers into passengers.
+【Conflict】Therapists warn instant AI soothing short-circuits necessary emotional immersion, while AI&#x27;s reliance on past data clashes with true creativity—which requires unpredictable leaps.
+【Turn】Think before prompting and maintain the craft to produce a decent version yourself—acting like a professor grading papers to filter AI&#x27;s output with real conviction.
+【Development】AI replicates past patterns in seconds, but spending years writing something wholly unexpected remains the irreplaceable human spark.
+
+Source: 《沙拉看世界》Ep06：AI 能像我们一样看见和理解这个世界吗？Physical AI、空间智能与 LVMM 视觉记忆 (沙拉看世界 Salad)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · EN · r1</span><span class="fp-pill">《沙拉看世界》Ep06：从像素到世界——Physical AI、空间智能、LVMM 视觉记忆与人类思考主权</span><span class="fp-pill fp-pill--mono">← bitter-lesson-and-waymo-20-years</span><span class="fp-pill fp-pill--mono">← thought-partner-and-efficiency-enemy</span><span class="fp-pill">Thought Partner</span><span class="fp-pill">Efficiency Trap</span><span class="fp-pill">Deep Thinking</span><span class="fp-pill">Human Uniqueness</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">When AI Has a Worldview &amp; Memory: Why Chasing Efficiency Hurts Deep Thought &amp; Creativity</h3><p class="fp-core-q">As hyper-efficient AI tools accelerate work to breathless speeds, how do humans protect judgment, emotional depth, and true originality?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> After tracing AI from pixels to embodied robots, the hosts ask: what remains uniquely human?</p><p class="fp-preview-row"><strong>Obstacle</strong> Outsourcing judgment to hyper-efficient tools risks letting AI dictate our pace of life.</p><p class="fp-preview-row"><strong>Conflict</strong> Relentless efficiency threatens deep reflection, emotional healing, and true originality.</p><p class="fp-preview-row"><strong>Turn</strong> Keep the skill to draft solo so AI stays a &#x27;thought partner,&#x27; never a &#x27;commander.&#x27;</p><p class="fp-preview-row"><strong>Development</strong> Protecting slow thought, felt emotion, and unpredictability is humanity&#x27;s lasting edge.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C12, C13</span><p class="fp-stage-body">Physical AI is like an early steam engine just starting to spin—yet studying robotics only deepens awe for our 20-watt human brain.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C13, C14</span><p class="fp-stage-body">When AI drafts books in minutes and soothes every feeling instantly, over-reliance quietly turns users from drivers into passengers.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C14</span><p class="fp-stage-body">Therapists warn instant AI soothing short-circuits necessary emotional immersion, while AI&#x27;s reliance on past data clashes with true creativity—which requires unpredictable leaps.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C13</span><p class="fp-stage-body">Think before prompting and maintain the craft to produce a decent version yourself—acting like a professor grading papers to filter AI&#x27;s output with real conviction.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C13, C14</span><p class="fp-stage-body">AI replicates past patterns in seconds, but spending years writing something wholly unexpected remains the irreplaceable human spark.</p></div></div><details class="fp-sources"><summary>Trace evidence (3 claims)</summary><p style="margin:6px 0 4px;">按实有段落定位 / transcript paragraphs only</p><ul><li><code>C12</code> · P116 · Sunyi（推断） — “机器人是物理系统，所以机器人更接近于自动驾驶汽车，而不是大语言模型”</li><li><code>C13</code> · P126 · Sunyi（推断） — “希望AI是一个我的thought partner而不是一个commander”</li><li><code>C14</code> · P127 · Sunyi（推断） — “效率有时候反而是深度思考的敌人”</li></ul></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = "复制失败";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
