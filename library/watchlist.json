@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0",
-  "updated_at": "2026-12-09T14:43:15+00:00",
+  "updated_at": "2026-12-09T15:19:10+00:00",
   "total_items": 158,
-  "published_count": 2,
-  "queued_count": 156,
+  "published_count": 4,
+  "queued_count": 154,
   "feeds": [
     "AI 播客中文精选",
     "Silicon Valley Girl"
@@ -664,8 +664,8 @@
       "published_at": "2026-10-20",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-claude-d-sv",
-      "status": "on_demand",
-      "episode_slug": null
+      "status": "published",
+      "episode_slug": "svg-claude-eng-lead"
     },
     {
       "video_id": "Jijc0XokSpQ",
@@ -706,8 +706,8 @@
       "published_at": "2026-10-01",
       "bilibili_url": null,
       "suggested_slug": "silicon-valley-girl-brian-ijly",
-      "status": "on_demand",
-      "episode_slug": null
+      "status": "published",
+      "episode_slug": "svg-brian-chesky"
     },
     {
       "video_id": "qy8Gr27yLMk",

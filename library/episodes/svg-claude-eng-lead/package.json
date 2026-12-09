@@ -1,0 +1,1991 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "svg-claude-eng-lead",
+      "original_title": "Claude Engineering Lead: \"Stop Using Claude Like It’s 2024\"",
+      "platform": "YouTube · Silicon Valley Girl",
+      "source_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk",
+      "transcript_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk",
+      "participants": [
+        {
+          "name": "Marina Mogilko",
+          "transcript_label": null,
+          "role": "Host (Silicon Valley Girl)"
+        },
+        {
+          "name": "Felix Rieseberg",
+          "transcript_label": null,
+          "role": "Guest (Engineering Lead for Claude at Anthropic)"
+        }
+      ],
+      "source_published_at": "2026-10-20",
+      "kind": "auto_captions",
+      "caption_language": "en",
+      "has_speaker_labels": false,
+      "material_scope": "full_episode",
+      "clock_note": "时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization."
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        7
+      ],
+      "reason": "intro_banter",
+      "note": "开场高光金句剪辑预告"
+    },
+    {
+      "range": [
+        61,
+        65
+      ],
+      "reason": "sponsor_ad",
+      "note": "中插赞助商广告（Ask Dig / Dig AI）"
+    },
+    {
+      "range": [
+        133,
+        133
+      ],
+      "reason": "sponsor_ad",
+      "note": "主持人中插自荐（免费 AI Agent 邮件通讯指南）"
+    },
+    {
+      "range": [
+        206,
+        207
+      ],
+      "reason": "sponsor_ad",
+      "note": "主持人中插观众问卷推广"
+    },
+    {
+      "range": [
+        286,
+        287
+      ],
+      "reason": "outro",
+      "note": "结尾致谢与下期视频推荐"
+    }
+  ],
+  "series": {
+    "series_id": "felix-stop-using-claude-2024",
+    "series_title": "别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论",
+    "source_id": "svg-claude-eng-lead"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "做 Claude 最迷人的是看到用户突破制作者的想象——例如一位名叫 Pavel 的产品经理把 Claude 指向海量 NASA 公开数据让它寻找新行星，Claude 竟找出了疑似新行星（NASA 仍在核实中）。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P16",
+      "excerpt": "he pointed Claude at a large amount of NASA data and asked Claude to like find them a new planet and it did.",
+      "condition": "嘉宾转述近期社区案例，并明确注明 NASA 尚未正式确认（结合 P17）。",
+      "time": "00:02:09.279–00:02:26.720",
+      "start_sec": 129,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=129s"
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "不再亲自写代码后，他融合了 PM、工程经理与数据角色，每天大量时间用于让 Claude 快速做出多种原型变体，再集中做筛选与批判。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P24",
+      "excerpt": "we just go tell Claude to like build all the various variations and ideas we had. And then we need to do critique",
+      "condition": "嘉宾描述其当前日常工作形态（结合 P22–P23）。",
+      "time": "00:04:00.080–00:04:18.880",
+      "start_sec": 240,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=240s"
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "AI 让研发成本暴跌，但人类注意力依然稀缺——你可以轻松造出一千个原型，却一天最多只能给人看一个；因此好产品的标志反而是更少按钮、让人一上手就豁然开朗。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P28",
+      "excerpt": "I can easily build a thousand. I can't show you a thousand.",
+      "condition": "嘉宾阐述 AI 时代产品取舍与“做减法”标准（结合 P29–P30）。",
+      "time": "00:04:59.200–00:05:19.119",
+      "start_sec": 299,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=299s"
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "相比替人省事的“自动化（automation）”，真正令人惊叹的是“能力增强（augmentation）”——让人做原本不会做的事，核心不在工具本身，而在你如何重构工作流。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P34",
+      "excerpt": "the thing that is often most impressive to me is less so what the tool does and more so how you changed your workflow.",
+      "condition": "嘉宾区分自动化与增强的价值差异（结合 P32–P33）。",
+      "time": "00:06:31.320–00:06:50.880",
+      "start_sec": 391,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=391s"
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "评估知识工作不能只看瞎猜撞对的结果：就像报天气，盲猜猜中应判不及格，按可靠方法查询权威来源即便差半度也更有价值。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P43",
+      "excerpt": "if the model just guesses the temperature and is correct, that should not be a passing grade.",
+      "condition": "嘉宾说明如何为非确定性知识工作定义评估标准（结合 P44）。",
+      "time": "00:07:35.559–00:07:54.559",
+      "start_sec": 455,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=455s"
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "用 AI 做写作等创意工作的诀窍不是直接喊“帮我改好”，而是像资深撰稿人 Adam Davidson 那样拆解顶级专家的真实工序——比如让 Claude 把论点放大 100 倍、找最强反驳，或让 Opus 5.5 直接调用专业工具 Blender 做 3D 动画。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P48",
+      "excerpt": "for knowledge work, the secret sauce is like less than asking for a good output instead of doing one step in between",
+      "condition": "嘉宾拆解“教流程与工具”而非“空喊要好结果”的方法（结合 P47、P57–P58）。",
+      "asr_correction_note": "YouTube 自动字幕在 P58 中将 'Opus 5.5' 识别为 'Opus 55'。",
+      "time": "00:08:44.479–00:09:08.880",
+      "start_sec": 524,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=524s"
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "防止 AI 一本正经胡说八道最实用的办法是“对抗性评审（adversarial reviews）”：一个 Claude 产出后，另开 5–10 个线程专门扮演红队/做空者去挑刺和证伪。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P68",
+      "excerpt": "I have like a very practical easy answer, which is adversarial reviews",
+      "condition": "嘉宾分享自己在写作、代码与数学中验证有效的防错方法（结合 P69、P75）。",
+      "asr_correction_note": "YouTube 自动字幕在 P68/P86 中多次将 'Claude' 误识为 'cloud'。",
+      "time": "00:12:57.280–00:13:22.760",
+      "start_sec": 777,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=777s"
+    },
+    {
+      "claim_id": "C8",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "面对多个红队线程给出一堆互相打架的意见时，再引入一个“裁判（judge）”Claude 负责甄别哪些批评成立、哪些跑偏，再把有效意见交回原线程修订。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P84",
+      "excerpt": "your job is to validate and verify and like opinionate whether or not this is valid feedback.",
+      "condition": "嘉宾解释多轮评审后的冲突裁决机制（结合 P81–P87）。",
+      "time": "00:15:09.239–00:15:17.559",
+      "start_sec": 909,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=909s"
+    },
+    {
+      "claim_id": "C9",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "他把审核分成两类桶：如果你完全不懂行（不知好坏），就砸更多 Token 用 AI 交叉验真；如果你自己能凭体感判断结果（如他不懂 Blender 却能判断 3D 网站好不好看），就当甲方验收而不必微观管理每一步。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P90",
+      "excerpt": "either you really have no idea what good looks like good looks like. There my answer is more AI. Just throw more tokens at it.",
+      "condition": "嘉宾给出人机协作放权的两分法（结合 P88–P93）。",
+      "time": "00:16:31.080–00:16:41.919",
+      "start_sec": 991,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=991s"
+    },
+    {
+      "claim_id": "C10",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "在所有知识工作流程中，他目前 100% 完全信任交给单个 Claude 的任务是“编辑级事实核查”——要求它为文稿里每个数字找到可靠一手来源并核验。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P95",
+      "excerpt": "Yeah, fact checking. Like editorial fact checking. I fully trust now the output I get 100%.",
+      "condition": "嘉宾列举自己已完全放手的知识工作任务（结合 P96）。",
+      "time": "00:17:13.599–00:17:35.920",
+      "start_sec": 1033,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1033s"
+    },
+    {
+      "claim_id": "C11",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "他抛出反共识观点：大家对拆分一堆角色 Agent 过度执着了——通用大模型本身能力极强（如数学奥赛定制架构拿银牌几个月后，通用模型直接拿金牌），强行套“你是数据分析师”的人设反而限制了模型发挥。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P98",
+      "excerpt": "I think we're kind of over-rotating on this agents thing.",
+      "condition": "嘉宾批评过度角色切分的“2024式用法”（结合 P99–P101）。",
+      "time": "00:17:44.119–00:17:54.800",
+      "start_sec": 1064,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1064s"
+    },
+    {
+      "claim_id": "C12",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "正确做法不是把业务数据切碎喂给不同小 Agent，而是给模型完整的工具入口并写清工具背后有什么数据，让擅长调用工具的现代模型按需自主调取全貌信息。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P109",
+      "excerpt": "You give them tools and you document really well what kind of data is behind this tool",
+      "condition": "嘉宾分享面向现代模型的工具与数据供给策略（结合 P104–P118）。",
+      "time": "00:19:48.359–00:20:01.359",
+      "start_sec": 1188,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1188s"
+    },
+    {
+      "claim_id": "C13",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "Anthropic 官方和他个人都提醒要谨慎对待 Skills：模型迭代太快，好 Skill 的半衰期很短，经常把旧 Skill 整套删掉、直接裸提需求反而效果更好。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P122",
+      "excerpt": "the half-life of a good skill is very short. And sometimes what we see is if you completely remove the skill, you actually get better",
+      "condition": "嘉宾对 Skills 维护周期的实操提醒（结合 P123–P126）。",
+      "time": "00:21:38.319–00:22:03.280",
+      "start_sec": 1298,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1298s"
+    },
+    {
+      "claim_id": "C14",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "要用“模型体验（Model Experience）”而非只看用户体验思考：他曾手动挑崩溃日志交给 Claude 修，后来惊觉自己只是 Claude 的“传送带”，于是直接给它全部崩溃数据访问权让它自主判断修什么。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P131",
+      "excerpt": "it very quickly dawned on me, I'm just a conveyor belt for Claude, right?",
+      "condition": "嘉宾用亲身经历解释为何要给模型原始数据与电脑权限（结合 P128–P132）。",
+      "time": "00:22:47.959–00:23:11.599",
+      "start_sec": 1367,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1367s"
+    },
+    {
+      "claim_id": "C15",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "普通人今天上手根本不用折腾一堆连接器或语气设定：直接下载桌面端、用内置浏览器“把键盘交给 Claude”先跑起来，等确认某个流程真有用再补接专业 Connector。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P136",
+      "excerpt": "step one, download the desktop app. It has a built-in browser where you can lock Claude into some system you're using",
+      "condition": "嘉宾给非技术用户零门槛上手的建议（结合 P135–P139）。",
+      "time": "00:24:07.000–00:24:29.119",
+      "start_sec": 1447,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1447s"
+    },
+    {
+      "claim_id": "C16",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "2024 年流行写“你是一位顶级会计师”，但今天这容易触发廉价的角色扮演（role play）口吻；真正有效的是要求模型用顶级专家的**工具与方法论**，同时用最直白的语言跟我沟通。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P149",
+      "excerpt": "We want the techniques, the tools, the knowledge that a professional would use. We don't really want just the vocabulary",
+      "condition": "嘉宾对比 2024 角色提示词与现代工具/方法论提示词（结合 P143–P148）。",
+      "time": "00:25:50.199–00:26:08.880",
+      "start_sec": 1550,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1550s"
+    },
+    {
+      "claim_id": "C17",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "他最不信任的不是 Claude 本身，而是让“当前正在干活的单个会话”自己给自己打分——单会话自审通常极不靠谱，必须引入外部信号或另一个独立会话来验。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P156",
+      "excerpt": "the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.",
+      "condition": "嘉宾回应“还有什么是你不信任 AI Agent 的”（结合 P151–P157）。",
+      "time": "00:26:39.079–00:26:55.520",
+      "start_sec": 1599,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1599s"
+    },
+    {
+      "claim_id": "C18",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "要把创始人的个人品味教给 AI、打破老板成瓶颈的魔咒，可用三步法：① 汇总你在 Slack/GitHub 给过的所有历史反馈；② 让 Claude 提炼成规则原则清单；③ 再追问一轮“你自己都没意识到的隐性原则”，作为持续评审输入。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P173",
+      "excerpt": "step one, assemble all the feedback you've ever given. Step two, tell Claude to like condense that down into a list of rules or principles",
+      "condition": "嘉宾分享把人类隐性品味显性化给 AI 的实操三步法（结合 P170–P174）。",
+      "time": "00:28:45.239–00:29:08.640",
+      "start_sec": 1725,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1725s"
+    },
+    {
+      "claim_id": "C19",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "如果不放心立刻交权，最佳过渡实验是“并行盲测（side by side）”：你和 Claude 同时审同一批稿件几轮，比对分歧点不断校准，再用 Slack 里的多人协作入口（Claude in Slack）服务整个团队。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P180",
+      "excerpt": "sort of run it side by side. Like you read something, you write down your feedback, and um, you do that for a few rounds",
+      "condition": "嘉宾回应“团队每条内容都要我亲自过审导致我成了瓶颈”（结合 P178–P186）。",
+      "time": "00:30:15.079–00:30:36.079",
+      "start_sec": 1815,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1815s"
+    },
+    {
+      "claim_id": "C20",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "哪怕如今两人团队几天就能做出过去花几十万美元的系统，创业护城河的本质仍未改变——核心依然是对用户和场景的深层同理心（empathy）。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P191",
+      "excerpt": "the secret to building a good product has actually not changed. And I believe it's empathy.",
+      "condition": "嘉宾回应“软件能两天写完后，创业者还有护城河吗”（结合 P193–P195）。",
+      "time": "00:31:51.839–00:32:12.119",
+      "start_sec": 1911,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1911s"
+    },
+    {
+      "claim_id": "C21",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "Vibe Coding 淘汰的只是那些大家捏着鼻子勉强在用的“烂软件”；真正洞察了用户没想到的好产品（就像他当年写博客骂 iPhone 没键盘太蠢，最后还是真香）依然值得付费。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P197",
+      "excerpt": "I think software that is hopefully going to go away is bad software.",
+      "condition": "嘉宾分析自建工具潮对付费软件的影响（结合 P199–P205）。",
+      "asr_correction_note": "YouTube 自动字幕在 P196 中将 'vibe coding' 误识为 'wipe coding'。",
+      "time": "00:33:18.599–00:33:21.959",
+      "start_sec": 1998,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1998s"
+    },
+    {
+      "claim_id": "C22",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "硅谷圈常以为全世界都在用最新 MacBook，但机场、酒店前台、牙医诊所等真实经济底层跑着大量笨重难用的老旧软件，这反而是被严重忽视的巨大创业金矿。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P219",
+      "excerpt": "have software that is so clunky, so bad, truly awful. And I think it is probably an untapped opportunity",
+      "condition": "嘉宾分享对真实世界传统行业软件机会的观察（结合 P209–P221）。",
+      "time": "00:35:54.840–00:36:17.080",
+      "start_sec": 2154,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2154s"
+    },
+    {
+      "claim_id": "C23",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "当执行变得极度廉价时，懂业务、有同理心与客户关系的人迎来“MBA 的大反攻（revenge of the MBAs）”，能把真正高智能体验带进传统行业，而不只是在侧边栏塞个低智 FAQ 聊天框。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P226",
+      "excerpt": "So this might actually be a nice opportunity like the big revenge of the MBAs.",
+      "condition": "嘉宾判断执行廉价化后的商业人才红利（结合 P223–P227）。",
+      "time": "00:37:22.320–00:37:32.560",
+      "start_sec": 2242,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2242s"
+    },
+    {
+      "claim_id": "C24",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "模型能力远超大众日常用法（能力悬垂 / “数据中心里的天才们”）：个人破局法是卸下思维枷锁，直接把你最终想要的结果交给模型直到撞上当前天花板，别再只让它“总结这封邮件”。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P234",
+      "excerpt": "whatever outcome you're hoping for, give the model that task.",
+      "condition": "嘉宾提出个人跨越能力鸿沟的实操策略（结合 P229–P236）。",
+      "time": "00:39:05.320–00:39:20.320",
+      "start_sec": 2345,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2345s"
+    },
+    {
+      "claim_id": "C25",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "背熟 React API 的价值在下降，他衡量工程师一直看“用户愿不愿意买单的真实影响”；给新人的建议是做真实可触碰的作品集并擅长跨系统组合，招聘时他永远优先选做出惊艳作品的人而非名校学历。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P242",
+      "excerpt": "The way I got my start in this career is by like building a strong portfolio.",
+      "condition": "嘉宾给初级软件工程师的建议与招聘标准（结合 P239、P246、P256–P257）。",
+      "time": "00:40:56.080–00:41:07.879",
+      "start_sec": 2456,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2456s"
+    },
+    {
+      "claim_id": "C26",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "他极为推崇滑铁卢大学（University of Waterloo）的实习制——本科生毕业前已在特斯拉、谷歌、苹果等公司实习过四五轮，懂公司如何运转、如何争取资源和说服法务，入职即战力往往远超没进过企业的计算机博士。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P266",
+      "excerpt": "It's their first job maybe with me, but they're in a completely different category than someone who has maybe even gotten a PhD",
+      "condition": "嘉宾谈对下一代教育与跨职能协作能力的看法（结合 P261–P267）。",
+      "time": "00:44:55.679–00:45:17.120",
+      "start_sec": 2695,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2695s"
+    },
+    {
+      "claim_id": "C27",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "真正限制我们的往往不是模型能做什么，而是人类大脑先入为主认定的“什么是可能的”。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P276",
+      "excerpt": "what we believe is possible is the real limiter. Like a much bigger limiter than what the models",
+      "condition": "嘉宾总结关于雄心与新一代潜力的观点（结合 P277）。",
+      "time": "00:46:22.719–00:46:45.159",
+      "start_sec": 2782,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2782s"
+    },
+    {
+      "claim_id": "C28",
+      "source_id": "svg-claude-eng-lead",
+      "claim": "人类总低估 AI 指数跃迁（连懂缩放定律的他都没料到 2026 年中就能解未解数学题）；他确信今天的 AI 产品仍处在“前 iPhone 时代”的奇形怪状手机阶段，甚至今天给的这些建议 10 周后可能就要推翻重来。",
+      "speaker": "Felix Rieseberg",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P283",
+      "excerpt": "AI products we use today are roughly in the same phase as all the funny phones that we had right before the smartphone came along.",
+      "condition": "嘉宾对未来 5 年 AI 产品形态演变的判断（结合 P279–P285）。",
+      "time": "00:48:15.600–00:48:30.120",
+      "start_sec": 2895,
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2895s"
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "felix-q01",
+      "locale": "zh",
+      "episode_order": 1,
+      "revision": 1,
+      "paragraph_range": [
+        8,
+        20
+      ],
+      "question": "做 Claude 最让他感到意外的用户玩法是什么？",
+      "topic_tags": [
+        "Claude用法",
+        "太空数据",
+        "能力突破"
+      ],
+      "core_answer": "相比 Slack 这种用途明确的工具，Claude 让他惊喜的是普通知识工作者也能把大模型指向公共科学数据——例如产品经理 Pavel 让 Claude 扫海量 NASA 数据，居然发现了疑似新行星。",
+      "discussion_points": [
+        {
+          "point": "一位产品经理把 Claude 指向大量 NASA 公开太空数据找新行星，疑似有所发现（NASA 仍在核实中）。",
+          "claim_ids": [
+            "C1"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "he pointed Claude at a large amount of NASA data and asked Claude to like find them a new planet and it did.",
+        "paragraph": "P16",
+        "speaker": "Felix Rieseberg",
+        "translation": "他把 Claude 指向海量 NASA 数据，让它找一颗新行星，它还真找到了。"
+      },
+      "boundary_note": "嘉宾明确说明该发现尚未经 NASA 正式确认，自己也非天体物理学家。",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "00:40–03:06",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=40s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q01",
+      "locale": "en",
+      "episode_order": 1,
+      "revision": 1,
+      "paragraph_range": [
+        8,
+        20
+      ],
+      "question": "What is the most surprising way he has seen someone use Claude?",
+      "topic_tags": [
+        "claude-use-cases",
+        "nasa-data",
+        "emergent-usage"
+      ],
+      "core_answer": "Unlike tools with fixed use cases like Slack, Claude lets everyday builders aim AI at huge public datasets—such as a PM named Pavel pointing Claude at NASA data and spotting a candidate new planet.",
+      "discussion_points": [
+        {
+          "point": "A product manager aimed Claude at public NASA space data to search for a new planet and found a candidate (still pending NASA confirmation).",
+          "claim_ids": [
+            "C1"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "he pointed Claude at a large amount of NASA data and asked Claude to like find them a new planet and it did.",
+        "paragraph": "P16",
+        "speaker": "Felix Rieseberg",
+        "translation": null
+      },
+      "boundary_note": "Felix explicitly cautions that NASA has not yet confirmed the discovery.",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "00:40–03:06",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=40s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q02",
+      "locale": "zh",
+      "episode_order": 2,
+      "revision": 1,
+      "paragraph_range": [
+        21,
+        30
+      ],
+      "question": "不再写代码的 Claude 工程负责人每天在做什么？原型泛滥时代怎么判断好产品？",
+      "topic_tags": [
+        "快速原型",
+        "做减法",
+        "人类注意力"
+      ],
+      "core_answer": "他如今把大部分时间花在让 Claude 批量做原型并挑刺筛选；当一天能造出一千个原型时，稀缺的是人类注意力，因此好产品反而要有更少的按钮、让人一用就懂。",
+      "discussion_points": [
+        {
+          "point": "角色跨界融合 PM/工程/数据，日常核心工作是让 Claude 批量出变体原型并做批判筛选。",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "point": "构建成本趋零但人类注意力有限，好产品讲究删到不能再删、更少按钮、让人迅速上手。",
+          "claim_ids": [
+            "C3"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "I can easily build a thousand. I can't show you a thousand.",
+        "paragraph": "P28",
+        "speaker": "Felix Rieseberg",
+        "translation": "我可以轻轻松松造出一千个原型，但我不可能给你看一千个。"
+      },
+      "boundary_note": "属于嘉宾个人研发管理观察，未给出量化产品指标。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "03:04–05:45",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=184s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q02",
+      "locale": "en",
+      "episode_order": 2,
+      "revision": 1,
+      "paragraph_range": [
+        21,
+        30
+      ],
+      "question": "What does the Claude Engineering Lead do all day without coding—and how does he judge good products?",
+      "topic_tags": [
+        "rapid-prototyping",
+        "product-simplicity",
+        "human-attention"
+      ],
+      "core_answer": "He spends most days having Claude build multiple prototype variations and critiquing them. When you can build 1,000 ideas easily, human attention is the bottleneck—great products have fewer buttons and click immediately.",
+      "discussion_points": [
+        {
+          "point": "His role blends PM, engineering management, and data, centered on prototyping variations with Claude and critiquing them.",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "point": "Human attention is finite, so good products strip away buttons until people immediately accomplish what they couldn't before.",
+          "claim_ids": [
+            "C3"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "I can easily build a thousand. I can't show you a thousand.",
+        "paragraph": "P28",
+        "speaker": "Felix Rieseberg",
+        "translation": null
+      },
+      "boundary_note": "Qualitative product philosophy from Felix's workflow rather than formal A/B test data.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "03:04–05:45",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=184s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q03",
+      "locale": "zh",
+      "episode_order": 3,
+      "revision": 1,
+      "paragraph_range": [
+        31,
+        60
+      ],
+      "question": "创意与知识工作怎么用 AI 出精品？应该看结果还是看过程？",
+      "topic_tags": [
+        "能力增强",
+        "专家工序",
+        "工具调用"
+      ],
+      "core_answer": "核心不在空喊“帮我改好”，而在于把 AI 用于“能力增强”并复刻顶级专家的真实步骤与工具——例如像资深记者那样让 Claude 找最强反驳，或让 Opus 5.5 直接操作 Blender 做 3D 动画，且评估应看过程是否严谨而非撞大运猜中。",
+      "discussion_points": [
+        {
+          "point": "比起自动化省钱，真正惊艳的是用 AI 增强自己原本不会的能力、重构工作流。",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "point": "评判非确定性知识工作要看方法是否可靠，就像报天气不能靠瞎猜蒙对。",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "point": "不要只问“给我好结果”，而要让模型执行行业高手的工序与专业工具（如反驳测试、调用 Blender）。",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "for knowledge work, the secret sauce is like less than asking for a good output instead of doing one step in between",
+        "paragraph": "P48",
+        "speaker": "Felix Rieseberg",
+        "translation": "做知识工作的秘诀不在于直接讨要一个“好结果”，而在于中间多加一步：拆解行业顶尖高手是怎么干活的。"
+      },
+      "boundary_note": "嘉宾引用作家 Adam Davidson 与 Blender 3D 动画两个案例说明，未提供横向对比评测分数。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "05:44–10:48",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=344s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q03",
+      "locale": "en",
+      "episode_order": 3,
+      "revision": 1,
+      "paragraph_range": [
+        31,
+        60
+      ],
+      "question": "How do you get great creative and knowledge work out of AI—and evaluate it fairly?",
+      "topic_tags": [
+        "augmentation",
+        "expert-process",
+        "professional-tools"
+      ],
+      "core_answer": "Focus on workflow augmentation over simple automation, grade reputable reasoning steps over lucky guesses, and prompt Claude to follow a top practitioner's actual steps and tools (e.g., stress-testing arguments or driving Blender) instead of asking for 'good output.'",
+      "discussion_points": [
+        {
+          "point": "Augmentation—unlocking capabilities you lacked by rethinking workflows—beats narrow task automation.",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "point": "Evaluate process rigor, not lucky guesses (a weather agent guessing correctly should still fail).",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "point": "Ask Claude to execute expert steps and real tools (like Adam Davidson's counterargument prompts or Blender for 3D).",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "for knowledge work, the secret sauce is like less than asking for a good output instead of doing one step in between",
+        "paragraph": "P48",
+        "speaker": "Felix Rieseberg",
+        "translation": null
+      },
+      "boundary_note": "Illustrative examples (writing and 3D animation) without formal benchmark numbers.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "05:44–10:48",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=344s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q04",
+      "locale": "zh",
+      "episode_order": 4,
+      "revision": 1,
+      "paragraph_range": [
+        66,
+        93
+      ],
+      "question": "如何防止 AI 一本正经地胡说八道？多个模型意见打架听谁的？",
+      "topic_tags": [
+        "对抗性评审",
+        "裁判模型",
+        "防幻觉"
+      ],
+      "core_answer": "最实用的办法是“对抗性评审 + 裁判模型”：先派 5–10 个独立红队线程专职挑刺证伪，再让一个裁判（Judge）Claude 裁决哪些批评站得住脚；若你本身能凭结果好坏验收（如 3D 网站效果），则当甲方把关即可，不懂的领域就砸更多 Token 交叉验真。",
+      "discussion_points": [
+        {
+          "point": "用对抗性评审（红队/做空思路）开 5–10 个线程专门证明初稿哪里错了、事实哪有误。",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "面对多方挑刺意见冲突，用另一个裁判 Claude 过滤有效反馈再回炉修改。",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "point": "审核分两桶：自己能看懂结果就当甲方验收（不懂 Blender 也能看网页），看不懂就加更多 AI 验证。",
+          "claim_ids": [
+            "C9"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "I have like a very practical easy answer, which is adversarial reviews",
+        "paragraph": "P68",
+        "speaker": "Felix Rieseberg",
+        "translation": "我有一个非常实用又简单的办法，叫做“对抗性评审”。"
+      },
+      "boundary_note": "嘉宾未给出具体幻觉下降百分比，但指出红队评审往往可用比主模型更轻一档的模型完成。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "12:28–17:06",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=748s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q04",
+      "locale": "en",
+      "episode_order": 4,
+      "revision": 1,
+      "paragraph_range": [
+        66,
+        93
+      ],
+      "question": "How do you stop AI from confidently presenting mistakes—and resolve conflicting feedback?",
+      "topic_tags": [
+        "adversarial-review",
+        "llm-judge",
+        "hallucination-guard"
+      ],
+      "core_answer": "Run adversarial reviews—spawning 5–10 red-team threads tasked with proving your draft wrong—then add a Judge Claude to filter valid criticism. If you can judge outcomes yourself (like 3D web design), act like a client; if not, throw more AI verification tokens at it.",
+      "discussion_points": [
+        {
+          "point": "Adversarial red-team threads actively try to break claims and prove facts wrong.",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "A Judge Claude evaluates conflicting critiques so only valid, actionable feedback returns to the author thread.",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "point": "Two-bucket rule: judge outcomes directly when you have taste; throw more verification AI when you don't.",
+          "claim_ids": [
+            "C9"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "I have like a very practical easy answer, which is adversarial reviews",
+        "paragraph": "P68",
+        "speaker": "Felix Rieseberg",
+        "translation": null
+      },
+      "boundary_note": "Practical workflow pattern without quantitative error-reduction rates; notes lighter models often suffice for critique.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "12:28–17:06",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=748s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q05",
+      "locale": "zh",
+      "episode_order": 5,
+      "revision": 1,
+      "paragraph_range": [
+        94,
+        149
+      ],
+      "question": "为什么说“别再用 2024 年的方式用 Claude”？角色 Agent、Skills 和数据访问该怎么改？",
+      "topic_tags": [
+        "反角色扮演",
+        "模型体验",
+        "Skills半衰期",
+        "工具调用"
+      ],
+      "core_answer": "别再沉迷写“你是一位顶级专家”或拆一堆假角色 Agent——现代通用模型工具调用极强，正确姿势是给它全量原始数据工具（别自己当“传送带”）、定期删掉过时的 Skills 测裸模效果、用桌面端内置浏览器直接起步，且目前已可 100% 信任 Claude 做一手来源事实核查。",
+      "discussion_points": [
+        {
+          "point": "编辑级一手来源事实核查已成为他 100% 放心交给单 Claude 的任务。",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "point": "过度拆分角色 Agent 与“2024式角色扮演提示词”已过时，通用大模型实力远强于窄人设。",
+          "claim_ids": [
+            "C11",
+            "C16"
+          ]
+        },
+        {
+          "point": "不要把数据切碎喂给多个小 Agent，而是提供文档清晰的完整工具让模型自主调取；并警惕 Skills 短半衰期。",
+          "claim_ids": [
+            "C12",
+            "C13"
+          ]
+        },
+        {
+          "point": "站在“模型体验”看问题：停止当搬运崩溃日志的传送带，新手直接用桌面端内置浏览器交出键盘即可起步。",
+          "claim_ids": [
+            "C14",
+            "C15"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "it very quickly dawned on me, I'm just a conveyor belt for Claude, right?",
+        "paragraph": "P131",
+        "speaker": "Felix Rieseberg",
+        "translation": "我很快惊觉，自己其实只是给 Claude 搬运数据的传送带。"
+      },
+      "boundary_note": "嘉宾强调工作流无绝对标准，“如果现有流程对你好用就不必强行改”，上述为其最新一线实践。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "17:04–26:08",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1024s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q05",
+      "locale": "en",
+      "episode_order": 5,
+      "revision": 1,
+      "paragraph_range": [
+        94,
+        149
+      ],
+      "question": "Why stop using Claude like it's 2024—and how should agents, tools, and skills change?",
+      "topic_tags": [
+        "no-roleplay",
+        "model-experience",
+        "skills-half-life",
+        "tool-calling"
+      ],
+      "core_answer": "Drop 2024-style role-play prompts and fragmented persona agents. Give generalist models well-documented tools over full raw data ('stop being a conveyor belt'), test removing stale skills, start simply with the desktop app's browser—and trust Claude for editorial primary-source fact checking.",
+      "discussion_points": [
+        {
+          "point": "Editorial primary-source fact checking is now something Felix trusts 100% to a single Claude.",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "point": "Over-rotating on persona agents and 'act like an accountant' role-play limits strong generalist models.",
+          "claim_ids": [
+            "C11",
+            "C16"
+          ]
+        },
+        {
+          "point": "Provide documented tools over full business data instead of data slices, and watch out for short skill half-lives.",
+          "claim_ids": [
+            "C12",
+            "C13"
+          ]
+        },
+        {
+          "point": "Adopt 'Model Experience': stop acting as a manual conveyor belt for crash logs; start with desktop app + built-in browser.",
+          "claim_ids": [
+            "C14",
+            "C15"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "it very quickly dawned on me, I'm just a conveyor belt for Claude, right?",
+        "paragraph": "P131",
+        "speaker": "Felix Rieseberg",
+        "translation": null
+      },
+      "boundary_note": "Felix explicitly avoids being dogmatic—if a user's current project setup works well, keep it.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "17:04–26:08",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1024s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q06",
+      "locale": "zh",
+      "episode_order": 6,
+      "revision": 1,
+      "paragraph_range": [
+        150,
+        186
+      ],
+      "question": "还有什么是他不信任 AI 的？如何把创始人的“隐性品味”教给 AI 打破审核瓶颈？",
+      "topic_tags": [
+        "单会话不自审",
+        "品味提炼",
+        "并行盲测"
+      ],
+      "core_answer": "他最不信“让当前正在干活的单个会话自己给自己打分”；要打破老板事事亲审的瓶颈，先做 3 步反馈提炼（汇总历史 Slack/GitHub 反馈 → 压缩规则 → 挖隐性原则），再让 Claude 与你“并行盲测”几轮校准分歧，最后用 Slack 协作入口服务全队。",
+      "discussion_points": [
+        {
+          "point": "绝不让正在运行的单个会话自我评价好坏，必须引入外部真实指标或独立新会话。",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "point": "三步提炼个人品味：汇集历史反馈 → 提炼显性规则 → 追问自己都没意识到的隐性原则。",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "point": "信任过渡靠“并行盲测（side-by-side）”几轮比对分歧，再通过 Claude in Slack 多人协作落地。",
+          "claim_ids": [
+            "C19"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.",
+        "paragraph": "P156",
+        "speaker": "Felix Rieseberg",
+        "translation": "当前正在运行的会话通常极不擅长自己判断刚干完的活到底好不好。"
+      },
+      "boundary_note": "嘉宾坦言对于非文本类的创意判断，闭环反馈难度仍高于代码评审。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "26:07–31:14",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1567s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q06",
+      "locale": "en",
+      "episode_order": 6,
+      "revision": 1,
+      "paragraph_range": [
+        150,
+        186
+      ],
+      "question": "What won't he trust an AI agent with—and how do you transfer a founder's taste to break bottlenecks?",
+      "topic_tags": [
+        "no-self-judging",
+        "taste-distillation",
+        "side-by-side-eval"
+      ],
+      "core_answer": "Never trust a single active session to judge its own work. To stop being your team's review bottleneck, distill past Slack/GitHub feedback in 3 steps (collect → extract rules → surface implicit principles), run Claude side-by-side with your reviews, and share it via Claude in Slack.",
+      "discussion_points": [
+        {
+          "point": "Active sessions are poor self-judges; always pair with hard external signals or a fresh session.",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "point": "3-step taste transfer: gather past feedback, condense explicit rules, then uncover unstated implicit principles.",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "point": "Build trust safely by running side-by-side reviews against your own edits before rolling out in Slack.",
+          "claim_ids": [
+            "C19"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.",
+        "paragraph": "P156",
+        "speaker": "Felix Rieseberg",
+        "translation": null
+      },
+      "boundary_note": "Felix notes non-text creative feedback loops remain harder than code reviews.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "26:07–31:14",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1567s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q07",
+      "locale": "zh",
+      "episode_order": 7,
+      "revision": 1,
+      "paragraph_range": [
+        187,
+        205
+      ],
+      "question": "两天就能手搓一套平台，软件创业者的护城河还剩什么？大家还会买软件吗？",
+      "topic_tags": [
+        "创业护城河",
+        "用户同理心",
+        "淘汰烂软件"
+      ],
+      "core_answer": "创业护城河的内核其实没变——依然是对用户与痛点的深度同理心；Vibe Coding 消灭的是大家捏着鼻子勉强忍受的“烂软件”，而那些超越你自己想象的好产品大家照样愿意付费。",
+      "discussion_points": [
+        {
+          "point": "前期开发成本暴跌催生一两人十亿美元公司，但好产品的护城河始终是对用户和付费价值的同理心。",
+          "claim_ids": [
+            "C20"
+          ]
+        },
+        {
+          "point": "会消失的是“没得选才凑合用”的糟糕软件；像当年他误判没键盘的 iPhone 一样，顶级好产品仍无可替代。",
+          "claim_ids": [
+            "C21"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the secret to building a good product has actually not changed. And I believe it's empathy.",
+        "paragraph": "P191",
+        "speaker": "Felix Rieseberg",
+        "translation": "做出好产品的秘诀其实一直没变，我认为就是同理心。"
+      },
+      "boundary_note": "属于嘉宾对软件行业护城河的观点判断，未列举具体 SaaS 财务数据。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "31:12–34:30",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1872s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q07",
+      "locale": "en",
+      "episode_order": 7,
+      "revision": 1,
+      "paragraph_range": [
+        187,
+        205
+      ],
+      "question": "If anyone can rebuild a software platform in two days, what is a startup's moat?",
+      "topic_tags": [
+        "startup-moat",
+        "user-empathy",
+        "bad-software"
+      ],
+      "core_answer": "The moat hasn't changed—it's still deep empathy for the user and what they'll pay for. Vibe coding wipes out terrible software people only used grudgingly, while great products you wouldn't have imagined yourself stay valuable.",
+      "discussion_points": [
+        {
+          "point": "Upfront build costs collapsed, yet founder empathy for real customer value remains the core moat.",
+          "claim_ids": [
+            "C20"
+          ]
+        },
+        {
+          "point": "Vibe coding kills bad 'no other choice' tools, not inspired products (Felix recalls blogging the keyboardless iPhone was 'stupid').",
+          "claim_ids": [
+            "C21"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the secret to building a good product has actually not changed. And I believe it's empathy.",
+        "paragraph": "P191",
+        "speaker": "Felix Rieseberg",
+        "translation": null
+      },
+      "boundary_note": "Strategic founder opinion rather than empirical SaaS churn figures.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "31:12–34:30",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=1872s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q08",
+      "locale": "zh",
+      "episode_order": 8,
+      "revision": 1,
+      "paragraph_range": [
+        208,
+        236
+      ],
+      "question": "当下被严重低估的 AI 创业金矿在哪？个人怎么打破“能力悬垂”？",
+      "topic_tags": [
+        "传统行业软件",
+        "MBA反攻",
+        "能力悬垂"
+      ],
+      "core_answer": "别只盯着硅谷 MacBook 圈，机场、酒店前台、牙医诊所等真实经济里跑着无数极其难用的老旧软件；执行变廉价后迎来“MBA 的大反攻”（同理心 + 客户关系胜出），而个人要跨越“能力悬垂”，就该把最终结果直接丢给模型直到撞上天花板，别只用来总结邮件。",
+      "discussion_points": [
+        {
+          "point": "机场、酒店前台、牙医诊所等传统经济底层充斥着糟糕笨重的老软件，是巨大蓝海。",
+          "claim_ids": [
+            "C22"
+          ]
+        },
+        {
+          "point": "执行极度廉价让懂业务与客户的“MBA 迎来大反攻”，机会在于把顶级智能融入软件而非侧边栏塞个 FAQ 聊天框。",
+          "claim_ids": [
+            "C23"
+          ]
+        },
+        {
+          "point": "破解“能力悬垂（数据中心里的天才）”：把真正想要的目标结果交给模型去探顶，别停留在总结邮件。",
+          "claim_ids": [
+            "C24"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "whatever outcome you're hoping for, give the model that task.",
+        "paragraph": "P234",
+        "speaker": "Felix Rieseberg",
+        "translation": "无论你最终期待达成什么结果，直接把那个任务交给模型。"
+      },
+      "boundary_note": "嘉宾同时提醒目前也无法做到直接让模型“去帮我赚钱”，需要自己探索当下天花板的落点。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "34:59–39:52",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2099s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q08",
+      "locale": "en",
+      "episode_order": 8,
+      "revision": 1,
+      "paragraph_range": [
+        208,
+        236
+      ],
+      "question": "Where are the biggest untapped AI business opportunities—and how do individuals close the capability overhang?",
+      "topic_tags": [
+        "legacy-software",
+        "revenge-of-mbas",
+        "capability-overhang"
+      ],
+      "core_answer": "Look beyond Silicon Valley MacBooks to clunky legacy systems running airports, hotel check-ins, and dental offices—cheap execution sparks a 'revenge of the MBAs' grounded in empathy and relationships. Individually, hand Claude your real desired outcome instead of 'summarize this email.'",
+      "discussion_points": [
+        {
+          "point": "Real-economy businesses (airports, hotels, dentists) still suffer under clunky legacy software.",
+          "claim_ids": [
+            "C22"
+          ]
+        },
+        {
+          "point": "Ultra-cheap execution triggers a 'revenge of the MBAs' who combine domain empathy with frontier intelligence beyond FAQ sidebars.",
+          "claim_ids": [
+            "C23"
+          ]
+        },
+        {
+          "point": "Close the capability overhang by delegating actual outcomes until you find the frontier ceiling.",
+          "claim_ids": [
+            "C24"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "whatever outcome you're hoping for, give the model that task.",
+        "paragraph": "P234",
+        "speaker": "Felix Rieseberg",
+        "translation": null
+      },
+      "boundary_note": "Felix caveats that ultra-broad goals like 'go make money' still exceed today's ceiling.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "34:59–39:52",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2099s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q09",
+      "locale": "zh",
+      "episode_order": 9,
+      "revision": 1,
+      "paragraph_range": [
+        237,
+        277
+      ],
+      "question": "给年轻工程师、求职者和下一代的核心建议是什么？为什么他最推崇滑铁卢大学？",
+      "topic_tags": [
+        "工程师转型",
+        "真实作品集",
+        "滑铁卢实习制"
+      ],
+      "core_answer": "死背 API 已贬值，现在核心是做真实可触碰的作品集、跨系统组合能力与商业影响力（永远比文凭重要）；他极推崇滑铁卢大学多轮实习培养出的“懂公司如何运作、懂跨部门推进”的实战力，并指出限制我们的最大瓶颈其实是自己认定的不可能。",
+      "discussion_points": [
+        {
+          "point": "衡量工程师看真实用户影响而非炫技代码，新人应做真实作品集并锤炼跨系统组合力，作品永远胜过名校学历。",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "point": "滑铁卢实习生因在多家大厂实战过，懂公司运转与说服法务，初入职场往往比纯学术博士更能立刻产出。",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "point": "人类大脑对“何为可能”的自我设限，比模型上限更具束缚力。",
+          "claim_ids": [
+            "C27"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "The way I got my start in this career is by like building a strong portfolio.",
+        "paragraph": "P242",
+        "speaker": "Felix Rieseberg",
+        "translation": "我当年踏入这一行靠的是打造一份扎实的作品集，今天给年轻人的建议依然如此。"
+      },
+      "boundary_note": "嘉宾坦言关于滑铁卢大学与德国计算机教育的对比基于个人作为招聘方的外部观察。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "39:51–46:52",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2391s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q09",
+      "locale": "en",
+      "episode_order": 9,
+      "revision": 1,
+      "paragraph_range": [
+        237,
+        277
+      ],
+      "question": "What should junior engineers focus on today—and why does he praise University of Waterloo grads?",
+      "topic_tags": [
+        "software-engineering",
+        "real-portfolio",
+        "waterloo-coop"
+      ],
+      "core_answer": "Memorizing APIs matters less than user impact, combining systems, and shipping a real portfolio (which beats degrees in hiring). He praises Waterloo co-op interns for learning how companies operate across 4–5 internships—making them immediately effective over pure-theory PhDs.",
+      "discussion_points": [
+        {
+          "point": "Ship real, touchable portfolio projects and master combining systems; shipped work beats elite degrees.",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "point": "Waterloo interns who rotated through multiple companies understand org dynamics and cross-functional persuasion from day one.",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "point": "Self-imposed beliefs about what is possible limit us far more than the models do.",
+          "claim_ids": [
+            "C27"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "The way I got my start in this career is by like building a strong portfolio.",
+        "paragraph": "P242",
+        "speaker": "Felix Rieseberg",
+        "translation": null
+      },
+      "boundary_note": "Personal hiring observations comparing German academic informatics with Waterloo co-op interns.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "39:51–46:52",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2391s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q10",
+      "locale": "zh",
+      "episode_order": 10,
+      "revision": 1,
+      "paragraph_range": [
+        278,
+        285
+      ],
+      "question": "未来 5 年我们的生活和 AI 产品会变成什么样？",
+      "topic_tags": [
+        "前iPhone时代",
+        "指数跃迁",
+        "未来5年"
+      ],
+      "core_answer": "人类直觉极难跟上 AI 的指数跃迁（连懂缩放定律的他都没料到 2026 年中就能解未解数学题）；他确信今天的 AI 产品还处在“前 iPhone 时代”的奇形怪状手机阶段，未来形态会彻底重写，甚至今天分享的用法 10 周后就会迭代。",
+      "discussion_points": [
+        {
+          "point": "今天的 AI 产品就像智能手机诞生前的各种怪手机，仍处“前 iPhone 时代”，10 周后最佳实践可能就会翻新。",
+          "claim_ids": [
+            "C28"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "AI products we use today are roughly in the same phase as all the funny phones that we had right before the smartphone came along.",
+        "paragraph": "P283",
+        "speaker": "Felix Rieseberg",
+        "translation": "我们今天使用的所有 AI 产品，大致都还处在智能手机诞生前那些奇形怪状手机的阶段。"
+      },
+      "boundary_note": "嘉宾对未来 5 年产品形态的宏观前瞻，未给出具体新硬件或交互形态预测。",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "46:50–48:58",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2810s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "felix-q10",
+      "locale": "en",
+      "episode_order": 10,
+      "revision": 1,
+      "paragraph_range": [
+        278,
+        285
+      ],
+      "question": "How will AI products and daily life look different in five years?",
+      "topic_tags": [
+        "pre-iphone-era",
+        "intelligence-exponential",
+        "future-ux"
+      ],
+      "core_answer": "Humans consistently underestimate AI's exponential curve—even insiders didn't expect unsolved math breakthroughs by mid-2026. Today's AI apps are still in the 'pre-iPhone era' of awkward early phones, and even today's best advice may need a revision in 10 weeks.",
+      "discussion_points": [
+        {
+          "point": "Today's AI products resemble pre-smartphone 'funny phones'—the real native form factors are still ahead.",
+          "claim_ids": [
+            "C28"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "AI products we use today are roughly in the same phase as all the funny phones that we had right before the smartphone came along.",
+        "paragraph": "P283",
+        "speaker": "Felix Rieseberg",
+        "translation": null
+      },
+      "boundary_note": "Macro foresight without predicting a specific winning post-chat form factor.",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "time_range": "46:50–48:58",
+      "jump_url": "https://www.youtube.com/watch?v=D-SVFneJ_Nk&t=2810s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "felix-stop-2024-roleplay",
+      "locale": "zh",
+      "series_order": 1,
+      "revision": 1,
+      "source_question_ids": [
+        "felix-q05"
+      ],
+      "topic_tags": [
+        "反角色扮演",
+        "模型体验",
+        "Skills半衰期",
+        "Claude工作流"
+      ],
+      "core_question": "为什么 Claude 工程负责人呼吁“别再用 2024 年的方式用 Claude”？角色 Agent、Skills 和喂数据到底踩了什么坑？",
+      "editorial_title": "别再用 2024 年的方式用 Claude：拆掉假角色人设，停止当 AI 的“传送带”",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "2024 年最流行的 AI 玩法是给模型套人设、拆一堆专职 Agent、手动喂数据切片。",
+          "body": "许多重度用户至今沿用 2024 年的习惯：开头写“你是一位顶级会计师/工程师”，按岗位建一堆彼此隔离的 Agent，再人工挑数据片段或崩溃日志一条条贴进对话框。",
+          "claim_ids": [
+            "C11",
+            "C14",
+            "C16"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "但角色提示词只换来廉价“cosplay 口吻”，旧 Skills 半衰期极短甚至拉低输出。",
+          "body": "Felix Rieseberg 指出三大反噬：套角色容易让模型沉迷学专业黑话“演戏”而非真用专业方法；切碎数据让模型看不见业务全貌；连过去好用的 Skills 半衰期也极短，留着过时规则有时反而拖垮新一代模型。",
+          "claim_ids": [
+            "C11",
+            "C13",
+            "C16"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "他自己也曾手动搬崩溃日志给 Claude 修，突然惊觉“我只是 AI 的传送带”。",
+          "body": "连身为 Claude 工程负责人的他，一年半前也曾陷入同一陷阱——每天人工翻崩溃报告、捡出一条扔给 Claude 修，直到某天猛然醒悟：人把大把时间花在了给更聪明的模型当“人肉传送带”。",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "转向“模型体验”：给通用模型全量工具与原始数据，要工具和方法而非要戏服。",
+          "body": "他彻底转向“模型体验（Model Experience）”：不再拆分一堆小角色，而是直接给通用 Claude 写清文档的完整工具入口与原始崩溃数据权，让它自己判断修什么；提示词里不求演戏，只要求它调用顶级专家的工具与步骤；并定期测试删掉旧 Skills 看裸模是否更强。",
+          "claim_ids": [
+            "C12",
+            "C13",
+            "C14",
+            "C16"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "普通人上手更简单：下桌面端用内置浏览器“交出键盘”，跑通再补连接器。",
+          "body": "对零基础用户，他建议直接下桌面端用内置浏览器让 Claude 先在系统里干活，跑出价值再接专业 Connector，并可放心把一手来源事实核查交给它（嘉宾同时强调若旧流程好用不必硬改）。编辑判断：模型每次换代，给它做“减法松绑”往往比叠加复杂人设更提效。",
+          "claim_ids": [
+            "C10",
+            "C15"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "series_id": "felix-stop-using-claude-2024",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "felix-stop-2024-roleplay",
+      "locale": "en",
+      "series_order": 1,
+      "revision": 1,
+      "source_question_ids": [
+        "felix-q05"
+      ],
+      "topic_tags": [
+        "no-roleplay",
+        "model-experience",
+        "skills-half-life",
+        "claude-workflow"
+      ],
+      "core_question": "Why does Anthropic's Claude Engineering Lead say to stop using Claude like it's 2024—and what replaces persona agents and stale skills?",
+      "editorial_title": "Stop Using Claude Like It's 2024: Drop Persona Role-Play and Quit Being AI's Conveyor Belt",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "The 2024 AI playbook meant writing 'act like a top expert,' splitting narrow persona agents, and hand-feeding sliced data.",
+          "body": "Power users built elaborate 2024 habits: assigning costumes ('you are a world-class engineer'), isolating separate role-based agents, and manually copying individual logs or data snippets into each chat.",
+          "claim_ids": [
+            "C11",
+            "C14",
+            "C16"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Role-play triggers shallow vocabulary cosplay, data slicing blinds the model, and stale skills quickly degrade new models.",
+          "body": "Felix Rieseberg spots three traps: persona prompts provoke superficial role-play instead of real methodology; sliced context starves the model of full business visibility; and skills have a very short half-life—sometimes removing a skill outright improves output.",
+          "claim_ids": [
+            "C11",
+            "C13",
+            "C16"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Even Felix caught himself hand-carrying crash logs to Claude before realizing, 'I'm just a conveyor belt for Claude.'",
+          "body": "A year and a half ago, Felix himself kept picking crashes one by one and dropping them in front of Claude to fix—until it hit him that he was acting as a manual conveyor belt for a system capable of triaging the data itself.",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Shift to 'Model Experience': give one generalist model documented tools over raw data and ask for expert tools, not costumes.",
+          "body": "Thinking from 'Model Experience,' Felix stopped slicing roles and gave Claude documented tools over full crash and business data so it decides what matters. Instead of role-play costumes, he asks Claude to use the actual tools and steps top practitioners use—and regularly tests dropping old skills.",
+          "claim_ids": [
+            "C12",
+            "C13",
+            "C14",
+            "C16"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Newcomers don't need heavy setup: start with the desktop app's browser, hand over the keyboard, and wire connectors later.",
+          "body": "For everyday knowledge workers, Felix recommends starting with the desktop app's built-in browser before investing in connectors—and already trusts Claude 100% for primary-source fact checking (noting users shouldn't break workflows that already work). Editorial inference: pruning stale constraints beats piling on personas.",
+          "claim_ids": [
+            "C10",
+            "C15"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "series_id": "felix-stop-using-claude-2024",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "felix-adversarial-review-judge",
+      "locale": "zh",
+      "series_order": 2,
+      "revision": 1,
+      "source_question_ids": [
+        "felix-q04",
+        "felix-q06"
+      ],
+      "topic_tags": [
+        "对抗性评审",
+        "裁判模型",
+        "单会话不自审",
+        "防幻觉"
+      ],
+      "core_question": "AI 经常一本正经地胡说八道，多模型挑刺又互相打架，该如何搭一套低成本防错机制？",
+      "editorial_title": "别让当前会话自己给自己打分：红队对抗评审 + 裁判模型双层防错法",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "越用 AI 干复杂活，越怕它用极其自信的语气端出藏着硬伤的答案。",
+          "body": "当普通人让 AI 跨界写报告、做调研或分析陌生领域时，最头疼的不是它不会写，而是它经常用极度笃定的口吻把错误事实包装得天衣无缝。",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "让干活的同一个对话“再检查一遍”几乎没用——单会话自审极不靠谱。",
+          "body": "Felix 明确指出，不管是在 Claude Code、Cowork 还是普通对话里，让“当前正在运行的同一个会话”自己当裁判评判刚写完的活到底好不好，结果一直很不靠谱。",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "可如果同时找好几个模型挑刺，又会收到一堆互相矛盾的修改意见，人更难选。",
+          "body": "主持人也道出真实痛点：她备采时会拿多个模型互相交叉挑刺，结果每个模型各执一词、互相打架，最后反而让人陷入“到底该听谁的”新泥潭。",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "解法是两层架构：5–10 个红队线程专职证伪 + 1 个独立“裁判”Claude 过滤裁决。",
+          "body": "Felix 给出一套极简双层法：先开 5–10 个独立线程做“对抗性评审（如做空者/红队）”，目标只有一个——证明初稿逻辑错、事实假；再起一个独立“裁判（Judge）”Claude 逐条核验哪些批评真站得住脚，只把有效意见回传修改。",
+          "claim_ids": [
+            "C7",
+            "C8"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "再按两类场景分配精力：懂结果就当甲方验收，不懂的领域就砸更多 AI 验真。",
+          "body": "他补充了放权边界：能凭直觉看懂结果的活（如他不懂 Blender 却能看 3D 网页好不好看），当甲方验收即可；完全看不懂的领域就多砸 Token 让外部信号和独立会话验真（节目未提供幻觉下降量化比例）。编辑判断：把“生成者、红队、裁判”拆进独立上下文，是当前性价比最高的防幻觉工程。",
+          "claim_ids": [
+            "C9",
+            "C17"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "series_id": "felix-stop-using-claude-2024",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "felix-adversarial-review-judge",
+      "locale": "en",
+      "series_order": 2,
+      "revision": 1,
+      "source_question_ids": [
+        "felix-q04",
+        "felix-q06"
+      ],
+      "topic_tags": [
+        "adversarial-review",
+        "llm-judge",
+        "no-self-judging",
+        "hallucination-guard"
+      ],
+      "core_question": "When AI confidently invents errors—and multiple reviewers give conflicting advice—how do you build a practical safeguard?",
+      "editorial_title": "Never Let a Session Judge Itself: Red-Team Adversarial Reviews Plus a Judge Model",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Using AI in unfamiliar domains creates a scary risk: polished outputs hiding confident mistakes.",
+          "body": "Whenever knowledge workers use AI to draft posts, decks, or research outside their specialty, the core danger is AI presenting factual or logical errors with total confidence.",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Asking the same chat to 'double-check itself' fails—an active session is a notoriously poor self-judge.",
+          "body": "Felix warns that whether in chat, projects, or coding sessions, trusting the currently running session to grade its own work remains unreliable.",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Yet throwing a draft at multiple reviewers creates another headache: contradictory feedback you can't easily reconcile.",
+          "body": "As Marina notes from her own podcast prep, cross-checking across models often yields a pile of conflicting critiques that leave the human stuck deciding whose edits to trust.",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Split roles across fresh threads: 5–10 red-team threads try to break the work, then a Judge Claude filters valid critiques.",
+          "body": "Felix runs a two-stage loop: spawn 5–10 adversarial threads tasked solely with proving the draft wrong (like short-sellers), then send their critiques to a separate Judge Claude that validates which objections hold water before passing actionable items back.",
+          "claim_ids": [
+            "C7",
+            "C8"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Pair that with the two-bucket rule: act like a client when you can judge outcomes; throw more verification tokens when you can't.",
+          "body": "If you have taste for the output (like Felix judging his 3D site without knowing Blender), review outcomes like a client; where you truly can't tell, spend more verification tokens (no exact hallucination-drop percentage is cited). Editorial inference: separating author, attacker, and judge into distinct contexts is the cleanest anti-hallucination pattern today.",
+          "claim_ids": [
+            "C9",
+            "C17"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "series_id": "felix-stop-using-claude-2024",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "felix-taste-bottleneck-side-by-side",
+      "locale": "zh",
+      "series_order": 3,
+      "revision": 1,
+      "source_question_ids": [
+        "felix-q06"
+      ],
+      "topic_tags": [
+        "品味提炼",
+        "并行盲测",
+        "团队协作",
+        "老板瓶颈"
+      ],
+      "core_question": "AI 让团队产出暴增，但每条内容仍要老板亲自改最后 30% 品味、老板成了最大瓶颈怎么办？",
+      "editorial_title": "当老板成了 AI 团队的最大瓶颈：3 步提炼隐性品味 + “并行盲测”放权法",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "35 人内容团队全员用上 Claude 后产出狂飙，但创始人却越干越累。",
+          "body": "Marina 带着 35 人内容团队全员用 Claude 运营频道和通讯，产能大幅提升，可真正发出去的作品总要经过她的团队和她本人层层修改。",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "AI 给初稿占 70%，决定成败的最后 30% 全靠老板说不清的“个人品味”。",
+          "body": "关键卡点在于：团队发出去的成稿大约 70% 与 AI 建议一致，但真正决定调性和效果的最后 30% 全藏在创始人散落在聊天群里的零碎修改意见中，AI 根本学不到。",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "不亲自审怕掉品质、不敢 100% 信 Agent；亲自审又让自己变成全公司最大瓶颈。",
+          "body": "创始人陷入典型两难：一边没有哪个 Agent 敢 100% 放手托付，一边所有产出全卡在自己手里审批，AI 越快反而把老板压成了整个组织最慢的瓶颈。",
+          "claim_ids": [
+            "C19"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Felix 给出组合拳：3 步从历史聊天挖出隐性原则 + 先跑几轮“并行盲测”校准。",
+          "body": "Felix 给出两步解法：先做 3 步提炼——汇总你在 Slack/GitHub 给过的所有历史反馈、让 Claude 压缩成原则清单、再多追问一轮“你自己都没意识到的隐性原则”；接着别急着一步交权，而是和 Claude 跑几轮“并行盲测（side by side）”，各自写评语比对分歧点不断打磨。",
+          "claim_ids": [
+            "C18",
+            "C19"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "等评语对齐后再放进 Slack 多人协作入口，让整个团队直接调用“老板品味”。",
+          "body": "等并行测试建立起真实信任后，即可通过 Claude in Slack 这类多人协作入口让团队直接和这套校准过的评审流对话（嘉宾提醒非文本创意校准难度仍高于代码）。编辑判断：别等“100% 信任”才用 AI 审稿，用历史反馈提炼隐性标准 + 并行盲测，才是把个人品味变成团队资产的可执行路径。",
+          "claim_ids": [
+            "C18",
+            "C19"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "series_id": "felix-stop-using-claude-2024",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "felix-taste-bottleneck-side-by-side",
+      "locale": "en",
+      "series_order": 3,
+      "revision": 1,
+      "source_question_ids": [
+        "felix-q06"
+      ],
+      "topic_tags": [
+        "taste-distillation",
+        "side-by-side-eval",
+        "team-workflow",
+        "founder-bottleneck"
+      ],
+      "core_question": "When AI boosts team output but every deliverable still waits on the founder's final 30% taste edit, how do you break the bottleneck?",
+      "editorial_title": "Breaking the Founder Review Bottleneck: 3-Step Taste Distillation and Side-by-Side Calibration",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "A 35-person creator team adopts Claude across every workflow—and production explodes.",
+          "body": "Marina's 35-person media team uses Claude projects across channels, newsletters, and LinkedIn, dramatically increasing how much they can produce.",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "AI gets drafts 70% there, but the decisive final 30% lives only in scattered chat feedback expressing the founder's taste.",
+          "body": "Published pieces remain roughly 70% aligned with Claude's output while the crucial final 30% reflects the founder's personal taste—trapped in informal Slack and Telegram notes Claude never sees.",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Without 100% trust in any agent, every piece routes through the founder—turning her into the company's biggest bottleneck.",
+          "body": "Unable to hand over the reins overnight yet drowning in faster AI output, the founder ends up reviewing everything herself and choking team throughput.",
+          "claim_ids": [
+            "C19"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Distill implicit taste from past feedback in 3 steps, then calibrate safely with side-by-side shadow reviews.",
+          "body": "Felix prescribes a concrete ramp: first, gather past Slack/GitHub feedback, condense explicit rules, and ask Claude to surface hidden principles you didn't realize you hold; second, run Claude side-by-side with your own edits for a few rounds to compare where you agree or diverge.",
+          "claim_ids": [
+            "C18",
+            "C19"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Once calibrated, deploy it into multiplayer Slack so the whole team taps founder-grade critique before escalating.",
+          "body": "After side-by-side calibration earns real trust, deploying the workflow inside Claude in Slack gives the whole team multiplayer access (Felix notes non-text creative judgment remains harder than code). Editorial inference: shadow-testing distilled feedback beats waiting for mythical 100% autonomy.",
+          "claim_ids": [
+            "C18",
+            "C19"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-claude-eng-lead",
+      "status": "draft",
+      "series_id": "felix-stop-using-claude-2024",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "C1: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P16)",
+    "C2: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P24)",
+    "C3: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P28)",
+    "C4: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P34)",
+    "C5: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P43)",
+    "C6: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P48)",
+    "C7: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P68)",
+    "C8: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P84)",
+    "C9: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P90)",
+    "C10: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P95)",
+    "C11: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P98)",
+    "C12: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P109)",
+    "C13: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P122)",
+    "C14: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P131)",
+    "C15: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P136)",
+    "C16: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P149)",
+    "C17: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P156)",
+    "C18: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P173)",
+    "C19: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P180)",
+    "C20: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P191)",
+    "C21: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P197)",
+    "C22: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P219)",
+    "C23: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P226)",
+    "C24: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P234)",
+    "C25: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P242)",
+    "C26: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P266)",
+    "C27: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P276)",
+    "C28: speaker 'Felix Rieseberg' is inferred from unlabeled transcript (P283)"
+  ],
+  "transcript_sha256": "876a60410daef74851e348f74c8e27a50a231eb13910bf123701277437e71734",
+  "library_meta": {
+    "episode_slug": "svg-claude-eng-lead",
+    "added_at": "2026-12-09T15:19:10+00:00",
+    "week": "2026-W50",
+    "editor_note": "Claude 工程负责人 Felix Rieseberg：别再用 2024 角色人设当 AI 传送带、红队对抗+裁判模型防幻觉、3 步提炼老板品味破审核瓶颈。",
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_run": "svg-claude-eng-lead-full-r1"
+  }
+}

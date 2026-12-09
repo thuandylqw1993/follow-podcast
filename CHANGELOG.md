@@ -2,6 +2,13 @@
 
 记录 prompt、数据契约与脚本的每次变更，方便使用者评估对输出的影响。
 
+## [0.6.2] - 2026-12-09
+
+### 现货故事卡扩充（4 → 6 期）
+- **第 5 期 `svg-claude-eng-lead`**（*Silicon Valley Girl* · Anthropic Claude 工程负责人 Felix Rieseberg，`D-SVFneJ_Nk`）：10 组双语问题卡 + 3 组五段故事卡（拆掉 2024 角色人设与“传送带”陷阱 / 红队对抗评审 + 裁判模型双层防错 / 3 步提炼隐性品味 + 并行盲测破老板瓶颈）。
+- **第 6 期 `svg-brian-chesky`**（*Silicon Valley Girl* · Airbnb CEO Brian Chesky，`iJlyNupMOzA`）：8 组双语问题卡 + 3 组五段故事卡（押注 Agent 否定 Chatbot / 废掉 Token 排行榜与年写 30 万字“烂笔记”配 AI 筛点子 / “梵高无法刷信息流”与屏幕尺寸专注定律）。
+- `library/catalog.csv`、`library/CATALOG.md` 与 `library/watchlist.json` 自动同步：现货故事卡扩充至 **6 期**（60 组问题卡 · 17 组五段故事卡），可点播生成池同步减至 **154 期**（总表仍为 160 期、无重复行）。
+
 ## [0.6.1] - 2026-12-09
 
 ### 体验升级

@@ -1,0 +1,1667 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "svg-brian-chesky",
+      "original_title": "Brian Chesky: People Who Know What to Build With AI Will Pull Ahead",
+      "platform": "YouTube · Silicon Valley Girl",
+      "source_url": "https://www.youtube.com/watch?v=iJlyNupMOzA",
+      "transcript_url": "https://www.youtube.com/watch?v=iJlyNupMOzA",
+      "participants": [
+        {
+          "name": "Marina Mogilko",
+          "transcript_label": null,
+          "role": "Host (Silicon Valley Girl)"
+        },
+        {
+          "name": "Brian Chesky",
+          "transcript_label": null,
+          "role": "Guest (Co-founder & CEO of Airbnb)"
+        }
+      ],
+      "source_published_at": "2026-10-01",
+      "kind": "auto_captions",
+      "caption_language": "en",
+      "has_speaker_labels": false,
+      "material_scope": "full_episode",
+      "clock_note": "时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization."
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        5
+      ],
+      "reason": "intro_banter",
+      "note": "开场高光金句剪辑预告"
+    },
+    {
+      "range": [
+        6,
+        14
+      ],
+      "reason": "intro_banter",
+      "note": "赞助商口播提及与七年前洛杉矶机场初遇寒暄"
+    },
+    {
+      "range": [
+        57,
+        60
+      ],
+      "reason": "sponsor_ad",
+      "note": "中插赞助商广告（HubSpot Smart CRM）"
+    },
+    {
+      "range": [
+        148,
+        151
+      ],
+      "reason": "outro",
+      "note": "结尾致谢与 Futureproof 邮件通讯自荐"
+    }
+  ],
+  "series": {
+    "series_id": "chesky-ai-amplifier-focus",
+    "series_title": "AI 时代谁会拉开差距：Airbnb CEO Brian Chesky 谈 Agent、烂笔记工作法与大屏专注",
+    "source_id": "svg-brian-chesky"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "svg-brian-chesky",
+      "claim": "Airbnb 正把自然语言 AI 搜索、个性化房源亮点、直接“向页面提问”、AI 并排比价与街区地图融入产品，但坚持不做纯聊天框，因为纯文本聊天机器人根本不适合需要灵感浏览、多人协作（平均 3 人同行）和反复筛选对比的旅行与购物场景。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P19",
+      "excerpt": "You see, the chatbots aren't really great for shopping.",
+      "condition": "嘉宾介绍 Airbnb AI 化改造并解释为何拒绝纯聊天框形态（结合 P18–P24）。",
+      "time": "00:02:31.399–00:02:54.119",
+      "start_sec": 151,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=151s"
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "svg-brian-chesky",
+      "claim": "外界常把 Agent 和 Chatbot 混为一谈：Chatbot 只是众多界面形式之一，而 Agent 是“更懂你的智能应用程序进化形态”，且 Agent 之间还能互联协作；他断言硅谷的未来属于 Agent，而不属于 Chatbot。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P26",
+      "excerpt": "Agent is an evolution of an application. It's an application that is more intelligent and understands you and knows you",
+      "condition": "嘉宾明确区分 Agent 与 Chatbot 的定义边界（结合 P25–P28）。",
+      "time": "00:04:55.919–00:05:20.080",
+      "start_sec": 295,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=295s"
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "svg-brian-chesky",
+      "claim": "Instagram、X、YouTube、TikTok 早已不是熟人社交网络，而是表演与广播平台；如今互联网上竟然没有一个地方能让你知道身边的朋友去过哪儿旅行。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P32",
+      "excerpt": "They're really not social networks, they're really performance platforms. They're broadcast platforms.",
+      "condition": "嘉宾分析当下社交媒体变质带来的空白（结合 P31）。",
+      "time": "00:06:24.760–00:06:49.000",
+      "start_sec": 384,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=384s"
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "svg-brian-chesky",
+      "claim": "Airbnb 推出“旅行社交图谱（travel graph）”：比如你要去芝加哥，能直接看到哪些亲友住过哪里并向真正懂你的人讨推荐；同时希望帮人们走出手机屏幕、在真实线下世界结识新朋友。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P34",
+      "excerpt": "people want recommendations for their friends and their family rather than from, you know, celebrities or writers.",
+      "condition": "嘉宾阐述 Airbnb 从房源集市向旅行社区升级的逻辑（结合 P33–P37）。",
+      "time": "00:06:56.839–00:07:21.839",
+      "start_sec": 416,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=416s"
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "svg-brian-chesky",
+      "claim": "借助 AI，Airbnb 的功能发布量比一年前提升了 80%，过去要花一年上线的新服务如今几周就能推出——从而让民宿不仅补齐婴儿床、洗衣等酒店服务，还能接入滑雪装备等上百种即插即用服务。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P42",
+      "excerpt": "we're like shipping 80% more features than a year ago. Most of it's because of AI.",
+      "condition": "嘉宾披露 AI 带来的研发提速与 Airbnb Services 战略（结合 P43–P46）。",
+      "time": "00:08:46.719–00:09:10.640",
+      "start_sec": 526,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=526s"
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "svg-brian-chesky",
+      "claim": "就像当年 Airbnb 帮普通房东触达全球旅客一样，新服务平台让墨西哥图卢姆的按摩师或巴黎埃菲尔铁塔前的摄影师也能直接触达全球游客——今后能上 Airbnb 的不止房子，几乎任何旅行服务都能“Airbnb 化”。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P56",
+      "excerpt": "In other words, now you can Airbnb more than just a home. You can Airbnb anything.",
+      "condition": "嘉宾说明小微本地服务商如何借平台获得全球分发（结合 P48–P55）。",
+      "time": "00:11:50.880–00:12:02.840",
+      "start_sec": 710,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=710s"
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "svg-brian-chesky",
+      "claim": "长尾服务（如意大利试点的雪具送货上门、冲浪板租赁或借 Instacart 提前把生鲜塞进民宿冰箱）大都撑不起独立全球 App，Airbnb 采用“单城市试点 → 验证跑通再扩城”策略逐一整合。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P65",
+      "excerpt": "we usually do a test in one market, one city.",
+      "condition": "嘉宾介绍长尾服务的试点与扩张方法（结合 P64–P68）。",
+      "time": "00:13:50.799–00:14:15.440",
+      "start_sec": 830,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=830s"
+    },
+    {
+      "claim_id": "C8",
+      "source_id": "svg-brian-chesky",
+      "claim": "对想切入的个人创业者，Airbnb 开放了服务房东申请入口收集各类创意（如度假房间鲜花布置），哪怕某个城市暂未开放也会收录需求——因为最棒的点子往往连 CEO 自己都没想过。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P76",
+      "excerpt": "some of the best ideas are ones I don't even think of.",
+      "condition": "嘉宾回应普通创业者如何验证并接入平台（结合 P71–P75）。",
+      "time": "00:16:37.599–00:16:56.919",
+      "start_sec": 997,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=997s"
+    },
+    {
+      "claim_id": "C9",
+      "source_id": "svg-brian-chesky",
+      "claim": "年初不少公司靠“Token 消耗排行榜”催员工用 AI、羞辱用得少的人，这在头两个月或许能促起步，但长期行不通；用户不在乎你烧了多少 Token，只在乎产品是不是更好、迭代是不是更快。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P81",
+      "excerpt": "And there were like token leaderboards. That might have been a good thing to do for a couple months",
+      "condition": "嘉宾评价企业内部衡量 AI 落地成效的误区（结合 P80、P82）。",
+      "time": "00:17:21.760–00:17:42.199",
+      "start_sec": 1041,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1041s"
+    },
+    {
+      "claim_id": "C10",
+      "source_id": "svg-brian-chesky",
+      "claim": "AI 是极致的民主化工具——每家公司用的工具一模一样（就像当年设计师都用 Photoshop），但结果并不平均：AI 是放大器，让高水准的人更强，反而拉大了表现差距。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P88",
+      "excerpt": "AI is like an amplifier. It makes the good people better and the people that weren't as good, it's less of a multiplier for them.",
+      "condition": "嘉宾分析 AI 工具普及后的人才分化趋势（结合 P85–P87）。",
+      "asr_correction_note": "YouTube 自动字幕在 P85 中将 'Claude Code' 误识为 'Copilot Code'。",
+      "time": "00:19:13.359–00:19:37.760",
+      "start_sec": 1153,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1153s"
+    },
+    {
+      "claim_id": "C11",
+      "source_id": "svg-brian-chesky",
+      "claim": "学设计出身的他 19 年前不会写代码，如今靠提示词也能写；正因人人都能造，真正拉开差距的不再是“能不能做出来”，而是“该做什么、值不值得做、有没有好品味与用户洞察”。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P89",
+      "excerpt": "it's no longer can you build it, it's what do you build and is should you build it and and does it matter.",
+      "condition": "嘉宾点出 AI 时代的核心竞争力转移。",
+      "time": "00:19:36.119–00:20:07.479",
+      "start_sec": 1176,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1176s"
+    },
+    {
+      "claim_id": "C12",
+      "source_id": "svg-brian-chesky",
+      "claim": "他引用诺奖得主 Linus Pauling 的名言“获得好点子的最好办法是先有大量点子”，以及 IDEO 便利贴头脑风暴“初期严禁批评”的规则——就像健身靠重复，烂点子往往离好点子只有一步之遥。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P91",
+      "excerpt": "The best way to have a good idea is to have a lot of ideas.",
+      "condition": "嘉宾分享激发创造力的底层原则（结合 P92–P95）。",
+      "time": "00:20:13.719–00:20:25.920",
+      "start_sec": 1213,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1213s"
+    },
+    {
+      "claim_id": "C13",
+      "source_id": "svg-brian-chesky",
+      "claim": "他每天在笔记本里随手写约 1,000 字、100 条乱糟糟的念头（一年约 30 万字、3 万条想法），睡前给 5–10 条加粗；月底交给 AI 统一读取加粗项甚至从“蠢点子”里找规律，汇成短名单反复迭代。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P100",
+      "excerpt": "At the end of every month, I look and my AI now can just read the bold ideas.",
+      "condition": "嘉宾首次公开自己“日写千字 + AI 月度筛点子”的私人工作流（结合 P98–P102）。",
+      "asr_correction_note": "YouTube 自动字幕在 P101 中将《麦田里的守望者》'Catcher in the Rye' 识别为 'catching the rise'。",
+      "time": "00:22:36.079–00:23:03.000",
+      "start_sec": 1356,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1356s"
+    },
+    {
+      "claim_id": "C14",
+      "source_id": "svg-brian-chesky",
+      "claim": "筛选点子有一条反直觉规律：“好点子死不掉”——哪怕你忘了它，一个月后你还会不自觉再写下同一个念头，好点子会像幽灵一样缠着你不走。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P103",
+      "excerpt": "And here's the lesson. Good ideas don't die.",
+      "condition": "嘉宾分享识别真正好点子的经验法则（结合 P104）。",
+      "time": "00:23:30.160–00:23:46.359",
+      "start_sec": 1410,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1410s"
+    },
+    {
+      "claim_id": "C15",
+      "source_id": "svg-brian-chesky",
+      "claim": "从达·芬奇（笔记 80% 是文字、传世画作仅十余幅）、梵高（生命最后三年每天画超一幅）到海明威（早 6 点写到中午），大师背后都是海量原始产出加上极度严苛的删选，外界只看到他们放出来的精品。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P108",
+      "excerpt": "you only publish the very best of your stuff.",
+      "condition": "嘉宾用艺术与文学大师论证“海量输入 + 严苛编辑”（结合 P105–P107）。",
+      "time": "00:25:23.680–00:25:51.079",
+      "start_sec": 1523,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1523s"
+    },
+    {
+      "claim_id": "C16",
+      "source_id": "svg-brian-chesky",
+      "claim": "我们最大的敌人是沉迷刷 X 等社媒盯着别人干了什么、像小孩满场追足球一样追热点——“梵高当年可没法刷信息流”，如果达·芬奇能刷手机也绝不会有那么高的产出。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P110",
+      "excerpt": "Part of me is like, you know, Van Gogh couldn't doom scroll.",
+      "condition": "嘉宾反思科技圈普遍存在的刷社媒焦虑（结合 P108–P111）。",
+      "time": "00:26:13.439–00:26:26.959",
+      "start_sec": 1573,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1573s"
+    },
+    {
+      "claim_id": "C17",
+      "source_id": "svg-brian-chesky",
+      "claim": "他建议给自己戴上眼罩悄悄练功：每天只留一次 20–30 分钟集中看行业动态，其余时间彻底断掉手机干扰，等作品磨好再让世界一年后来评判你。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P116",
+      "excerpt": "Once a day for like 20 30 minutes, I'm going to go on whatever platform I go on, I'm going to learn.",
+      "condition": "嘉宾分享对抗分心的具体日程建议（结合 P112–P117）。",
+      "time": "00:27:37.040–00:28:00.760",
+      "start_sec": 1657,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1657s"
+    },
+    {
+      "claim_id": "C18",
+      "source_id": "svg-brian-chesky",
+      "claim": "他提出“专注时长与屏幕尺寸成正比”定律：IMAX 影院让你两小时不起身，电脑能看完长视频，而手机只让人坚持 15 秒就划走——手机是专注的死敌，想深度思考就必须回到大屏电脑。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P120",
+      "excerpt": "Attention span is commensurate with screen size.",
+      "condition": "嘉宾剖析手机伤害多巴胺与专注力的机制（结合 P117–P122）。",
+      "time": "00:28:52.400–00:29:07.319",
+      "start_sec": 1732,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1732s"
+    },
+    {
+      "claim_id": "C19",
+      "source_id": "svg-brian-chesky",
+      "claim": "如果今天回到 26 岁重新创业，他看好教育、“AI 迪士尼”式叙事和医疗；但他认为把人类史上最强的 AI 硬塞进文字聊天界面，简直像“给自行车屁股装上一台喷气发动机”，人类是视觉动物，创业者应大胆探索全新视觉与多模态交互。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P133",
+      "excerpt": "It's like putting a jet engine on the back of a bicycle.",
+      "condition": "嘉宾展望下一代 AI 原生创业方向与界面范式（结合 P126–P132）。",
+      "time": "00:31:17.719–00:31:38.479",
+      "start_sec": 1877,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1877s"
+    },
+    {
+      "claim_id": "C20",
+      "source_id": "svg-brian-chesky",
+      "claim": "我们正站在持续千年的认知革命起点，绝不会只剩两家巨头——未来会诞生 50 到 100 家 Anthropic 级别的巨头，同时还会涌现数千万家 1–3 人的超级小公司。",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P138",
+      "excerpt": "So let's say we're at the beginning of a thousand-year cycle.",
+      "condition": "嘉宾驳斥“AI 窗口已关”论调并鼓励硅谷外的普通人（结合 P135–P141）。",
+      "time": "00:32:05.160–00:32:31.400",
+      "start_sec": 1925,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1925s"
+    },
+    {
+      "claim_id": "C21",
+      "source_id": "svg-brian-chesky",
+      "claim": "连他自己起初面对 Claude Code 也感到发怵、不知道怎么下手，直到找一位擅长它的员工当场一对一辅导才破冰——给所有人的行动建议只有一句：“直接跳进泳池，水其实不冷，只是看起来冷。”",
+      "speaker": "Brian Chesky",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P147",
+      "excerpt": "It's jump in the pool and it is the water is not cold, it just looks cold.",
+      "condition": "嘉宾以亲身经历鼓励听众跨出使用 AI 的第一步（结合 P143–P146）。",
+      "time": "00:33:59.680–00:34:09.919",
+      "start_sec": 2039,
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=2039s"
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "chesky-q01",
+      "locale": "zh",
+      "episode_order": 1,
+      "revision": 1,
+      "paragraph_range": [
+        15,
+        29
+      ],
+      "question": "Airbnb 如何走向 AI 原生？为什么 Brian Chesky 认为未来属于 Agent 而不是 Chatbot？",
+      "topic_tags": [
+        "Agent vs Chatbot",
+        "Airbnb AI",
+        "交互设计"
+      ],
+      "core_answer": "Airbnb 用 AI 升级了自然语言预筛选搜索、个性化亮点、向页面提问、房源并排比价与房东教练，但坚决不做纯聊天框——Chatbot 只是一种不适合多人比价与视觉浏览的界面，而 Agent 是更懂你且能互联的智能应用形态。",
+      "discussion_points": [
+        {
+          "point": "旅行和购物需要视觉浏览、多人共享（平均 3 人同行）和反复筛选对比，纯文本聊天框体验很差。",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "Agent 是智能应用程序的进化，Chatbot 只是界面之一；Agent 之间可互联，硅谷未来属于 Agent 而非 Chatbot。",
+          "claim_ids": [
+            "C2"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "Agent is an evolution of an application. It's an application that is more intelligent and understands you and knows you",
+        "paragraph": "P26",
+        "speaker": "Brian Chesky",
+        "translation": "Agent 是一种应用程序的进化——它是更聪明、更懂你、更了解你的应用。"
+      },
+      "boundary_note": "嘉宾列举的 AI 搜索、比价与街区地图为 Airbnb 新发布及分批推送功能（街区地图先从巴黎起步），未披露转化率数据。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "01:22–06:02",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=82s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q01",
+      "locale": "en",
+      "episode_order": 1,
+      "revision": 1,
+      "paragraph_range": [
+        15,
+        29
+      ],
+      "question": "How is Airbnb becoming AI-native—and why does Chesky bet on Agents over Chatbots?",
+      "topic_tags": [
+        "agent-vs-chatbot",
+        "airbnb-ai",
+        "interface-design"
+      ],
+      "core_answer": "Airbnb embeds AI across natural-language pre-filtered search, personalized highlights, 'ask the page,' side-by-side comparison, and host coaching without turning into a text chatbot. Chatbots are just one UI poorly suited to multiplayer comparison shopping, whereas Agents are intelligent, interoperable apps.",
+      "discussion_points": [
+        {
+          "point": "Travel is visual, multiplayer (averaging 3 guests), and comparison-heavy—where text chatbots fall short.",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "Agents are intelligent evolutions of apps that can interoperate, while chatbots are merely one UI.",
+          "claim_ids": [
+            "C2"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "Agent is an evolution of an application. It's an application that is more intelligent and understands you and knows you",
+        "paragraph": "P26",
+        "speaker": "Brian Chesky",
+        "translation": null
+      },
+      "boundary_note": "Conversion metrics are not disclosed; neighborhood maps roll out starting in Paris.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "01:22–06:02",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=82s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q02",
+      "locale": "zh",
+      "episode_order": 2,
+      "revision": 1,
+      "paragraph_range": [
+        30,
+        41
+      ],
+      "question": "Airbnb 为什么要做“旅行社交图谱（Travel Graph）”？",
+      "topic_tags": [
+        "旅行社交图谱",
+        "线下连接",
+        "熟人推荐"
+      ],
+      "core_answer": "当下的 Instagram、X、TikTok 都是表演和广播平台而非真正的朋友网络；Airbnb 的旅行图谱让用户看见身边的亲友去过哪座城市、住过哪间房，把高信任度的熟人推荐和真实线下结交带回旅行。",
+      "discussion_points": [
+        {
+          "point": "主流社交平台已变成表演和广播媒介，互联网上反而缺少查看亲友旅行足迹的地方。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "人们越来越信亲友推荐而非网红，旅行图谱还能帮大家走出手机屏幕在现实中结识朋友。",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "They're really not social networks, they're really performance platforms. They're broadcast platforms.",
+        "paragraph": "P32",
+        "speaker": "Brian Chesky",
+        "translation": "它们其实并不是社交网络，而是表演平台和广播平台。"
+      },
+      "boundary_note": "属于 Airbnb 社区战略愿景阐述，未披露社交图谱上线后的留存或使用数据。",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "06:01–08:48",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=361s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q02",
+      "locale": "en",
+      "episode_order": 2,
+      "revision": 1,
+      "paragraph_range": [
+        30,
+        41
+      ],
+      "question": "Why is Airbnb adding a social 'travel graph'?",
+      "topic_tags": [
+        "travel-graph",
+        "offline-connection",
+        "trusted-recs"
+      ],
+      "core_answer": "Instagram, X, and TikTok evolved into broadcast performance platforms rather than friend networks. Airbnb's travel graph reveals where friends have traveled and stayed for trusted recommendations while helping people connect offline beyond their phones.",
+      "discussion_points": [
+        {
+          "point": "Modern social apps act as broadcast stages, leaving no easy way to see where friends travel.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "Travelers increasingly prefer recommendations from people who know them—and want real-world connections.",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "They're really not social networks, they're really performance platforms. They're broadcast platforms.",
+        "paragraph": "P32",
+        "speaker": "Brian Chesky",
+        "translation": null
+      },
+      "boundary_note": "Product vision and use cases without post-launch adoption stats.",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "06:01–08:48",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=361s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q03",
+      "locale": "zh",
+      "episode_order": 3,
+      "revision": 1,
+      "paragraph_range": [
+        41,
+        56
+      ],
+      "question": "Airbnb 靠 AI 把功能发布提速 80% 后，如何用“Airbnb Services”赋能小微商家？",
+      "topic_tags": [
+        "Airbnb Services",
+        "研发提速80%",
+        "小微分发"
+      ],
+      "core_answer": "借助 AI，Airbnb 上线新功能比一年前多出 80%，过去耗时一年的新服务现在几周即可推出；通过把婴儿用品、洗衣、雪具、当地按摩师和埃菲尔铁塔摄影师接入民宿，让本地小微手艺人也能一键获得全球旅客客源。",
+      "discussion_points": [
+        {
+          "point": "AI 让 Airbnb 发布功能多出 80%、上线新服务从一年缩至几周，从而能把上百种酒店级与特色服务接入民宿。",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "point": "按摩师、摄影师等本地小微商家难以触达全球游客，Airbnb 给他们提供全球分发平台——“万物皆可 Airbnb”。",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "we're like shipping 80% more features than a year ago. Most of it's because of AI.",
+        "paragraph": "P42",
+        "speaker": "Brian Chesky",
+        "translation": "我们现在发布的功能数量比一年前多了 80%，其中大部分要归功于 AI。"
+      },
+      "boundary_note": "“发布功能多 80%”为嘉宾口头披露的内部统计，未公开具体业务营收占比。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "08:24–12:02",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=504s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q03",
+      "locale": "en",
+      "episode_order": 3,
+      "revision": 1,
+      "paragraph_range": [
+        41,
+        56
+      ],
+      "question": "With AI boosting feature velocity by 80%, what opportunity does 'Airbnb Services' unlock for small businesses?",
+      "topic_tags": [
+        "airbnb-services",
+        "ai-velocity",
+        "small-business-distribution"
+      ],
+      "core_answer": "Shipping 80% more features than a year ago lets Airbnb roll out new services in weeks instead of a year—plugging everything from baby gear and laundry to local masseuses and Eiffel Tower photographers directly into a global traveler audience.",
+      "discussion_points": [
+        {
+          "point": "AI lifted feature output by 80%, enabling dozens and eventually hundreds of plug-and-play trip services.",
+          "claim_ids": [
+            "C5"
+          ]
+        },
+        {
+          "point": "Local pros (like a Tulum masseuse or Paris photographer) gain global distribution—'you can Airbnb anything.'",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "we're like shipping 80% more features than a year ago. Most of it's because of AI.",
+        "paragraph": "P42",
+        "speaker": "Brian Chesky",
+        "translation": null
+      },
+      "boundary_note": "80% velocity lift is self-reported by Chesky without revenue breakdown for Services.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "08:24–12:02",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=504s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q04",
+      "locale": "zh",
+      "episode_order": 4,
+      "revision": 1,
+      "paragraph_range": [
+        61,
+        76
+      ],
+      "question": "这么多长尾服务怎么验证可行性？普通创业者没大厂数据怎么切入？",
+      "topic_tags": [
+        "单城试点",
+        "长尾服务",
+        "创意验证"
+      ],
+      "core_answer": "长尾服务大多撑不起独立全球 App，Airbnb 的做法是先挑单城小规模试点（如在意大利试雪具上门、接入 Instacart 提前装满冰箱），跑通再复制；对普通创业者，只要你的点子能帮到访客（如度假鲜花布置），直接通过服务房东入口提交，最棒的点子往往连 CEO 都没想过。",
+      "discussion_points": [
+        {
+          "point": "用单市场单城市试点验证雪具租赁、冲浪板和 Instacart 提前囤货等长尾体验，跑通再向全球铺开。",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "普通创业者可直接向 Airbnb 服务平台提交特色创意，平台愿意吸收 CEO 未曾想到的细分供给。",
+          "claim_ids": [
+            "C8"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "we usually do a test in one market, one city.",
+        "paragraph": "P65",
+        "speaker": "Brian Chesky",
+        "translation": "我们通常会先在一个市场、一座城市做试点，如果跑通了再推向其他市场。"
+      },
+      "boundary_note": "嘉宾未公开具体内部上线门槛（例如使用率百分比），而是强调单城验证与开放供给征集。",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "12:51–16:56",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=771s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q04",
+      "locale": "en",
+      "episode_order": 4,
+      "revision": 1,
+      "paragraph_range": [
+        61,
+        76
+      ],
+      "question": "How does Airbnb test long-tail services—and how can small founders validate ideas without big data?",
+      "topic_tags": [
+        "single-city-pilots",
+        "long-tail-services",
+        "idea-intake"
+      ],
+      "core_answer": "Most niche trip services can't support a standalone global app, so Airbnb pilots them in one city first (e.g., ski rentals in Italy, Instacart fridge-stocking) before scaling—and invites local founders to apply with creative services even Chesky hasn't imagined.",
+      "discussion_points": [
+        {
+          "point": "Pilot long-tail services in one city first, then expand winning experiences across markets.",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "Open services-host intake welcomes niche ideas like vacation floral arrangements because founders spot gaps CEOs miss.",
+          "claim_ids": [
+            "C8"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "we usually do a test in one market, one city.",
+        "paragraph": "P65",
+        "speaker": "Brian Chesky",
+        "translation": null
+      },
+      "boundary_note": "No internal adoption-rate cutoff is disclosed.",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "12:51–16:56",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=771s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q05",
+      "locale": "zh",
+      "episode_order": 5,
+      "revision": 1,
+      "paragraph_range": [
+        77,
+        89
+      ],
+      "question": "大公司该怎么衡量 AI 提效？为什么人人都有同样工具，AI 反而拉大了人的差距？",
+      "topic_tags": [
+        "Token排行榜",
+        "AI放大器",
+        "产品品味"
+      ],
+      "core_answer": "靠“Token 消耗排行榜”羞辱员工长期行不通，必须看真实交付速度和产品质量；因为全行业拿到的 AI 工具完全一样，AI 本质上是放大器——它加速了想法落地却不自动替你产生好想法，最终胜负落在深度思考、品味与“到底该做什么”。",
+      "discussion_points": [
+        {
+          "point": "Token 排行榜顶多头两个月破冰，长期必须回归客户在乎的产品交付速度与质量。",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "point": "人人手握同一套 AI 工具，但 AI 是放大器——让强者更强，反而拉大了高表现者与普通人的鸿沟。",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "point": "设计出身不会代码的他如今也能靠提示词写代码，竞争焦点已从“能不能做”转向“该做什么、值不值得做”。",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "AI is like an amplifier. It makes the good people better and the people that weren't as good, it's less of a multiplier for them.",
+        "paragraph": "P88",
+        "speaker": "Brian Chesky",
+        "translation": "AI 就像一台放大器：它让优秀的人更优秀，而对原本不够出色的人，放大倍数就小得多。"
+      },
+      "boundary_note": "属于嘉宾管理观察；自动字幕在 P85 中将 'Claude Code' 误识为 'Copilot Code'。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "16:54–20:07",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1014s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q05",
+      "locale": "en",
+      "episode_order": 5,
+      "revision": 1,
+      "paragraph_range": [
+        77,
+        89
+      ],
+      "question": "How should companies measure AI impact—and why does AI widen the performance gap?",
+      "topic_tags": [
+        "token-leaderboards",
+        "ai-amplifier",
+        "taste"
+      ],
+      "core_answer": "Token-usage leaderboards fail long-term because customers only care about faster, better products. Since every company has the exact same AI tools, AI acts as an amplifier—widening the gap in favor of people with sharper thinking, taste, and clarity on what is worth building.",
+      "discussion_points": [
+        {
+          "point": "Skip token-shaming leaderboards; measure product velocity, quality, and customer outcomes.",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "point": "Equal access to AI tools widens performance range because AI multiplies strong thinkers far more.",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "point": "Now that even a non-coding designer can prompt code, the edge shifts from 'can you build it' to 'what should you build.'",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "AI is like an amplifier. It makes the good people better and the people that weren't as good, it's less of a multiplier for them.",
+        "paragraph": "P88",
+        "speaker": "Brian Chesky",
+        "translation": null
+      },
+      "boundary_note": "Management observation; captions transcribed 'Claude Code' as 'Copilot Code' in P85.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "16:54–20:07",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1014s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q06",
+      "locale": "zh",
+      "episode_order": 6,
+      "revision": 1,
+      "paragraph_range": [
+        90,
+        108
+      ],
+      "question": "如何源源不断产生好点子？Brian Chesky 自己怎么用笔记本 + AI 筛创意？",
+      "topic_tags": [
+        "点子数量",
+        "烂笔记工作流",
+        "好点子死不掉"
+      ],
+      "core_answer": "想要好点子先靠“海量输出”且初期绝不自我审查：他每天写约 1,000 字、100 条乱糟糟的念头，睡前加粗 5–10 条，月底交给 AI 提取规律甚至从“蠢点子”里捞宝；而真正的好点子“死不掉”，一个月后还会缠着你浮现，最后靠极度严苛的删选只发精品。",
+      "discussion_points": [
+        {
+          "point": "借 Linus Pauling 与 IDEO 便利贴法则：初期绝不批判点子，像健身一样靠高频率重复攒基数。",
+          "claim_ids": [
+            "C12"
+          ]
+        },
+        {
+          "point": "个人实战：日写约千字/百条想法、每晚加粗 5–10 条，月底由 AI 通读加粗项和“蠢想法”提炼短名单。",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "point": "好点子会像幽灵一样死不掉；从达·芬奇、梵高到海明威，秘诀都是海量输入 + 残酷编辑只发精品。",
+          "claim_ids": [
+            "C14",
+            "C15"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "And here's the lesson. Good ideas don't die.",
+        "paragraph": "P103",
+        "speaker": "Brian Chesky",
+        "translation": "经验法则就是：好点子是死不掉的。"
+      },
+      "boundary_note": "嘉宾关于每日千字/年三万条点子为自估量级；自动字幕在 P101 将《麦田里的守望者》误识为 'catching the rise'。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "20:04–25:51",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1204s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q06",
+      "locale": "en",
+      "episode_order": 6,
+      "revision": 1,
+      "paragraph_range": [
+        90,
+        108
+      ],
+      "question": "How do you generate great ideas consistently—and how does Chesky pair his notebook with AI?",
+      "topic_tags": [
+        "idea-volume",
+        "ai-notebook-loop",
+        "ruthless-editing"
+      ],
+      "core_answer": "Start with sheer, unedited volume: Chesky writes ~1,000 messy words (~100 lines) a day, bolds 5–10 nightly, and has AI scan his monthly bolded and 'stupid' notes for patterns. Truly good ideas refuse to die and keep haunting you—then ruthless editing ensures you publish only the best.",
+      "discussion_points": [
+        {
+          "point": "Echoing Linus Pauling and IDEO Post-its: never critique early ideas—treat ideation like workout reps.",
+          "claim_ids": [
+            "C12"
+          ]
+        },
+        {
+          "point": "Daily loop: ~100 messy lines/day (~30K/year), bold 5–10 each night, and let AI mine monthly patterns.",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "point": "Good ideas don't die; like Da Vinci, Van Gogh, and Hemingway, massive raw output plus brutal editing wins.",
+          "claim_ids": [
+            "C14",
+            "C15"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "And here's the lesson. Good ideas don't die.",
+        "paragraph": "P103",
+        "speaker": "Brian Chesky",
+        "translation": null
+      },
+      "boundary_note": "Daily/annual word and idea totals are Chesky's rough self-estimates.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "20:04–25:51",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1204s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q07",
+      "locale": "zh",
+      "episode_order": 7,
+      "revision": 1,
+      "paragraph_range": [
+        108,
+        122
+      ],
+      "question": "刷社媒焦虑怎么破？为什么他说“专注时长与屏幕大小成正比”？",
+      "topic_tags": [
+        "戒掉刷手机",
+        "屏幕专注定律",
+        "悄悄练功"
+      ],
+      "core_answer": "全行业盯着 X 追热点像小孩满场追足球——“梵高如果能刷信息流绝画不出那么多画”；每天只留一次 20–30 分钟集中看资讯，其余时间戴上眼罩悄悄练功，而且务必离开手机回到大屏电脑，因为屏幕越大专注时长越长。",
+      "discussion_points": [
+        {
+          "point": "沉迷刷 X 盯竞品会让你陷入快时尚式跟风，梵高和达·芬奇正因没法刷手机才能高产。",
+          "claim_ids": [
+            "C16"
+          ]
+        },
+        {
+          "point": "每天限 1 次 20–30 分钟集中学习动态，其余时间屏蔽噪音悄悄磨手艺，让世界一年后再来评判。",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "point": "专注时长与屏幕大小成正比（IMAX → 电视 → 电脑 → 手机 15 秒划走），手机是专注的死敌。",
+          "claim_ids": [
+            "C18"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "Attention span is commensurate with screen size.",
+        "paragraph": "P120",
+        "speaker": "Brian Chesky",
+        "translation": "专注时长与屏幕尺寸是成正比的。"
+      },
+      "boundary_note": "嘉宾坦言自己也在努力戒 X 刷屏，属于个人自律心得而非心理学实验数据。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "25:23–29:16",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1523s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q07",
+      "locale": "en",
+      "episode_order": 7,
+      "revision": 1,
+      "paragraph_range": [
+        108,
+        122
+      ],
+      "question": "How do you beat social-media distraction—and why does screen size control focus?",
+      "topic_tags": [
+        "anti-doomscroll",
+        "screen-size-focus",
+        "quiet-practice"
+      ],
+      "core_answer": "'Van Gogh couldn't doom scroll'—watching competitors on X turns founders into kids chasing soccer balls. Cap news to one 20–30 minute daily block, practice quietly with blinders on, and work on big computer screens because attention span scales with screen size.",
+      "discussion_points": [
+        {
+          "point": "Doomscrolling X induces fast-fashion copying; Van Gogh and Da Vinci produced at scale without feeds.",
+          "claim_ids": [
+            "C16"
+          ]
+        },
+        {
+          "point": "Batch industry updates into one 20–30 minute window per day and practice quietly for the long game.",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "point": "Attention span is commensurate with screen size (IMAX → TV → computer → 15-second phone scroll).",
+          "claim_ids": [
+            "C18"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "Attention span is commensurate with screen size.",
+        "paragraph": "P120",
+        "speaker": "Brian Chesky",
+        "translation": null
+      },
+      "boundary_note": "Personal productivity philosophy (Chesky admits he still struggles with checking X himself).",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "25:23–29:16",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1523s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q08",
+      "locale": "zh",
+      "episode_order": 8,
+      "revision": 1,
+      "paragraph_range": [
+        123,
+        147
+      ],
+      "question": "如果今天 26 岁重新创业他会做什么？给害怕 AI 的普通人什么入门第一步？",
+      "topic_tags": [
+        "喷气引擎自行车",
+        "千年认知革命",
+        "直接跳进泳池"
+      ],
+      "core_answer": "他恨不得重新 26 岁去创业（看好教育、“AI 迪士尼”内容和医疗），但提醒别把最强 AI 硬塞进聊天框（像给自行车装喷气引擎），应开拓视觉新交互；我们正处千年认知革命起点，而破除恐惧的唯一方法像他让员工手把手教 Claude Code 一样——直接跳进泳池，水其实不冷。",
+      "discussion_points": [
+        {
+          "point": "把史上最强 AI 塞进文字聊天界面像给自行车装喷气引擎，人类是视觉生物，应创造全新多模态界面。",
+          "claim_ids": [
+            "C19"
+          ]
+        },
+        {
+          "point": "这不是短暂风口而是千年周期起点，未来会诞生 50–100 家新巨头与数千万家 1–3 人小公司。",
+          "claim_ids": [
+            "C20"
+          ]
+        },
+        {
+          "point": "连他起初对 Claude Code 也发怵，找懂的人手把手带即可破冰：“直接跳进泳池，水只是看起来冷。”",
+          "claim_ids": [
+            "C21"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "It's jump in the pool and it is the water is not cold, it just looks cold.",
+        "paragraph": "P147",
+        "speaker": "Brian Chesky",
+        "translation": "直接跳进泳池吧，水其实一点也不冷，只是看起来冷而已。"
+      },
+      "boundary_note": "宏观行业预测与个人行动建议，未给出具体创业赛道财务模型。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "29:15–34:09",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1755s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    },
+    {
+      "card_id": "chesky-q08",
+      "locale": "en",
+      "episode_order": 8,
+      "revision": 1,
+      "paragraph_range": [
+        123,
+        147
+      ],
+      "question": "What would Chesky build at 26 today—and how should nervous beginners start with AI?",
+      "topic_tags": [
+        "jet-engine-bicycle",
+        "cognitive-revolution",
+        "jump-in-the-pool"
+      ],
+      "core_answer": "He wishes he were 26 again to build in education, 'AI Disney' storytelling, or health—warning that cramming AI into chat is 'putting a jet engine on a bicycle.' We're at the start of a 1,000-year revolution, and overcoming fear (just as he got tutored on Claude Code) means jumping in: the water only looks cold.",
+      "discussion_points": [
+        {
+          "point": "Humans are visual; squeezing frontier AI into messaging is like strapping a jet engine onto a bicycle.",
+          "claim_ids": [
+            "C19"
+          ]
+        },
+        {
+          "point": "We're entering a 1,000-year cognitive revolution with 50–100 more giant labs plus millions of 1–3 person startups.",
+          "claim_ids": [
+            "C20"
+          ]
+        },
+        {
+          "point": "Even Chesky felt intimidated by Claude Code until an employee tutored him—just jump into the pool.",
+          "claim_ids": [
+            "C21"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "It's jump in the pool and it is the water is not cold, it just looks cold.",
+        "paragraph": "P147",
+        "speaker": "Brian Chesky",
+        "translation": null
+      },
+      "boundary_note": "High-level entrepreneurial foresight and personal onboarding anecdote.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "time_range": "29:15–34:09",
+      "jump_url": "https://www.youtube.com/watch?v=iJlyNupMOzA&t=1755s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "chesky-agent-not-chatbot",
+      "locale": "zh",
+      "series_order": 1,
+      "revision": 1,
+      "source_question_ids": [
+        "chesky-q01",
+        "chesky-q08"
+      ],
+      "topic_tags": [
+        "Agent vs Chatbot",
+        "Airbnb AI",
+        "界面范式",
+        "视觉交互"
+      ],
+      "core_question": "所有人都在往 App 里塞聊天框，为什么 Brian Chesky 却说“聊天机器人不是未来”，并比喻成“给自行车装喷气引擎”？",
+      "editorial_title": "给自行车装喷气引擎？Brian Chesky 为何押注 AI Agent 却果断否定 Chatbot",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "AI 浪潮袭来，行业默认“AI 化”就是把一切产品改成对话框聊天机器人。",
+          "body": "面对消费级 AI 浪潮，许多团队的第一反应是把传统软件改成一个聊天框，仿佛“AI Agent”就等于“和机器人打字对话”。",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "放到旅行和购物里一试就穿帮：文字聊天根本没法多人共享、看图和并排比价。",
+          "body": "Brian Chesky 用 Airbnb 真实场景一针见血地指出死穴：旅行是视觉灵感驱动的，平均 3 个人结伴出行需要共享、筛选、开关条件对比 10 套房子的泳池、评分与位置——纯文本聊天框在这些环节极其难用。",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "硬把史上最强 AI 塞进文字聊天框，简直像“给自行车屁股装喷气发动机”。",
+          "body": "更深层的错位在于人类天生是视觉生物（这也是 TikTok 比纯文字平台更火的原因）；把人类历史上最强大的技术硬塞进消息聊天界面，如同给自行车装喷气引擎，既糟蹋了模型能力，又剥夺了用户原本喜欢的操控感。",
+          "claim_ids": [
+            "C1",
+            "C19"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "切开概念：Chatbot 只是界面，Agent 是智能应用——保留筛选与比价，用 AI 隐形赋能。",
+          "body": "Airbnb 果断把两者切开：不做纯聊天框，而是把整个 App 进化成懂你的 Agent——既保留自然语言预筛选搜索，又叠加个性化房源亮点、直接“向页面提问”、AI 并排比价与街区地图，同时给房东配智能定价教练。",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "硅谷未来属于可互联的视觉化智能 Agent，而非千篇一律的聊天框。",
+          "body": "Chesky 判断 Agent 之间可以互联协作，鼓励创业者跳出对话框、大胆发明视觉与多模态原生界面（节目未披露新界面上线后的转化数据）。编辑判断：做 AI 产品别拿“加个对话框”交差，先问清用户的核心决策是聊出来的，还是看出来、比出来的。",
+          "claim_ids": [
+            "C2",
+            "C19"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "series_id": "chesky-ai-amplifier-focus",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "chesky-agent-not-chatbot",
+      "locale": "en",
+      "series_order": 1,
+      "revision": 1,
+      "source_question_ids": [
+        "chesky-q01",
+        "chesky-q08"
+      ],
+      "topic_tags": [
+        "agent-vs-chatbot",
+        "airbnb-ai",
+        "interface-design",
+        "visual-ux"
+      ],
+      "core_question": "While everyone rushes to slap chatbots onto apps, why does Brian Chesky call messaging AI 'a jet engine on a bicycle'?",
+      "editorial_title": "A Jet Engine on a Bicycle? Why Brian Chesky Bets on AI Agents While Rejecting Chatbots",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "As consumer AI boomed, tech reflexively equated 'AI-native' with turning every app into a text chatbot.",
+          "body": "Because most early AI agents lived inside chat windows, the industry conflated the two—assuming every product had to become a conversational text box.",
+          "claim_ids": [
+            "C2"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "In travel and shopping, text chatbots break down: you can't easily browse visually, toggle filters, or compare 10 homes with 3 friends.",
+          "body": "Testing chat on Airbnb exposes immediate friction: travel is visual, multiplayer (averaging three guests), and comparison-heavy—weighing pools, ratings, prices, and filters side by side.",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Humans are visual creatures; cramming frontier AI into a messaging UI is 'like putting a jet engine on the back of a bicycle.'",
+          "body": "Chesky argues messaging strips away controls users love while bottlenecking the most powerful technology in history inside text—comparing it to strapping a jet engine onto a bicycle.",
+          "claim_ids": [
+            "C1",
+            "C19"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Separate the concepts: a chatbot is just a UI, whereas an Agent is an intelligent app that knows you and preserves rich controls.",
+          "body": "Airbnb keeps rich filters and visual browsing intact while upgrading the entire app into an Agent: natural-language pre-filtered search, personalized listing highlights, 'ask the page,' AI side-by-side comparison, neighborhood maps, and host coaching.",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Interoperable, visual-first Agents—not generic chat windows—define the next era of consumer apps.",
+          "body": "Calling Agents the future of Silicon Valley because they can interoperate across services, Chesky urges founders to invent visual modalities beyond text (no conversion metrics are cited). Editorial inference: match AI UX to how humans actually decide—especially when decisions are visual and comparative.",
+          "claim_ids": [
+            "C2",
+            "C19"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "series_id": "chesky-ai-amplifier-focus",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "chesky-ai-amplifier-notebook",
+      "locale": "zh",
+      "series_order": 2,
+      "revision": 1,
+      "source_question_ids": [
+        "chesky-q05",
+        "chesky-q06"
+      ],
+      "topic_tags": [
+        "AI放大器",
+        "Token排行榜",
+        "烂笔记工作流",
+        "好点子死不掉"
+      ],
+      "core_question": "人人都能用上完全一样的 AI 工具，为什么差距反而越拉越大？Brian Chesky 怎么靠“烂笔记 + AI”源源不断出好点子？",
+      "editorial_title": "废掉 Token 排行榜，年写 30 万字“烂笔记”：Brian Chesky 怎么把 AI 变成好点子放大器？",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "年初科技圈流行靠“Token 消耗排行榜”逼全员用 AI，甚至羞辱用得少的人。",
+          "body": "今年初不少 CEO 用统计 Token 消耗量、排排行榜的方式推动团队上 AI，以为只要全员把工具用起来，生产力就能自动齐头并进。",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "但客户根本不在乎你烧了多少 Token，且工具完全相同却反而拉大了人的差距。",
+          "body": "很快大家发现光烧 Token 毫无意义——客户只在乎产品更好更快；更残酷的是，当全行业手握完全一样的 AI 工具时，AI 成了放大器：好想法被成倍放大，平庸者几乎占不到便宜，表现差距反而被彻底拉大。",
+          "claim_ids": [
+            "C9",
+            "C10"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "当人人都能靠提示词写代码，胜负变成“该做什么”——可好点子到底从哪来？",
+          "body": "连不会写代码的设计师 Brian 如今都能靠提示词写代码，门槛已从“能不能做”彻底转向“该做什么、值不值得做”；但多数人一想到新点子就急着挑刺枪毙，反而把好想法扼杀在摇篮里。",
+          "claim_ids": [
+            "C11",
+            "C12"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "他公开私人闭环：日写千字“烂想法”、每晚加粗 5–10 条，月底让 AI 统一捞宝。",
+          "body": "Brian 借 Linus Pauling 的“先有海量点子才有好点子”法则，每天在笔记本里随手写约 1,000 字、100 条乱糟糟的念头（年约 30 万字），每晚只把跳出来的 5–10 条加粗；月底让 AI 通读所有加粗项甚至“蠢想法”找规律，因为真正的好点子“死不掉”，一个月后还会反复缠着你出现。",
+          "claim_ids": [
+            "C12",
+            "C13",
+            "C14"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "海量粗糙输出 + 严苛删选只发精品，才是把 AI 杠杆拉满的真实心法。",
+          "body": "正如达·芬奇、梵高与海明威在海量草稿背后只放出极少数精品，Airbnb 也在取消 Token 攀比、聚焦交付质量后把功能发布提升了 80%（为嘉宾自报数据）。编辑判断：别把 AI 当替你思考的拐杖，先靠高密度记录喂出自己的思想原矿，再让 AI 帮你提炼与倍增。",
+          "claim_ids": [
+            "C5",
+            "C15"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "series_id": "chesky-ai-amplifier-focus",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "chesky-ai-amplifier-notebook",
+      "locale": "en",
+      "series_order": 2,
+      "revision": 1,
+      "source_question_ids": [
+        "chesky-q05",
+        "chesky-q06"
+      ],
+      "topic_tags": [
+        "ai-amplifier",
+        "token-leaderboards",
+        "ai-notebook-loop",
+        "idea-volume"
+      ],
+      "core_question": "If everyone has access to the exact same AI tools, why does performance diverge—and how does Chesky use AI to mine great ideas?",
+      "editorial_title": "Ditch Token Leaderboards, Write 300,000 Messy Words: How Brian Chesky Turns AI Into an Idea Amplifier",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Early this year, CEOs rolled out 'token leaderboards' to push—and shame—employees into using AI.",
+          "body": "To spark adoption, many companies tracked raw token consumption and posted leaderboards, assuming heavy AI usage alone would lift everyone equally.",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Customers don't care how many tokens you burn—and equal AI tools actually widen the gap between great and average thinkers.",
+          "body": "Token-shaming quickly hit a wall: users only care about better, faster products. Worse, because every company holds the same AI tools, AI acts as an amplifier—multiplying strong thinkers far more than average ones.",
+          "claim_ids": [
+            "C9",
+            "C10"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Once even a non-coding designer can prompt code, winning depends on knowing what to build—yet self-critique kills raw ideas early.",
+          "body": "When building becomes democratic, the scarce edge shifts from 'can you build it' to 'what should you build.' Yet most people edit and censor their own thoughts before volume can produce breakthroughs.",
+          "claim_ids": [
+            "C11",
+            "C12"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Chesky shares his private loop: write ~1,000 messy words a day, bold 5–10 lines nightly, and let AI mine monthly patterns.",
+          "body": "Following Linus Pauling ('have a lot of ideas'), Chesky jots ~100 messy lines daily (~300K words/year), bolds 5–10 each night, and lets AI scan bolded and 'stupid' notes each month—trusting that truly good ideas refuse to die and keep coming back like ghosts.",
+          "claim_ids": [
+            "C12",
+            "C13",
+            "C14"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Massive raw output paired with ruthless editing—not token vanity metrics—turns AI into real product velocity.",
+          "body": "Like Da Vinci, Van Gogh, and Hemingway publishing only a tiny fraction of massive raw output, Airbnb shifted from token counts to product velocity and now ships 80% more features (self-reported). Editorial inference: generate your own high-volume raw thinking first, then use AI to mine and amplify it.",
+          "claim_ids": [
+            "C5",
+            "C15"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "series_id": "chesky-ai-amplifier-focus",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "chesky-screen-size-focus",
+      "locale": "zh",
+      "series_order": 3,
+      "revision": 1,
+      "source_question_ids": [
+        "chesky-q07"
+      ],
+      "topic_tags": [
+        "屏幕专注定律",
+        "戒掉刷手机",
+        "深度工作",
+        "悄悄练功"
+      ],
+      "core_question": "AI 每天都在出新热点，不刷 X 怕落伍、刷了又静不下心做事，Brian Chesky 怎么破局？",
+      "editorial_title": "“梵高如果能刷信息流，根本画不出那么多画”：Brian Chesky 的屏幕专注定律",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "AI 时代每天冒出新爆款，几乎每个从业者都在不停刷新 X、YouTube 和同行动态。",
+          "body": "Brian 坦承连自己也深受其害：科技圈几乎所有人每天打开 X 十几次甚至二十几次，一会儿盯着新出的这个模型，一会儿追着那个爆火应用跑。",
+          "claim_ids": [
+            "C16"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "结果大家像满场追球的孩子玩起“快时尚跟风”，彻底毁掉了深度创作的静气。",
+          "body": "过度关注别人正在做什么，会把团队变成满场乱追足球的小孩，陷入盲目抄作业的“快时尚”陷阱——“梵高如果当年能刷信息流，达·芬奇如果能刷手机，根本不可能留下那么多作品。”",
+          "claim_ids": [
+            "C16"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "彻底闭目塞听怕在 AI 浪潮里变天真，可手机天生就会把你的多巴胺切成 15 秒碎片。",
+          "body": "矛盾在于经营者又不能对行业变化一无所知；但只要习惯拿手机刷动态，手机就会不断训练多巴胺高频切换任务，把原本连贯的深度思考切得支离破碎。",
+          "claim_ids": [
+            "C17",
+            "C18"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "两条硬约束：每天只刷 1 次 20–30 分钟 + “专注时长与屏幕大小成正比”，回到大屏。",
+          "body": "Brian 给出极简解药：第一，把看行业动态压缩成每天固定 1 次 20–30 分钟，看完立刻合上，给自己戴上眼罩悄悄练功；第二，牢记“专注时长与屏幕大小成正比”——IMAX 影院让你两小时不动，电脑能看长片，手机只能撑 15 秒，想专注就绝不盯手机，回到大屏电脑。",
+          "claim_ids": [
+            "C17",
+            "C18"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "不需要全世界围观你练习，在大屏前安静打磨一年后再拿作品说话。",
+          "body": "他建议干脆放下眼下的即时关注度，不让外界围观自己练习，一年后靠真正过硬的作品赢得认可（属嘉宾个人自律反思）。编辑判断：AI 时代信息噪音翻倍，物理上“限一次刷屏 + 强制切大屏”比空喊自律管用得多。",
+          "claim_ids": [
+            "C17",
+            "C18"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "series_id": "chesky-ai-amplifier-focus",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "chesky-screen-size-focus",
+      "locale": "en",
+      "series_order": 3,
+      "revision": 1,
+      "source_question_ids": [
+        "chesky-q07"
+      ],
+      "topic_tags": [
+        "screen-size-focus",
+        "anti-doomscroll",
+        "deep-work",
+        "quiet-practice"
+      ],
+      "core_question": "With AI news exploding daily on X, how do you stay informed without letting doomscrolling destroy your craft?",
+      "editorial_title": "'Van Gogh Couldn't Doom Scroll': Brian Chesky's Screen-Size Law of Focus",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "With new AI apps launching every day, founders check X and feeds 15 to 25 times a day to keep up.",
+          "body": "Brian admits to his own vice: nearly everyone in tech spends far too much time on X watching every new launch and competitor move.",
+          "claim_ids": [
+            "C16"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Constant comparison turns builders into kids chasing soccer balls—'Van Gogh couldn't doom scroll.'",
+          "body": "Obsessing over everyone else's launches breeds fast-fashion imitation and shatters output—Chesky notes Van Gogh and Da Vinci could never have produced so much if they had feeds to scroll.",
+          "claim_ids": [
+            "C16"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "You can't stay totally naive to AI shifts, yet phones rewire your dopamine into 15-second context switches.",
+          "body": "Founders still need awareness of major AI breakthroughs, but checking updates on a phone trains dopamine to multitask and makes phones an enemy of sustained focus.",
+          "claim_ids": [
+            "C17",
+            "C18"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Apply two rules: cap social learning to one 20–30 minute daily block, and move deep work to big screens.",
+          "body": "Chesky prescribes putting blinders on: check platforms once a day for 20–30 minutes, then close them. And follow his screen-size law—attention span scales with screen size (IMAX → TV → computer → 15-second phone scroll), so reserve focus for computers.",
+          "claim_ids": [
+            "C17",
+            "C18"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Practice quietly out of sight and let the world judge your finished craft a year from now.",
+          "body": "Rather than chasing daily attention while practicing, lock in quietly and ship when ready (Chesky shares this as personal discipline he still works on). Editorial inference: physical boundaries—one batched check plus big-screen-only work—beat relying on willpower against AI hype.",
+          "claim_ids": [
+            "C17",
+            "C18"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-brian-chesky",
+      "status": "draft",
+      "series_id": "chesky-ai-amplifier-focus",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T15:18:53+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "C1: speaker 'Brian Chesky' is inferred from unlabeled transcript (P19)",
+    "C2: speaker 'Brian Chesky' is inferred from unlabeled transcript (P26)",
+    "C3: speaker 'Brian Chesky' is inferred from unlabeled transcript (P32)",
+    "C4: speaker 'Brian Chesky' is inferred from unlabeled transcript (P34)",
+    "C5: speaker 'Brian Chesky' is inferred from unlabeled transcript (P42)",
+    "C6: speaker 'Brian Chesky' is inferred from unlabeled transcript (P56)",
+    "C7: speaker 'Brian Chesky' is inferred from unlabeled transcript (P65)",
+    "C8: speaker 'Brian Chesky' is inferred from unlabeled transcript (P76)",
+    "C9: speaker 'Brian Chesky' is inferred from unlabeled transcript (P81)",
+    "C10: speaker 'Brian Chesky' is inferred from unlabeled transcript (P88)",
+    "C11: speaker 'Brian Chesky' is inferred from unlabeled transcript (P89)",
+    "C12: speaker 'Brian Chesky' is inferred from unlabeled transcript (P91)",
+    "C13: speaker 'Brian Chesky' is inferred from unlabeled transcript (P100)",
+    "C14: speaker 'Brian Chesky' is inferred from unlabeled transcript (P103)",
+    "C15: speaker 'Brian Chesky' is inferred from unlabeled transcript (P108)",
+    "C16: speaker 'Brian Chesky' is inferred from unlabeled transcript (P110)",
+    "C17: speaker 'Brian Chesky' is inferred from unlabeled transcript (P116)",
+    "C18: speaker 'Brian Chesky' is inferred from unlabeled transcript (P120)",
+    "C19: speaker 'Brian Chesky' is inferred from unlabeled transcript (P133)",
+    "C20: speaker 'Brian Chesky' is inferred from unlabeled transcript (P138)",
+    "C21: speaker 'Brian Chesky' is inferred from unlabeled transcript (P147)"
+  ],
+  "transcript_sha256": "4272037b8e9e4bea96cc144b3f615cbd5f5a737af2662c92fc1d9fd08c237bc4",
+  "library_meta": {
+    "episode_slug": "svg-brian-chesky",
+    "added_at": "2026-12-09T15:19:10+00:00",
+    "week": "2026-W50",
+    "editor_note": "Airbnb CEO Brian Chesky：为何押注 Agent 否定 Chatbot、废掉 Token 排行榜与年写 30 万字烂笔记配 AI 筛点子、屏幕尺寸专注定律。",
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_run": "svg-brian-chesky-full-r1"
+  }
+}

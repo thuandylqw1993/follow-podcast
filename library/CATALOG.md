@@ -1,6 +1,6 @@
 # Follow Podcast · 公共精选播客总表 / Curated Podcast Catalog
 
-> 更新时间：`2026-12-09T12:39:01+00:00` · 现货双语故事卡 **4** 期（**42** 组问题卡 · **11** 组五段叙事卡） · 可点播生成池 **156** 期
+> 更新时间：`2026-12-09T15:19:10+00:00` · 现货双语故事卡 **6** 期（**60** 组问题卡 · **17** 组五段叙事卡） · 可点播生成池 **154** 期
 >
 > 同步表格：[catalog.csv](catalog.csv)（7 列标准结构：`date, channel, title, url, note, status, cards`，与下表字段 1:1 对应；由脚本自动生成，请勿手工修改）。公共库仅保留核验故事卡与公开片单索引，不含第三方完整逐字稿。
 
@@ -11,9 +11,11 @@
 | 2026-12-08 | Silicon Valley Girl | [Google's Head of Research: AI Makes These 2 Skills Worth More](https://www.youtube.com/watch?v=W4TATlqBD0A) | Google Research 负责人 Yossi Matias：AI 时代最值钱的 2 项人类能力、3 天复现几年科研假设的 Co-Scientist、16,000 篇论文实测 Deep Review 与用 Gemini 攻克城市山洪。 | ✅ 已出故事卡 | [五段卡(2)](episodes/svg-yossi-matias/stories.md) · [问题卡(8)](episodes/svg-yossi-matias/units.md) · [HTML](episodes/svg-yossi-matias/cards.html) |
 | 2026-11-25 | Lenny's Podcast | [Why PMs are suddenly valuable again ｜ Tulsee Doshi (Head of Product, Gemini)](https://www.youtube.com/watch?v=qGf2Yvan4Wg) | Gemini 产品负责人 Tulsee Doshi：AI 时代为何 PM 突然更值钱、60/20/20 前瞻构建法则、5–20 条 mini eval 入门与防 AI slop 的「人给洞察、AI 给数据」原则。 | ✅ 已出故事卡 | [五段卡(3)](episodes/lenny-tulsee-doshi/stories.md) · [问题卡(10)](episodes/lenny-tulsee-doshi/units.md) · [HTML](episodes/lenny-tulsee-doshi/cards.html) |
 | 2026-11-15 | Lenny's Podcast | [Meta’s Muse: Inside the launch of the most successful consumer product this year ｜ Mona Sarantakos](https://www.youtube.com/watch?v=WY0cdD4gNoQ) | Meta Muse 为何憋了 7 个月才发、临时玩偶 Jolly 如何打败企业 Logo、单主对话内战与 Agent 蜂群实战。 | ✅ 已出故事卡 | [五段卡(3)](episodes/lenny-metas-muse/stories.md) · [问题卡(13)](episodes/lenny-metas-muse/units.md) · [HTML](episodes/lenny-metas-muse/cards.html) |
+| 2026-10-20 | Silicon Valley Girl | [Claude Engineering Lead: "Stop Using Claude Like It’s 2024"](https://www.youtube.com/watch?v=D-SVFneJ_Nk) | Claude 工程负责人 Felix Rieseberg：别再用 2024 角色人设当 AI 传送带、红队对抗+裁判模型防幻觉、3 步提炼老板品味破审核瓶颈。 | ✅ 已出故事卡 | [五段卡(3)](episodes/svg-claude-eng-lead/stories.md) · [问题卡(10)](episodes/svg-claude-eng-lead/units.md) · [HTML](episodes/svg-claude-eng-lead/cards.html) |
+| 2026-10-01 | Silicon Valley Girl | [Brian Chesky: People Who Know What to Build With AI Will Pull Ahead](https://www.youtube.com/watch?v=iJlyNupMOzA) | Airbnb CEO Brian Chesky：为何押注 Agent 否定 Chatbot、废掉 Token 排行榜与年写 30 万字烂笔记配 AI 筛点子、屏幕尺寸专注定律。 | ✅ 已出故事卡 | [五段卡(3)](episodes/svg-brian-chesky/stories.md) · [问题卡(8)](episodes/svg-brian-chesky/units.md) · [HTML](episodes/svg-brian-chesky/cards.html) |
 | 2025-09-24 | Uncapped with Jack Altman | [Helping Founders Go Direct in a New Era of PR & Comms with Lulu Cheng Meservey ｜ Ep. 25](https://www.youtube.com/watch?v=GRoU1T4E9rQ) | 创始人亲自下场做 PR 与传播：AI 家教开场白三圆减法、爆红短片的信任代价与如何把“破独木舟”销售叙事反过来讲。 | ✅ 已出故事卡 | [五段卡(3)](episodes/uncapped-25-lulu/stories.md) · [问题卡(11)](episodes/uncapped-25-lulu/units.md) · [HTML](episodes/uncapped-25-lulu/cards.html) |
 
-## 可点播生成池 / On-Demand Story-Card Pool (156)
+## 可点播生成池 / On-Demand Story-Card Pool (154)
 
 > 供用户推荐与关键词搜索触发生成故事卡的精选原版播客池（仅含公开元信息；用户在对话中搜到或选中任意一期后，Agent 自动拉取原字幕现场生成双语故事卡；策展人正式入库后自动移入上方「✅ 已出故事卡」并同步 `catalog.csv`）。
 
@@ -63,10 +65,8 @@
 | 2026-10-31 | Y Combinator | [What Happens When Everyone Can Build Software](https://www.youtube.com/watch?v=vl7HiMdGfjo) | [AI时代，最赚钱的创业方式是不融资](https://www.bilibili.com/video/BV16cx168EMy) | ⚡ 可点播生成 | — |
 | 2026-10-30 | Silicon Valley Girl | [Harvard AI Professor: The People Most at Risk From AI Aren’t Who You Think](https://www.youtube.com/watch?v=vFOnDsy58NU) | — | ⚡ 可点播生成 | — |
 | 2026-10-23 | Silicon Valley Girl | [Top UCSF Doctor: AI is Coming for Every Medical Specialty](https://www.youtube.com/watch?v=iJfF_VC10tI) | — | ⚡ 可点播生成 | — |
-| 2026-10-20 | Silicon Valley Girl | [Claude Engineering Lead: "Stop Using Claude Like It’s 2024"](https://www.youtube.com/watch?v=D-SVFneJ_Nk) | — | ⚡ 可点播生成 | — |
 | 2026-10-13 | Silicon Valley Girl | [Top Google Exec: AI Moves Fast, Jobs Move Slow. Use the Gap](https://www.youtube.com/watch?v=Jijc0XokSpQ) | — | ⚡ 可点播生成 | — |
 | 2026-10-06 | Silicon Valley Girl | [Nobel Economist: Where He Sees the Real Money in AI](https://www.youtube.com/watch?v=0lsasYuzhL4) | — | ⚡ 可点播生成 | — |
-| 2026-10-01 | Silicon Valley Girl | [Brian Chesky: People Who Know What to Build With AI Will Pull Ahead](https://www.youtube.com/watch?v=iJlyNupMOzA) | — | ⚡ 可点播生成 | — |
 | 2026-09-30 | Silicon Valley Girl | [OpenAI Co-Founder: Start Building With AI Before You Feel Ready ｜ Greg Brockman](https://www.youtube.com/watch?v=qy8Gr27yLMk) | — | ⚡ 可点播生成 | — |
 | 2026-09-25 | Silicon Valley Girl | [Stanford Doctor: Never Tell AI What You Think Is Wrong With You](https://www.youtube.com/watch?v=oOpF0ZXSXuk) | — | ⚡ 可点播生成 | — |
 | 2026-09-22 | Silicon Valley Girl | [$13B Lovable Co-Founder: Build a Profitable AI Product From Scratch in 30 Minutes](https://www.youtube.com/watch?v=KEAYPqQG2-M) | — | ⚡ 可点播生成 | — |
@@ -178,5 +178,5 @@
 
 ## 全库热门关键词 / Top Tags
 
-`Vibe Coding`, `模型PM`, `产品起源`, `创始人传播`, `AI Agent`, `Gemini`, `OpenClaw`, `气场`, `使用门槛`, `模型体感`, `消费级Agent`, `声誉战略`, `好奇心`, `魔药课`, `origin`, `founder-comms`, `vibe-coding`, `model-pm`, `consumer-agent`, `aura`, `ai-agents`, `model-vibes`, `发布节奏`, `reputation-strategy`, `adoption-friction`, `snapes-potions`, `安全与信任`, `表达方法`, `adaptability`, `Google全栈战略`, `质量门控`, `信念感`
+`Vibe Coding`, `模型PM`, `产品起源`, `Claude用法`, `Agent vs Chatbot`, `创始人传播`, `AI Agent`, `Gemini`, `OpenClaw`, `太空数据`, `Airbnb AI`, `气场`, `使用门槛`, `模型体感`, `消费级Agent`, `能力突破`, `交互设计`, `声誉战略`, `好奇心`, `魔药课`, `origin`, `claude-use-cases`, `agent-vs-chatbot`, `founder-comms`, `vibe-coding`, `model-pm`, `consumer-agent`, `nasa-data`, `airbnb-ai`, `aura`, `ai-agents`, `model-vibes`
 
