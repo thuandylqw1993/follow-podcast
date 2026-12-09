@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Import podcast CSV tables into library/watchlist.json and refresh library/CATALOG.md.
+"""Import podcast URL CSVs using unified rules into library/watchlist.json, library/catalog.csv & library/CATALOG.md.
 
-Supports both:
-  1. Direct YouTube channel export CSVs (e.g., 序号,发布日期,视频标题,视频链接,播放量,时长(秒),频道,...)
-  2. Curated Bilibili-to-YouTube trace CSVs (e.g., 序号,发布日期,B站视频标题,BVID,B站链接,来源类型,来源节目/频道,原始来源标题,原始来源链接,匹配可信度)
-  3. Generic CSVs with English headers (title, url, published_at, channel)
+Primary canonical format (7 columns, 1:1 synced with library/CATALOG.md):
+  date, channel, title, url, note, status, cards
+
+Also auto-detects and strips redundant columns on the fly from:
+  - Minimal URL-only CSVs (just `url` or `链接`)
+  - Direct YouTube channel export CSVs (auto-drops raw 简介 / 播放量 / 序号)
+  - Curated Bilibili-to-YouTube trace CSVs (auto-drops BVID / 置信度 / 溯源方式)
+  - Generic English/Chinese header CSVs
 
 Never copies raw descriptions, sponsor copy, or transcripts into the public library.
 """
@@ -19,72 +23,31 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlsplit
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_LIBRARY_DIR = SKILL_ROOT / "library"
-WATCHLIST_SCHEMA = "1.0"
-VERIFIED_CONFIDENCE = {"精确", "较高", "exact", "high"}
-NON_PODCAST_TYPES = {"财报电话会", "earnings_call"}
+WATCHLIST_SCHEMA = "2.0"
+
+
+def _load_sibling_module(name: str, filename: str):
+    mod_path = Path(__file__).resolve().parent / filename
+    spec = importlib.util.spec_from_file_location(name, mod_path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+RULES = _load_sibling_module("catalog_rules", "catalog_rules.py")
 
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def extract_video_id(url: str | None) -> str | None:
-    if not url:
-        return None
-    text = url.strip()
-    if not text:
-        return None
-    if re.fullmatch(r"[A-Za-z0-9_-]{11}", text):
-        return text
-    parsed = urlsplit(text)
-    host = (parsed.hostname or "").lower()
-    if host in ("youtu.be", "www.youtu.be"):
-        seg = parsed.path.strip("/").split("/")[0]
-        return seg if re.fullmatch(r"[A-Za-z0-9_-]{11}", seg) else None
-    if host in ("youtube.com", "www.youtube.com", "m.youtube.com", "www.youtube-nocookie.com"):
-        if parsed.path == "/watch":
-            vid = parse_qs(parsed.query).get("v", [None])[0]
-            return vid if vid and re.fullmatch(r"[A-Za-z0-9_-]{11}", vid) else None
-        if parsed.path.startswith(("/shorts/", "/embed/", "/live/")):
-            parts = parsed.path.strip("/").split("/")
-            if len(parts) > 1 and re.fullmatch(r"[A-Za-z0-9_-]{11}", parts[1]):
-                return parts[1]
-    return None
-
-
-def normalize_date(raw: str | None) -> str:
-    if not raw:
-        return ""
-    s = raw.strip()
-    m8 = re.fullmatch(r"(\d{4})(\d{2})(\d{2})", s)
-    if m8:
-        return f"{m8.group(1)}-{m8.group(2)}-{m8.group(3)}"
-    m10 = re.match(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", s)
-    if m10:
-        return f"{int(m10.group(1)):04d}-{int(m10.group(2)):02d}-{int(m10.group(3)):02d}"
-    return s
-
-
-def parse_int(raw: str | None) -> int | None:
-    if raw is None:
-        return None
-    s = re.sub(r"[,\s]", "", str(raw).strip())
-    if not s:
-        return None
-    try:
-        return int(float(s))
-    except ValueError:
-        return None
-
-
 def make_slug(channel: str, title: str, vid: str | None) -> str:
     base = f"{channel} {title}".lower()
     words = re.findall(r"[a-z0-9]+", base)
-    # Keep short, readable slug tokens
     stop = {"the", "and", "for", "with", "how", "why", "what", "you", "your", "are", "that", "this", "from"}
     picked = [w for w in words if w not in stop and len(w) > 1][:4]
     if not picked:
@@ -98,11 +61,21 @@ def make_slug(channel: str, title: str, vid: str | None) -> str:
 
 def detect_schema(fieldnames: list[str]) -> str:
     cols = {c.strip() for c in fieldnames if c}
+    if {"url"} <= cols and ({"date", "channel", "title"} & cols or cols <= set(RULES.CANONICAL_CSV_COLUMNS)):
+        return "canonical"
     if "B站视频标题" in cols or "BVID" in cols or "原始来源链接" in cols:
         return "bilibili_trace"
     if "视频标题" in cols and "视频链接" in cols:
         return "youtube_channel"
     return "generic"
+
+
+def _first(raw: dict[str, Any], *keys: str) -> str:
+    for k in keys:
+        val = raw.get(k)
+        if val is not None and str(val).strip():
+            return str(val).strip()
+    return ""
 
 
 def parse_csv_file(
@@ -112,12 +85,21 @@ def parse_csv_file(
     since: str | None = None,
     only_youtube: bool = True,
     only_verified: bool = True,
-    exclude_non_podcast: bool = False,
-    min_duration: int = 0,
+    exclude_non_podcast: bool = True,
+    min_duration: int = RULES.DEFAULT_MIN_DURATION_SEC,
 ) -> tuple[str, list[dict[str, Any]], dict[str, int]]:
     rows: list[dict[str, Any]] = []
-    stats = {"raw_rows": 0, "kept": 0, "skipped_no_yt": 0, "skipped_unverified": 0, "skipped_date": 0, "skipped_type": 0, "skipped_duration": 0}
-    since_norm = normalize_date(since) if since else ""
+    stats = {
+        "raw_rows": 0,
+        "kept": 0,
+        "skipped_no_yt": 0,
+        "skipped_short_url": 0,
+        "skipped_unverified": 0,
+        "skipped_date": 0,
+        "skipped_type": 0,
+        "skipped_duration": 0,
+        "skipped_missing": 0,
+    }
 
     with csv_path.open("r", encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh)
@@ -126,93 +108,123 @@ def parse_csv_file(
         schema = detect_schema(reader.fieldnames)
         for raw in reader:
             stats["raw_rows"] += 1
-            if schema == "youtube_channel":
-                pub = normalize_date(raw.get("发布日期"))
-                title = (raw.get("视频标题") or "").strip()
-                yt_url = (raw.get("视频链接") or "").strip()
-                vid = extract_video_id(yt_url)
-                channel = (raw.get("频道") or source_label or csv_path.stem).strip()
-                views = parse_int(raw.get("播放量"))
-                duration = parse_int(raw.get("时长(秒)"))
+            if schema == "canonical":
+                raw_url = _first(raw, "url")
+                vid, url = RULES.canonical_url(raw_url)
+                pub = RULES.normalize_date(_first(raw, "date"))
+                ch = _first(raw, "channel") or (source_label or csv_path.stem)
+                title = _first(raw, "title")
+                note = _first(raw, "note")
                 item: dict[str, Any] = {
                     "video_id": vid,
-                    "youtube_url": f"https://www.youtube.com/watch?v={vid}" if vid else (yt_url or None),
-                    "title": title,
-                    "title_zh": None,
-                    "channel": channel,
-                    "source_feed": source_label or channel,
+                    "youtube_url": url,
+                    "url": url,
+                    "title": title or note or (f"YouTube {vid}" if vid else ""),
+                    "title_zh": note or None,
+                    "note": note or None,
+                    "channel": ch,
+                    "source_feed": source_label or ch,
                     "published_at": pub,
-                    "duration_sec": duration,
-                    "views": views,
+                    "duration_sec": None,
                     "source_type": "播客/访谈",
                     "bilibili_url": None,
-                    "bvid": None,
+                    "match_confidence": "精确" if vid else None,
+                }
+            elif schema == "youtube_channel":
+                raw_url = _first(raw, "视频链接")
+                vid, url = RULES.canonical_url(raw_url)
+                pub = RULES.normalize_date(_first(raw, "发布日期"))
+                title = _first(raw, "视频标题")
+                ch = _first(raw, "频道") or (source_label or csv_path.stem)
+                duration = RULES.parse_int(raw.get("时长(秒)"))
+                item = {
+                    "video_id": vid,
+                    "youtube_url": url,
+                    "url": url,
+                    "title": title,
+                    "title_zh": None,
+                    "note": None,
+                    "channel": ch,
+                    "source_feed": source_label or ch,
+                    "published_at": pub,
+                    "duration_sec": duration,
+                    "source_type": "播客/访谈",
+                    "bilibili_url": None,
                     "match_confidence": "精确" if vid else None,
                 }
             elif schema == "bilibili_trace":
-                pub = normalize_date(raw.get("发布日期"))
-                b_title = (raw.get("B站视频标题") or "").strip()
-                orig_title = (raw.get("原始来源标题") or raw.get("简介标注的原节目") or "").strip()
-                yt_url = (raw.get("原始来源链接") or "").strip()
-                vid = extract_video_id(yt_url)
-                bvid = (raw.get("BVID") or "").strip() or None
-                b_url = (raw.get("B站链接") or "").strip() or None
-                src_type = (raw.get("来源类型") or "").strip() or "播客/访谈"
-                show = (raw.get("来源节目/频道") or "").strip() or (source_label or "B站AI播客精选")
-                conf = (raw.get("匹配可信度") or "").strip() or None
+                raw_url = _first(raw, "原始来源链接")
+                vid, url = RULES.canonical_url(raw_url)
+                pub = RULES.normalize_date(_first(raw, "发布日期"))
+                b_title = _first(raw, "B站视频标题")
+                orig_title = _first(raw, "原始来源标题", "简介标注的原节目")
+                b_url = _first(raw, "B站链接") or None
+                src_type = _first(raw, "来源类型") or "播客/访谈"
+                ch = _first(raw, "来源节目/频道") or (source_label or "AI播客中文精选")
+                conf = _first(raw, "匹配可信度") or None
                 item = {
                     "video_id": vid,
-                    "youtube_url": f"https://www.youtube.com/watch?v={vid}" if vid else None,
+                    "youtube_url": url,
+                    "url": url,
                     "title": orig_title or b_title,
                     "title_zh": b_title or None,
-                    "channel": show,
-                    "source_feed": source_label or "B站AI播客溯源表",
+                    "note": b_title or None,
+                    "channel": ch,
+                    "source_feed": source_label or "AI 播客中文精选",
                     "published_at": pub,
                     "duration_sec": None,
-                    "views": None,
                     "source_type": src_type,
                     "bilibili_url": b_url,
-                    "bvid": bvid,
                     "match_confidence": conf,
                 }
             else:
-                pub = normalize_date(raw.get("published_at") or raw.get("date"))
-                title = (raw.get("title") or "").strip()
-                yt_url = (raw.get("youtube_url") or raw.get("url") or "").strip()
-                vid = extract_video_id(yt_url)
-                channel = (raw.get("channel") or raw.get("show") or source_label or csv_path.stem).strip()
+                raw_url = _first(raw, "url", "youtube_url", "链接", "原链接", "网址")
+                vid, url = RULES.canonical_url(raw_url)
+                pub = RULES.normalize_date(_first(raw, "date", "published_at", "发布日期", "日期"))
+                title = _first(raw, "title", "标题", "播客标题")
+                note = _first(raw, "note", "title_zh", "中文标题", "看点", "备注")
+                ch = _first(raw, "channel", "show", "频道", "节目") or (source_label or csv_path.stem)
                 item = {
                     "video_id": vid,
-                    "youtube_url": f"https://www.youtube.com/watch?v={vid}" if vid else (yt_url or None),
-                    "title": title,
-                    "title_zh": (raw.get("title_zh") or "").strip() or None,
-                    "channel": channel,
-                    "source_feed": source_label or channel,
+                    "youtube_url": url,
+                    "url": url,
+                    "title": title or note or (f"YouTube {vid}" if vid else ""),
+                    "title_zh": note or None,
+                    "note": note or None,
+                    "channel": ch,
+                    "source_feed": source_label or ch,
                     "published_at": pub,
-                    "duration_sec": parse_int(raw.get("duration_sec")),
-                    "views": parse_int(raw.get("views")),
-                    "source_type": (raw.get("source_type") or "播客/访谈").strip(),
-                    "bilibili_url": (raw.get("bilibili_url") or "").strip() or None,
-                    "bvid": (raw.get("bvid") or "").strip() or None,
-                    "match_confidence": (raw.get("match_confidence") or ("精确" if vid else None)),
+                    "duration_sec": RULES.parse_int(_first(raw, "duration_sec", "时长(秒)")),
+                    "source_type": _first(raw, "source_type", "来源类型") or "播客/访谈",
+                    "bilibili_url": _first(raw, "bilibili_url", "B站链接") or None,
+                    "match_confidence": _first(raw, "match_confidence", "匹配可信度") or ("精确" if vid else None),
                 }
 
-            if not item["title"]:
-                continue
-            if since_norm and item["published_at"] and item["published_at"] < since_norm:
-                stats["skipped_date"] += 1
-                continue
-            if only_youtube and not item["video_id"]:
-                stats["skipped_no_yt"] += 1
-                continue
-            if only_verified and schema == "bilibili_trace" and item["match_confidence"] not in VERIFIED_CONFIDENCE:
-                stats["skipped_unverified"] += 1
-                continue
-            if exclude_non_podcast and item["source_type"] in NON_PODCAST_TYPES:
-                stats["skipped_type"] += 1
-                continue
-            if min_duration and item["duration_sec"] is not None and item["duration_sec"] < min_duration:
-                stats["skipped_duration"] += 1
+            reason = RULES.check_filter_rules(
+                title=item["title"],
+                url=raw_url,
+                video_id=item["video_id"],
+                published_at=item["published_at"],
+                duration_sec=item["duration_sec"],
+                source_type=item["source_type"],
+                match_confidence=item["match_confidence"],
+                require_verified_confidence=(only_verified and schema == "bilibili_trace"),
+                since=since,
+                only_youtube=only_youtube,
+                exclude_non_podcast=exclude_non_podcast,
+                min_duration=min_duration,
+            )
+            if reason:
+                key_map = {
+                    "missing_title": "skipped_missing",
+                    "short_url": "skipped_short_url",
+                    "no_youtube": "skipped_no_yt",
+                    "unverified": "skipped_unverified",
+                    "non_podcast": "skipped_type",
+                    "before_since": "skipped_date",
+                    "too_short": "skipped_duration",
+                }
+                stats[key_map[reason]] += 1
                 continue
 
             item["suggested_slug"] = make_slug(item["channel"], item["title"], item["video_id"])
@@ -225,11 +237,19 @@ def parse_csv_file(
 def load_published_video_map(library_dir: Path) -> tuple[dict[str, str], dict[str, Any]]:
     idx_path = library_dir / "index.json"
     if not idx_path.exists():
-        return {}, {"schema_version": "3.1", "episodes": [], "cards": []}
+        return {}, {
+            "schema_version": "3.1",
+            "updated_at": _now_iso(),
+            "episode_count": 0,
+            "total_question_cards": 0,
+            "total_narrative_cards": 0,
+            "all_tags": [],
+            "episodes": [],
+        }
     idx = json.loads(idx_path.read_text(encoding="utf-8"))
     vid_to_slug: dict[str, str] = {}
     for ep in idx.get("episodes", []):
-        vid = extract_video_id(ep.get("source_url"))
+        vid = RULES.extract_video_id(ep.get("source_url"))
         if vid and ep.get("episode_slug"):
             vid_to_slug[vid] = ep["episode_slug"]
     return vid_to_slug, idx
@@ -243,38 +263,41 @@ def merge_items(
 ) -> list[dict[str, Any]]:
     by_key: dict[str, dict[str, Any]] = {}
 
-    def _key(it: dict[str, Any]) -> str:
-        if it.get("video_id"):
-            return f"yt:{it['video_id']}"
-        if it.get("bvid"):
-            return f"bvid:{it['bvid']}"
-        return f"title:{it.get('title', '').lower()}"
-
     for src_list in (existing, incoming):
         for it in src_list:
-            k = _key(it)
+            vid = it.get("video_id") or RULES.extract_video_id(it.get("youtube_url") or it.get("url"))
+            k = RULES.dedupe_key(vid, it.get("youtube_url") or it.get("url"), it.get("title"))
             cur = by_key.get(k)
             if cur is None:
-                by_key[k] = dict(it)
+                clean = dict(it)
+                clean["video_id"] = vid
+                if vid:
+                    clean["youtube_url"] = f"https://www.youtube.com/watch?v={vid}"
+                    clean["url"] = clean["youtube_url"]
+                by_key[k] = clean
             else:
-                # Merge complementary metadata without losing verified fields
-                for field in ("title_zh", "bilibili_url", "bvid", "duration_sec", "views"):
+                # Merge complementary metadata cleanly
+                for field in ("note", "title_zh", "bilibili_url", "duration_sec"):
                     if not cur.get(field) and it.get(field):
                         cur[field] = it[field]
+                if not cur.get("note") and cur.get("title_zh"):
+                    cur["note"] = cur["title_zh"]
+                if not cur.get("title_zh") and cur.get("note"):
+                    cur["title_zh"] = cur["note"]
+                # Prefer real title over placeholder "YouTube <id>"
+                if cur.get("title", "").startswith("YouTube ") and it.get("title") and not it["title"].startswith("YouTube "):
+                    cur["title"] = it["title"]
                 if it.get("published_at") and (not cur.get("published_at") or it["published_at"] > cur["published_at"]):
                     cur["published_at"] = it["published_at"]
-                if it.get("match_confidence") in ("精确", "exact"):
-                    cur["match_confidence"] = it["match_confidence"]
 
     merged = list(by_key.values())
-    merged.sort(key=lambda x: (x.get("published_at") or "", x.get("views") or 0), reverse=True)
+    merged.sort(key=lambda x: (x.get("published_at") or "", x.get("title") or ""), reverse=True)
 
     if limit_per_feed > 0:
         counts: dict[str, int] = {}
         trimmed: list[dict[str, Any]] = []
         for it in merged:
             feed = it.get("source_feed") or it.get("channel") or "other"
-            # Always keep published items regardless of cap
             vid = it.get("video_id")
             is_pub = bool(vid and vid in vid_to_slug)
             if is_pub or counts.get(feed, 0) < limit_per_feed:
@@ -283,24 +306,30 @@ def merge_items(
                     counts[feed] = counts.get(feed, 0) + 1
         merged = trimmed
 
+    # Keep only slim, public-safe fields in watchlist.json
+    slimmed: list[dict[str, Any]] = []
     for it in merged:
         vid = it.get("video_id")
-        if vid and vid in vid_to_slug:
-            it["status"] = "published"
-            it["episode_slug"] = vid_to_slug[vid]
-        else:
-            it["status"] = "queued"
-            it["episode_slug"] = None
-    return merged
-
-
-def _load_publish_module():
-    pub_path = Path(__file__).resolve().parent / "publish_to_library.py"
-    spec = importlib.util.spec_from_file_location("publish_to_library", pub_path)
-    assert spec and spec.loader
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+        is_pub = bool(vid and vid in vid_to_slug)
+        slug = vid_to_slug[vid] if is_pub and vid else None
+        note = it.get("note") or it.get("title_zh") or None
+        slimmed.append(
+            {
+                "video_id": vid,
+                "youtube_url": it.get("youtube_url") or it.get("url"),
+                "title": it.get("title"),
+                "title_zh": note,
+                "note": note,
+                "channel": it.get("channel"),
+                "source_feed": it.get("source_feed") or it.get("channel"),
+                "published_at": it.get("published_at") or "",
+                "bilibili_url": it.get("bilibili_url"),
+                "suggested_slug": it.get("suggested_slug") or make_slug(it.get("channel") or "", it.get("title") or "", vid),
+                "status": "published" if is_pub else "queued",
+                "episode_slug": slug,
+            }
+        )
+    return slimmed
 
 
 def ingest_csvs(
@@ -311,8 +340,8 @@ def ingest_csvs(
     since: str | None = None,
     only_youtube: bool = True,
     only_verified: bool = True,
-    exclude_non_podcast: bool = False,
-    min_duration: int = 0,
+    exclude_non_podcast: bool = True,
+    min_duration: int = RULES.DEFAULT_MIN_DURATION_SEC,
     limit_per_feed: int = 0,
     replace: bool = False,
 ) -> dict[str, Any]:
@@ -357,21 +386,72 @@ def ingest_csvs(
     }
     wl_path.write_text(json.dumps(wl_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Refresh library/CATALOG.md immediately using publish_to_library
-    pub_mod = _load_publish_module()
-    catalog_path = library_dir / "CATALOG.md"
-    catalog_path.write_text(pub_mod.render_catalog_md(idx_doc, watchlist=wl_doc), encoding="utf-8")
+    # Sync BOTH library/CATALOG.md AND library/catalog.csv from the same canonical rows
+    pub_mod = _load_sibling_module("publish_to_library", "publish_to_library.py")
+    catalog_md_path, catalog_csv_path = pub_mod.sync_catalog_outputs(library_dir, idx_doc, watchlist=wl_doc)
 
     return {
         "status": "updated",
         "watchlist_path": str(wl_path),
-        "catalog_path": str(catalog_path),
+        "catalog_path": str(catalog_md_path),
+        "catalog_csv_path": str(catalog_csv_path),
         "total_items": len(merged),
         "published_count": published_cnt,
         "queued_count": queued_cnt,
         "feeds": feeds,
         "imports": feed_reports,
         "next_step": "python3 scripts/ingest_csv.py pick --limit 2",
+    }
+
+
+def normalize_csvs(
+    csv_paths: list[Path],
+    out_csv: Path,
+    *,
+    labels: list[str] | None = None,
+    since: str | None = None,
+    only_youtube: bool = True,
+    only_verified: bool = True,
+    exclude_non_podcast: bool = True,
+    min_duration: int = RULES.DEFAULT_MIN_DURATION_SEC,
+    limit_per_feed: int = 0,
+) -> dict[str, Any]:
+    incoming: list[dict[str, Any]] = []
+    reports: list[dict[str, Any]] = []
+    for i, path in enumerate(csv_paths):
+        lbl = labels[i] if labels and i < len(labels) else None
+        schema, parsed, st = parse_csv_file(
+            path,
+            source_label=lbl,
+            since=since,
+            only_youtube=only_youtube,
+            only_verified=only_verified,
+            exclude_non_podcast=exclude_non_podcast,
+            min_duration=min_duration,
+        )
+        incoming.extend(parsed)
+        reports.append({"file": path.name, "schema": schema, **st})
+
+    merged = merge_items([], incoming, {}, limit_per_feed=limit_per_feed)
+    rows = [
+        {
+            "date": it.get("published_at") or "",
+            "channel": it.get("channel") or "",
+            "title": it.get("title") or "",
+            "url": it.get("youtube_url") or "",
+            "note": it.get("note") or "",
+            "status": "queued",
+            "cards": "",
+        }
+        for it in merged
+    ]
+    RULES.write_canonical_csv(out_csv, rows)
+    return {
+        "status": "normalized",
+        "out_csv": str(out_csv),
+        "columns": list(RULES.CANONICAL_CSV_COLUMNS),
+        "row_count": len(rows),
+        "imports": reports,
     }
 
 
@@ -385,12 +465,15 @@ def pick_next(library_dir: Path, limit: int = 3, feed: str | None = None) -> lis
         for it in wl.get("items", [])
         if it.get("status") == "queued"
         and it.get("youtube_url")
-        and (not feed or feed.lower() in (it.get("source_feed") or "").lower() or feed.lower() in (it.get("channel") or "").lower())
+        and (
+            not feed
+            or feed.lower() in (it.get("source_feed") or "").lower()
+            or feed.lower() in (it.get("channel") or "").lower()
+        )
     ]
-    # Round-robin across source feeds so each channel gets balanced picks
     by_feed: dict[str, list[dict[str, Any]]] = {}
     for it in queued:
-        by_feed.setdefault(it.get("source_feed") or "other", []).append(it)
+        by_feed.setdefault(it.get("source_feed") or it.get("channel") or "other", []).append(it)
 
     picked: list[dict[str, Any]] = []
     feed_keys = list(by_feed.keys())
@@ -403,12 +486,11 @@ def pick_next(library_dir: Path, limit: int = 3, feed: str | None = None) -> lis
             picked.append(
                 {
                     "slug": slug,
-                    "published_at": ep.get("published_at"),
-                    "source_feed": ep.get("source_feed"),
+                    "date": ep.get("published_at"),
                     "channel": ep.get("channel"),
                     "title": ep.get("title"),
-                    "title_zh": ep.get("title_zh"),
-                    "youtube_url": ep.get("youtube_url"),
+                    "note": ep.get("note") or ep.get("title_zh"),
+                    "url": ep.get("youtube_url"),
                     "fetch_cmd": f'python3 scripts/fetch_youtube.py episode --url "{ep["youtube_url"]}" --out work/{slug} --source-id {slug}',
                 }
             )
@@ -416,22 +498,45 @@ def pick_next(library_dir: Path, limit: int = 3, feed: str | None = None) -> lis
     return picked
 
 
+def _add_filter_args(subparser: argparse.ArgumentParser) -> None:
+    subparser.add_argument("csv_files", nargs="*", help="CSV file paths (positional)")
+    subparser.add_argument("--csv", action="append", default=[], help="CSV file path (repeatable)")
+    subparser.add_argument("--label", action="append", help="Optional feed display label matching each CSV")
+    subparser.add_argument("--since", help="Only keep rows on/after YYYY-MM-DD (e.g. 2026-10-01)")
+    subparser.add_argument("--include-no-youtube", action="store_true", help="Also keep rows without a YouTube URL")
+    subparser.add_argument("--include-unverified", action="store_true", help="Include 需核对 matches from trace CSVs")
+    subparser.add_argument(
+        "--exclude-non-podcast",
+        action="store_true",
+        default=True,
+        help="Skip Shorts and earnings calls (enabled by default)",
+    )
+    subparser.add_argument(
+        "--include-non-podcast",
+        action="store_true",
+        help="Include Shorts and earnings calls",
+    )
+    subparser.add_argument(
+        "--min-duration",
+        type=int,
+        default=RULES.DEFAULT_MIN_DURATION_SEC,
+        help=f"Minimum duration in seconds when duration is present (default {RULES.DEFAULT_MIN_DURATION_SEC}; 0 = disable)",
+    )
+    subparser.add_argument("--limit-per-feed", type=int, default=0, help="Max queued items kept per feed (0 = unlimited)")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_imp = sub.add_parser("import", help="Import one or more CSVs into library/watchlist.json and update CATALOG.md")
-    p_imp.add_argument("csv_files", nargs="*", help="CSV file paths (positional)")
-    p_imp.add_argument("--csv", action="append", default=[], help="CSV file path (repeatable)")
-    p_imp.add_argument("--label", action="append", help="Optional feed display label matching each CSV")
+    p_imp = sub.add_parser("import", help="Import CSV(s) into library/watchlist.json, library/catalog.csv & CATALOG.md")
+    _add_filter_args(p_imp)
     p_imp.add_argument("--library", default=str(DEFAULT_LIBRARY_DIR), help="Public library directory")
-    p_imp.add_argument("--since", help="Only keep rows on/after YYYY-MM-DD (e.g. 2026-10-01)")
-    p_imp.add_argument("--include-no-youtube", action="store_true", help="Also keep rows without a YouTube URL")
-    p_imp.add_argument("--include-unverified", action="store_true", help="Include 需核对 matches from trace CSVs")
-    p_imp.add_argument("--exclude-non-podcast", action="store_true", help="Skip 财报电话会 rows")
-    p_imp.add_argument("--min-duration", type=int, default=0, help="Minimum duration in seconds when duration is present")
-    p_imp.add_argument("--limit-per-feed", type=int, default=0, help="Max queued items kept per feed (0 = unlimited)")
     p_imp.add_argument("--replace", action="store_true", help="Replace existing watchlist instead of merging")
+
+    p_norm = sub.add_parser("normalize", help="Convert messy CSV(s) into the canonical 7-column simplified CSV")
+    _add_filter_args(p_norm)
+    p_norm.add_argument("--out", required=True, help="Output canonical 7-column CSV path")
 
     p_pick = sub.add_parser("pick", help="Suggest the next queued episodes to fetch and turn into story cards")
     p_pick.add_argument("--library", default=str(DEFAULT_LIBRARY_DIR), help="Public library directory")
@@ -450,7 +555,7 @@ def main(argv: list[str] | None = None) -> int:
             since=args.since,
             only_youtube=not args.include_no_youtube,
             only_verified=not args.include_unverified,
-            exclude_non_podcast=args.exclude_non_podcast,
+            exclude_non_podcast=not args.include_non_podcast,
             min_duration=args.min_duration,
             limit_per_feed=args.limit_per_feed,
             replace=args.replace,
@@ -458,9 +563,30 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
 
-    picks = pick_next(Path(args.library).expanduser().resolve(), limit=max(1, args.limit), feed=args.feed)
-    print(json.dumps({"picks": picks}, ensure_ascii=False, indent=2))
-    return 0
+    if args.cmd == "normalize":
+        all_csvs = list(args.csv_files) + list(args.csv)
+        if not all_csvs:
+            p_norm.error("at least one CSV file path is required (positional or --csv)")
+        res = normalize_csvs(
+            [Path(p).expanduser().resolve() for p in all_csvs],
+            Path(args.out).expanduser().resolve(),
+            labels=args.label,
+            since=args.since,
+            only_youtube=not args.include_no_youtube,
+            only_verified=not args.include_unverified,
+            exclude_non_podcast=not args.include_non_podcast,
+            min_duration=args.min_duration,
+            limit_per_feed=args.limit_per_feed,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.cmd == "pick":
+        picks = pick_next(Path(args.library).expanduser().resolve(), limit=args.limit, feed=args.feed)
+        print(json.dumps({"picks": picks}, ensure_ascii=False, indent=2))
+        return 0
+
+    return 1
 
 
 if __name__ == "__main__":

@@ -562,26 +562,27 @@ def format_catalog_markdown(
     for ep in episodes:
         by_week.setdefault(ep.get("week") or "Unscheduled", []).append(ep)
     for wk in sorted(by_week.keys(), reverse=True):
-        lines.append(f"## {wk}")
+        lines.append(f"## {wk} · 已出双语故事卡")
         lines.append("")
-        lines.append("| 期数 (`slug`) | 播客标题与原链接 | 嘉宾 | 一句话看点 | 卡片数 |")
-        lines.append("|---|---|---|---|---|")
+        lines.append("| 发布日期 | 频道 | 标题与原链接 | 看点 / 中文标题 | 状态 | 卡片数 |")
+        lines.append("|---|---|---|---|---|---|")
         for ep in by_week[wk]:
+            dt = ep.get("published_at") or "—"
+            plat = (ep.get("platform") or "—").replace("YouTube · ", "").replace("|", "｜")
             title = (ep.get("original_title") or ep["episode_slug"]).replace("|", "｜")
             tcol = f"[{title}]({ep['source_url']})" if ep.get("source_url") else title
-            guests = "、".join(ep.get("participants") or [])
             note = (ep.get("editor_note") or ep.get("series_title") or "—").replace("|", "｜")
             lines.append(
-                f"| `{ep['episode_slug']}` | {tcol} | {guests} | {note} | {ep.get('story_count', 0)} 叙事 / {ep.get('question_count', 0)} 问答 |"
+                f"| {dt} | {plat} | {tcol} | {note} | ✅ `{ep['episode_slug']}` | {ep.get('story_count', 0)} 叙事 / {ep.get('question_count', 0)} 问答 |"
             )
         lines.append("")
     if wl_queued:
         lines.extend(
             [
-                f"## 近期频道待精读片单（展示前 10 / 共 {len(wl_queued)} 期）",
+                f"## 待精读片单（展示前 10 / 共 {len(wl_queued)} 期）",
                 "",
-                "| 发布日期 | 播客标题与链接 | 频道 / 来源 | 状态 |",
-                "|---|---|---|---|",
+                "| 发布日期 | 频道 | 标题与原链接 | 看点 / 中文标题 | 状态 |",
+                "|---|---|---|---|---|",
             ]
         )
         for it in wl_queued[:10]:
@@ -589,7 +590,8 @@ def format_catalog_markdown(
             yt = it.get("youtube_url") or ""
             tcol = f"[{t}]({yt})" if yt else t
             ch = (it.get("channel") or "—").replace("|", "｜")
-            lines.append(f"| {it.get('published_at') or '-'} | {tcol} | {ch} | ⏳ 待精读 |")
+            note = (it.get("note") or it.get("title_zh") or "—").replace("|", "｜")
+            lines.append(f"| {it.get('published_at') or '-'} | {ch} | {tcol} | {note} | ⏳ 待精读 |")
         lines.append("")
     tags = ", ".join(f"`{t}`" for t in (index_doc.get("all_tags") or [])[:24])
     if tags:

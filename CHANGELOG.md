@@ -2,6 +2,13 @@
 
 记录 prompt、数据契约与脚本的每次变更，方便使用者评估对输出的影响。
 
+## [0.6.0] - 2026-12-09
+
+### 统一与简化
+- **统一 7 列极简 CSV 结构 ↔ `CATALOG.md` 1:1 同构同步**：新增单一真相源 `scripts/catalog_rules.py` 与标准模板 `templates/urls.template.csv`，统一采用 7 列精简字段（`date, channel, title, url, note, status, cards`）。`library/catalog.csv` 与 `library/CATALOG.md` 每次导入或发布自动双向同步，已发布与待精读两区采用完全一致的 6 列展示表头且零重复行。
+- **统一内容抓取与过滤规则**：`fetch_youtube.py list` 新增 `--since` 与 `--out-csv` 直接输出标准 7 列简化 CSV，与 `ingest_csv.py` 共用同一套过滤规则（默认规范化 YouTube 链接、跳过 `/shorts/`、`<180` 秒短片、财报电话会与未核对溯源条目、按 `video_id` 去重），彻底省去手工删列与表格格式转换步骤。
+- **兼容与归一化**：`ingest_csv.py` 支持直接导入标准 7 列 CSV、极简纯 `url` 单列表以及历史多列 YouTube/B 站导出表，并新增 `normalize` 子命令可一键洗出标准 7 列简化 CSV。
+
 ## [0.5.0] - 2026-12-09
 
 ### 新增

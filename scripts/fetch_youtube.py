@@ -18,7 +18,9 @@ Usage examples:
 from __future__ import annotations
 
 import argparse
+import csv
 import html as html_lib
+import importlib.util
 import json
 import re
 import shutil
@@ -31,6 +33,18 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+
+def _load_catalog_rules():
+    rules_path = Path(__file__).resolve().parent / "catalog_rules.py"
+    spec = importlib.util.spec_from_file_location("catalog_rules", rules_path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+RULES = _load_catalog_rules()
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -816,6 +830,9 @@ def main(argv: list[str] | None = None) -> int:
     p_list.add_argument("--channel", help="YouTube channel /@handle, /channel/UC..., or playlist URL")
     p_list.add_argument("--channels-file", help="Path to channels.json file")
     p_list.add_argument("--limit", type=int, default=10, help="Max videos per channel")
+    p_list.add_argument("--since", help="Only keep videos published on/after YYYY-MM-DD")
+    p_list.add_argument("--include-non-podcast", action="store_true", help="Include Shorts and earnings calls")
+    p_list.add_argument("--out-csv", help="Write/merge filtered videos directly into a canonical 7-column CSV")
     p_list.add_argument("--new-only", action="store_true", help="Exclude videos already in state.json")
     p_list.add_argument("--state", default=str(DEFAULT_STATE_PATH), help="Path to dedup state JSON")
 
@@ -851,13 +868,75 @@ def main(argv: list[str] | None = None) -> int:
                 else load_channels_file(Path(args.channels_file))
             )
             results = []
+            canonical_rows: list[dict[str, Any]] = []
+            seen_ids: set[str] = set()
             for t in targets:
                 res = list_channel_videos(t["url"], limit=args.limit, channel_label=t["name"])
-                if args.new_only:
-                    res["videos"] = [v for v in res["videos"] if v["video_id"] not in seen]
-                    res["count"] = len(res["videos"])
+                filtered: list[dict[str, Any]] = []
+                for v in res["videos"]:
+                    if args.new_only and v["video_id"] in seen:
+                        continue
+                    vid, canon_url = RULES.canonical_url(v.get("url") or v.get("video_id"))
+                    pub_date = RULES.normalize_date(v.get("published_at"))
+                    skip = RULES.check_filter_rules(
+                        title=v.get("title"),
+                        url=v.get("url"),
+                        video_id=vid,
+                        published_at=pub_date,
+                        since=args.since,
+                        only_youtube=True,
+                        exclude_non_podcast=not args.include_non_podcast,
+                        min_duration=0,
+                    )
+                    if skip:
+                        continue
+                    v["url"] = canon_url or v.get("url")
+                    v["published_at"] = pub_date
+                    filtered.append(v)
+                    if vid and vid not in seen_ids:
+                        seen_ids.add(vid)
+                        canonical_rows.append(
+                            {
+                                "date": pub_date,
+                                "channel": v.get("channel") or t["name"] or "YouTube",
+                                "title": v.get("title") or "",
+                                "url": canon_url or "",
+                                "note": "",
+                                "status": "queued",
+                                "cards": "",
+                            }
+                        )
+                res["videos"] = filtered
+                res["count"] = len(filtered)
                 results.append(res)
-            print(json.dumps({"channels": results}, ensure_ascii=False, indent=2))
+
+            out_payload: dict[str, Any] = {"channels": results}
+            if args.out_csv:
+                csv_out = Path(args.out_csv).expanduser().resolve()
+                merged_map: dict[str, dict[str, Any]] = {}
+                if csv_out.exists():
+                    with csv_out.open("r", encoding="utf-8-sig", newline="") as fh:
+                        for old in csv.DictReader(fh):
+                            ovid, ourl = RULES.canonical_url(old.get("url"))
+                            k = RULES.dedupe_key(ovid, ourl, old.get("title"))
+                            merged_map[k] = {c: (old.get(c) or "") for c in RULES.CANONICAL_CSV_COLUMNS}
+                            if ourl:
+                                merged_map[k]["url"] = ourl
+                for row in canonical_rows:
+                    vid = RULES.extract_video_id(row["url"])
+                    k = RULES.dedupe_key(vid, row["url"], row["title"])
+                    if k not in merged_map:
+                        merged_map[k] = row
+                final_rows = sorted(
+                    merged_map.values(),
+                    key=lambda r: (r.get("date") or "", r.get("title") or ""),
+                    reverse=True,
+                )
+                RULES.write_canonical_csv(csv_out, final_rows)
+                out_payload["out_csv"] = str(csv_out)
+                out_payload["csv_row_count"] = len(final_rows)
+
+            print(json.dumps(out_payload, ensure_ascii=False, indent=2))
             return 0
 
         if args.mode == "episode":

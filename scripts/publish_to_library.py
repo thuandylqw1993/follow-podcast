@@ -17,6 +17,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import shutil
@@ -24,6 +25,18 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+
+def _load_catalog_rules():
+    rules_path = Path(__file__).resolve().parent / "catalog_rules.py"
+    spec = importlib.util.spec_from_file_location("catalog_rules", rules_path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+RULES = _load_catalog_rules()
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_LIBRARY_DIR = SKILL_ROOT / "library"
@@ -229,101 +242,102 @@ def _sync_watchlist(library_dir: Path, episodes: list[dict[str, Any]]) -> dict[s
 
 
 def render_catalog_md(index_doc: dict[str, Any], watchlist: dict[str, Any] | None = None) -> str:
-    """Render a human- and web-tool-readable weekly podcast catalog table."""
-    wl_items = (watchlist or {}).get("items") or []
-    wl_queued = sum(1 for it in wl_items if it.get("status") != "published")
-    wl_summary = f" · 频道精选片单 **{len(wl_items)}** 期（待精读 {wl_queued} 期）" if wl_items else ""
+    """Render library/CATALOG.md with unified columns 1:1 synced with library/catalog.csv."""
+    pub_rows, queued_rows = RULES.build_catalog_rows(index_doc, watchlist=watchlist)
+    wl_summary = f" · 待精读片单 **{len(queued_rows)}** 期" if queued_rows else ""
 
     lines = [
         "# Follow Podcast · 公共精选播客总表 / Curated Podcast Catalog",
         "",
-        f"> 更新时间：`{index_doc.get('updated_at', '')}` · 已出双语故事卡 **{index_doc.get('episode_count', 0)}** 期（"
+        f"> 更新时间：`{index_doc.get('updated_at', '')}` · 已出双语故事卡 **{len(pub_rows)}** 期（"
         f"**{index_doc.get('total_question_cards', 0)}** 组问题卡 · **{index_doc.get('total_narrative_cards', 0)}** 组五段叙事卡）{wl_summary}",
         ">",
-        "> 本文件由 `scripts/publish_to_library.py` 与 `scripts/ingest_csv.py` 自动生成，请勿手工编辑。公共库仅保留核验后的双语故事卡与片单索引，不含第三方完整逐字稿。",
+        "> 同步表格：[catalog.csv](catalog.csv)（7 列标准结构：`date, channel, title, url, note, status, cards`，与下表字段 1:1 对应；由脚本自动生成，请勿手工修改）。公共库仅保留核验故事卡与公开片单索引，不含第三方完整逐字稿。",
         "",
     ]
-    episodes = index_doc.get("episodes") or []
-    if not episodes and not wl_items:
+    if not pub_rows and not queued_rows:
         lines.append("（公共库暂无已收录播客）")
         return "\n".join(lines) + "\n"
 
-    if episodes:
+    table_header = [
+        "| 发布日期 | 频道 | 标题与原链接 | 看点 / 中文标题 | 状态 | 故事卡 |",
+        "|---|---|---|---|---|---|",
+    ]
+
+    if pub_rows:
         by_week: dict[str, list[dict[str, Any]]] = {}
-        for ep in episodes:
-            by_week.setdefault(ep.get("week") or "Unscheduled", []).append(ep)
+        for row in pub_rows:
+            by_week.setdefault(row.get("_week") or "Unscheduled", []).append(row)
 
         for wk in sorted(by_week.keys(), reverse=True):
-            lines.append(f"## {wk} · 已发布双语故事卡 / Published Story Cards")
+            lines.append(f"## {wk} · 已出双语故事卡 / Published Story Cards")
             lines.append("")
-            lines.append("| 播客与原链接 | 节目 / 嘉宾 | 一句话看点 | 热门标签 | 故事卡直达 | 状态 |")
-            lines.append("|---|---|---|---|---|---|")
-            for ep in by_week[wk]:
-                title = (ep.get("original_title") or ep["episode_slug"]).replace("|", "｜")
-                url = ep.get("source_url") or ""
+            lines.extend(table_header)
+            for row in by_week[wk]:
+                dt = row.get("date") or "—"
+                ch = (row.get("channel") or "—").replace("|", "｜")
+                title = (row.get("title") or "—").replace("|", "｜")
+                url = row.get("url") or ""
                 title_col = f"[{title}]({url})" if url else title
-                guests = "、".join(ep.get("participants") or [])
-                plat = (ep.get("platform") or "").replace("|", "｜")
-                show_col = f"{plat}<br/>{guests}" if guests else plat
-                note = (ep.get("editor_note") or ep.get("series_title") or "—").replace("|", "｜")
-                tags = " ".join(f"`{t}`" for t in (ep.get("topic_tags") or [])[:4])
-                files = ep.get("files") or {}
+                note = (row.get("note") or "—").replace("|", "｜")
+                files = row.get("_files") or {}
                 links = []
                 if files.get("stories"):
-                    links.append(f"[五段卡({ep['story_count']})]({files['stories']})")
+                    links.append(f"[五段卡({row.get('_story_count', 0)})]({files['stories']})")
                 if files.get("units"):
-                    links.append(f"[问题卡({ep['question_count']})]({files['units']})")
+                    links.append(f"[问题卡({row.get('_question_count', 0)})]({files['units']})")
                 if files.get("cards_html"):
                     links.append(f"[HTML]({files['cards_html']})")
-                lines.append(
-                    f"| {title_col} | {show_col} | {note} | {tags} | {' · '.join(links)} | `{ep.get('review_status')}` |"
-                )
+                cards_col = " · ".join(links) if links else (f"[故事卡]({row['cards']})" if row.get("cards") else "—")
+                lines.append(f"| {dt} | {ch} | {title_col} | {note} | ✅ 已出故事卡 | {cards_col} |")
             lines.append("")
 
-    if wl_items:
+    if queued_rows:
         lines.extend(
             [
-                "## 频道精选片单 / Curated Channel Watchlist",
+                f"## 待精读片单 / Queued Watchlist ({len(queued_rows)})",
                 "",
-                "> 以下为从关注频道 CSV 筛选去重后的近期原版 YouTube 播客雷达（仅含公开元信息，未生成故事卡的条目可按需随时拉字幕出卡）。",
+                "> 统一抓取规则过滤去重后的原版播客雷达（仅公开元信息，未生成故事卡；出卡入库后自动移入上方「✅ 已出故事卡」并同步更新 `catalog.csv`）。",
                 "",
+                *table_header,
             ]
         )
-        by_feed: dict[str, list[dict[str, Any]]] = {}
-        for it in wl_items:
-            by_feed.setdefault(it.get("source_feed") or it.get("channel") or "Other", []).append(it)
-        for feed_name, feed_items in by_feed.items():
-            lines.append(f"### {feed_name} ({len(feed_items)})")
-            lines.append("")
-            lines.append("| 发布日期 | 播客原标题与链接 | 原节目/频道 | 中文参考 | 状态 |")
-            lines.append("|---|---|---|---|---|")
-            for it in feed_items:
-                dt = it.get("published_at") or "—"
-                raw_title = (it.get("title") or "—").replace("|", "｜")
-                yt = it.get("youtube_url") or ""
-                title_col = f"[{raw_title}]({yt})" if yt else raw_title
-                ch = (it.get("channel") or "—").replace("|", "｜")
-                t_zh = (it.get("title_zh") or "").replace("|", "｜")
-                b_url = it.get("bilibili_url") or ""
-                if t_zh and b_url:
-                    zh_col = f"[{t_zh}]({b_url})"
-                elif t_zh:
-                    zh_col = t_zh
-                elif b_url:
-                    zh_col = f"[B站]({b_url})"
-                else:
-                    zh_col = "—"
-                if it.get("status") == "published" and it.get("episode_slug"):
-                    st_col = f"✅ [已出故事卡](episodes/{it['episode_slug']}/stories.md)"
-                else:
-                    st_col = "⏳ 待精读"
-                lines.append(f"| {dt} | {title_col} | {ch} | {zh_col} | {st_col} |")
-            lines.append("")
+        for row in queued_rows:
+            dt = row.get("date") or "—"
+            ch = (row.get("channel") or "—").replace("|", "｜")
+            title = (row.get("title") or "—").replace("|", "｜")
+            url = row.get("url") or ""
+            title_col = f"[{title}]({url})" if url else title
+            note = (row.get("note") or "").replace("|", "｜")
+            b_url = row.get("_bilibili_url") or ""
+            if note and b_url:
+                note_col = f"[{note}]({b_url})"
+            elif note:
+                note_col = note
+            elif b_url:
+                note_col = f"[中文参考]({b_url})"
+            else:
+                note_col = "—"
+            lines.append(f"| {dt} | {ch} | {title_col} | {note_col} | ⏳ 待精读 | — |")
+        lines.append("")
 
     top_tags = ", ".join(f"`{t}`" for t in (index_doc.get("all_tags") or [])[:32])
     if top_tags:
         lines.extend(["## 全库热门关键词 / Top Tags", "", top_tags, ""])
-    return "\n".join(lines)
+    return "\n".join(lines) + "\n"
+
+
+def sync_catalog_outputs(
+    library_dir: Path,
+    index_doc: dict[str, Any],
+    watchlist: dict[str, Any] | None = None,
+) -> tuple[Path, Path]:
+    """Write both library/CATALOG.md and library/catalog.csv from the same canonical rows."""
+    pub_rows, queued_rows = RULES.build_catalog_rows(index_doc, watchlist=watchlist)
+    csv_path = RULES.write_canonical_csv(library_dir / "catalog.csv", pub_rows + queued_rows)
+    md_path = library_dir / "CATALOG.md"
+    md_path.write_text(render_catalog_md(index_doc, watchlist=watchlist), encoding="utf-8")
+    return md_path, csv_path
 
 
 def rebuild_index(
@@ -385,7 +399,7 @@ def rebuild_index(
     }
     index_path.write_text(json.dumps(index_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     watchlist = _sync_watchlist(library_dir, entries)
-    (library_dir / "CATALOG.md").write_text(render_catalog_md(index_doc, watchlist=watchlist), encoding="utf-8")
+    sync_catalog_outputs(library_dir, index_doc, watchlist=watchlist)
     return index_doc
 
 

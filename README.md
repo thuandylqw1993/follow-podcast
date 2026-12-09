@@ -68,13 +68,16 @@ git clone https://github.com/thuandylqw1993/follow-podcast .agents/skills/follow
 ### 模式 2：贴新链接现场生成两阶段卡片
 > 使用 follow-podcast 处理这期播客：`https://www.youtube.com/watch?v=VIDEO_ID`。先按原文讨论问题输出中英双语问题单元卡，并给我 3 个最有张力的悬念话题让我挑一个写成五段叙事卡。
 
-### 策展人极简更新公共库（CSV 片单 + 故事卡 3 步闭环）
-```bash
-# 1. 把最新频道 CSV 放到本地 work/imports/（已 gitignore，不上传原始 CSV），自动去重并更新 watchlist.json + CATALOG.md
-python3 scripts/ingest_csv.py import work/imports/*.csv \
-  --since 2026-10-01 --exclude-non-podcast --limit-per-feed 20
+### 策展人极简更新公共库（统一 7 列 CSV ↔ `CATALOG.md` 零转换闭环）
 
-# 2. （可选）从待精读片单挑 1–2 期生成双语故事卡；入库时自动把状态从「⏳ 待精读」翻转为「✅ 已出故事卡」
+`library/catalog.csv` 与 `library/CATALOG.md` 严格保持 **1:1 同构 7 列**（`date, channel, title, url, note, status, cards`，空模板见 [templates/urls.template.csv](templates/urls.template.csv)），所有抓取与导入共用 `scripts/catalog_rules.py` 统一规则（自动跳过 Shorts、`<3` 分钟短片、财报电话会与未核对条目，按 YouTube ID 去重，绝不写入简介或逐字稿）：
+
+```bash
+# 1. 从关注频道直接抓成 7 列简化 CSV（或直接往 work/imports/urls.csv 贴链接，旧多列 CSV 亦可免转换直喂）
+python3 scripts/fetch_youtube.py list --channels-file ~/.follow-podcast/channels.json --since 2026-10-01 --out-csv work/imports/urls.csv
+python3 scripts/ingest_csv.py import work/imports/*.csv --since 2026-10-01 --limit-per-feed 20
+
+# 2. （可选）从待精读片单挑 1–2 期出双语故事卡；入库自动移入「✅ 已出故事卡」并同步 catalog.csv & CATALOG.md
 python3 scripts/ingest_csv.py pick --limit 2
 python3 scripts/publish_to_library.py \
   --run runs/<episode>-full-r1 \
@@ -84,7 +87,7 @@ python3 scripts/publish_to_library.py \
   --reviewed-by thuandylqw1993
 
 # 3. 推送 library/ 到 GitHub（联网用户无需重装 Skill，立刻就能查到新片单与新故事卡）
-git add library/ && git commit -m "content: update catalog & publish <episode-slug>" && git push
+git add library/ && git commit -m "content: sync catalog & publish <episode-slug>" && git push
 ```
 
 也可以直接命令行体验公共库检索与自检：

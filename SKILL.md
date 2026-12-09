@@ -92,19 +92,24 @@ python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limi
 - **全自动**（`workflow.mode: "auto"` 或用户明确要求"全自动"）：自动挑选 `high`（必要时含 `medium`）候选一次跑完两阶段。
 - **卡片主题**：支持 `--theme warm-editorial | ink-minimal | night-studio`（详见 [templates/STYLE_PRESETS.md](templates/STYLE_PRESETS.md)）；本地客户端渲染完可提示用户打开 `cards.html`（或在 macOS 上经用户同意执行 `open <path>/cards.html`）。
 
-### 策展人极简更新闭环（CSV 片单导入 + 精选出卡 + 推送）
+### 策展人极简更新闭环（统一 7 列 CSV ↔ `CATALOG.md` 同步）
 
-1. **批量导入频道 CSV 更新总表（不提交原始 CSV，只更新轻量片单索引与 `CATALOG.md`）**：
+所有渠道抓取与导入统一遵循 `scripts/catalog_rules.py`（自动排除 Shorts / `<3` 分钟短片 / 财报电话会 / 未核对链接，按 YouTube ID 去重、不存简介/播放量），且 `library/catalog.csv` 与 `library/CATALOG.md` 保持 1:1 同构 7 列：`date, channel, title, url, note, status, cards`（模板见 [templates/urls.template.csv](templates/urls.template.csv)）。
+
+1. **抓新链接或导入 CSV（无需删列/改表头，支持 7 列简化表、纯 `url` 单列表或旧导出表）**：
    ```bash
-   python3 $SKILL_DIR/scripts/ingest_csv.py import work/imports/*.csv \
-     --since 2026-10-01 --exclude-non-podcast --limit-per-feed 20
+   # 方式 A：直接从 YouTube 频道按统一规则抓进 7 列简化 CSV
+   python3 $SKILL_DIR/scripts/fetch_youtube.py list \
+     --channels-file ~/.follow-podcast/channels.json --since 2026-10-01 --out-csv work/imports/urls.csv
+
+   # 方式 B：将简化 CSV（或任意导出 CSV）导入，自动同步更新 watchlist.json + catalog.csv + CATALOG.md
+   python3 $SKILL_DIR/scripts/ingest_csv.py import work/imports/*.csv --since 2026-10-01 --limit-per-feed 20
    ```
 2. **挑 1–2 期做深度双语故事卡（可选，按需精读）**：
    ```bash
-   # 查看下一批建议精读条目与可直接执行的抓字幕命令
    python3 $SKILL_DIR/scripts/ingest_csv.py pick --limit 2
    ```
-   跑完 `fetch_youtube.py` → 两阶段生成与 `render` 后，一键入库（会自动把对应视频在 `watchlist.json` 与 `CATALOG.md` 里从 `⏳ 待精读` 翻转为 `✅ 已出故事卡`）：
+   跑完 `fetch_youtube.py` → 两阶段生成与 `render` 后一键入库（自动从待精读移入「✅ 已出故事卡」，并同步更新 `index.json`、`watchlist.json`、`catalog.csv`、`CATALOG.md`）：
    ```bash
    python3 $SKILL_DIR/scripts/publish_to_library.py \
      --run runs/<ep>-full-r1 \
@@ -115,7 +120,7 @@ python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limi
    ```
 3. **只推送 `library/` 到 GitHub**：
    ```bash
-   git add library/ && git commit -m "content: update catalog & publish <episode-slug>" && git push
+   git add library/ && git commit -m "content: sync catalog & publish <episode-slug>" && git push
    ```
 
 ---

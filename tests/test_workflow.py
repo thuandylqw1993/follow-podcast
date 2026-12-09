@@ -894,7 +894,97 @@ class V05CsvWatchlistTests(unittest.TestCase):
             self.assertEqual(after_by_id["VID33333333"]["status"], "queued")
 
             cat_after = (lib_dir / "CATALOG.md").read_text(encoding="utf-8")
-            self.assertIn("✅ [已出故事卡](episodes/demo-vid1/stories.md)", cat_after)
+            self.assertIn("✅ 已出故事卡", cat_after)
+            self.assertIn("episodes/demo-vid1/stories.md", cat_after)
+            # Published item is promoted out of the Queued table (no duplicate row)
+            self.assertIn("## 待精读片单 / Queued Watchlist (1)", cat_after)
+            # catalog.csv stays 1:1 synced with CATALOG.md in canonical 7-column format
+            csv_path = lib_dir / "catalog.csv"
+            self.assertTrue(csv_path.exists())
+            import csv as _csv
+            with csv_path.open("r", encoding="utf-8-sig", newline="") as fh:
+                reader = _csv.DictReader(fh)
+                self.assertEqual(
+                    reader.fieldnames,
+                    ["date", "channel", "title", "url", "note", "status", "cards"],
+                )
+                csv_rows = list(reader)
+            self.assertEqual(len(csv_rows), 2)
+            by_url = {r["url"]: r for r in csv_rows}
+            self.assertEqual(by_url["https://www.youtube.com/watch?v=VID11111111"]["status"], "published")
+            self.assertEqual(by_url["https://www.youtube.com/watch?v=VID11111111"]["cards"], "episodes/demo-vid1/stories.md")
+            self.assertEqual(by_url["https://www.youtube.com/watch?v=VID33333333"]["status"], "queued")
+            self.assertEqual(by_url["https://www.youtube.com/watch?v=VID33333333"]["cards"], "")
+
+    def test_v06_canonical_roundtrip_minimal_url_csv_and_unified_rules(self):
+        rules = import_module_from(ROOT / "scripts" / "catalog_rules.py", "catalog_rules")
+        # Unified rule checks: shorts URL, <180s duration, earnings call title all filtered
+        self.assertEqual(
+            rules.check_filter_rules(
+                title="Quick Clip",
+                url="https://www.youtube.com/shorts/SHRT1234567",
+                video_id="SHRT1234567",
+                published_at="2026-12-08",
+            ),
+            "short_url",
+        )
+        self.assertEqual(
+            rules.check_filter_rules(
+                title="Short Teaser",
+                url="https://www.youtube.com/watch?v=TEAS1234567",
+                video_id="TEAS1234567",
+                published_at="2026-12-08",
+                duration_sec=90,
+            ),
+            "too_short",
+        )
+        self.assertEqual(
+            rules.check_filter_rules(
+                title="Acme Q4 Earnings Call",
+                url="https://www.youtube.com/watch?v=EARN1234567",
+                video_id="EARN1234567",
+                published_at="2026-12-08",
+                duration_sec=3600,
+            ),
+            "non_podcast",
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lib_dir = root / "library"
+            # Minimal 1-column URL CSV + canonical 7-column CSV round-trip
+            min_csv = root / "urls_only.csv"
+            min_csv.write_text(
+                "url\n"
+                "https://youtu.be/MIN11111111?t=42\n"
+                "https://www.youtube.com/shorts/BAD22222222\n",
+                encoding="utf-8",
+            )
+            norm_out = root / "clean.csv"
+            n_proc = subprocess.run(
+                [sys.executable, str(self.ingest), "normalize", str(min_csv), "--out", str(norm_out)],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(n_proc.returncode, 0, n_proc.stderr)
+            n_info = json.loads(n_proc.stdout)
+            self.assertEqual(n_info["row_count"], 1)
+            self.assertEqual(n_info["columns"], ["date", "channel", "title", "url", "note", "status", "cards"])
+
+            # Feed normalized canonical CSV straight into import without conversion
+            i_proc = subprocess.run(
+                [sys.executable, str(self.ingest), "import", str(norm_out), "--library", str(lib_dir)],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(i_proc.returncode, 0, i_proc.stderr)
+            res = json.loads(i_proc.stdout)
+            self.assertEqual(res["imports"][0]["schema"], "canonical")
+            self.assertEqual(res["total_items"], 1)
+            self.assertIn("https://www.youtube.com/watch?v=MIN11111111", (lib_dir / "catalog.csv").read_text(encoding="utf-8"))
+            self.assertIn("https://www.youtube.com/watch?v=MIN11111111", (lib_dir / "CATALOG.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
