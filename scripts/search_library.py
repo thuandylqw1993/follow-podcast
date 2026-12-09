@@ -355,12 +355,91 @@ def hydrate_hits(
     return hydrated
 
 
+def load_optional_watchlist(
+    *,
+    source_mode: str,
+    remote_base: str,
+    local_dir: Path,
+    timeout: int,
+) -> dict[str, Any] | None:
+    try:
+        doc, _, _ = load_library_json(
+            "watchlist.json",
+            source_mode=source_mode,
+            remote_base=remote_base,
+            local_dir=local_dir,
+            timeout=timeout,
+        )
+        return doc if isinstance(doc, dict) else None
+    except Exception:
+        return None
+
+
+def search_watchlist(
+    watchlist_doc: dict[str, Any] | None,
+    query: str,
+    *,
+    limit: int = 5,
+) -> list[dict[str, Any]]:
+    if not watchlist_doc:
+        return []
+    phrases, tokens = tokenize_query(query)
+    if not tokens and not phrases:
+        return []
+    scored: list[dict[str, Any]] = []
+    for it in watchlist_doc.get("items") or []:
+        if it.get("status") == "published":
+            continue
+        title = it.get("title") or ""
+        title_zh = it.get("title_zh") or ""
+        channel = it.get("channel") or ""
+        feed = it.get("source_feed") or ""
+        title_blob = f"{title} {title_zh}".lower()
+        hay = f"{title_blob} {channel} {feed}".lower()
+        matched: list[str] = []
+        score = 0.0
+        for p in phrases:
+            if p in hay:
+                score += 7.0 if p in title_blob else 3.5
+                if p not in matched:
+                    matched.append(p)
+        for t in tokens:
+            if t in hay:
+                score += 5.0 if t in title_blob else 2.5
+                if t not in matched:
+                    matched.append(t)
+        if not matched:
+            continue
+        scored.append({"score": round(score, 2), "matched_terms": matched, **it})
+    scored.sort(key=lambda x: (x["score"], x.get("published_at") or ""), reverse=True)
+    return scored[:limit]
+
+
 def format_hits_markdown(
     query: str,
     results: list[dict[str, Any]],
     source_used: str,
     index_doc: dict[str, Any],
+    watchlist_hits: list[dict[str, Any]] | None = None,
 ) -> str:
+    wl_section = ""
+    if watchlist_hits:
+        wl_rows = []
+        for w in watchlist_hits:
+            title = w.get("title") or w.get("title_zh") or "—"
+            yt = w.get("youtube_url") or ""
+            link = f"[{title}]({yt})" if yt else title
+            zh = f" · {w['title_zh']}" if w.get("title_zh") and w.get("title_zh") != title else ""
+            wl_rows.append(
+                f"- `{w.get('published_at') or '-'}` · {link}{zh}（{w.get('channel')} · `⏳ 待精读`）"
+            )
+        wl_section = (
+            "\n### 📌 频道待精读片单命中（尚未生成故事卡）\n"
+            "> 以下播客已收录进频道片单，但尚未抓取完整字幕做逐字核验；如需立刻生成双语故事卡，直接贴出对应链接即可。\n\n"
+            + "\n".join(wl_rows)
+            + "\n"
+        )
+
     if not results:
         tags = ", ".join(f"`{t}`" for t in (index_doc.get("all_tags") or [])[:24])
         eps = "\n".join(
@@ -368,8 +447,9 @@ def format_hits_markdown(
             for e in (index_doc.get("episodes") or [])
         )
         return (
-            f"# 未在公共库中命中关键词：`{query}`\n\n"
-            f"数据来源：`{source_used}`（当前共收录 {index_doc.get('episode_count', 0)} 期播客）\n\n"
+            f"# 未在已发布故事卡中命中关键词：`{query}`\n\n"
+            f"数据来源：`{source_used}`（当前已出故事卡 {index_doc.get('episode_count', 0)} 期播客）\n"
+            f"{wl_section}\n"
             f"### 公共库现有话题标签\n{tags or '（暂无）'}\n\n"
             f"### 已收录播客\n{eps or '（暂无）'}\n"
         )
@@ -434,6 +514,8 @@ def format_hits_markdown(
                 blocks.append(quote)
                 blocks.append(f"**结论边界：** {card['boundary_note']}")
                 blocks.append(f"**Source:** [{src.get('original_title')}]({src.get('source_url')})")
+    if wl_section:
+        blocks.append(wl_section.strip())
     return "\n\n".join(blocks) + "\n"
 
 
@@ -460,12 +542,19 @@ def format_list_markdown(index_doc: dict[str, Any], source_used: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def format_catalog_markdown(index_doc: dict[str, Any], source_used: str) -> str:
+def format_catalog_markdown(
+    index_doc: dict[str, Any],
+    source_used: str,
+    watchlist: dict[str, Any] | None = None,
+) -> str:
+    wl_items = (watchlist or {}).get("items") or []
+    wl_queued = [it for it in wl_items if it.get("status") != "published"]
+    wl_note = f" · 频道待精读片单 **{len(wl_queued)}** 期" if wl_items else ""
     lines = [
         "# Follow Podcast · 每周播客链接总表 / Weekly Podcast Catalog",
         f"数据来源：`{source_used}` · 最新周次：`{index_doc.get('latest_week') or '-'}` · "
-        f"共 **{index_doc.get('episode_count', 0)}** 期播客 · "
-        f"**{index_doc.get('total_question_cards', 0)}** 组问题卡 · **{index_doc.get('total_narrative_cards', 0)}** 组五段故事卡",
+        f"已出故事卡 **{index_doc.get('episode_count', 0)}** 期（"
+        f"**{index_doc.get('total_question_cards', 0)}** 组问题卡 · **{index_doc.get('total_narrative_cards', 0)}** 组五段故事卡）{wl_note}",
         "",
     ]
     episodes = index_doc.get("episodes") or []
@@ -485,6 +574,22 @@ def format_catalog_markdown(index_doc: dict[str, Any], source_used: str) -> str:
             lines.append(
                 f"| `{ep['episode_slug']}` | {tcol} | {guests} | {note} | {ep.get('story_count', 0)} 叙事 / {ep.get('question_count', 0)} 问答 |"
             )
+        lines.append("")
+    if wl_queued:
+        lines.extend(
+            [
+                f"## 近期频道待精读片单（展示前 10 / 共 {len(wl_queued)} 期）",
+                "",
+                "| 发布日期 | 播客标题与链接 | 频道 / 来源 | 状态 |",
+                "|---|---|---|---|",
+            ]
+        )
+        for it in wl_queued[:10]:
+            t = (it.get("title") or "—").replace("|", "｜")
+            yt = it.get("youtube_url") or ""
+            tcol = f"[{t}]({yt})" if yt else t
+            ch = (it.get("channel") or "—").replace("|", "｜")
+            lines.append(f"| {it.get('published_at') or '-'} | {tcol} | {ch} | ⏳ 待精读 |")
         lines.append("")
     tags = ", ".join(f"`{t}`" for t in (index_doc.get("all_tags") or [])[:24])
     if tags:
@@ -602,16 +707,22 @@ def main(argv: list[str] | None = None) -> int:
         )
 
         if args.mode in ("list", "catalog"):
+            wl_doc = load_optional_watchlist(
+                source_mode="remote" if source_used == "remote" else "local",
+                remote_base=index_doc.get("raw_base") or remote_base,
+                local_dir=local_dir,
+                timeout=timeout,
+            )
             if args.format == "json":
                 print(
                     json.dumps(
-                        {"source_used": source_used, "remote_error": remote_err, "index": index_doc},
+                        {"source_used": source_used, "remote_error": remote_err, "index": index_doc, "watchlist": wl_doc},
                         ensure_ascii=False,
                         indent=2,
                     )
                 )
             elif args.mode == "catalog":
-                print(format_catalog_markdown(index_doc, source_used), end="")
+                print(format_catalog_markdown(index_doc, source_used, watchlist=wl_doc), end="")
             else:
                 print(format_list_markdown(index_doc, source_used), end="")
             return 0
@@ -685,6 +796,13 @@ def main(argv: list[str] | None = None) -> int:
                 local_dir=local_dir,
                 timeout=timeout,
             )
+            wl_doc = load_optional_watchlist(
+                source_mode="remote" if source_used == "remote" else "local",
+                remote_base=index_doc.get("raw_base") or remote_base,
+                local_dir=local_dir,
+                timeout=timeout,
+            )
+            wl_hits = search_watchlist(wl_doc, args.query, limit=5)
             if args.format == "json":
                 print(
                     json.dumps(
@@ -694,6 +812,7 @@ def main(argv: list[str] | None = None) -> int:
                             "remote_error": remote_err,
                             "match_count": len(hydrated),
                             "results": hydrated,
+                            "watchlist_hits": wl_hits,
                             "available_tags": index_doc.get("all_tags") or [],
                             "episodes": [
                                 {"slug": e["episode_slug"], "title": e.get("original_title")}
@@ -705,7 +824,16 @@ def main(argv: list[str] | None = None) -> int:
                     )
                 )
             else:
-                print(format_hits_markdown(args.query, hydrated, source_used, index_doc), end="")
+                print(
+                    format_hits_markdown(
+                        args.query,
+                        hydrated,
+                        source_used,
+                        index_doc,
+                        watchlist_hits=wl_hits,
+                    ),
+                    end="",
+                )
             return 0
 
         if args.mode == "get":

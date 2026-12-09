@@ -92,16 +92,31 @@ python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limi
 - **全自动**（`workflow.mode: "auto"` 或用户明确要求"全自动"）：自动挑选 `high`（必要时含 `medium`）候选一次跑完两阶段。
 - **卡片主题**：支持 `--theme warm-editorial | ink-minimal | night-studio`（详见 [templates/STYLE_PRESETS.md](templates/STYLE_PRESETS.md)）；本地客户端渲染完可提示用户打开 `cards.html`（或在 macOS 上经用户同意执行 `open <path>/cards.html`）。
 
-### 策展人一键收录进公共库
-```bash
-python3 $SKILL_DIR/scripts/publish_to_library.py \
-  --run runs/<ep>-full-r1 \
-  --slug <episode-slug> \
-  --week <YYYY-Www> \
-  --editor-note "<一句话看点>" \
-  --reviewed-by thuandylqw1993
-git add library/ && git commit -m "content: publish <episode-slug>" && git push
-```
+### 策展人极简更新闭环（CSV 片单导入 + 精选出卡 + 推送）
+
+1. **批量导入频道 CSV 更新总表（不提交原始 CSV，只更新轻量片单索引与 `CATALOG.md`）**：
+   ```bash
+   python3 $SKILL_DIR/scripts/ingest_csv.py import work/imports/*.csv \
+     --since 2026-10-01 --exclude-non-podcast --limit-per-feed 20
+   ```
+2. **挑 1–2 期做深度双语故事卡（可选，按需精读）**：
+   ```bash
+   # 查看下一批建议精读条目与可直接执行的抓字幕命令
+   python3 $SKILL_DIR/scripts/ingest_csv.py pick --limit 2
+   ```
+   跑完 `fetch_youtube.py` → 两阶段生成与 `render` 后，一键入库（会自动把对应视频在 `watchlist.json` 与 `CATALOG.md` 里从 `⏳ 待精读` 翻转为 `✅ 已出故事卡`）：
+   ```bash
+   python3 $SKILL_DIR/scripts/publish_to_library.py \
+     --run runs/<ep>-full-r1 \
+     --slug <episode-slug> \
+     --week <YYYY-Www> \
+     --editor-note "<一句话看点>" \
+     --reviewed-by thuandylqw1993
+   ```
+3. **只推送 `library/` 到 GitHub**：
+   ```bash
+   git add library/ && git commit -m "content: update catalog & publish <episode-slug>" && git push
+   ```
 
 ---
 
@@ -132,7 +147,7 @@ git add library/ && git commit -m "content: publish <episode-slug>" && git push
 | 4 | **Substack 等网站付费墙** | **严禁绕过付费墙**。优先检查公开页头部是否有官方免费 YouTube 链接并询问用户改抓免费版，或由用户自行粘贴已购文本。 |
 | 5 | **无字幕纯音频（小宇宙 / Podcast / B 站）** | 给出 2 条 \$0 路径：① 飞书妙记 / 通义听悟导出带说话人的 `.srt`/`.txt`（最省审稿）；② 本机用免费 `mlx-whisper` 转 `.vtt` 后接入 `podcast.py prepare`。 |
 | 6 | **长播客在 Token 吃紧客户端爆额** | 模式 1 始终走 `search_library.py` 只加载命中 1–3 张卡（≤ 2,000 tokens）；模式 2 若 `prepare` 超过 150 段，主动询问“先挑 1–2 个章节试跑，还是分块全跑”，不硬塞爆上下文。 |
-| 7 | **关键词 0 命中 / 本周未更新** | 0 命中先对照 `all_tags` 做 1 次同义词重试；仍无则诚实告知未收录并邀请贴链接走模式 2。本周尚无新期时，`weekly` 自动展示最近一期并标明周次。 |
+| 7 | **关键词 0 命中 / 命中待精读片单 / 本周未更新** | 0 命中先对照 `all_tags` 做 1 次同义词重试；若仅命中频道待精读片单（`watchlist.json`），**严禁凭标题脑补故事卡**，如实列出片单条目并邀请用户确认后拉字幕走模式 2。本周尚无新期时，`weekly` 自动展示最近一期并标明周次。 |
 
 ---
 

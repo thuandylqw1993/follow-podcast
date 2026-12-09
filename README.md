@@ -47,7 +47,7 @@ git clone https://github.com/thuandylqw1993/follow-podcast .agents/skills/follow
 > **ChatGPT 用户**：直接下载仓库 zip 导入支持 `SKILL.md` 的 Agent Skills 入口即可。模式 1（查公共库）支持离线随包索引与 GitHub 远端最新索引自动回退。
 
 ### 依赖说明
-- **公共库检索与校验脚本（`search_library.py` / `publish_to_library.py` / `podcast.py`）**：零第三方依赖，仅需 **Python 3.9+** 标准库。
+- **公共库检索、CSV 片单导入与校验脚本（`search_library.py` / `ingest_csv.py` / `publish_to_library.py` / `podcast.py`）**：零第三方依赖，仅需 **Python 3.9+** 标准库。
 - **本地 YouTube 字幕抓取（`scripts/fetch_youtube.py`，仅模式 2 需要）**：零 API Key。频道视频列表用纯标准库；拉取单集字幕需在本机安装以下**任一**工具：
   ```bash
   pip3 install youtube-transcript-api     # 推荐：轻量、抗限流表现稳
@@ -68,9 +68,14 @@ git clone https://github.com/thuandylqw1993/follow-podcast .agents/skills/follow
 ### 模式 2：贴新链接现场生成两阶段卡片
 > 使用 follow-podcast 处理这期播客：`https://www.youtube.com/watch?v=VIDEO_ID`。先按原文讨论问题输出中英双语问题单元卡，并给我 3 个最有张力的悬念话题让我挑一个写成五段叙事卡。
 
-### 策展人一键更新公共库（3 步闭环）
+### 策展人极简更新公共库（CSV 片单 + 故事卡 3 步闭环）
 ```bash
-# 1. 本地跑完两阶段生成与审稿后，一键收录（自动更新 index.json 与 CATALOG.md，绝不复制完整原始逐字稿）
+# 1. 把最新频道 CSV 放到本地 work/imports/（已 gitignore，不上传原始 CSV），自动去重并更新 watchlist.json + CATALOG.md
+python3 scripts/ingest_csv.py import work/imports/*.csv \
+  --since 2026-10-01 --exclude-non-podcast --limit-per-feed 20
+
+# 2. （可选）从待精读片单挑 1–2 期生成双语故事卡；入库时自动把状态从「⏳ 待精读」翻转为「✅ 已出故事卡」
+python3 scripts/ingest_csv.py pick --limit 2
 python3 scripts/publish_to_library.py \
   --run runs/<episode>-full-r1 \
   --slug <episode-slug> \
@@ -78,8 +83,8 @@ python3 scripts/publish_to_library.py \
   --editor-note "一句话看点" \
   --reviewed-by thuandylqw1993
 
-# 2. 推送到 GitHub（联网用户无需重装 Skill，立刻就能查到新期数）
-git add library/ && git commit -m "content: publish <episode-slug> to library" && git push
+# 3. 推送 library/ 到 GitHub（联网用户无需重装 Skill，立刻就能查到新片单与新故事卡）
+git add library/ && git commit -m "content: update catalog & publish <episode-slug>" && git push
 ```
 
 也可以直接命令行体验公共库检索与自检：

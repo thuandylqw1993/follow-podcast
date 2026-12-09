@@ -187,52 +187,138 @@ def summarize_episode(
     }
 
 
-def render_catalog_md(index_doc: dict[str, Any]) -> str:
+def _extract_yt_vid(url: str | None) -> str | None:
+    if not url:
+        return None
+    m = re.search(r"(?:[?&]v=|youtu\.be/|/(?:shorts|embed|live)/)([A-Za-z0-9_-]{11})", url)
+    return m.group(1) if m else None
+
+
+def _sync_watchlist(library_dir: Path, episodes: list[dict[str, Any]]) -> dict[str, Any] | None:
+    wl_path = library_dir / "watchlist.json"
+    if not wl_path.exists():
+        return None
+    try:
+        wl = load_json(wl_path)
+    except Exception:
+        return None
+    vid_to_slug: dict[str, str] = {}
+    for ep in episodes:
+        vid = _extract_yt_vid(ep.get("source_url"))
+        if vid and ep.get("episode_slug"):
+            vid_to_slug[vid] = ep["episode_slug"]
+    items = wl.get("items") or []
+    changed = False
+    for it in items:
+        vid = it.get("video_id") or _extract_yt_vid(it.get("youtube_url"))
+        slug = vid_to_slug.get(vid) if vid else None
+        new_status = "published" if slug else "queued"
+        if it.get("status") != new_status or it.get("episode_slug") != slug:
+            it["status"] = new_status
+            it["episode_slug"] = slug
+            changed = True
+    pub_cnt = sum(1 for it in items if it.get("status") == "published")
+    q_cnt = len(items) - pub_cnt
+    if changed or wl.get("published_count") != pub_cnt or wl.get("queued_count") != q_cnt:
+        wl["published_count"] = pub_cnt
+        wl["queued_count"] = q_cnt
+        wl["total_items"] = len(items)
+        wl["updated_at"] = utc_now()
+        wl_path.write_text(json.dumps(wl, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return wl
+
+
+def render_catalog_md(index_doc: dict[str, Any], watchlist: dict[str, Any] | None = None) -> str:
     """Render a human- and web-tool-readable weekly podcast catalog table."""
+    wl_items = (watchlist or {}).get("items") or []
+    wl_queued = sum(1 for it in wl_items if it.get("status") != "published")
+    wl_summary = f" · 频道精选片单 **{len(wl_items)}** 期（待精读 {wl_queued} 期）" if wl_items else ""
+
     lines = [
         "# Follow Podcast · 公共精选播客总表 / Curated Podcast Catalog",
         "",
-        f"> 更新时间：`{index_doc['updated_at']}` · 共 **{index_doc['episode_count']}** 期播客 · "
-        f"**{index_doc['total_question_cards']}** 组双语问题卡 · **{index_doc['total_narrative_cards']}** 组五段叙事卡",
+        f"> 更新时间：`{index_doc.get('updated_at', '')}` · 已出双语故事卡 **{index_doc.get('episode_count', 0)}** 期（"
+        f"**{index_doc.get('total_question_cards', 0)}** 组问题卡 · **{index_doc.get('total_narrative_cards', 0)}** 组五段叙事卡）{wl_summary}",
         ">",
-        "> 本文件由 `scripts/publish_to_library.py` 自动生成，请勿手工编辑。公共库仅保留双语故事卡与简短逐字摘录，不含第三方完整逐字稿。",
+        "> 本文件由 `scripts/publish_to_library.py` 与 `scripts/ingest_csv.py` 自动生成，请勿手工编辑。公共库仅保留核验后的双语故事卡与片单索引，不含第三方完整逐字稿。",
         "",
     ]
     episodes = index_doc.get("episodes") or []
-    if not episodes:
+    if not episodes and not wl_items:
         lines.append("（公共库暂无已收录播客）")
         return "\n".join(lines) + "\n"
 
-    by_week: dict[str, list[dict[str, Any]]] = {}
-    for ep in episodes:
-        by_week.setdefault(ep.get("week") or "Unscheduled", []).append(ep)
+    if episodes:
+        by_week: dict[str, list[dict[str, Any]]] = {}
+        for ep in episodes:
+            by_week.setdefault(ep.get("week") or "Unscheduled", []).append(ep)
 
-    for wk in sorted(by_week.keys(), reverse=True):
-        lines.append(f"## {wk}")
-        lines.append("")
-        lines.append("| 播客与原链接 | 节目 / 嘉宾 | 一句话看点 | 热门标签 | 故事卡直达 | 状态 |")
-        lines.append("|---|---|---|---|---|---|")
-        for ep in by_week[wk]:
-            title = (ep.get("original_title") or ep["episode_slug"]).replace("|", "｜")
-            url = ep.get("source_url") or ""
-            title_col = f"[{title}]({url})" if url else title
-            guests = "、".join(ep.get("participants") or [])
-            plat = (ep.get("platform") or "").replace("|", "｜")
-            show_col = f"{plat}<br/>{guests}" if guests else plat
-            note = (ep.get("editor_note") or ep.get("series_title") or "—").replace("|", "｜")
-            tags = " ".join(f"`{t}`" for t in (ep.get("topic_tags") or [])[:4])
-            files = ep.get("files") or {}
-            links = []
-            if files.get("stories"):
-                links.append(f"[五段卡({ep['story_count']})]({files['stories']})")
-            if files.get("units"):
-                links.append(f"[问题卡({ep['question_count']})]({files['units']})")
-            if files.get("cards_html"):
-                links.append(f"[HTML]({files['cards_html']})")
-            lines.append(
-                f"| {title_col} | {show_col} | {note} | {tags} | {' · '.join(links)} | `{ep.get('review_status')}` |"
-            )
-        lines.append("")
+        for wk in sorted(by_week.keys(), reverse=True):
+            lines.append(f"## {wk} · 已发布双语故事卡 / Published Story Cards")
+            lines.append("")
+            lines.append("| 播客与原链接 | 节目 / 嘉宾 | 一句话看点 | 热门标签 | 故事卡直达 | 状态 |")
+            lines.append("|---|---|---|---|---|---|")
+            for ep in by_week[wk]:
+                title = (ep.get("original_title") or ep["episode_slug"]).replace("|", "｜")
+                url = ep.get("source_url") or ""
+                title_col = f"[{title}]({url})" if url else title
+                guests = "、".join(ep.get("participants") or [])
+                plat = (ep.get("platform") or "").replace("|", "｜")
+                show_col = f"{plat}<br/>{guests}" if guests else plat
+                note = (ep.get("editor_note") or ep.get("series_title") or "—").replace("|", "｜")
+                tags = " ".join(f"`{t}`" for t in (ep.get("topic_tags") or [])[:4])
+                files = ep.get("files") or {}
+                links = []
+                if files.get("stories"):
+                    links.append(f"[五段卡({ep['story_count']})]({files['stories']})")
+                if files.get("units"):
+                    links.append(f"[问题卡({ep['question_count']})]({files['units']})")
+                if files.get("cards_html"):
+                    links.append(f"[HTML]({files['cards_html']})")
+                lines.append(
+                    f"| {title_col} | {show_col} | {note} | {tags} | {' · '.join(links)} | `{ep.get('review_status')}` |"
+                )
+            lines.append("")
+
+    if wl_items:
+        lines.extend(
+            [
+                "## 频道精选片单 / Curated Channel Watchlist",
+                "",
+                "> 以下为从关注频道 CSV 筛选去重后的近期原版 YouTube 播客雷达（仅含公开元信息，未生成故事卡的条目可按需随时拉字幕出卡）。",
+                "",
+            ]
+        )
+        by_feed: dict[str, list[dict[str, Any]]] = {}
+        for it in wl_items:
+            by_feed.setdefault(it.get("source_feed") or it.get("channel") or "Other", []).append(it)
+        for feed_name, feed_items in by_feed.items():
+            lines.append(f"### {feed_name} ({len(feed_items)})")
+            lines.append("")
+            lines.append("| 发布日期 | 播客原标题与链接 | 原节目/频道 | 中文参考 | 状态 |")
+            lines.append("|---|---|---|---|---|")
+            for it in feed_items:
+                dt = it.get("published_at") or "—"
+                raw_title = (it.get("title") or "—").replace("|", "｜")
+                yt = it.get("youtube_url") or ""
+                title_col = f"[{raw_title}]({yt})" if yt else raw_title
+                ch = (it.get("channel") or "—").replace("|", "｜")
+                t_zh = (it.get("title_zh") or "").replace("|", "｜")
+                b_url = it.get("bilibili_url") or ""
+                if t_zh and b_url:
+                    zh_col = f"[{t_zh}]({b_url})"
+                elif t_zh:
+                    zh_col = t_zh
+                elif b_url:
+                    zh_col = f"[B站]({b_url})"
+                else:
+                    zh_col = "—"
+                if it.get("status") == "published" and it.get("episode_slug"):
+                    st_col = f"✅ [已出故事卡](episodes/{it['episode_slug']}/stories.md)"
+                else:
+                    st_col = "⏳ 待精读"
+                lines.append(f"| {dt} | {title_col} | {ch} | {zh_col} | {st_col} |")
+            lines.append("")
 
     top_tags = ", ".join(f"`{t}`" for t in (index_doc.get("all_tags") or [])[:32])
     if top_tags:
@@ -275,6 +361,15 @@ def rebuild_index(
     )
     weeks = sorted({e["week"] for e in entries if e.get("week")}, reverse=True)
 
+    # Interleave tags across episodes so Top Tags represents every episode evenly
+    interleaved_tags: list[str] = []
+    max_t = max((len(e.get("topic_tags", [])) for e in entries), default=0)
+    for i in range(max_t):
+        for e in entries:
+            ts = e.get("topic_tags") or []
+            if i < len(ts):
+                interleaved_tags.append(ts[i])
+
     index_doc = {
         "schema_version": SCHEMA_VERSION,
         "updated_at": utc_now(),
@@ -285,11 +380,12 @@ def rebuild_index(
         "episode_count": len(entries),
         "total_question_cards": sum(e["question_count"] for e in entries),
         "total_narrative_cards": sum(e["story_count"] for e in entries),
-        "all_tags": _dedupe_preserve([t for e in entries for t in e.get("topic_tags", [])]),
+        "all_tags": _dedupe_preserve(interleaved_tags),
         "episodes": entries,
     }
     index_path.write_text(json.dumps(index_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (library_dir / "CATALOG.md").write_text(render_catalog_md(index_doc), encoding="utf-8")
+    watchlist = _sync_watchlist(library_dir, entries)
+    (library_dir / "CATALOG.md").write_text(render_catalog_md(index_doc, watchlist=watchlist), encoding="utf-8")
     return index_doc
 
 

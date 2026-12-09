@@ -1,0 +1,1778 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "svg-yossi-matias",
+      "original_title": "Google's Head of Research: AI Makes These 2 Skills Worth More",
+      "platform": "YouTube · Silicon Valley Girl",
+      "source_url": "https://www.youtube.com/watch?v=W4TATlqBD0A",
+      "transcript_url": "https://www.youtube.com/watch?v=W4TATlqBD0A",
+      "participants": [
+        {
+          "name": "Marina Mogilko",
+          "transcript_label": null,
+          "role": "Host, Silicon Valley Girl"
+        },
+        {
+          "name": "Yossi Matias",
+          "transcript_label": null,
+          "role": "VP at Google & Head of Google Research"
+        }
+      ],
+      "source_published_at": "2026-12-08",
+      "kind": "auto_captions",
+      "caption_language": "en",
+      "has_speaker_labels": false,
+      "material_scope": "full_episode",
+      "clock_note": "时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization."
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        7
+      ],
+      "reason": "intro_banter",
+      "note": "开场高光剪辑预告"
+    },
+    {
+      "range": [
+        41,
+        44
+      ],
+      "reason": "sponsor_ad",
+      "note": "中插赞助商广告（Abacus AI Agent）"
+    },
+    {
+      "range": [
+        77,
+        78
+      ],
+      "reason": "sponsor_ad",
+      "note": "主持人中插自荐（Future Proof 邮件通讯）"
+    },
+    {
+      "range": [
+        137,
+        138
+      ],
+      "reason": "outro",
+      "note": "结尾致谢与下期视频推荐"
+    }
+  ],
+  "series": {
+    "series_id": "yossi-google-research-ai",
+    "series_title": "AI 时代更值钱的人类能力与科学破局：Google Research 负责人 Yossi Matias 深度访谈",
+    "source_id": "svg-yossi-matias"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "svg-yossi-matias",
+      "claim": "凡是与使用技术相关的配置与操作摩擦，未来都将不断缩小甚至消失，从而让更广泛的人群都能直接上手。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P12",
+      "excerpt": "friction of how to use technology, we should assume is going to diminish and at some point perhaps disappear.",
+      "condition": "嘉宾对 Vibe Coding 之后技术普及趋势的判断（未给具体时间点）。",
+      "time": "00:02:06.392–00:02:19.892",
+      "start_sec": 126,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=126s"
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "svg-yossi-matias",
+      "claim": "今天高级用户仍需跨过的环境连接、调用库等底层门槛会逐步消失，同时 AI 自身的能力深度会越来越强。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P16",
+      "excerpt": "how do I connect actually my computer to this or that or take these libraries? So I think these are going to go away.",
+      "condition": "嘉宾对当前使用摩擦将在未来被 AI 界面吸收的预期。",
+      "time": "00:02:40.592–00:03:04.292",
+      "start_sec": 160,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=160s"
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "svg-yossi-matias",
+      "claim": "在工具日新月异的当下，保持进阶靠的不是死守某个固定招式，而是好奇心、学习适应力以及持续观察“什么有效”。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P19",
+      "excerpt": "curiosity and the ability to actually learn and adapt and find out what's working is extremely powerful.",
+      "condition": "嘉宾针对“如何在未来六个月成为 AI 高级用户”的建议。",
+      "time": "00:03:26.092–00:03:52.992",
+      "start_sec": 206,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=206s"
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "svg-yossi-matias",
+      "claim": "如今人们已经可以派出 AI Agent 替自己做调研，因此核心肌肉越来越转向“提出正确的问题”。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P20",
+      "excerpt": "send the AI on our behalf, the agents if you will, and get the research on that done for us.",
+      "condition": "嘉宾对 Agent 时代人机分工变化的判断。",
+      "time": "00:03:51.492–00:04:15.894",
+      "start_sec": 231,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=231s"
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "svg-yossi-matias",
+      "claim": "在 AI 时代愈发重要的第一项人类能力是“提出对的问题”，本质是界定什么值得解决、什么真正重要。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P22",
+      "excerpt": "One is asking the right question which is um in connected also to what what do we want to solve? What's important?",
+      "condition": "嘉宾归纳的两大核心人类能力之一。",
+      "time": "00:04:23.494–00:04:42.694",
+      "start_sec": 263,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=263s"
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "svg-yossi-matias",
+      "claim": "第二项关键能力是评估答案与模型产出的判断力；他引用爵士乐大师 Duke Ellington 的名言“听起来好，那就是好”来说明品味与判断在艺术与科学中同样关键。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P23",
+      "excerpt": "my favorite quotes is from one of my musical heroes, Duke Ellington who said if it sounds good, it is good.",
+      "condition": "嘉宾用音乐类比科学判断力。",
+      "time": "00:04:39.794–00:05:00.094",
+      "start_sec": 279,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=279s"
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "svg-yossi-matias",
+      "claim": "AI 能大幅放大人类的探索与验证规模，但“究竟要解决什么问题”依然必须由人来拍板。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P24",
+      "excerpt": "we can actually do much more of that but still we need to decide what what what do we want to solve for?",
+      "condition": "嘉宾对 AI 辅助与人类最终决策权边界的说明。",
+      "time": "00:04:55.694–00:05:20.294",
+      "start_sec": 295,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=295s"
+    },
+    {
+      "claim_id": "C8",
+      "source_id": "svg-yossi-matias",
+      "claim": "Google 推出的 AI Co-Scientist 是一个多智能体系统，可跨所有学科通读已发表的科学文献，承担过去只能靠人类研究员完成的文献检索与假设生成。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P28",
+      "excerpt": "AI co-scientist, which essentially is AI multi-agent system.",
+      "condition": "嘉宾介绍 Google Research 的多智能体科研系统。",
+      "time": "00:06:16.695–00:06:45.195",
+      "start_sec": 376,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=376s"
+    },
+    {
+      "claim_id": "C9",
+      "source_id": "svg-yossi-matias",
+      "claim": "合作方帝国理工学院团队研究耐药菌多年才得出的科研假设，AI Co-Scientist 仅用三天就给出了相同的假设并完成对比排序。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P32",
+      "excerpt": "provided them hypothesis that was the same that they got after a few years of research, except that they got it in three days.",
+      "condition": "嘉宾转述帝国理工合作团队的真实案例。",
+      "time": "00:07:19.895–00:07:36.295",
+      "start_sec": 439,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=439s"
+    },
+    {
+      "claim_id": "C10",
+      "source_id": "svg-yossi-matias",
+      "claim": "未来每位研究者都将拥有自己的“虚拟实验室”，让年轻研究者也能调动过去资深专家才具备的研究杠杆。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P32",
+      "excerpt": "Think about a future where every researcher is going to have their own virtual lab.",
+      "condition": "嘉宾对科研组织形态演变的展望。",
+      "time": "00:07:19.895–00:07:36.295",
+      "start_sec": 439,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=439s"
+    },
+    {
+      "claim_id": "C11",
+      "source_id": "svg-yossi-matias",
+      "claim": "AI 不会减少科学家数量，反而会催生更多科学家，因为科学本身和重要问题的数量是无限的。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P36",
+      "excerpt": "Are you going to have less scientists? And I think that we are going to have opportunity to many more because science is infinite.",
+      "condition": "嘉宾回应“AI 是否会替代博士后与科学家”的提问。",
+      "time": "00:08:08.697–00:08:23.497",
+      "start_sec": 488,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=488s"
+    },
+    {
+      "claim_id": "C12",
+      "source_id": "svg-yossi-matias",
+      "claim": "同样地，当 AI 接手初级软件工程师任务后，工程师会更早扮演架构师与技术负责人（Tech Lead）的角色，如何加速培养这种指导能力是当前关键课题。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P39",
+      "excerpt": "tasks that previously you perhaps expected the junior software engineers to do, suddenly they play a role of an architect",
+      "condition": "嘉宾对软件工程师角色上移的观察。",
+      "time": "00:08:35.396–00:09:11.797",
+      "start_sec": 515,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=515s"
+    },
+    {
+      "claim_id": "C13",
+      "source_id": "svg-yossi-matias",
+      "claim": "Google 开发的 Deep Review 已在多个学术会议上对 16,000 篇投稿论文进行了早期测试，帮助许多作者在提交前发现证明漏洞或遗漏的关键实验。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P47",
+      "excerpt": "And we actually did it for 16,000 papers. And many of the authors said, hey, it actually helped them identify a gap in the proof.",
+      "condition": "嘉宾介绍 Deep Review 在学术会议早期测试中的规模与反馈。",
+      "time": "00:11:27.298–00:11:45.798",
+      "start_sec": 687,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=687s"
+    },
+    {
+      "claim_id": "C14",
+      "source_id": "svg-yossi-matias",
+      "claim": "Deep Review 的设计初衷不是一味吹捧作者，而是诚实指出论文里的逻辑断层与证明漏洞，夯实科学根基。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P48",
+      "excerpt": "give feedback on papers, not telling you how great it is, but actually telling you, hey,",
+      "condition": "嘉宾阐述 Deep Review 的核心价值（连同 P50 语境）。",
+      "time": "00:11:43.998–00:11:52.698",
+      "start_sec": 703,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=703s"
+    },
+    {
+      "claim_id": "C15",
+      "source_id": "svg-yossi-matias",
+      "claim": "Deep Review 现已公开发布，除科研论文外，同样可用于审校技术文档、法律文件或深度内容，核验论断是否能从前文严谨推导。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P50",
+      "excerpt": "for example, we can apply it for any technical document or legal document.",
+      "condition": "嘉宾介绍 Deep Review 的跨领域应用与开放进展。",
+      "asr_correction_note": "YouTube 自动字幕在 P51–P53 中将 'Deep Review' 误识为 'Deep Preview'。",
+      "time": "00:11:52.698–00:12:18.299",
+      "start_sec": 712,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=712s"
+    },
+    {
+      "claim_id": "C16",
+      "source_id": "svg-yossi-matias",
+      "claim": "给 25 岁年轻人的核心建议是同时锤炼“研究者（提问题、找未知机会）”与“建造者（用技术把东西做出来）”两种能力。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P54",
+      "excerpt": "to ask questions, to identify the opportunities for you know, what's not already known and to be a builder",
+      "condition": "嘉宾结合自身研究者兼建造者经历给出的职业建议。",
+      "time": "00:13:12.899–00:13:46.899",
+      "start_sec": 792,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=792s"
+    },
+    {
+      "claim_id": "C17",
+      "source_id": "svg-yossi-matias",
+      "claim": "未来排在第一位的核心技能是快速适应和学习新事物的能力，因为外部变化速度极快。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P60",
+      "excerpt": "the first and most important skill which is going to be in the future is the ability to adapt and to learn new things.",
+      "condition": "嘉宾强调年轻人最需要优先打造的底层能力。",
+      "time": "00:15:14.701–00:15:34.301",
+      "start_sec": 914,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=914s"
+    },
+    {
+      "claim_id": "C18",
+      "source_id": "svg-yossi-matias",
+      "claim": "研究者与建造者并不冲突——正如他的科学偶像 Alan Turing，既奠定了理论计算机科学并提出 AI 根本问题，也亲手造出了计算机。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P62",
+      "excerpt": "Alan Turing, he not only was a researcher and a thinker and philosopher and he asked essentially established theoretical computer science",
+      "condition": "嘉宾用图灵的例子说明研究与工程结合的价值。",
+      "time": "00:15:55.801–00:16:23.402",
+      "start_sec": 955,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=955s"
+    },
+    {
+      "claim_id": "C19",
+      "source_id": "svg-yossi-matias",
+      "claim": "面对行业里刚发布的新系统，他借助 AI 驱动的搜索大约 15 秒就能抓住要旨；过去一年他要求团队做到“更大胆、更快速（bolder and faster）”。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P66",
+      "excerpt": "it took me about you know, 15 seconds to get the gist of it just by getting this kind of thing.",
+      "condition": "嘉宾分享自己的日常学习方式及对团队的速度要求（结合 P68）。",
+      "time": "00:17:28.102–00:17:46.202",
+      "start_sec": 1048,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1048s"
+    },
+    {
+      "claim_id": "C20",
+      "source_id": "svg-yossi-matias",
+      "claim": "技术进步让几乎所有事都能优化，此时最大的挑战反而是确保团队把精力押在真正最重要、具备 10 倍级影响力的课题上。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P75",
+      "excerpt": "the biggest challenge in my mind is to make sure that we're working on the really most important things, those that can be 10x.",
+      "condition": "嘉宾谈如何激发团队雄心与选题取舍。",
+      "time": "00:19:28.703–00:19:55.003",
+      "start_sec": 1168,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1168s"
+    },
+    {
+      "claim_id": "C21",
+      "source_id": "svg-yossi-matias",
+      "claim": "八年前他负责危机应对项目想做洪水预测时，所有专家都断言变量太多、根本不可能预测；团队还是决定跨界把传统水文学与机器学习结合起来。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P80",
+      "excerpt": "when I asked the experts, everybody told me there's no way we can predict them.",
+      "condition": "嘉宾回顾 Google 洪水预测项目的起点（结合 P81–P82）。",
+      "time": "00:20:43.605–00:20:55.405",
+      "start_sec": 1243,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1243s"
+    },
+    {
+      "claim_id": "C22",
+      "source_id": "svg-yossi-matias",
+      "claim": "团队在 2018 年先发论文、后在《Nature》发表全球水文模型，将有数据地区的规律迁移至缺数据地区，如今已在 150 个国家提供最多提前 7 天的洪水预警，覆盖 20 亿人口。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P84",
+      "excerpt": "that system is providing flood prediction up to seven days in advance in 150 countries covering two billion people.",
+      "condition": "嘉宾介绍全球水文模型从科研到部署的落地成果。",
+      "time": "00:21:58.405–00:22:19.005",
+      "start_sec": 1318,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1318s"
+    },
+    {
+      "claim_id": "C23",
+      "source_id": "svg-yossi-matias",
+      "claim": "尽管河流洪水预警进展显著，但在同样致命的城市山洪（flash floods）上曾几乎零进展，因为根本没有现成的结构化训练数据。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P87",
+      "excerpt": "practically no progress, on flash floods, where because there was no data that we could build machine learning models for.",
+      "condition": "嘉宾说明团队在城市山洪上的瓶颈。",
+      "time": "00:22:44.606–00:23:07.506",
+      "start_sec": 1364,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1364s"
+    },
+    {
+      "claim_id": "C24",
+      "source_id": "svg-yossi-matias",
+      "claim": "破局点在于用 Gemini 读完 20 年的洪水新闻报道，构建出包含 260 万起洪水事件的数据库，最终实现最多提前 24 小时的城市山洪预测。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P88",
+      "excerpt": "We used Gemini our model in order to to read through 20 years of reports of in the news of floods.",
+      "condition": "嘉宾介绍用生成式 AI 构建稀缺科学数据集的突破（结合 P89）。",
+      "time": "00:23:05.806–00:23:31.306",
+      "start_sec": 1385,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1385s"
+    },
+    {
+      "claim_id": "C25",
+      "source_id": "svg-yossi-matias",
+      "claim": "他们为气候韧性定下宏大北极星——“让世界上不再有人被自然灾害打个措手不及”，并整合成可回答地球与人群问题的行星级智能 Google Earth AI。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P92",
+      "excerpt": "we need to actually get to a world where no one is ever surprised by natural disaster.",
+      "condition": "嘉宾阐述气候韧性北极星与 Google Earth AI 愿景（结合 P93–P94）。",
+      "time": "00:24:35.307–00:25:05.407",
+      "start_sec": 1475,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1475s"
+    },
+    {
+      "claim_id": "C26",
+      "source_id": "svg-yossi-matias",
+      "claim": "在医疗领域，Google 将多年医疗模型能力融入开源 Gemma 推出 MedGemma，开源不到一年半下载量已超过 1,000 万次。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P96",
+      "excerpt": "year and a half ago. By now, we had over 10 million downloads.",
+      "condition": "嘉宾分享开源医疗模型平台化赋能生态的进展（结合 P95）。",
+      "asr_correction_note": "YouTube 自动字幕在 P95 中将 'MedGemma' 误识为 'Megemma'。",
+      "time": "00:26:21.007–00:26:26.507",
+      "start_sec": 1581,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1581s"
+    },
+    {
+      "claim_id": "C27",
+      "source_id": "svg-yossi-matias",
+      "claim": "科技与创新不是零和博弈——他在 15 年前发起 Google for Startups Accelerator，哪怕被辅导的创业公司未来可能成为竞争对手，也相信大家都能共同创造新价值。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P101",
+      "excerpt": "we're not we're not in a zero sum game. Everybody can actually add value.",
+      "condition": "嘉宾谈创业生态观（结合 P103–P104）。",
+      "time": "00:27:04.009–00:27:23.309",
+      "start_sec": 1624,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1624s"
+    },
+    {
+      "claim_id": "C28",
+      "source_id": "svg-yossi-matias",
+      "claim": "评判一个 AI 创业项目能否成功的核心问题，是你在现有基础模型与工具之上，能否叠加出“不那么显而易见且有意义”的增量价值。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P105",
+      "excerpt": "what value are we going to bring in on top of what's already going to be created.",
+      "condition": "嘉宾总结成功 AI 创业公司与项目的根本标准（结合 P108–P109）。",
+      "time": "00:27:59.309–00:28:15.009",
+      "start_sec": 1679,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1679s"
+    },
+    {
+      "claim_id": "C29",
+      "source_id": "svg-yossi-matias",
+      "claim": "他对 AI 持强烈的负责任乐观主义：AI 不仅承诺改善与拯救生命，而是已经在真实发生；我们也有责任别错失用 AI 赋能全球教育、释放个体潜能的机遇。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P112",
+      "excerpt": "it's not only have the promise to improve life and to save lives, it's already doing it.",
+      "condition": "嘉宾回应公众对 AI 的担忧（结合 P111、P113）。",
+      "time": "00:29:11.510–00:29:27.910",
+      "start_sec": 1751,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1751s"
+    },
+    {
+      "claim_id": "C30",
+      "source_id": "svg-yossi-matias",
+      "claim": "AI 正在补齐个体原本欠缺的技能短板——例如他遇到的一位毫无编程经验的初创公司 BD/销售人员，如今需要向客户展示功能时直接自己动手写出来。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P117",
+      "excerpt": "I actually have no experience on coding, but now, when I need something, um, to show a feature, I actually just do it.",
+      "condition": "嘉宾举例说明 AI 如何打破职业路径壁垒（结合 P116、P119）。",
+      "time": "00:30:31.910–00:30:44.611",
+      "start_sec": 1831,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1831s"
+    },
+    {
+      "claim_id": "C31",
+      "source_id": "svg-yossi-matias",
+      "claim": "坚持多年长期目标的方法不是硬扛，而是把极宏大的目标拆成沿途可见进展的小里程碑，每撞到一堵墙就找绕过或翻越的办法，就像洪水预测一步步走到 20 亿人。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P122",
+      "excerpt": "always take very ambitious goal, but then take those milestone on the way which are relatively small",
+      "condition": "嘉宾分享推进长期科研与创业项目的心法（结合 P123–P124）。",
+      "time": "00:32:11.411–00:32:41.213",
+      "start_sec": 1931,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1931s"
+    },
+    {
+      "claim_id": "C32",
+      "source_id": "svg-yossi-matias",
+      "claim": "沿途还要不断重估目标是否依然足够宏大——“去年够大够好的目标，这周可能已经不够大了”，同时别忘了在旅程中享受乐趣。",
+      "speaker": "Yossi Matias",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P131",
+      "excerpt": "whatever was good enough and big last year perhaps is not as big is not big enough this week",
+      "condition": "嘉宾总结他反复问团队的核心问题（结合 P126、P136）。",
+      "time": "00:34:01.413–00:34:22.813",
+      "start_sec": 2041,
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=2041s"
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "yossi-q01",
+      "locale": "zh",
+      "episode_order": 1,
+      "revision": 1,
+      "paragraph_range": [
+        8,
+        20
+      ],
+      "question": "Vibe Coding 之后，AI 使用门槛会走向何方？未来半年如何保持进阶？",
+      "topic_tags": [
+        "Vibe Coding",
+        "AI Agent",
+        "使用门槛",
+        "好奇心"
+      ],
+      "core_answer": "所有与配置和连接相关的技术摩擦都将缩小甚至消失，AI 自身深度会持续提升；未来保持领先靠的不是背诵固定操作，而是好奇心、适应力，以及学会派出 AI Agent 替自己调研并提出好问题。",
+      "discussion_points": [
+        {
+          "point": "配置、连环境、调库等使用摩擦终将消失，AI 自己会接管交互与设置。",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "point": "工具变化太快，没有一劳永逸的技巧；好奇心与追踪“什么有效”最关键。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "现在已经可以派 Agent 替自己做调研，人类的肌肉正转向提对问题。",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "friction of how to use technology, we should assume is going to diminish and at some point perhaps disappear.",
+        "paragraph": "P12",
+        "speaker": "Yossi Matias",
+        "translation": "凡是与如何使用技术相关的摩擦，我们都应该假定它会不断缩小，甚至在某个节点彻底消失。"
+      },
+      "boundary_note": "嘉宾明确拒绝给预测加具体时间表，且未列出具体工具对比清单。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "00:45–04:15",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=45s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q01",
+      "locale": "en",
+      "episode_order": 1,
+      "revision": 1,
+      "paragraph_range": [
+        8,
+        20
+      ],
+      "question": "After Vibe Coding, where does AI adoption friction go—and how do you stay an advanced user?",
+      "topic_tags": [
+        "vibe-coding",
+        "ai-agents",
+        "adoption-friction",
+        "adaptability"
+      ],
+      "core_answer": "Setup and integration friction should diminish or disappear as AI handles UI and tooling itself; staying advanced depends on curiosity, adaptability, and deploying agents to research on your behalf while sharpening your questions.",
+      "discussion_points": [
+        {
+          "point": "Technical friction—connecting environments or wiring libraries—will fade as AI depth grows.",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "point": "Because capabilities shift constantly, curiosity and spotting what works beat fixed playbooks.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "You can already dispatch agents to research for you, shifting the core skill to asking better questions.",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "friction of how to use technology, we should assume is going to diminish and at some point perhaps disappear.",
+        "paragraph": "P12",
+        "speaker": "Yossi Matias",
+        "translation": null
+      },
+      "boundary_note": "Yossi explicitly declines to put a date on the prediction and does not benchmark specific coding tools.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "00:45–04:15",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=45s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q02",
+      "locale": "zh",
+      "episode_order": 2,
+      "revision": 1,
+      "paragraph_range": [
+        21,
+        26
+      ],
+      "question": "AI 越来越擅长给答案，哪两项人类能力反而会变得更值钱？",
+      "topic_tags": [
+        "提问能力",
+        "判断力",
+        "人类优势"
+      ],
+      "core_answer": "两项核心能力会持续升值：第一是“提出对的问题”，界定什么值得解决；第二是评估答案与模型产出的判断力（品味），决定什么样的结果才算真正好。",
+      "discussion_points": [
+        {
+          "point": "提问本质上是战略选择：弄清我们到底想解决什么、什么才重要。",
+          "claim_ids": [
+            "C5",
+            "C7"
+          ]
+        },
+        {
+          "point": "评估能力同样关键，正如 Duke Ellington 所说“听起来好，那就是好”，艺术与科学都离不开判断力。",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "One is asking the right question which is um in connected also to what what do we want to solve? What's important?",
+        "paragraph": "P22",
+        "speaker": "Yossi Matias",
+        "translation": "第一项是提出对的问题，它本质上连接着“我们想解决什么？什么才是重要的？”"
+      },
+      "boundary_note": "主持人提到一项涉及 133 名专利律师的 MIT 研究作为发问引子，嘉宾未在回应中展开该研究细节。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "04:13–06:03",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=253s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q02",
+      "locale": "en",
+      "episode_order": 2,
+      "revision": 1,
+      "paragraph_range": [
+        21,
+        26
+      ],
+      "question": "As AI gets better at generating answers, which two human skills become worth more?",
+      "topic_tags": [
+        "asking-questions",
+        "judgment",
+        "human-edge"
+      ],
+      "core_answer": "Two human capabilities gain value as AI scales: asking the right question (deciding what is worth solving) and evaluating the answers with sharp taste and judgment.",
+      "discussion_points": [
+        {
+          "point": "Asking the right question anchors what matters and what problem you choose to solve.",
+          "claim_ids": [
+            "C5",
+            "C7"
+          ]
+        },
+        {
+          "point": "Evaluating outputs—echoing Duke Ellington's 'if it sounds good, it is good'—matters in science as much as art.",
+          "claim_ids": [
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "One is asking the right question which is um in connected also to what what do we want to solve? What's important?",
+        "paragraph": "P22",
+        "speaker": "Yossi Matias",
+        "translation": null
+      },
+      "boundary_note": "The host cites an MIT study of 133 patent lawyers to frame the question, but Yossi answers conceptually rather than dissecting that study.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "04:13–06:03",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=253s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q03",
+      "locale": "zh",
+      "episode_order": 3,
+      "revision": 1,
+      "paragraph_range": [
+        27,
+        40
+      ],
+      "question": "AI Co-Scientist 如何改变科研工作流？这会减少科学家和工程师吗？",
+      "topic_tags": [
+        "AI Co-Scientist",
+        "虚拟实验室",
+        "多智能体",
+        "工程师转型"
+      ],
+      "core_answer": "多智能体系统 AI Co-Scientist 能跨学科通读文献并生成排序假设，曾用 3 天复现帝国理工团队数年的耐药菌假设；未来每位研究者都将拥有“虚拟实验室”，科学问题无限多，因此科学家不会减少反而会增多，而工程师也会更快上移为架构师与 Tech Lead。",
+      "discussion_points": [
+        {
+          "point": "AI Co-Scientist 可跨学科检索文献、生成并排序研究假设。",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "point": "帝国理工合作团队在耐药菌课题上仅用 3 天就拿到了原本耗时数年的同类假设。",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "point": "每个研究者都将拥有虚拟实验室，但如何让新手跳过初级历练直接具备导师/架构师能力是新课题。",
+          "claim_ids": [
+            "C10",
+            "C12"
+          ]
+        },
+        {
+          "point": "科学问题无限多，AI 会让更多科学家去攻克更大的问题，而不是裁掉科学家。",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "provided them hypothesis that was the same that they got after a few years of research, except that they got it in three days.",
+        "paragraph": "P32",
+        "speaker": "Yossi Matias",
+        "translation": "系统给他们提供的假设，与他们历经数年研究得出的结果一致，只不过这次只用了三天。"
+      },
+      "boundary_note": "节目仅提及帝国理工耐药菌单个案例，未披露 AI Co-Scientist 的假设失误率或实验验证成本。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "06:02–09:17",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=362s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q03",
+      "locale": "en",
+      "episode_order": 3,
+      "revision": 1,
+      "paragraph_range": [
+        27,
+        40
+      ],
+      "question": "How does AI Co-Scientist reshape research—and will it shrink the number of scientists and engineers?",
+      "topic_tags": [
+        "ai-co-scientist",
+        "virtual-lab",
+        "multi-agent",
+        "tech-lead"
+      ],
+      "core_answer": "AI Co-Scientist reads cross-disciplinary literature to generate and rank hypotheses—matching years of Imperial College antibiotic-resistance work in three days. Giving every researcher a virtual lab should expand science rather than shrink it, while accelerating engineers into architect and tech-lead roles.",
+      "discussion_points": [
+        {
+          "point": "AI Co-Scientist is a multi-agent system that scans published literature across fields and ranks hypotheses.",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "point": "Imperial College partners studying an antibiotic-resistant bug received the same hypothesis in 3 days that took years.",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "point": "Virtual labs give junior staff senior leverage, pushing scientists and software engineers sooner into advisory and architect roles.",
+          "claim_ids": [
+            "C10",
+            "C12"
+          ]
+        },
+        {
+          "point": "Because scientific questions are infinite, AI unlocks more scientists tackling bigger problems.",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "provided them hypothesis that was the same that they got after a few years of research, except that they got it in three days.",
+        "paragraph": "P32",
+        "speaker": "Yossi Matias",
+        "translation": null
+      },
+      "boundary_note": "Only the Imperial College antibiotic-resistance example is cited; false-positive rates and wet-lab validation costs are not discussed.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "06:02–09:17",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=362s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q04",
+      "locale": "zh",
+      "episode_order": 4,
+      "revision": 1,
+      "paragraph_range": [
+        45,
+        53
+      ],
+      "question": "Google 刚开放的 Deep Review 是什么？普通人和团队能怎么用它？",
+      "topic_tags": [
+        "Deep Review",
+        "论文审稿",
+        "文档核查"
+      ],
+      "core_answer": "Deep Review 是一款专门做严谨挑错的 AI 审稿工具，已在 16,000 篇学术会议论文上实测，重点不是夸你写得好，而是指出证明漏洞或缺失实验；现已公开发布，同样适合审校技术文档、法律文件与深度文章。",
+      "discussion_points": [
+        {
+          "point": "在多个会议中对 16,000 篇投稿论文做投稿前反馈，帮助作者修补证明漏洞并补做关键实验。",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "point": "核心价值是诚实指出推理断层，而非迎合式吹捧。",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "point": "现已公开可用，适用于论文之外的技术规范、法律文本与深度内容核验。",
+          "claim_ids": [
+            "C15"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "And we actually did it for 16,000 papers. And many of the authors said, hey, it actually helped them identify a gap in the proof.",
+        "paragraph": "P47",
+        "speaker": "Yossi Matias",
+        "translation": "我们实际上对 16,000 篇论文做了测试，许多作者反馈它真的帮他们找出了证明里的漏洞。"
+      },
+      "boundary_note": "嘉宾未公布 16,000 篇论文中发现问题的具体比例或误报率；字幕中 'Deep Review' 曾被误识为 'Deep Preview'。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "10:48–13:15",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=648s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q04",
+      "locale": "en",
+      "episode_order": 4,
+      "revision": 1,
+      "paragraph_range": [
+        45,
+        53
+      ],
+      "question": "What is Google's Deep Review, and how can researchers and everyday knowledge workers use it?",
+      "topic_tags": [
+        "deep-review",
+        "peer-review",
+        "document-verification"
+      ],
+      "core_answer": "Deep Review is an AI critique tool tested on 16,000 conference submissions to catch proof gaps and missing experiments rather than flatter authors. Now publicly available, it also audits technical specs, legal contracts, and long-form essays for logical soundness.",
+      "discussion_points": [
+        {
+          "point": "Early conference trials across 16,000 papers helped authors spot proof gaps and missing experiments pre-submission.",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "point": "Its purpose is honest, critical scrutiny—checking whether claims truly follow from prior evidence.",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "point": "Now publicly available for technical documents, legal filings, and in-depth essays beyond academia.",
+          "claim_ids": [
+            "C15"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "And we actually did it for 16,000 papers. And many of the authors said, hey, it actually helped them identify a gap in the proof.",
+        "paragraph": "P47",
+        "speaker": "Yossi Matias",
+        "translation": null
+      },
+      "boundary_note": "Exact precision/recall rates across the 16,000 papers are not stated; YouTube auto-captions misheard 'Deep Review' as 'Deep Preview' in P51–P53.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "10:48–13:15",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=648s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q05",
+      "locale": "zh",
+      "episode_order": 5,
+      "revision": 1,
+      "paragraph_range": [
+        54,
+        69
+      ],
+      "question": "给 25 岁年轻人的职业建议是什么？面对技术狂飙他自己怎么消化信息？",
+      "topic_tags": [
+        "研究者与建造者",
+        "学习适应力",
+        "信息消化"
+      ],
+      "core_answer": "排第一的永远是快速适应与学习能力，其次是兼具“研究者（提出未知问题）”与“建造者（落地工程）”双重身份，就像图灵一样；他自己用 AI 搜索 15 秒即可掌握新系统要旨，并持续推动团队“更大胆、更快速”。",
+      "discussion_points": [
+        {
+          "point": "同时具备研究提问力与动手建造力，才能发现并做出有意义的创新，正如 Alan Turing 兼顾理论与造机。",
+          "claim_ids": [
+            "C16",
+            "C18"
+          ]
+        },
+        {
+          "point": "变化太快时，第一重要的肌肉是适应力与持续学习新事物。",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "point": "借助 AI 搜索 15 秒即可抓到新系统重点，他认为速度不仅不嫌快，还要求团队更大胆、更快。",
+          "claim_ids": [
+            "C19"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the first and most important skill which is going to be in the future is the ability to adapt and to learn new things.",
+        "paragraph": "P60",
+        "speaker": "Yossi Matias",
+        "translation": "未来排在第一、最重要的技能，是适应变化并学习新事物的能力。"
+      },
+      "boundary_note": "这是嘉宾基于个人科研管理经验的定性建议，未展开具体课程或训练路径。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "13:12–18:28",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=792s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q05",
+      "locale": "en",
+      "episode_order": 5,
+      "revision": 1,
+      "paragraph_range": [
+        54,
+        69
+      ],
+      "question": "What advice does he give 25-year-olds, and how does he keep up with rapid AI progress?",
+      "topic_tags": [
+        "researcher-builder",
+        "adaptability",
+        "fast-learning"
+      ],
+      "core_answer": "Adaptability and rapid learning come first, followed by combining the researcher mindset (asking what isn't known) with the builder mindset—like Alan Turing. Personally, he uses AI-driven search to grasp a new industry system in ~15 seconds and pushes teams to be 'bolder and faster.'",
+      "discussion_points": [
+        {
+          "point": "Combining research curiosity with hands-on building—modeled on Alan Turing—drives real innovation.",
+          "claim_ids": [
+            "C16",
+            "C18"
+          ]
+        },
+        {
+          "point": "In a fast-shifting landscape, adaptability and learning new skills rank #1.",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "point": "AI-powered search lets him get the gist of new systems in ~15 seconds; he wants progress faster, not slower.",
+          "claim_ids": [
+            "C19"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the first and most important skill which is going to be in the future is the ability to adapt and to learn new things.",
+        "paragraph": "P60",
+        "speaker": "Yossi Matias",
+        "translation": null
+      },
+      "boundary_note": "Personal leadership guidance rather than a structured curriculum.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "13:12–18:28",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=792s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q06",
+      "locale": "zh",
+      "episode_order": 6,
+      "revision": 1,
+      "paragraph_range": [
+        70,
+        98
+      ],
+      "question": "如何把“不可能”的宏大课题做成 10 倍级影响？洪水预测、Earth AI 与 MedGemma 是怎么破局的？",
+      "topic_tags": [
+        "洪水预测",
+        "Gemini",
+        "Google Earth AI",
+        "MedGemma"
+      ],
+      "core_answer": "核心在于盯紧 10 倍级影响力的北极星并跨学科攻坚：八年前被专家断言无解的洪水预测，借水文学 + ML 如今提前 7 天覆盖 150 国 20 亿人；卡壳的城市山洪靠 Gemini 读 20 年新闻建成 260 万事件库实现 24 小时预警；医疗开源模型 MedGemma 不到一年半下载超 1,000 万次。",
+      "discussion_points": [
+        {
+          "point": "当什么都能优化时，最大挑战是确保做真正 10 倍级重要的事，宏大课题也最能吸引顶尖人才。",
+          "claim_ids": [
+            "C20"
+          ]
+        },
+        {
+          "point": "专家称洪水不可预测，团队将水文学与 ML 结合并发表《Nature》全球水文模型，现提前 7 天覆盖 150 国 20 亿人。",
+          "claim_ids": [
+            "C21",
+            "C22"
+          ]
+        },
+        {
+          "point": "城市山洪苦于零训练数据，团队用 Gemini 解析 20 年洪水新闻生成 260 万事件库，攻克提前 24 小时预警。",
+          "claim_ids": [
+            "C23",
+            "C24"
+          ]
+        },
+        {
+          "point": "气候北极星是“无人再被自然灾害突袭”（Google Earth AI），医疗端开源 MedGemma 下载量突破 1,000 万。",
+          "claim_ids": [
+            "C25",
+            "C26"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "We used Gemini our model in order to to read through 20 years of reports of in the news of floods.",
+        "paragraph": "P88",
+        "speaker": "Yossi Matias",
+        "translation": "我们用自家的 Gemini 模型通读了 20 年来的洪水新闻报道。"
+      },
+      "boundary_note": "嘉宾引用了 150 国/20 亿人、260 万事件、24 小时预警及 MedGemma 1,000 万下载等内部披露数据，未提供独立第三方精度对比；字幕将 MedGemma 误识为 Megemma。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "18:24–26:36",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1104s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q06",
+      "locale": "en",
+      "episode_order": 6,
+      "revision": 1,
+      "paragraph_range": [
+        70,
+        98
+      ],
+      "question": "How do you turn 'impossible' moonshots into 10x impact—from flood prediction to Earth AI and MedGemma?",
+      "topic_tags": [
+        "flood-forecasting",
+        "gemini",
+        "google-earth-ai",
+        "medgemma"
+      ],
+      "core_answer": "Focus on 10x North Stars and fuse disciplines: flood forecasting went from 'impossible' eight years ago to 7-day alerts across 150 countries (2B people); urban flash floods broke open by using Gemini to mine 20 years of news into 2.6M events for 24-hour alerts; and open medical model MedGemma passed 10M downloads.",
+      "discussion_points": [
+        {
+          "point": "With endless ways to optimize, the hardest challenge is choosing truly 10x problems.",
+          "claim_ids": [
+            "C20"
+          ]
+        },
+        {
+          "point": "Fusing hydrology with ML led to a Nature-published global model now covering 2 billion people in 150 countries up to 7 days ahead.",
+          "claim_ids": [
+            "C21",
+            "C22"
+          ]
+        },
+        {
+          "point": "Lacking flash-flood training data, Google used Gemini to read 20 years of news into 2.6M flood events, unlocking 24-hour urban alerts.",
+          "claim_ids": [
+            "C23",
+            "C24"
+          ]
+        },
+        {
+          "point": "North Star: 'no one is ever surprised by natural disaster' (Google Earth AI); open-source MedGemma topped 10M downloads in under 1.5 years.",
+          "claim_ids": [
+            "C25",
+            "C26"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "We used Gemini our model in order to to read through 20 years of reports of in the news of floods.",
+        "paragraph": "P88",
+        "speaker": "Yossi Matias",
+        "translation": null
+      },
+      "boundary_note": "Figures are Google-reported milestones without third-party error-rate breakdowns; auto-captions transcribed 'MedGemma' as 'Megemma'.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "18:24–26:36",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1104s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q07",
+      "locale": "zh",
+      "episode_order": 7,
+      "revision": 1,
+      "paragraph_range": [
+        99,
+        120
+      ],
+      "question": "在巨头模型之上做 AI 创业，什么公司能赢？普通人和非程序员该如何看待 AI？",
+      "topic_tags": [
+        "AI创业",
+        "非零和博弈",
+        "非程序员赋能",
+        "负责任乐观"
+      ],
+      "core_answer": "科技不是零和游戏，创业成败取决于你在现有能力之上能否叠加“不显而易见且有意义的增量价值”；对普通人而言，AI 正在补齐技能短板（如不懂代码的 BD 直接手搓产品演示），只要负责任地用好它，就能释放巨大个体与教育红利。",
+      "discussion_points": [
+        {
+          "point": "技术生态不是零和竞争，15 年前创办 Google for Startups Accelerator 正是相信人人都能叠加新价值。",
+          "claim_ids": [
+            "C27"
+          ]
+        },
+        {
+          "point": "核心检验标准：不能做太容易被复制的事，而要找到不显而易见的新增价值。",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "point": "他是“有责任感的乐观派”：AI 已在救命与改善生活，教育普惠更是不容错过的机会。",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "point": "AI 互补了人们没花多年修习的技能——零编码经验的销售/BD 也能自己做出功能原型。",
+          "claim_ids": [
+            "C30"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "what value are we going to bring in on top of what's already going to be created.",
+        "paragraph": "P105",
+        "speaker": "Yossi Matias",
+        "translation": "对任何项目和创业公司来说，最大的问题都是：在已有的成果之上，我们还能额外带来什么价值？"
+      },
+      "boundary_note": "嘉宾未点名具体的 AI 创业赢家或失败案例，而是给出底层筛选原则。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "26:33–32:01",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1593s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q07",
+      "locale": "en",
+      "episode_order": 7,
+      "revision": 1,
+      "paragraph_range": [
+        99,
+        120
+      ],
+      "question": "What makes an AI startup win on top of foundation models—and how does AI empower non-coders?",
+      "topic_tags": [
+        "ai-startups",
+        "positive-sum",
+        "non-coder-empowerment",
+        "responsible-optimism"
+      ],
+      "core_answer": "Tech is positive-sum, so winning startups answer one test: what non-obvious value do you add on top of what already exists? For individuals, AI complements missing skills—letting a non-coding BD lead prototype features—calling for responsible optimism so we don't miss gains in health and education.",
+      "discussion_points": [
+        {
+          "point": "Innovation isn't zero-sum—the premise behind launching Google for Startups Accelerator 15 years ago.",
+          "claim_ids": [
+            "C27"
+          ]
+        },
+        {
+          "point": "The core startup test is creating non-obvious, meaningful value beyond baseline models.",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "point": "Responsible optimism: AI is already saving lives, and failing to unlock global education would be a missed duty.",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "point": "AI fills skill gaps—like a startup sales/BD person with zero coding background building feature demos himself.",
+          "claim_ids": [
+            "C30"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "what value are we going to bring in on top of what's already going to be created.",
+        "paragraph": "P105",
+        "speaker": "Yossi Matias",
+        "translation": null
+      },
+      "boundary_note": "Strategic principle rather than named startup case studies or financial benchmarks.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "26:33–32:01",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1593s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q08",
+      "locale": "zh",
+      "episode_order": 8,
+      "revision": 1,
+      "paragraph_range": [
+        121,
+        136
+      ],
+      "question": "面对动辄数年的宏大目标，团队如何不放弃，又如何避免目标过时？",
+      "topic_tags": [
+        "长期主义",
+        "小步里程碑",
+        "动态重估目标"
+      ],
+      "core_answer": "把宏大北极星拆成可验证的小里程碑，每遇阻碍就找绕行路径，同时持续动态重估目标本身是否还足够大——因为“去年觉得够大的目标，这周可能已经不够大了”，并且别忘了在途中享受乐趣。",
+      "discussion_points": [
+        {
+          "point": "定下极宏大的目标，但沿途拆解出能看见进展、随时微调的小里程碑。",
+          "claim_ids": [
+            "C31"
+          ]
+        },
+        {
+          "point": "不断反问团队目标是否依然值得、是否足够大胆：去年够大的事，这周未必够大；同时保持旅程的乐趣。",
+          "claim_ids": [
+            "C32"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "whatever was good enough and big last year perhaps is not as big is not big enough this week",
+        "paragraph": "P131",
+        "speaker": "Yossi Matias",
+        "translation": "去年看起来已经足够好、足够大的目标，放到这周或许已经不够大了。"
+      },
+      "boundary_note": "嘉宾关于长期目标管理的经验总结，未涉及具体 OKR 考核机制。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "31:59–34:35",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1919s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "yossi-q08",
+      "locale": "en",
+      "episode_order": 8,
+      "revision": 1,
+      "paragraph_range": [
+        121,
+        136
+      ],
+      "question": "How do you stay committed to multi-year moonshots without giving up—or aiming too small?",
+      "topic_tags": [
+        "long-term-goals",
+        "milestones",
+        "goal-reevaluation"
+      ],
+      "core_answer": "Pair an audacious North Star with small, measurable milestones so you see progress and route around walls, while constantly recalibrating ambition—because what felt big last year may not be big enough this week—and having fun along the way.",
+      "discussion_points": [
+        {
+          "point": "Break ambitious mountains into small, measurable milestones that let you adapt around walls.",
+          "claim_ids": [
+            "C31"
+          ]
+        },
+        {
+          "point": "Continuously re-evaluate whether the goal is still bold enough—and remember to enjoy the journey.",
+          "claim_ids": [
+            "C32"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "whatever was good enough and big last year perhaps is not as big is not big enough this week",
+        "paragraph": "P131",
+        "speaker": "Yossi Matias",
+        "translation": null
+      },
+      "boundary_note": "Leadership philosophy rather than a formal OKR or project-management template.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "time_range": "31:59–34:35",
+      "jump_url": "https://www.youtube.com/watch?v=W4TATlqBD0A&t=1919s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "yossi-flood-gemini-breakthrough",
+      "locale": "zh",
+      "series_order": 1,
+      "revision": 1,
+      "source_question_ids": [
+        "yossi-q06",
+        "yossi-q08"
+      ],
+      "topic_tags": [
+        "洪水预测",
+        "Gemini",
+        "科学AI",
+        "跨学科破局"
+      ],
+      "core_question": "所有专家都说“根本无法预测”的洪水与无数据可训的城市山洪，Google Research 是怎么用 8 年攻克的？",
+      "editorial_title": "从“专家断言不可能”到覆盖 20 亿人：Google 用 Gemini 读 20 年新闻攻克城市山洪",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "8年前接手危机应对时，Yossi 发现想在洪灾中帮到人，必须先能预测。",
+          "body": "在负责 Google 危机应对项目时，Yossi Matias 发现用户在灾难发生时会涌向搜索求助，但面对洪水，如果无法提前预警，平台几乎帮不上忙。",
+          "claim_ids": [
+            "C21"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "专家一口否决“变量太多不可能”，后来城市山洪更遭遇零训练数据死墙。",
+          "body": "起初咨询水文专家时，所有人都告诉他洪水变量太多、根本不可能预测；即便团队后来攻克了河流洪水，面对同样致命的城市山洪（flash floods）又再次卡壳——因为根本没人系统采集过可用于训练机器学习的结构化数据。",
+          "claim_ids": [
+            "C21",
+            "C23"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "一边是实地目睹一夜被淹的村庄，一边是传统建模缺数据就寸步难行。",
+          "body": "Yossi 曾多次亲赴印度洪灾现场，看到村庄一夜被淹、有人丧生，深知每早一小时预警都能救命；但按传统科研路径，没有现成标注数据集就无法训练模型，高风险城市山洪仿佛成了无解死结。",
+          "claim_ids": [
+            "C22",
+            "C23"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "先跨界水文+ML发《Nature》覆盖20亿人，再用 Gemini 读20年新闻造出260万事件库。",
+          "body": "团队用两步跨界破局：先办研讨会把水文学与机器学习结合，2018 年发论文并在《Nature》推出全球水文模型，将有数据地区的规律迁移至缺数据地区，实现 150 国、20 亿人提前 7 天预警；卡在城市山洪时，他们干脆派 Gemini 通读 20 年洪水新闻，硬是提炼出 260 万起洪水事件数据库，攻克了提前 24 小时山洪预警。",
+          "claim_ids": [
+            "C22",
+            "C24"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "沿途小里程碑滚出宏大北极星：Google Earth AI 让世界不再被天灾突袭。",
+          "body": "从河流洪水到山洪、野火与极端天气，团队一步步拆解小里程碑，进而立下“让世上无人再被自然灾害打个措手不及”的北极星，并整合为 Google Earth AI（节目未披露第三方误差率对比）。编辑判断：当行业卡在“无结构化数据”时，用大模型把非结构化公开记录转成科学数据集，本身就是一条高杠杆破局路径。",
+          "claim_ids": [
+            "C25",
+            "C31"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "series_id": "yossi-google-research-ai",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "yossi-flood-gemini-breakthrough",
+      "locale": "en",
+      "series_order": 1,
+      "revision": 1,
+      "source_question_ids": [
+        "yossi-q06",
+        "yossi-q08"
+      ],
+      "topic_tags": [
+        "flood-forecasting",
+        "gemini",
+        "ai-for-science",
+        "cross-disciplinary"
+      ],
+      "core_question": "How did Google Research turn 'impossible' flood prediction—and data-starved urban flash floods—into life-saving global forecasts?",
+      "editorial_title": "From 'Impossible' to 2 Billion People: How Gemini Mined 20 Years of News to Crack Urban Flash Floods",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Eight years ago while leading crisis resilience, Yossi saw Google couldn't truly help during floods without predicting them first.",
+          "body": "Overseeing crisis resilience at Google, Yossi Matias noticed people turned to Search during disasters—yet on floods, useful help required advance prediction rather than after-the-fact links.",
+          "claim_ids": [
+            "C21"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Experts insisted flood prediction had too many variables; years later, deadly urban flash floods hit a zero-data wall.",
+          "body": "Every specialist Yossi asked said predicting floods was impossible. Even after breakthroughs on riverine floods, the team stalled completely on deadly urban flash floods because nobody had collected structured datasets to train ML models.",
+          "claim_ids": [
+            "C21",
+            "C23"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Real villages flooded overnight, yet classical ML could not move an inch without structured training labels.",
+          "body": "Field visits to flooded villages in India underscored the life-or-death stakes. Yet under standard ML assumptions, missing training data meant urban flash floods remained an unsolvable blind spot.",
+          "claim_ids": [
+            "C22",
+            "C23"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "First hydrology + ML scaled to 2B people across 150 countries; then Gemini read 20 years of news to build 2.6M flash-flood events.",
+          "body": "Google broke both walls through cross-disciplinary leaps: fusing hydrology and ML produced a Nature-published global hydrologic model now forecasting riverine floods up to 7 days ahead across 150 countries (2B people). For urban flash floods, the team deployed Gemini to read 20 years of flood news reports, building a 2.6-million-event database that unlocked 24-hour predictions.",
+          "claim_ids": [
+            "C22",
+            "C24"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Measured milestones compounded into Google Earth AI's North Star: a world where no one is surprised by natural disasters.",
+          "body": "Stepping through measured milestones unlocked wildfire detection, extreme-weather modeling, and Google Earth AI under an audacious North Star (no independent error-rate benchmark is cited). Editorial inference: using LLMs to convert messy public archives into structured scientific datasets is a repeatable play whenever a domain is data-starved.",
+          "claim_ids": [
+            "C25",
+            "C31"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "series_id": "yossi-google-research-ai",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "yossi-co-scientist-deep-review",
+      "locale": "zh",
+      "series_order": 2,
+      "revision": 1,
+      "source_question_ids": [
+        "yossi-q02",
+        "yossi-q03",
+        "yossi-q04"
+      ],
+      "topic_tags": [
+        "AI Co-Scientist",
+        "Deep Review",
+        "提问力",
+        "判断力"
+      ],
+      "core_question": "当 AI 3 天就能复现数年科研假设、还能替 16,000 篇论文挑出证明漏洞，人类的不可替代性还剩什么？",
+      "editorial_title": "3 天跑完几年科研假设、审校 16,000 篇论文：AI 越强，为什么人类这两项能力反而更贵？",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "多智能体已能通读全学科文献，把初级科研与编码任务直接接管过来。",
+          "body": "Google 推出的 AI Co-Scientist 能跨所有学科阅读已发表的科学文献、生成并排序假设；同时在工程界，AI 也开始承接过去分配给初级程序员的任务。",
+          "claim_ids": [
+            "C8",
+            "C12"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "帝国理工团队几年才想出的耐药菌假设，AI 只用 3 天就给出相同答案。",
+          "body": "合作方帝国理工学院团队研究耐药菌多年得出的科研假设，AI Co-Scientist 仅用三天就跑出了同一方向；同时 Deep Review 在 16,000 篇会议论文测试中，帮大批作者抓出了证明漏洞与漏做的关键实验。",
+          "claim_ids": [
+            "C9",
+            "C13"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "如果查文献、提假设、写代码、挑漏洞 AI 全包了，年轻人该怎么成长？",
+          "body": "这抛出了尖锐悖论：过去研究生和初级工程师靠干基础活攒经验，熬几年才开始带人；如今人人一上来就配齐“虚拟实验室”，既有人担心科学家被裁，也出现新手如何跳过历练直接当导师与架构师的断层。",
+          "claim_ids": [
+            "C10",
+            "C11",
+            "C12"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "科学是无限的，人不会变少，而是整体上移到“提对问题”与“诚实判断”。",
+          "body": "Yossi 给出笃定转折：科学问题无限多，AI 只会让科学家变多而不是变少；但人类分工将彻底上移到两件事——决定“什么问题值得解”（提问力），以及像 Duke Ellington 所说“听起来好才是真好”那样甄别产出（判断力），连 Deep Review 本身也专攻诚实挑刺而非吹捧。",
+          "claim_ids": [
+            "C5",
+            "C6",
+            "C11",
+            "C14"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Deep Review 已公开可用，把 AI 当严厉审稿人反而是练判断力的捷径。",
+          "body": "如今 Deep Review 已向公众开放，不仅审论文，也能核查技术规范与法律文档的逻辑推理（节目未公布系统误报率）。编辑判断：与其焦虑初级技能贬值，不如早日把 AI 当虚拟团队和挑错审稿人，把精力重仓到选题品味与严格验真上。",
+          "claim_ids": [
+            "C7",
+            "C15"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "series_id": "yossi-google-research-ai",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "yossi-co-scientist-deep-review",
+      "locale": "en",
+      "series_order": 2,
+      "revision": 1,
+      "source_question_ids": [
+        "yossi-q02",
+        "yossi-q03",
+        "yossi-q04"
+      ],
+      "topic_tags": [
+        "ai-co-scientist",
+        "deep-review",
+        "asking-questions",
+        "judgment"
+      ],
+      "core_question": "When AI matches years of research in 3 days and audits 16,000 papers for proof gaps, what stays uniquely valuable for humans?",
+      "editorial_title": "3 Days vs. Years of Research, 16,000 Papers Audited: The Two Human Skills Rising in Value",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Multi-agent AI now reads literature across all fields and takes on tasks once assigned to junior researchers and coders.",
+          "body": "Google's AI Co-Scientist scans published literature across disciplines to propose and rank research hypotheses, mirroring how coding agents now absorb tasks traditionally given to junior engineers.",
+          "claim_ids": [
+            "C8",
+            "C12"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "AI Co-Scientist matched years of Imperial College work in 3 days, while Deep Review caught proof gaps across 16,000 papers.",
+          "body": "Imperial College partners studying an antibiotic-resistant bug got in 3 days the same hypothesis that took years of research. Meanwhile, Deep Review—tested on 16,000 conference submissions—flagged real proof gaps and missing experiments before publication.",
+          "claim_ids": [
+            "C9",
+            "C13"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "If AI handles literature, hypotheses, code, and critique, will science need fewer people—and how do juniors grow?",
+          "body": "Giving every researcher a 'virtual lab' exposes a real tension: traditionally, students and junior engineers learned judgment through years of grunt work before advising others or acting as architects.",
+          "claim_ids": [
+            "C10",
+            "C11",
+            "C12"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Science is infinite, so demand grows—but human leverage moves sharply up to asking right questions and exercising judgment.",
+          "body": "Yossi argues we will have more scientists, not fewer, because important questions are infinite. Human value concentrates on two muscles: choosing what is worth solving, and judging output quality—like Duke Ellington's 'if it sounds good, it is good'—backed by honest critique rather than sycophancy.",
+          "claim_ids": [
+            "C5",
+            "C6",
+            "C11",
+            "C14"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "With Deep Review now public for technical and legal docs too, using AI as an honest critic sharpens human judgment.",
+          "body": "Now publicly available for papers, technical specs, and legal documents alike (exact false-positive rates are not disclosed), Deep Review models how to use AI to stress-test logic. Editorial inference: treat AI as both virtual lab and ruthless reviewer while investing in problem selection and taste.",
+          "claim_ids": [
+            "C7",
+            "C15"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "svg-yossi-matias",
+      "status": "draft",
+      "series_id": "yossi-google-research-ai",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "C1: speaker 'Yossi Matias' is inferred from unlabeled transcript (P12)",
+    "C2: speaker 'Yossi Matias' is inferred from unlabeled transcript (P16)",
+    "C3: speaker 'Yossi Matias' is inferred from unlabeled transcript (P19)",
+    "C4: speaker 'Yossi Matias' is inferred from unlabeled transcript (P20)",
+    "C5: speaker 'Yossi Matias' is inferred from unlabeled transcript (P22)",
+    "C6: speaker 'Yossi Matias' is inferred from unlabeled transcript (P23)",
+    "C7: speaker 'Yossi Matias' is inferred from unlabeled transcript (P24)",
+    "C8: speaker 'Yossi Matias' is inferred from unlabeled transcript (P28)",
+    "C9: speaker 'Yossi Matias' is inferred from unlabeled transcript (P32)",
+    "C10: speaker 'Yossi Matias' is inferred from unlabeled transcript (P32)",
+    "C11: speaker 'Yossi Matias' is inferred from unlabeled transcript (P36)",
+    "C12: speaker 'Yossi Matias' is inferred from unlabeled transcript (P39)",
+    "C13: speaker 'Yossi Matias' is inferred from unlabeled transcript (P47)",
+    "C14: speaker 'Yossi Matias' is inferred from unlabeled transcript (P48)",
+    "C15: speaker 'Yossi Matias' is inferred from unlabeled transcript (P50)",
+    "C16: speaker 'Yossi Matias' is inferred from unlabeled transcript (P54)",
+    "C17: speaker 'Yossi Matias' is inferred from unlabeled transcript (P60)",
+    "C18: speaker 'Yossi Matias' is inferred from unlabeled transcript (P62)",
+    "C19: speaker 'Yossi Matias' is inferred from unlabeled transcript (P66)",
+    "C20: speaker 'Yossi Matias' is inferred from unlabeled transcript (P75)",
+    "C21: speaker 'Yossi Matias' is inferred from unlabeled transcript (P80)",
+    "C22: speaker 'Yossi Matias' is inferred from unlabeled transcript (P84)",
+    "C23: speaker 'Yossi Matias' is inferred from unlabeled transcript (P87)",
+    "C24: speaker 'Yossi Matias' is inferred from unlabeled transcript (P88)",
+    "C25: speaker 'Yossi Matias' is inferred from unlabeled transcript (P92)",
+    "C26: speaker 'Yossi Matias' is inferred from unlabeled transcript (P96)",
+    "C27: speaker 'Yossi Matias' is inferred from unlabeled transcript (P101)",
+    "C28: speaker 'Yossi Matias' is inferred from unlabeled transcript (P105)",
+    "C29: speaker 'Yossi Matias' is inferred from unlabeled transcript (P112)",
+    "C30: speaker 'Yossi Matias' is inferred from unlabeled transcript (P117)",
+    "C31: speaker 'Yossi Matias' is inferred from unlabeled transcript (P122)",
+    "C32: speaker 'Yossi Matias' is inferred from unlabeled transcript (P131)"
+  ],
+  "transcript_sha256": "3e4ec94f9112e28ed5e109de9852320d65c918957842cfd0b9fb2f3fd3b4fd3c",
+  "library_meta": {
+    "episode_slug": "svg-yossi-matias",
+    "added_at": "2026-12-09T12:39:01+00:00",
+    "week": "2026-W50",
+    "editor_note": "Google Research 负责人 Yossi Matias：AI 时代最值钱的 2 项人类能力、3 天复现几年科研假设的 Co-Scientist、16,000 篇论文实测 Deep Review 与用 Gemini 攻克城市山洪。",
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_run": "svg-yossi-matias-full-r1"
+  }
+}

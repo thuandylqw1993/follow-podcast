@@ -738,5 +738,164 @@ class V04ExperienceTests(unittest.TestCase):
             self.assertIn("本周精选播客故事卡（2026-W50）", cli_wk.stdout)
 
 
+class V05CsvWatchlistTests(unittest.TestCase):
+    """Tests for v0.5.0 CSV watchlist ingest, CATALOG sync, pick, and search."""
+
+    def setUp(self):
+        self.ingest = ROOT / "scripts" / "ingest_csv.py"
+        self.pub = import_module_from(PUBLISH, "publish_to_library")
+        self.srch = import_module_from(SEARCH, "search_library")
+
+    def test_csv_ingest_dedup_filter_sync_and_search(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lib_dir = root / "library"
+            lib_dir.mkdir()
+            # Start with an empty index
+            (lib_dir / "index.json").write_text(
+                json.dumps(
+                    {
+                        "schema_version": "3.1",
+                        "updated_at": "2026-12-09T00:00:00+00:00",
+                        "episode_count": 0,
+                        "latest_week": None,
+                        "weeks": [],
+                        "all_tags": [],
+                        "episodes": [],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            # 1) Create sample YouTube channel CSV + Bilibili trace CSV (matching real schemas)
+            yt_csv = root / "svg.csv"
+            yt_csv.write_text(
+                "发布日期,视频标题,视频链接,频道,播放量,时长(秒),简介\n"
+                "2026-12-08,AI Frontier Chat with Alice,https://www.youtube.com/watch?v=VID11111111,Silicon Valley Girl,1000,2100,Raw sponsor description should never leak\n"
+                "2025-01-01,Old Episode Before Cutoff,https://www.youtube.com/watch?v=VID22222222,Silicon Valley Girl,500,2400,Old desc\n",
+                encoding="utf-8",
+            )
+            bili_csv = root / "bili.csv"
+            bili_csv.write_text(
+                "发布日期,B站视频标题,BVID,B站链接,来源类型,来源节目/频道,匹配可信度,原始来源链接,原始来源标题\n"
+                "2026/12/09,AI 前沿访谈（重复ID应合并中文标题）,BV1AAA,https://www.bilibili.com/video/BV1AAA,播客/访谈,Demo Channel,精确,https://www.youtube.com/watch?v=VID11111111,AI Frontier Chat with Alice\n"
+                "2026/12/07,量子计算新突破,BV1BBB,https://www.bilibili.com/video/BV1BBB,播客/访谈,Lab Pod,较高,https://www.youtube.com/watch?v=VID33333333,Quantum Computing Breakthrough\n"
+                "2026/12/06,某公司Q3财报电话会实录,BV1CCC,https://www.bilibili.com/video/BV1CCC,财报电话会,Acme IR,精确,https://www.youtube.com/watch?v=VID44444444,Acme Q3 Earnings Call\n"
+                "2026/12/05,未核对链接应过滤,BV1DDD,https://www.bilibili.com/video/BV1DDD,播客/访谈,Other,需核对,https://www.youtube.com/watch?v=VID55555555,Unverified Clip\n",
+                encoding="utf-8",
+            )
+
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(self.ingest),
+                    "import",
+                    str(yt_csv),
+                    str(bili_csv),
+                    "--library",
+                    str(lib_dir),
+                    "--since",
+                    "2026-10-01",
+                    "--exclude-non-podcast",
+                    "--replace",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            summary = json.loads(proc.stdout)
+            # VID11111111 deduplicated across CSVs + VID33333333 kept; old, earnings call, and unverified excluded
+            self.assertEqual(summary["total_items"], 2)
+
+            wl = json.loads((lib_dir / "watchlist.json").read_text(encoding="utf-8"))
+            by_id = {it["video_id"]: it for it in wl["items"]}
+            self.assertEqual(set(by_id.keys()), {"VID11111111", "VID33333333"})
+            # Merged Chinese reference title from Bilibili CSV, raw sponsor description never stored
+            self.assertEqual(by_id["VID11111111"]["title_zh"], "AI 前沿访谈（重复ID应合并中文标题）")
+            self.assertNotIn("Raw sponsor description", (lib_dir / "watchlist.json").read_text(encoding="utf-8"))
+
+            cat_text = (lib_dir / "CATALOG.md").read_text(encoding="utf-8")
+            self.assertIn("VID11111111", cat_text)
+            self.assertIn("VID33333333", cat_text)
+            self.assertIn("⏳ 待精读", cat_text)
+
+            # 2) Test `pick` returns ready-to-run fetch_youtube command
+            pick_proc = subprocess.run(
+                [sys.executable, str(self.ingest), "pick", "--library", str(lib_dir), "--limit", "2"],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(pick_proc.returncode, 0, pick_proc.stderr)
+            picks = json.loads(pick_proc.stdout)["picks"]
+            self.assertEqual(len(picks), 2)
+            self.assertIn("fetch_youtube.py episode", picks[0]["fetch_cmd"])
+
+            # 3) Test search_library surfaces queued watchlist hits honestly labeled as unverified
+            srch_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SEARCH),
+                    "search",
+                    "--source",
+                    "local",
+                    "--local-dir",
+                    str(lib_dir),
+                    "--query",
+                    "Quantum",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(srch_proc.returncode, 0, srch_proc.stderr)
+            self.assertIn("频道待精读片单命中（尚未生成故事卡）", srch_proc.stdout)
+            self.assertIn("Quantum Computing Breakthrough", srch_proc.stdout)
+
+            # 4) Publish a run matching VID11111111 and verify automatic queued -> published flip
+            src_mod = json.loads((EX / "source.json").read_text(encoding="utf-8"))
+            src_mod["source_url"] = "https://www.youtube.com/watch?v=VID11111111"
+            src_path = root / "source.json"
+            src_path.write_text(json.dumps(src_mod, ensure_ascii=False), encoding="utf-8")
+            run_dir = root / "run-vid1"
+            r_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(PODCAST),
+                    "render",
+                    "--source",
+                    str(src_path),
+                    "--transcript",
+                    str(EX / "transcript.md"),
+                    "--draft",
+                    str(EX / "draft-full.json"),
+                    "--out",
+                    str(run_dir),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(r_proc.returncode, 0, r_proc.stderr)
+
+            self.pub.publish_run(
+                run_dir,
+                lib_dir,
+                slug="demo-vid1",
+                week="2026-W50",
+                editor_note="验证自动翻转待精读状态。",
+            )
+            wl_after = json.loads((lib_dir / "watchlist.json").read_text(encoding="utf-8"))
+            after_by_id = {it["video_id"]: it for it in wl_after["items"]}
+            self.assertEqual(after_by_id["VID11111111"]["status"], "published")
+            self.assertEqual(after_by_id["VID11111111"]["episode_slug"], "demo-vid1")
+            self.assertEqual(after_by_id["VID33333333"]["status"], "queued")
+
+            cat_after = (lib_dir / "CATALOG.md").read_text(encoding="utf-8")
+            self.assertIn("✅ [已出故事卡](episodes/demo-vid1/stories.md)", cat_after)
+
+
 if __name__ == "__main__":
     unittest.main()

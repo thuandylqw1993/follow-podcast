@@ -1,0 +1,2100 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "lenny-tulsee-doshi",
+      "original_title": "Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini)",
+      "platform": "YouTube · Lenny's Podcast",
+      "source_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg",
+      "transcript_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg",
+      "participants": [
+        {
+          "name": "Lenny Rachitsky",
+          "transcript_label": null,
+          "role": "Host, Lenny's Podcast"
+        },
+        {
+          "name": "Tulsee Doshi",
+          "transcript_label": null,
+          "role": "Head of Product, Gemini (Google)"
+        }
+      ],
+      "source_published_at": "2026-11-25",
+      "kind": "auto_captions",
+      "caption_language": "en",
+      "has_speaker_labels": false,
+      "material_scope": "full_episode",
+      "clock_note": "时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization."
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        8
+      ],
+      "reason": "intro_banter",
+      "note": "开场高光剪辑与嘉宾欢迎"
+    },
+    {
+      "range": [
+        22,
+        24
+      ],
+      "reason": "sponsor_ad",
+      "note": "中插赞助商广告（WorkOS）"
+    },
+    {
+      "range": [
+        98,
+        99
+      ],
+      "reason": "sponsor_ad",
+      "note": "中插赞助商广告（DX）"
+    },
+    {
+      "range": [
+        222,
+        225
+      ],
+      "reason": "outro",
+      "note": "结尾致谢与播客订阅提示"
+    }
+  ],
+  "series": {
+    "series_id": "tulsee-gemini-pm-ascendance",
+    "series_title": "AI 时代为什么 PM 突然更值钱：Gemini 产品负责人 Tulsee Doshi 深度访谈",
+    "source_id": "lenny-tulsee-doshi"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "Tulsee 负责的前沿模型版图除了 Gemini，还包括视频/图像/音乐生成媒体模型（如 Nano Banana、Lyria）、开源 Gemma 系列以及对话、语音合成与翻译等音频模型。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P10",
+      "excerpt": "we have a set of models we kind of call our gen media models.",
+      "condition": "嘉宾介绍其负责的 Google 模型产品组合（结合 P11）。",
+      "asr_correction_note": "YouTube 自动字幕将 P10 中的 'Lyria' 识别为 'Liria'，将 P11 的 'text-to-speech' 识别为 'texttospech'。",
+      "time": "00:01:30.560–00:01:59.920",
+      "start_sec": 90,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=90s"
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "做模型产品经理像上“斯内普的魔药课”：你需要有意识地设定目标、指标与原料投入，但也必须预期训练出炉时会出现意想不到的“魔法”。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P15",
+      "excerpt": "like Snape's potions class, right? So you can put all the ingredients in and you should be thoughtful about what you expect",
+      "condition": "嘉宾用比喻说明前沿模型研发与传统软件产品管理的差异。",
+      "time": "00:03:16.480–00:03:46.560",
+      "start_sec": 196,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=196s"
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "模型 PM 的工作不止于定义训练输入，更要在另一端亲身体会模型的“体感（vibes）”、行为与人格闪光点，再将其塑造成打动用户的产品体验。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P20",
+      "excerpt": "you also need to really understand the vibes of the model on the other side of it too.",
+      "condition": "嘉宾总结模型 PM 在训练后阶段的核心职责（结合 P16）。",
+      "time": "00:04:58.479–00:05:22.080",
+      "start_sec": 298,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=298s"
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "Google 的 AI 战略是全栈布局——从底层硬件、模型研发一路延伸到服务数十亿用户的终端产品（她提到约 14 款超十亿用户产品，并主动注明需核对具体数字）。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P27",
+      "excerpt": "if you look at Google's strategy it really is full stack, right?",
+      "condition": "嘉宾回应外界关于 Google AI 竞争态势的提问。",
+      "time": "00:07:21.440–00:07:47.440",
+      "start_sec": 441,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=441s"
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "Google 既要赢得最前沿模型之争（如 Gemini 4 Argon），也要沿着成本与质量的帕累托前沿曲线（Pareto curve）布局多元模型，覆盖搜索、开发到网络安全等不同场景。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P28",
+      "excerpt": "build models across this paro curve of cost to quality that can serve different users at different points in their lifestyle.",
+      "condition": "嘉宾阐述前沿模型与帕累托效率并行的双轨目标（结合 P26、P32）。",
+      "asr_correction_note": "YouTube 自动字幕在 P28/P30 中将 'Pareto curve / frontier' 识别为 'paro curve / frontier'。",
+      "time": "00:07:44.960–00:08:15.120",
+      "start_sec": 464,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=464s"
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "在模型安全部署上，Google 正在落地思维链（chain of thought）监控器，用以实时识别模型是否与目标发生对齐偏移并及时干预。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P38",
+      "excerpt": "deploying monitors that can monitor the model's chain of thought",
+      "condition": "嘉宾结合 6 年负责任 AI 经验说明当前安全防线（结合 P39）。",
+      "time": "00:11:00.800–00:11:26.240",
+      "start_sec": 660,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=660s"
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "讨论 AI 安全时容易忽略防御侧价值：Google 正结合 Gemini 4 与 Wiz 的 Scan for Good 项目合作，已协助一家医院系统定位并修补真实漏洞，加固关键基础设施。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P41",
+      "excerpt": "they worked with a hospital system to identify a vulnerability and then patch it.",
+      "condition": "嘉宾列举 AI 赋能网络防御的实际案例（结合 P40）。",
+      "asr_correction_note": "YouTube 自动字幕将 P40 中的 'Wiz' 识别为 'whiz'。",
+      "time": "00:12:15.680–00:12:40.000",
+      "start_sec": 735,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=735s"
+    },
+    {
+      "claim_id": "C8",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "面对 AI 风险她同时保持“担忧与乐观”：通往乐观的唯一路径，正是保持审慎、深思熟虑并让足够多的人持续审视模型的构建方式。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P44",
+      "excerpt": "the path to optimism is through thinking about it um and being like very careful and very thoughtful and very intentional",
+      "condition": "嘉宾回应“对 AI 安全是否乐观”的提问（结合 P45）。",
+      "time": "00:13:12.079–00:13:36.240",
+      "start_sec": 792,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=792s"
+    },
+    {
+      "claim_id": "C9",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "面对 AI 界面越来越复杂的争议，关键是按人群匹配交互形态：面向数十亿大众的 AI Mode 必须极易上手，而面向重度开发者的 Antigravity 则应支持终端、IDE 与斜杠命令等深度能力。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P55",
+      "excerpt": "who your user is you want a different form factor too",
+      "condition": "嘉宾区分大众产品与专业工具的 UX 策略（结合 P56）。",
+      "asr_correction_note": "YouTube 自动字幕在 P48–P56 中将 'Antigravity / Codex / Claude Code / Veo' 分别识别为 'anti-gravity / codeex / collod code / VO'。",
+      "time": "00:16:17.440–00:16:41.680",
+      "start_sec": 977,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=977s"
+    },
+    {
+      "claim_id": "C10",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "不仅外壳界面是 UX，模型本身也有 UX——它的透明度、沟通方式以及会反问你什么问题，全都属于产品体验的一部分。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P58",
+      "excerpt": "it's also important to think about the model as having a UX also",
+      "condition": "嘉宾提出“模型即 UX”的产品观。",
+      "time": "00:17:03.519–00:17:26.240",
+      "start_sec": 1023,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1023s"
+    },
+    {
+      "claim_id": "C11",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "模型 PM 与研究团队协作的方式，是结合用户反馈先定义“好的 Gemini 行为规范（spec）”，再将其转成评测细则（rubrics）、训练数据与奖励模型（reward modeling）。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P62",
+      "excerpt": "that to rubrics right that we can then evaluate the model on to be able to translate that into data",
+      "condition": "嘉宾拆解 PM 如何落地模型人格与行为优化（结合 P61）。",
+      "time": "00:18:15.840–00:18:32.080",
+      "start_sec": 1095,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1095s"
+    },
+    {
+      "claim_id": "C12",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "当任何人都能极易把东西造出来时，“做出真正优秀的产品”反而成为稀缺价值——品味（taste）以及从噪音中提炼信号和洞察的能力，让好 PM 再度走红（PM ascendance）。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P71",
+      "excerpt": "when you can build anything and you can build anything so easily, building something great actually is now a a unique value ad",
+      "condition": "嘉宾解释 AI 时代 PM 价值回升的第一重原因。",
+      "time": "00:20:25.280–00:20:55.120",
+      "start_sec": 1225,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1225s"
+    },
+    {
+      "claim_id": "C13",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "极速构建若缺乏清晰度与结构只会制造混乱；能凝聚共识、把混沌变成秩序的人在多产品组织里愈发关键。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P73",
+      "excerpt": "speed can basically introduce chaos uh if you're not actually able to kind of bring clarity to that and bring structure to that.",
+      "condition": "嘉宾补充 PM 价值回升的第二重原因（结合 P72）。",
+      "time": "00:21:16.320–00:21:44.640",
+      "start_sec": 1276,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1276s"
+    },
+    {
+      "claim_id": "C14",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "如今招聘研究型 PM 最看重三点：每天亲自玩模型并有自己独立判断（vibes）、愿意卷起袖子钻进数据写评测（evals），以及在每两周就变天的环境里保持敏捷、敢于推翻两个月前的路线图。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P74",
+      "excerpt": "I want PMs who have an opinion um who are playing with these models every day",
+      "condition": "嘉宾分享当前招聘 PM 的核心画像（结合 P75–P77）。",
+      "time": "00:21:42.159–00:22:14.320",
+      "start_sec": 1302,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1302s"
+    },
+    {
+      "claim_id": "C15",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "写第一个 eval 不必追求庞大基准：先从 5 到 20 条能拉出模型差异的提示词做起，甚至先由你自己充当评分员（rater）来界定“什么是好”，先建立清晰标准再谈规模化。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P79",
+      "excerpt": "I think for me a big thing is start with even just five prompts, right?",
+      "condition": "嘉宾给 PM 的评测入门实操建议（结合 P80–P82）。",
+      "asr_correction_note": "YouTube 自动字幕在 P81 中将 'rater' 误识为 'raider'。",
+      "time": "00:23:20.240–00:23:46.400",
+      "start_sec": 1400,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1400s"
+    },
+    {
+      "claim_id": "C16",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "培养模型体感（vibes）的窍门不是漫无目的闲聊，而是挑你真心在乎且模型已显露“微光（glimmers of light）”却尚不完美的任务反复压测，观察不同模型的解法差异。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P85",
+      "excerpt": "you ideally want to stress test the model on things that you are excited about",
+      "condition": "嘉宾回应如何建立对新模型演进的直觉（结合 P86–P87）。",
+      "time": "00:25:12.400–00:25:39.200",
+      "start_sec": 1512,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1512s"
+    },
+    {
+      "claim_id": "C17",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "早期业界沿用的 Fitzpatrick 6 色肤色量表原本是为医疗场景设计的，严重偏向浅肤色，根本无法代表全球多元肤色人群。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P91",
+      "excerpt": "it was built for like healthcare purposes. And so, it actually skewed extremely light skin tone",
+      "condition": "嘉宾回顾负责任 AI 期间发现旧评测基准失真的经过（结合 P90）。",
+      "time": "00:27:24.400–00:27:47.039",
+      "start_sec": 1644,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1644s"
+    },
+    {
+      "claim_id": "C18",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "Google 与哈佛大学 Ellis Monk 教授合作，引入其基于多年人类学与社会学研究构建的 10 色 Monk 肤色量表，重构产品与模型评测体系，直接改进了 Pixel 相机与图像生成表现。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P92",
+      "excerpt": "he had a scale of 10 skin tones that he had built through a number of user interviews and uh research",
+      "condition": "嘉宾介绍 Monk 10 色量表的引入与业务落地（结合 P93）。",
+      "time": "00:27:44.960–00:28:13.919",
+      "start_sec": 1664,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1664s"
+    },
+    {
+      "claim_id": "C19",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "现代评测必须做端到端整体视角：不仅测模型本身，还要评估“裁判模型（judge）”本身是否靠谱，并把线上生产栈、安全过滤器和服务部署层（如音频的自然度与语调）一并纳入评测。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P95",
+      "excerpt": "The quality of the judge also matters, right?",
+      "condition": "嘉宾延伸出的现代 AI 评测通用法则（结合 P96–P97）。",
+      "time": "00:28:37.919–00:29:02.320",
+      "start_sec": 1717,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1717s"
+    },
+    {
+      "claim_id": "C20",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "12 年前她在斯坦福跟随 Michael Bernstein 教授研究基于众包的“闪聚团队（flash teams）”——按需瞬间拉起、用完即解散的专长协作编排，如今这套编排原则正直接映射到多智能体与子智能体系统。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P103",
+      "excerpt": "you can spin up a team and spin it down and make it extremely efficient for both the individuals in the team and yourself.",
+      "condition": "嘉宾回顾早年学术研究与当下 Agent 蜂群的共鸣（结合 P101–P104）。",
+      "time": "00:31:45.600–00:32:09.760",
+      "start_sec": 1905,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1905s"
+    },
+    {
+      "claim_id": "C21",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "与传统创业“只做当下完全跑通的 MVP”不同，AI 模型能力持续跃迁，产品设计必须主动纳入一部分“今天还没完全跑通”的前瞻特性。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P110",
+      "excerpt": "you want to actually build features that aren't necessarily always working today",
+      "condition": "嘉宾引出 60/20/20 法则的底层前提。",
+      "time": "00:33:38.640–00:34:07.200",
+      "start_sec": 2018,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=2018s"
+    },
+    {
+      "claim_id": "C22",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "她提出 60/20/20 组合原则（比例可灵活调整）：60% 确保今天就能稳定可用，20% 目前够用且不久后随模型升级会变惊艳，20% 押注已见“微光”但尚未完全攻克的突破性体验。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P111",
+      "excerpt": "60% of what you've built works now and your prototype is at least functional",
+      "condition": "嘉宾详解 60/20/20 投资组合式产品构建法（结合 P109、P112）。",
+      "time": "00:34:05.200–00:34:30.879",
+      "start_sec": 2045,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=2045s"
+    },
+    {
+      "claim_id": "C23",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "模型升级后必须定期重测旧有封装（harness），因为围绕旧模型搭的僵化规则不仅可能过时，甚至会束缚新模型本已具备的更强能力。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P122",
+      "excerpt": "hampering what you're getting out of the model out of a new model because you're trying to force fit it into your existing structure.",
+      "condition": "嘉宾谈如何防止产品架构反噬新模型（结合 P119）。",
+      "time": "00:36:32.960–00:36:45.280",
+      "start_sec": 2192,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=2192s"
+    },
+    {
+      "claim_id": "C24",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "对 Harness 最简洁的定义：它是包在模型外层的运行环境，由系统指令（system prompt）、工具（tools）、上下文数据（context）与技能（skills）共同组成。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P124",
+      "excerpt": "I think of a harness as like the wrapper around the model essentially, right?",
+      "condition": "嘉宾通俗解释“Harness”这一高频术语（结合 P125–P126）。",
+      "time": "00:36:56.960–00:37:21.359",
+      "start_sec": 2216,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=2216s"
+    },
+    {
+      "claim_id": "C25",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "提升团队 AI 能力的最佳路径是“给空间 + 共享技术 Skills”：例如安排两天脱产 PM 工作坊，让先跑通的人把日常提效工具沉淀成共享技能库，形成越用越自信的迭代飞轮，并养成“做两次的事先问 AI 能不能做”的习惯。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P136",
+      "excerpt": "that skill gets shared to others that builds more confidence that then leads to someone else building another skill or improving that skill",
+      "condition": "嘉宾介绍内部 PM 赋能机制（结合 P130–P131、P140–P141、P146）。",
+      "time": "00:39:59.760–00:40:17.119",
+      "start_sec": 2399,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=2399s"
+    },
+    {
+      "claim_id": "C26",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "被追问“为何 Google 还没把 Gmail/日历/文档做成杀手级个人 AI 助手”时，她坦承团队确实还有不少功课要做，并表示内部正在推进令人兴奋的新方案。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P152",
+      "excerpt": "I think you are right that like there is more work we need to do here on this front.",
+      "condition": "嘉宾坦率回应 Google 个人数据助手进展（结合 P151）。",
+      "time": "00:43:43.040–00:43:59.440",
+      "start_sec": 2623,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=2623s"
+    },
+    {
+      "claim_id": "C27",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "职业倦怠（burnout）并不单纯源于工时长，主要来自两处：反复折腾的混乱（churn and chaos）与毫无乐趣的机械杂活（grunt work）；若用 AI 剥离杂活、让人专注创造与思考，反而有助于缓解倦怠。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P161",
+      "excerpt": "I think it comes one from when you feel like there's churn and chaos.",
+      "condition": "嘉宾分享对高强度 AI 竞赛下职业倦怠成因的洞察（结合 P162–P163）。",
+      "time": "00:45:34.160–00:46:01.280",
+      "start_sec": 2734,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=2734s"
+    },
+    {
+      "claim_id": "C28",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "对抗职场“AI 垃圾文档（AI slop）”的核心原则是职责切分：由模型汇总数据（如发布两周后抓取看板、Twitter 与 Reddit 反馈），由人提供真正有价值的洞察。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P173",
+      "excerpt": "what you should be providing is the insight. What the model should be providing is the data.",
+      "condition": "嘉宾提出团队治理 AI 文档泛滥的清晰分工（结合 P171–P172）。",
+      "time": "00:48:50.800–00:49:17.200",
+      "start_sec": 2930,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=2930s"
+    },
+    {
+      "claim_id": "C29",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "AI 让 PM 的工作向前迈了一大步：不再只是写下需求清单（PRD）扔给研发和设计师，而是要靠原型、评测或数据分析为想法注入实质分量（heft）。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P178",
+      "excerpt": "no longer just writing down a set of requirements. Your job is actually going one step further to have some heft to that",
+      "condition": "嘉宾总结 AI 时代 PM 角色演进（结合 P176–P177）。",
+      "time": "00:50:48.000–00:51:02.160",
+      "start_sec": 3048,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=3048s"
+    },
+    {
+      "claim_id": "C30",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "快问快答推荐书单包括姜峯楠《呼吸》（Exhalation，探讨人与数字体关系）、皮克斯文化经典《创意公司》（Creativity, Inc.）以及轻松奇幻小说；最爱剧集《人生切割术》（Severance）；最常用非 Gemini AI 工具是因手腕劳损而依赖的语音输入工具 Wispr Flow。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P184",
+      "excerpt": "another that's maybe more kind of standard in PM uh circles is Creativity Inc., which I love.",
+      "condition": "嘉宾在快问快答环节的书单与工具推荐（结合 P182、P190、P192）。",
+      "asr_correction_note": "YouTube 自动字幕将 P192/P196 中的 'Wispr Flow' 识别为 'Whisper Flow'。",
+      "time": "00:52:17.280–00:52:44.480",
+      "start_sec": 3137,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=3137s"
+    },
+    {
+      "claim_id": "C31",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "她最常分享的人生信条是“主动寻找机缘（seek serendipity）”——通过走出舒适区、尝试新挑战，把自己放到更容易撞上好运的位置；课余她坚持跳印度古典舞并长期策划波特兰万人印度文化节，借此在高压前沿研发中保持内心平静。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P200",
+      "excerpt": "you should always try to put yourself in a position where you have the ability to get lucky.",
+      "condition": "嘉宾分享人生信条与保持定力的爱好（结合 P213–P215）。",
+      "time": "00:54:37.839–00:54:58.800",
+      "start_sec": 3277,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=3277s"
+    },
+    {
+      "claim_id": "C32",
+      "source_id": "lenny-tulsee-doshi",
+      "claim": "最后她呼吁听众真实试用 Gemini 4 Argon、音频/对话模型以及 Pixel 上的 Gboard 语音功能，并直接发来坦诚反馈。",
+      "speaker": "Tulsee Doshi",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "paragraph": "P220",
+      "excerpt": "use Gemini uh and use Argon um but also use use our smattering of products.",
+      "condition": "嘉宾结尾向听众发出的互动呼吁（结合 P221）。",
+      "time": "00:57:12.880–00:57:45.599",
+      "start_sec": 3432,
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=3432s"
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "tulsee-q01",
+      "locale": "zh",
+      "episode_order": 1,
+      "revision": 1,
+      "paragraph_range": [
+        9,
+        21
+      ],
+      "question": "Gemini 前沿模型版图里还有哪些被低估的产品？为什么说做模型 PM 像上“斯内普的魔药课”？",
+      "topic_tags": [
+        "模型PM",
+        "Gemini",
+        "模型体感",
+        "魔药课"
+      ],
+      "core_answer": "除 Gemini 外，她还掌管生成媒体（Nano Banana、Lyria）、开源 Gemma 与音频/对话模型；前沿模型不像传统软件那样按需求文档确定交付，而是像斯内普的魔药课——PM 既要精心设定输入与评测，更要在模型出炉后读懂其意料之外的“魔法”与体感（vibes）。",
+      "discussion_points": [
+        {
+          "point": "模型版图覆盖 Gemini、生成媒体、开源 Gemma 以及常被忽略的音频/对话/TTS/翻译模型。",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "模型训练兼具科学与不可预测性，PM 不能只管输入目标，还要发现出炉后的独特闪光点。",
+          "claim_ids": [
+            "C2",
+            "C3"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "like Snape's potions class, right? So you can put all the ingredients in and you should be thoughtful about what you expect",
+        "paragraph": "P15",
+        "speaker": "Tulsee Doshi",
+        "translation": "这有点像斯内普的魔药课：你可以把所有原料放进去并认真规划预期，但也要做好迎接意料之外魔法的准备。"
+      },
+      "boundary_note": "嘉宾未披露模型训练的具体参数规模或内部评测分数；自动字幕将 Lyria 误识为 Liria。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "01:15–05:31",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=75s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q01",
+      "locale": "en",
+      "episode_order": 1,
+      "revision": 1,
+      "paragraph_range": [
+        9,
+        21
+      ],
+      "question": "What models sit under her umbrella—and why is model PMing like 'Snape's potions class'?",
+      "topic_tags": [
+        "model-pm",
+        "gemini",
+        "model-vibes",
+        "snapes-potions"
+      ],
+      "core_answer": "Beyond Gemini, her portfolio covers GenMedia (Nano Banana, Lyria), open Gemma models, and audio/dialogue/TTS models. Unlike deterministic software, model PMing resembles Snape's potions class: you set intentional inputs and evals, then read the surprising 'magic' and vibes that emerge on the other side.",
+      "discussion_points": [
+        {
+          "point": "Portfolio spans Gemini, GenMedia, Gemma open models, and under-discussed audio/dialogue models.",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "point": "Model training mixes rigorous monitoring with emergent surprises, requiring PMs to shape both inputs and emergent strengths.",
+          "claim_ids": [
+            "C2",
+            "C3"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "like Snape's potions class, right? So you can put all the ingredients in and you should be thoughtful about what you expect",
+        "paragraph": "P15",
+        "speaker": "Tulsee Doshi",
+        "translation": null
+      },
+      "boundary_note": "No internal training hyperparameters or benchmark tables are disclosed; captions transcribed 'Lyria' as 'Liria'.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "01:15–05:31",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=75s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q02",
+      "locale": "zh",
+      "episode_order": 2,
+      "revision": 1,
+      "paragraph_range": [
+        25,
+        35
+      ],
+      "question": "外界觉得 Google 有时落后于头部竞品，Google 内部真正的 AI 竞争战略是什么？",
+      "topic_tags": [
+        "Google全栈战略",
+        "Gemini 4 Argon",
+        "帕累托前沿"
+      ],
+      "core_answer": "Google 的底牌是“全栈 + 双轨”：一方面凭 Gemini 4 Argon 正面争夺最前沿智力桂冠，另一方面打通硬件、模型到十亿级终端产品，并沿成本与质量的帕累托曲线提供适配搜索、编程到安全防御的多档模型。",
+      "discussion_points": [
+        {
+          "point": "从芯片硬件、基础模型到十余款十亿级用户产品，全栈打通形成完整反馈闭环。",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "point": "既不放弃前沿第一阵营（Gemini 4 Argon），也在成本-质量帕累托曲线上覆盖多元场景。",
+          "claim_ids": [
+            "C5"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "build models across this paro curve of cost to quality that can serve different users at different points in their lifestyle.",
+        "paragraph": "P28",
+        "speaker": "Tulsee Doshi",
+        "translation": "沿着成本与质量的帕累托曲线构建不同档位模型，服务不同场景下的各类用户。"
+      },
+      "boundary_note": "嘉宾口头提到“约 14 款超十亿用户产品”并主动提醒需核实数字；未公开 Gemini 4 Argon 具体定价或跑分。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "06:35–10:23",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=395s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q02",
+      "locale": "en",
+      "episode_order": 2,
+      "revision": 1,
+      "paragraph_range": [
+        25,
+        35
+      ],
+      "question": "How does Google actually view its strategy in the frontier AI race?",
+      "topic_tags": [
+        "full-stack-ai",
+        "gemini-4-argon",
+        "pareto-frontier"
+      ],
+      "core_answer": "Google plays a full-stack, dual-track game: competing head-on at the frontier with Gemini 4 Argon while connecting hardware, models, and billion-user products across the cost-to-quality Pareto curve.",
+      "discussion_points": [
+        {
+          "point": "Full-stack integration spans custom hardware, models, and roughly 14 billion-user products (speaker notes stat should be verified).",
+          "claim_ids": [
+            "C4"
+          ]
+        },
+        {
+          "point": "Goal is winning the frontier conversation while also serving search, coding, and cyber-defense use cases across the Pareto curve.",
+          "claim_ids": [
+            "C5"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "build models across this paro curve of cost to quality that can serve different users at different points in their lifestyle.",
+        "paragraph": "P28",
+        "speaker": "Tulsee Doshi",
+        "translation": null
+      },
+      "boundary_note": "No Gemini 4 Argon pricing or benchmark figures are shared; captions rendered 'Pareto' as 'paro'.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "06:35–10:23",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=395s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q03",
+      "locale": "zh",
+      "episode_order": 3,
+      "revision": 1,
+      "paragraph_range": [
+        35,
+        47
+      ],
+      "question": "面对 AI 失控与网络攻击担忧，带过 6 年负责任 AI 团队的她为什么仍能保持谨慎乐观？",
+      "topic_tags": [
+        "AI安全",
+        "思维链监控",
+        "网络防御",
+        "负责任AI"
+      ],
+      "core_answer": "她的乐观不是盲目相信“一切会好”，而是来自落地中的两类硬措施：部署思维链监控器及时发现并拦截对齐偏移，以及把 AI 用于网络防御（如联合 Wiz 的 Scan for Good 帮医院修补真实漏洞）。",
+      "discussion_points": [
+        {
+          "point": "用监控器监测模型思维链（CoT），实时识别对齐偏移并介入，同时反哺模型改进。",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "point": "攻防并重：用 Gemini 4 与 Wiz 合作开展 Scan for Good，已帮医院发现并修补真实漏洞。",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "“通往乐观的路径恰恰是持续担忧并审慎追问”，安全必须嵌入训练到部署全链路。",
+          "claim_ids": [
+            "C8"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the path to optimism is through thinking about it um and being like very careful and very thoughtful and very intentional",
+        "paragraph": "P44",
+        "speaker": "Tulsee Doshi",
+        "translation": "通往乐观的路径，恰恰在于持续思考它，并极其审慎、周密且有意识地推进每一步。"
+      },
+      "boundary_note": "仅分享医院漏洞修补单个案例，未披露思维链监控器的具体拦截率或误报率。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "09:55–14:12",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=595s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q03",
+      "locale": "en",
+      "episode_order": 3,
+      "revision": 1,
+      "paragraph_range": [
+        35,
+        47
+      ],
+      "question": "After 6 years leading Responsible AI, how does she balance AI safety fears with optimism?",
+      "topic_tags": [
+        "ai-safety",
+        "cot-monitoring",
+        "cyber-defense",
+        "responsible-ai"
+      ],
+      "core_answer": "Her optimism is earned through intentional vigilance: deploying chain-of-thought monitors to catch misalignment and using AI defensively—like partnering with Wiz's Scan for Good to find and patch a real hospital vulnerability.",
+      "discussion_points": [
+        {
+          "point": "Chain-of-thought monitors detect misaligned actions early and feed insights back into model training.",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "point": "AI also hardens infrastructure—partnering with Wiz's Scan for Good to patch a hospital system vulnerability.",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "The path to optimism runs through staying worried, careful, and intentional at every stage.",
+          "claim_ids": [
+            "C8"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "the path to optimism is through thinking about it um and being like very careful and very thoughtful and very intentional",
+        "paragraph": "P44",
+        "speaker": "Tulsee Doshi",
+        "translation": null
+      },
+      "boundary_note": "Monitoring precision/recall metrics are not disclosed; auto-captions transcribed 'Wiz' as 'whiz'.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "09:55–14:12",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=595s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q04",
+      "locale": "zh",
+      "episode_order": 4,
+      "revision": 1,
+      "paragraph_range": [
+        48,
+        65
+      ],
+      "question": "AI 产品界面越来越复杂，该如何平衡极速上线与好 UX？什么是“模型即 UX”？",
+      "topic_tags": [
+        "AI产品UX",
+        "模型即UX",
+        "分层体验",
+        "行为规范"
+      ],
+      "core_answer": "一方面必须按人群做交互分层——十亿级大众入口（如 AI Mode）要极简可达，重度工具（如 Antigravity）可放开终端、IDE 与斜杠命令；另一方面更要把模型自身的沟通、透明度与追问方式当成 UX，写进规范、评测细则与奖励模型。",
+      "discussion_points": [
+        {
+          "point": "新形态值得持续探索（如 NotebookLM、Flow），但必须按用户层级区分大众简洁与专家深度。",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "point": "模型本身就是 UX：是否透明、如何表达、何时反问，直接决定使用体感。",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "point": "PM 与研究者协作，把理想行为沉淀为 spec、rubrics、训练数据与 reward modeling。",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "it's also important to think about the model as having a UX also",
+        "paragraph": "P58",
+        "speaker": "Tulsee Doshi",
+        "translation": "同样重要的是，要把模型本身也看作拥有一套 UX。"
+      },
+      "boundary_note": "嘉宾未公开 Gemini 模型行为规范（spec）的具体条目或内部 A/B 指标。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "14:09–19:23",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=849s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q04",
+      "locale": "en",
+      "episode_order": 4,
+      "revision": 1,
+      "paragraph_range": [
+        48,
+        65
+      ],
+      "question": "As AI UIs grow crowded, how do you balance shipping fast with UX—and what is 'Model as UX'?",
+      "topic_tags": [
+        "ai-ux",
+        "model-as-ux",
+        "segmented-ux",
+        "model-behavior"
+      ],
+      "core_answer": "Match form factor to audience—simple accessibility for billions in AI Mode versus terminal/IDE slash-command power in Antigravity—and treat the model's own transparency, voice, and clarifying questions as UX translated into specs, rubrics, and reward modeling.",
+      "discussion_points": [
+        {
+          "point": "Keep experimenting with new form factors (NotebookLM, Flow) while tailoring complexity to casual vs. power users.",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "point": "The model itself has a UX: transparency, communication style, and what clarifying questions it asks.",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "point": "PMs partner with researchers to convert 'what good looks like' into specs, rubrics, data, and reward models.",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "it's also important to think about the model as having a UX also",
+        "paragraph": "P58",
+        "speaker": "Tulsee Doshi",
+        "translation": null
+      },
+      "boundary_note": "Specific rubric items and internal A/B test results are not shared.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "14:09–19:23",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=849s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q05",
+      "locale": "zh",
+      "episode_order": 5,
+      "revision": 1,
+      "paragraph_range": [
+        66,
+        88
+      ],
+      "question": "为什么大家刚喊完“不需要 PM”，AI 反而让好 PM 突然更值钱？怎么练出 evals 与模型体感？",
+      "topic_tags": [
+        "PM复兴",
+        "产品品味",
+        "Mini Eval",
+        "模型体感"
+      ],
+      "core_answer": "当人人都能极快造出东西时，品味（从噪音中抓洞察）与把极速带来的混乱理顺成秩序变得无比稀缺；她招聘看重“体感 + 动手写 eval + 敏捷迭代”，并建议写 eval 先从 5–20 条提示词、自己当评分员起步，用真心在乎的任务压测模型体感。",
+      "discussion_points": [
+        {
+          "point": "构建太容易反而催生大量平庸与混乱，“做出好东西的品味”与“拉齐共识建立秩序”成核心稀缺力。",
+          "claim_ids": [
+            "C12",
+            "C13"
+          ]
+        },
+        {
+          "point": "招聘三大标准：天天玩模型有主见、肯卷袖子看数据写 eval、适应每两周洗牌的敏捷节奏。",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "point": "写 eval 别贪大：先拿 5–20 条能拉开模型差距的提示词，自己当 rater 明确“什么是好”。",
+          "claim_ids": [
+            "C15"
+          ]
+        },
+        {
+          "point": "练体感（vibes）要挑你真心热爱的任务，专盯模型“已显微光却未完美”的区间反复压测。",
+          "claim_ids": [
+            "C16"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "when you can build anything and you can build anything so easily, building something great actually is now a a unique value ad",
+        "paragraph": "P71",
+        "speaker": "Tulsee Doshi",
+        "translation": "当你几乎能轻而易举地造出任何东西时，“做出真正出色的东西”反而成了一种独特的核心价值。"
+      },
+      "boundary_note": "嘉宾坦言自己作为 PM 天然带有一定立场视角；未给出具体评分量表模板。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "19:21–26:37",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1161s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q05",
+      "locale": "en",
+      "episode_order": 5,
+      "revision": 1,
+      "paragraph_range": [
+        66,
+        88
+      ],
+      "question": "Why are PMs suddenly valuable again—and how do you build evals and model 'vibes' from scratch?",
+      "topic_tags": [
+        "pm-ascendance",
+        "taste",
+        "mini-evals",
+        "model-vibes"
+      ],
+      "core_answer": "When anyone can build fast, taste (pulling signal from noise) and turning speed-induced chaos into order become scarce. She hires PMs with strong daily model vibes, hands-on eval grit, and two-week agility—advising beginners to start with 5–20 prompts with yourself as rater.",
+      "discussion_points": [
+        {
+          "point": "Easy building creates noise and chaos, making product taste and consensus-building uniquely valuable.",
+          "claim_ids": [
+            "C12",
+            "C13"
+          ]
+        },
+        {
+          "point": "Top hiring traits: daily hands-on model opinions, willingness to inspect data/write evals, and agility as roadmaps reset.",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "point": "Skip giant benchmarks at first: build a 5–20 prompt mini eval with yourself as rater to clarify what 'good' means.",
+          "claim_ids": [
+            "C15"
+          ]
+        },
+        {
+          "point": "Build vibes by stress-testing tasks you genuinely care about where models show 'glimmers of light' but aren't perfect yet.",
+          "claim_ids": [
+            "C16"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "when you can build anything and you can build anything so easily, building something great actually is now a a unique value ad",
+        "paragraph": "P71",
+        "speaker": "Tulsee Doshi",
+        "translation": null
+      },
+      "boundary_note": "Speaker playfully acknowledges her own bias as a PM; concrete prompt-scoring rubrics are not shown.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "19:21–26:37",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1161s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q06",
+      "locale": "zh",
+      "episode_order": 6,
+      "revision": 1,
+      "paragraph_range": [
+        88,
+        97
+      ],
+      "question": "如果沿用多年的行业评测基准早就过时了怎么办？Monk 肤色量表与端到端评测带来什么启示？",
+      "topic_tags": [
+        "Monk肤色量表",
+        "评测重构",
+        "端到端评测",
+        "裁判模型"
+      ],
+      "core_answer": "当年沿用的 Fitzpatrick 6 色量表源自医疗且严重偏浅肤色，Google 与哈佛 Monk 教授合作改用 10 色量表重构评测，显著改善了 Pixel 相机与生图效果；同样，今天的 AI 评测必须端到端检查——包括裁判模型质量、生产安全过滤与音频服务层。",
+      "discussion_points": [
+        {
+          "point": "旧基准 Fitzpatrick 仅 6 色且面向医疗场景，无法代表全球多样肤色。",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "point": "引入哈佛 Ellis Monk 教授的 10 色量表重构评测，直接推动 Pixel 相机与图像生成优化。",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "point": "现代评测须有整体观：裁判模型（judge）本身准不准、线上过滤器与服务层都会改写最终用户体验。",
+          "claim_ids": [
+            "C19"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "The quality of the judge also matters, right?",
+        "paragraph": "P95",
+        "speaker": "Tulsee Doshi",
+        "translation": "裁判模型本身的质量同样至关重要，对吧？"
+      },
+      "boundary_note": "节目未披露 Pixel 相机或图像生成切换量表前后的量化指标增幅。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "26:16–29:53",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1576s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q06",
+      "locale": "en",
+      "episode_order": 6,
+      "revision": 1,
+      "paragraph_range": [
+        88,
+        97
+      ],
+      "question": "What happens when legacy eval benchmarks are outdated—and why do end-to-end evals matter?",
+      "topic_tags": [
+        "monk-skin-tone",
+        "eval-redesign",
+        "end-to-end-evals",
+        "llm-judge"
+      ],
+      "core_answer": "Replacing the healthcare-skewed 6-tone Fitzpatrick scale with Harvard Prof. Ellis Monk's 10-tone scale transformed Pixel camera and image-gen evals. Today, holistic evals must also audit judge quality, production safety filters, and serving layers like audio inflection.",
+      "discussion_points": [
+        {
+          "point": "The 6-tone Fitzpatrick scale was built for healthcare and skewed heavily toward light skin tones.",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "point": "Partnering with Harvard's Prof. Monk brought a research-backed 10-tone scale into Pixel and image-generation evals.",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "point": "Holistic evals must test judge quality, production mitigations, and serving stacks—especially for audio naturalness.",
+          "claim_ids": [
+            "C19"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "The quality of the judge also matters, right?",
+        "paragraph": "P95",
+        "speaker": "Tulsee Doshi",
+        "translation": null
+      },
+      "boundary_note": "Before/after accuracy percentages on Pixel camera or image generation are not reported.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "26:16–29:53",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1576s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q07",
+      "locale": "zh",
+      "episode_order": 7,
+      "revision": 1,
+      "paragraph_range": [
+        100,
+        108
+      ],
+      "question": "她 12 年前在斯坦福做的“闪聚团队”研究，为什么刚好预言了今天的 AI Agent 蜂群？",
+      "topic_tags": [
+        "闪聚团队",
+        "Agent蜂群",
+        "多智能体编排"
+      ],
+      "core_answer": "12 年前她在斯坦福研究的是如何把不同专长的众包人员按需瞬间编排成高效团队、任务结束即解散（flash teams）；如今把其中的“人”换成子智能体，这套动态分工与收放编排原则正重新派上用场。",
+      "discussion_points": [
+        {
+          "point": "当年在 mTurk 上探索按专长动态拉起并解散“闪聚团队”，如今正直接映射到多 Agent / 子 Agent 协同设计。",
+          "claim_ids": [
+            "C20"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "you can spin up a team and spin it down and make it extremely efficient for both the individuals in the team and yourself.",
+        "paragraph": "P103",
+        "speaker": "Tulsee Doshi",
+        "translation": "你可以按需瞬间拉起一支团队、完成后再解散，对团队成员和你自己都极其高效。"
+      },
+      "boundary_note": "嘉宾聚焦在协作编排原则的迁移，未对主持人提及的 Hugging Face 蜂群事件展开技术复盘。",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "30:39–33:15",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1839s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q07",
+      "locale": "en",
+      "episode_order": 7,
+      "revision": 1,
+      "paragraph_range": [
+        100,
+        108
+      ],
+      "question": "How does her 12-year-old Stanford 'flash teams' research map onto today's AI agent swarms?",
+      "topic_tags": [
+        "flash-teams",
+        "agent-swarms",
+        "multi-agent-orchestration"
+      ],
+      "core_answer": "Twelve years ago with Prof. Michael Bernstein, she studied spinning up specialized crowdsourced 'flash teams' on mTurk and spinning them down once done—coordination principles that now map directly onto orchestrating sub-agents.",
+      "discussion_points": [
+        {
+          "point": "Mobilizing specialized contributors briefly for a task and spinning down translates directly to sub-agent systems.",
+          "claim_ids": [
+            "C20"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "you can spin up a team and spin it down and make it extremely efficient for both the individuals in the team and yourself.",
+        "paragraph": "P103",
+        "speaker": "Tulsee Doshi",
+        "translation": null
+      },
+      "boundary_note": "Conceptual parallel rather than a technical postmortem of specific agent-swarm incidents.",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "30:39–33:15",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1839s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q08",
+      "locale": "zh",
+      "episode_order": 8,
+      "revision": 1,
+      "paragraph_range": [
+        109,
+        126
+      ],
+      "question": "模型每隔几周就升级，产品该提前多久去设计？什么是 60/20/20 法则与 Harness？",
+      "topic_tags": [
+        "60/20/20法则",
+        "Harness",
+        "前瞻产品设计"
+      ],
+      "core_answer": "别只按传统 MVP 思路做“今天全跑通”的功能，而是按 60/20/20 组合押注（60% 今天稳定可用、20% 接近好用且随下次模型升级爆发、20% 押注已有微光的远期魔法），并定期重测外层封装（Harness：系统指令 + 工具 + 上下文 + 技能），避免旧规则反噬新模型。",
+      "discussion_points": [
+        {
+          "point": "AI 能力持续跃迁，产品组合里必须有意预留今天尚未完全成熟的前瞻特性。",
+          "claim_ids": [
+            "C21"
+          ]
+        },
+        {
+          "point": "60% 当下稳妥交付 + 20% 近期随模型升级成熟 + 20% 押注“微光”级突破体验。",
+          "claim_ids": [
+            "C22"
+          ]
+        },
+        {
+          "point": "模型变强后要持续重测旧架构，避免僵化封装反而限制新模型发挥。",
+          "claim_ids": [
+            "C23"
+          ]
+        },
+        {
+          "point": "Harness 极简定义：包在模型外的运行环境 = 系统提示词 + 工具 + 上下文 + 技能。",
+          "claim_ids": [
+            "C24"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "I think of a harness as like the wrapper around the model essentially, right?",
+        "paragraph": "P124",
+        "speaker": "Tulsee Doshi",
+        "translation": "我把 Harness 理解为包在模型外层的封装与运行环境。"
+      },
+      "boundary_note": "嘉宾明确说明 60/20/20 的具体比例可灵活调整，核心在于组合思路而非僵化数字。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "33:14–37:34",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1994s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q08",
+      "locale": "en",
+      "episode_order": 8,
+      "revision": 1,
+      "paragraph_range": [
+        109,
+        126
+      ],
+      "question": "How far ahead of model capabilities should you build—and what are the 60/20/20 rule and a 'harness'?",
+      "topic_tags": [
+        "60-20-20-rule",
+        "model-harness",
+        "product-portfolio"
+      ],
+      "core_answer": "Instead of classic 'ship only what works today' MVPs, allocate 60% working now, 20% nearly there for near-future models, and 20% chasing 'glimmers of light'—while regularly retesting your harness (system prompt + tools + context + skills) so legacy wrappers don't throttle newer models.",
+      "discussion_points": [
+        {
+          "point": "Because models improve constantly, build features that don't all need to be 100% solved today.",
+          "claim_ids": [
+            "C21"
+          ]
+        },
+        {
+          "point": "Portfolio split: 60% functional today, 20% well-enough for near-term upgrades, 20% aspirational glimmers of light.",
+          "claim_ids": [
+            "C22"
+          ]
+        },
+        {
+          "point": "Continuously retest rigid wrappers as models advance so existing structure doesn't hamper new capabilities.",
+          "claim_ids": [
+            "C23"
+          ]
+        },
+        {
+          "point": "Harness in plain English: the operating wrapper around a model—system prompt, tools, context, and skills.",
+          "claim_ids": [
+            "C24"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "I think of a harness as like the wrapper around the model essentially, right?",
+        "paragraph": "P124",
+        "speaker": "Tulsee Doshi",
+        "translation": null
+      },
+      "boundary_note": "Tulsee notes the exact 60/20/20 percentages are fungible; it's a portfolio mindset rather than a rigid formula.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "33:14–37:34",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=1994s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q09",
+      "locale": "zh",
+      "episode_order": 9,
+      "revision": 1,
+      "paragraph_range": [
+        127,
+        179
+      ],
+      "question": "如何带 PM 团队真正用起 AI、避免职业倦怠，并治住泛滥的“AI 垃圾文档（AI slop）”？",
+      "topic_tags": [
+        "团队赋能",
+        "共享Skills",
+        "职业倦怠",
+        "反AI垃圾文档"
+      ],
+      "core_answer": "团队提效靠给脱产空间与共建共享技术 Skills 库；缓解倦怠靠消除混乱与机械杂活；治理 AI 垃圾文档的铁律是“人给洞察、AI 给数据”；而新时代 PM 的工作已不再是写完 PRD 就交差，必须靠原型、评测或数据拿出实质分量（heft）。",
+      "discussion_points": [
+        {
+          "point": "留出专享学习空间（如两天 PM 工作坊），把个人跑通的自动化沉淀为共享技术 Skills，形成飞轮。",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "point": "坦承 Google 在整合 Gmail/日历/文档做个人 AI 助手上还需加把劲，敬请期待。",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "point": "倦怠多源于折腾混乱与枯燥杂活而非单纯加班，用 AI 剥离杂活反而能释放创造乐趣。",
+          "claim_ids": [
+            "C27"
+          ]
+        },
+        {
+          "point": "反 AI slop 分工：AI 负责拉看板与社媒反馈数据，人类负责提供真正洞察；PM 要为想法提供原型/评测/数据分量。",
+          "claim_ids": [
+            "C28",
+            "C29"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "what you should be providing is the insight. What the model should be providing is the data.",
+        "paragraph": "P173",
+        "speaker": "Tulsee Doshi",
+        "translation": "你应该提供的是洞察，模型应该提供的是数据。"
+      },
+      "boundary_note": "嘉宾坦言如何长期可持续防止高强度团队倦怠仍在探索中；未透露 Google 个人数据助手的上线时间。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "37:31–51:18",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=2251s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q09",
+      "locale": "en",
+      "episode_order": 9,
+      "revision": 1,
+      "paragraph_range": [
+        127,
+        179
+      ],
+      "question": "How do you upskill PMs with AI, fight burnout, and stop workplace 'AI slop'?",
+      "topic_tags": [
+        "team-upskilling",
+        "shared-skills",
+        "burnout",
+        "anti-ai-slop"
+      ],
+      "core_answer": "Give teams dedicated breathing room and a shared repository of technical skills; fight burnout by cutting churn and grunt work; stop AI slop with 'humans provide insight, AI provides data'; and expect PMs to bring real heft via prototypes, evals, and data beyond static PRDs.",
+      "discussion_points": [
+        {
+          "point": "Dedicate space (like a 2-day PM workshop) and share technical skills across the team to trigger a confidence flywheel.",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "point": "Candidly agrees Google has more work to do on personal assistants over Gmail, Calendar, and Docs.",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "point": "Burnout stems heavily from chaos and unenjoyable grunt work, not hours alone—where AI automation can help.",
+          "claim_ids": [
+            "C27"
+          ]
+        },
+        {
+          "point": "Anti-slop rule: AI aggregates dashboards and social feedback while humans supply insight; PMs now deliver 'heft' beyond PRDs.",
+          "claim_ids": [
+            "C28",
+            "C29"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "what you should be providing is the insight. What the model should be providing is the data.",
+        "paragraph": "P173",
+        "speaker": "Tulsee Doshi",
+        "translation": null
+      },
+      "boundary_note": "No launch dates are given for upcoming Google personal-data AI products; burnout sustainability remains an ongoing work in progress.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "37:31–51:18",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=2251s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q10",
+      "locale": "zh",
+      "episode_order": 10,
+      "revision": 1,
+      "paragraph_range": [
+        180,
+        221
+      ],
+      "question": "快问快答：她的私藏书单、最爱 AI 工具、人生信条与高压下的定力秘诀是什么？",
+      "topic_tags": [
+        "快问快答",
+        "Wispr Flow",
+        "主动寻找机缘",
+        "印度古典舞"
+      ],
+      "core_answer": "书单涵盖《呼吸》与《创意公司》，因手腕劳损重度使用语音工具 Wispr Flow，信奉“主动寻找机缘（seek serendipity）”走出舒适区，并靠跳印度古典舞与组织波特兰万人印度文化节在前沿竞赛中找回专注与平静。",
+      "discussion_points": [
+        {
+          "point": "推荐姜峯楠《呼吸》、皮克斯《创意公司》、剧集《人生切割术》以及语音输入工具 Wispr Flow。",
+          "claim_ids": [
+            "C30"
+          ]
+        },
+        {
+          "point": "信条是“主动寻找机缘”，靠走出舒适区提高撞见好运的概率；跳印度古典舞让她彻底切换大脑专注当下。",
+          "claim_ids": [
+            "C31"
+          ]
+        },
+        {
+          "point": "欢迎听众试用 Gemini 4 Argon、音频模型与 Pixel Gboard 语音功能并直接给坦诚反馈。",
+          "claim_ids": [
+            "C32"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "you should always try to put yourself in a position where you have the ability to get lucky.",
+        "paragraph": "P200",
+        "speaker": "Tulsee Doshi",
+        "translation": "主动寻找机缘——你应该总是把自己放到更有可能撞见好运的位置上。"
+      },
+      "boundary_note": "快问快答个人偏好分享，属于个人经验与生活方式而非普适方法论。",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "51:16–58:03",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=3076s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    },
+    {
+      "card_id": "tulsee-q10",
+      "locale": "en",
+      "episode_order": 10,
+      "revision": 1,
+      "paragraph_range": [
+        180,
+        221
+      ],
+      "question": "Lightning round: What books, AI tools, life motto, and off-work practices keep her grounded?",
+      "topic_tags": [
+        "lightning-round",
+        "wispr-flow",
+        "seek-serendipity",
+        "classical-dance"
+      ],
+      "core_answer": "She recommends Ted Chiang's Exhalation and Creativity, Inc., relies on Wispr Flow for wrist strain, lives by 'seek serendipity' by stepping outside her comfort zone, and stays calm through classical Indian dance and directing Portland's 10,000+ India Festival.",
+      "discussion_points": [
+        {
+          "point": "Favorites: Exhalation, Creativity, Inc., Severance, and Wispr Flow for voice dictation.",
+          "claim_ids": [
+            "C30"
+          ]
+        },
+        {
+          "point": "Motto: 'seek serendipity'—put yourself where luck can find you; classical Indian dance resets her mind.",
+          "claim_ids": [
+            "C31"
+          ]
+        },
+        {
+          "point": "Asks listeners to try Gemini 4 Argon, audio models, and Gboard voice features and share candid feedback.",
+          "claim_ids": [
+            "C32"
+          ]
+        }
+      ],
+      "key_quote": {
+        "excerpt": "you should always try to put yourself in a position where you have the ability to get lucky.",
+        "paragraph": "P200",
+        "speaker": "Tulsee Doshi",
+        "translation": null
+      },
+      "boundary_note": "Personal lightning-round favorites rather than systematic frameworks.",
+      "narrative_potential": "low",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "time_range": "51:16–58:03",
+      "jump_url": "https://www.youtube.com/watch?v=qGf2Yvan4Wg&t=3076s",
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "tulsee-pm-ascendance",
+      "locale": "zh",
+      "series_order": 1,
+      "revision": 1,
+      "source_question_ids": [
+        "tulsee-q05",
+        "tulsee-q09"
+      ],
+      "topic_tags": [
+        "PM复兴",
+        "产品品味",
+        "Mini Eval",
+        "反AI垃圾文档"
+      ],
+      "core_question": "大家刚喊完“AI 时代不需要 PM”，为什么好 PM 反而突然更值钱？怎么避开 AI 垃圾文档陷阱？",
+      "editorial_title": "从“不需要 PM”到 PM 突然更值钱：品味、秩序与防 AI Slop 的黄金分工",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "AI 让写代码和出原型门槛暴跌，行业一度流行“不再需要 PM”。",
+          "body": "过去一年科技圈热议一种论调：既然用 AI 谁都能迅速把原型和功能做出来，似乎不再需要产品经理这个角色，直接动手全造一遍就行。",
+          "claim_ids": [
+            "C12"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "人人都能狂造，结果却堆出大量没人用的功能与读不完的 AI 垃圾文档。",
+          "body": "极速构建很快暴露出反噬：团队一方面造出大量无人问津的平庸产物，另一方面在组织内疯狂产出冗长的 AI 文档（AI slop）与混乱，逼得大家花海量时间筛噪音。",
+          "claim_ids": [
+            "C12",
+            "C13",
+            "C28"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "只写需求清单的旧 PM 确已过时，但没有清晰度与品味，速度只会制造混沌。",
+          "body": "冲突在于两头受压：只会写一纸 PRD 甩给研发和设计师的传统 PM 确实失去价值；可如果彻底不要 PM，极快的构建速度又会演变成缺乏方向与共识的失控混乱。",
+          "claim_ids": [
+            "C13",
+            "C29"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Tulsee 亮出新标准：品味定方向、5–20 条 mini eval 验真、人给洞察 AI 给数据。",
+          "body": "Tulsee Doshi 指出好 PM 正迎来价值回升（PM ascendance），但打法已彻底换代：用品味从噪音里抓出真洞察、把混沌收拢为共识，亲自用 5–20 条提示词写 mini eval、做原型为想法注入实质分量（heft），并严守“模型汇数据、人类给洞察”的分工红线。",
+          "claim_ids": [
+            "C14",
+            "C15",
+            "C28",
+            "C29"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "团队再把个人提效工具沉淀成共享 Skills，用 AI 剥离杂活专注创造。",
+          "body": "在组织层面，她还用脱产工作坊与共享技术 Skills 库带团队建立信心，让 AI 接手机械杂活以减轻倦怠（节目未给出量化产出数据）。编辑判断：AI 淘汰的不是产品经理，而是“不碰模型、不看数据、只搬运需求”的旧式传话筒。",
+          "claim_ids": [
+            "C25",
+            "C27"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "series_id": "tulsee-gemini-pm-ascendance",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "tulsee-pm-ascendance",
+      "locale": "en",
+      "series_order": 1,
+      "revision": 1,
+      "source_question_ids": [
+        "tulsee-q05",
+        "tulsee-q09"
+      ],
+      "topic_tags": [
+        "pm-ascendance",
+        "taste",
+        "mini-evals",
+        "anti-ai-slop"
+      ],
+      "core_question": "After everyone declared 'we don't need PMs anymore,' why did strong PMs suddenly become more valuable—and how do they beat AI slop?",
+      "editorial_title": "PM Ascendance: Taste, Order, Mini Evals, and the 'Human Insight / AI Data' Rule",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Once AI made coding and prototyping effortless, tech Twitter loudly declared that product managers were obsolete.",
+          "body": "As AI coding tools lowered the cost of building anything, a popular narrative took hold: anyone can just build everything directly—why keep PMs in the loop?",
+          "claim_ids": [
+            "C12"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Effortless building flooded teams with features nobody wanted, organizational chaos, and endless AI-written doc slop.",
+          "body": "Hyper-fast building quickly revealed a snag: teams shipped piles of unused features, speed bred chaos across products, and inboxes filled up with verbose AI-generated docs nobody wanted to read.",
+          "claim_ids": [
+            "C12",
+            "C13",
+            "C28"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Static PRD writers really are outdated—yet without taste and clarity, raw velocity just compounds noise.",
+          "body": "Teams hit a twin bind: PMs who merely hand off text requirements to engineers are no longer enough, yet dropping PM leadership altogether turns raw building speed into fragmented noise.",
+          "claim_ids": [
+            "C13",
+            "C29"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Tulsee defines the new bar: sharp taste, 5–20 prompt mini evals, real prototype heft, and 'humans give insight, AI gives data.'",
+          "body": "Tulsee Doshi explains this 'PM ascendance': great PMs now win by bringing taste (signal from noise), turning chaos into consensus, running scrappy 5–20 prompt mini evals, backing ideas with real heft (prototypes and data), and enforcing one anti-slop line—models assemble data while humans supply insight.",
+          "claim_ids": [
+            "C14",
+            "C15",
+            "C28",
+            "C29"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Pairing shared internal technical skills with AI-cleared grunt work turns velocity into sustainable creativity.",
+          "body": "At the org level, dedicated workshops and shared PM skill repositories build team confidence while stripping out burnout-inducing grunt work (no team productivity metrics are cited). Editorial inference: AI didn't kill product management—it killed passive spec-passing.",
+          "claim_ids": [
+            "C25",
+            "C27"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "series_id": "tulsee-gemini-pm-ascendance",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "tulsee-60-20-20-harness",
+      "locale": "zh",
+      "series_order": 2,
+      "revision": 1,
+      "source_question_ids": [
+        "tulsee-q08"
+      ],
+      "topic_tags": [
+        "60/20/20法则",
+        "Harness",
+        "AI产品战略"
+      ],
+      "core_question": "底模每两周都在变强，AI 产品经理该按“今天能用”还是“未来能力”做设计？旧封装怎么不反噬新模型？",
+      "editorial_title": "60/20/20 前瞻构建法则：AI 产品如何既在今天可用，又不错过下一代模型红利？",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "传统创业金科玉律是“做个当下跑通的 MVP”，但 AI 底模每周都在跃迁。",
+          "body": "传统软件产品经理习惯的铁律是“只做今天就能稳定跑通的最小可行产品（MVP）”；但在 AI 时代，今天的能力边界往往几周后就被新一代模型彻底改写。",
+          "claim_ids": [
+            "C21"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "纯赌未来会今天用不了，纯按今天做又容易把产品锁死在僵化封装里。",
+          "body": "这让 AI 团队进退两难：盲目押注三个月后的模型能力，眼下根本交付不了可用体验；可如果死磕今天模型的局限、在外面套满刚性规则，模型升级后整套架构又瞬间过时。",
+          "claim_ids": [
+            "C21",
+            "C23"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "连模型团队自己都难精准预测 3 个月后的能力，旧 Harness 更可能拖累新模型。",
+          "body": "Tulsee 坦言，哪怕身处前沿模型团队内部也很难拍胸脯预测三个月后模型到底有多强；更糟的是，许多客户为旧模型搭的僵化封装（harness），到了新模型时代反而会束手束脚、压低产出上限。",
+          "claim_ids": [
+            "C23",
+            "C24"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "她提出 60/20/20 组合押注，把抽象的时间预测换成可观察的“微光”分层。",
+          "body": "Tulsee 给出的实用解法是 60/20/20 产品组合：60% 确保今天稳定可用、撑起当下价值；20% 现在勉强够用、下代模型一到就能大放异彩；最后 20% 专门投给已看见“微光（glimmers of light）”的前沿魔法体验，让产品自然随模型一起长大。",
+          "claim_ids": [
+            "C22"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "定期重测 Harness（提示词+工具+上下文+技能），敢于删掉过时拐杖。",
+          "body": "同时她建议每逢底模升级就重测外层 Harness（系统指令、工具、上下文与技能组合），果断移除不再需要的强行约束（节目强调 60/20/20 比例可灵活调整）。编辑判断：把产品路线图当成三层风险组合并定期给 Harness 做减法，才是穿越模型迭代周期的稳健策略。",
+          "claim_ids": [
+            "C23",
+            "C24"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "series_id": "tulsee-gemini-pm-ascendance",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "tulsee-60-20-20-harness",
+      "locale": "en",
+      "series_order": 2,
+      "revision": 1,
+      "source_question_ids": [
+        "tulsee-q08"
+      ],
+      "topic_tags": [
+        "60-20-20-rule",
+        "model-harness",
+        "ai-product-strategy"
+      ],
+      "core_question": "When foundation models jump every few weeks, should you build for today or tomorrow—and how do you keep your harness from holding models back?",
+      "editorial_title": "The 60/20/20 Rule: Shipping AI Products That Work Today and Scale With Tomorrow's Models",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Classic startup wisdom says 'build an MVP that works today'—but AI models evolve on a biweekly clock.",
+          "body": "Traditional product discipline focuses strictly on shipping features that work reliably right now. In AI, however, the capabilities you build against today will not be the capabilities available next quarter.",
+          "claim_ids": [
+            "C21"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Betting only on future models breaks today's UX, while over-engineering for today's limits locks you into brittle wrappers.",
+          "body": "Teams get trapped between two extremes: building solely for hypothetical future models leaves users with broken software today, while hard-coding workarounds around today's quirks creates rigid wrappers that age poorly.",
+          "claim_ids": [
+            "C21",
+            "C23"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Even model leads can't pinpoint where models will be in 3 months—and rigid harnesses can actively handicap newer models.",
+          "body": "Tulsee admits even insiders struggle to predict exact capabilities three months out. Worse, customers who force-fit newer, stronger models into rigid legacy harnesses often throttle what the upgraded model can do.",
+          "claim_ids": [
+            "C23",
+            "C24"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Use a 60/20/20 portfolio instead: 60% working now, 20% near-ready, and 20% chasing 'glimmers of light.'",
+          "body": "Rather than guessing calendar dates, Tulsee proposes a 60/20/20 bet portfolio: 60% working reliably today, 20% good enough that near-term model upgrades will make it shine, and 20% aspirational bets where you already see 'glimmers of light.'",
+          "claim_ids": [
+            "C22"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Keep retesting your harness (prompt + tools + context + skills) and strip out crutches the new model no longer needs.",
+          "body": "With a harness defined simply as the wrapper of system instructions, tools, context, and skills, regularly retesting it ensures your product grows alongside the model (she notes exact percentages are fungible). Editorial inference: portfolio roadmapping plus periodic harness pruning beats guessing model release dates.",
+          "claim_ids": [
+            "C23",
+            "C24"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "series_id": "tulsee-gemini-pm-ascendance",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "tulsee-monk-skin-tone-eval",
+      "locale": "zh",
+      "series_order": 3,
+      "revision": 1,
+      "source_question_ids": [
+        "tulsee-q06"
+      ],
+      "topic_tags": [
+        "Monk肤色量表",
+        "评测陷阱",
+        "端到端评测"
+      ],
+      "core_question": "为什么跑了很久的行业标准评测，反而会悄悄骗过你的团队？从肤色量表重构看现代 AI 评测怎么改？",
+      "editorial_title": "当行业老基准悄悄骗了你：从 6 色 Fitzpatrick 到 10 色 Monk 的评测重构课",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "做影像与生成模型时，行业早期默认沿用现成的 Fitzpatrick 6 色量表做评测。",
+          "body": "在负责任 AI 团队研究相机与图像模型的肤色还原时，Google 早期和行业一样，直接沿用了现成且广为人知的 6 色 Fitzpatrick 量表来给产品效果打分。",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "深挖才发现这把尺子根本是为医疗设计的，严重偏向浅肤色且覆盖不全。",
+          "body": "团队拆解后发现致命隐患：Fitzpatrick 量表原本是为皮肤医疗场景设计的，不仅只有 6 档，而且刻度严重向浅肤色倾斜，拿它衡量面向全球用户的消费电子与生图模型天然失真。",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "如果继续用歪掉的尺子刷高分，模型在真实多元用户面前依然会翻车。",
+          "body": "这意味着哪怕评测面板全线飘绿，也只说明模型在旧尺子上考了高分，却掩盖了真实世界多元用户的糟糕体验；换尺子又意味着必须推倒重做整套评测体系。",
+          "claim_ids": [
+            "C17",
+            "C18"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "联合哈佛 Monk 教授引入 10 色量表重构评测，直接拉升 Pixel 相机与生图质量。",
+          "body": "团队主动找来哈佛大学人类学与社会学学者 Ellis Monk 教授，把他多年田野访谈沉淀的 10 色肤色量表纳入核心评测，全面改写了评估方式，实打实改进了 Pixel 相机和图像生成产品的肤色表现。",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "延伸到今天：不仅要审计基准，还要端到端审计裁判模型、过滤器与服务层。",
+          "body": "Tulsee 将这一教训升级为今天的通用评测观：裁判模型（judge）本身是否准确、线上安全过滤器与音频服务栈都会改写最终体验，必须端到端一起测（节目未披露量化增幅）。编辑判断：当你觉得模型分数高但用户不买账时，先怀疑你的尺子和裁判，而不只怀疑模型。",
+          "claim_ids": [
+            "C19"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "series_id": "tulsee-gemini-pm-ascendance",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "tulsee-monk-skin-tone-eval",
+      "locale": "en",
+      "series_order": 3,
+      "revision": 1,
+      "source_question_ids": [
+        "tulsee-q06"
+      ],
+      "topic_tags": [
+        "monk-skin-tone",
+        "eval-pitfalls",
+        "end-to-end-evals"
+      ],
+      "core_question": "Why can a widely trusted legacy benchmark quietly mislead your team—and what does modern holistic eval require?",
+      "editorial_title": "When Your Benchmark Lies: Rebuilding Evals From 6-Tone Fitzpatrick to 10-Tone Monk",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Early computer-vision and image-model teams defaulted to the standard 6-tone Fitzpatrick scale to grade skin-tone accuracy.",
+          "body": "While leading Responsible AI efforts on skin-tone representation, Tulsee's team started where the industry stood: evaluating products against the established six-tone Fitzpatrick scale.",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "A closer look revealed Fitzpatrick was built for healthcare and skewed heavily toward lighter skin tones.",
+          "body": "Digging into the ruler itself exposed a deep flaw: Fitzpatrick had been designed for clinical dermatology, skewing sharply toward light skin tones and failing to represent global diversity.",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Optimizing a skewed yardstick produces green dashboards while still failing real users around the world.",
+          "body": "Keeping the familiar benchmark meant teams could hit every target on paper while missing how global users actually experienced Pixel cameras and image generation—yet replacing it required rebuilding evaluations from the ground up.",
+          "claim_ids": [
+            "C17",
+            "C18"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Google partnered with Harvard's Prof. Ellis Monk to adopt a research-backed 10-tone scale across Pixel and image gen.",
+          "body": "Collaborating with Harvard sociologist Prof. Ellis Monk, Google integrated his interview-backed 10-tone Monk Skin Tone scale into product and model evaluations, directly improving Pixel camera and image-generation representation.",
+          "claim_ids": [
+            "C18"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Today's lesson goes further: audit your LLM judge, production safety filters, and serving stack end to end.",
+          "body": "Tulsee generalizes the lesson to modern AI: judge quality, production mitigations, and serving pipelines (crucial for audio naturalness) all shape real user experience and must be evaluated holistically (exact percentage gains are not cited). Editorial inference: when evals look great but users disagree, audit the ruler and the judge first.",
+          "claim_ids": [
+            "C19"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "lenny-tulsee-doshi",
+      "status": "draft",
+      "series_id": "tulsee-gemini-pm-ascendance",
+      "curated_tag": null,
+      "reviewer": null,
+      "reviewed_at": null,
+      "updated_at": "2026-12-09T12:38:29+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "C1: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P10)",
+    "C2: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P15)",
+    "C3: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P20)",
+    "C4: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P27)",
+    "C5: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P28)",
+    "C6: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P38)",
+    "C7: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P41)",
+    "C8: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P44)",
+    "C9: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P55)",
+    "C10: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P58)",
+    "C11: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P62)",
+    "C12: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P71)",
+    "C13: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P73)",
+    "C14: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P74)",
+    "C15: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P79)",
+    "C16: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P85)",
+    "C17: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P91)",
+    "C18: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P92)",
+    "C19: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P95)",
+    "C20: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P103)",
+    "C21: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P110)",
+    "C22: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P111)",
+    "C23: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P122)",
+    "C24: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P124)",
+    "C25: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P136)",
+    "C26: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P152)",
+    "C27: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P161)",
+    "C28: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P173)",
+    "C29: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P178)",
+    "C30: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P184)",
+    "C31: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P200)",
+    "C32: speaker 'Tulsee Doshi' is inferred from unlabeled transcript (P220)"
+  ],
+  "transcript_sha256": "90b1fe52a4a2e5ce5a1d787afcff7890d4a3e355606dee275d8f9c38c219e233",
+  "library_meta": {
+    "episode_slug": "lenny-tulsee-doshi",
+    "added_at": "2026-12-09T12:39:01+00:00",
+    "week": "2026-W50",
+    "editor_note": "Gemini 产品负责人 Tulsee Doshi：AI 时代为何 PM 突然更值钱、60/20/20 前瞻构建法则、5–20 条 mini eval 入门与防 AI slop 的「人给洞察、AI 给数据」原则。",
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "source_run": "lenny-tulsee-doshi-full-r1"
+  }
+}

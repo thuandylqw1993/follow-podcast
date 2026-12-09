@@ -1,0 +1,817 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       TOOLBAR       阶段与语言切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini) · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1a1917;     /* 主文字 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片边框 */
+  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
+  --accent-soft: #eff6ff;      /* 主强调浅底 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.35rem;       /* 故事卡标题字号 */
+  --body-size: 0.96rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #121211;
+    --bg-card: #1c1b19;
+    --bg-subtle: #252420;
+    --bg-pill: #2c2a26;
+    --text-primary: #f5f3ee;
+    --text-secondary: #b8b2a8;
+    --text-muted: #8e887e;
+    --border-color: #312f2a;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --pot-high-bg: #14532d;
+    --pot-high-fg: #bbf7d0;
+    --pot-medium-bg: #78350f;
+    --pot-medium-fg: #fde68a;
+    --pot-low-bg: #292524;
+    --pot-low-fg: #d6d3d1;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #121211;
+  --bg-card: #1c1b19;
+  --bg-subtle: #252420;
+  --bg-pill: #2c2a26;
+  --text-primary: #f5f3ee;
+  --text-secondary: #b8b2a8;
+  --text-muted: #8e887e;
+  --border-color: #312f2a;
+  --accent: #60a5fa;
+  --accent-soft: #1e293b;
+  --pot-high-bg: #14532d;
+  --pot-high-fg: #bbf7d0;
+  --pot-medium-bg: #78350f;
+  --pot-medium-fg: #fde68a;
+  --pot-low-bg: #292524;
+  --pot-low-fg: #d6d3d1;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 20px;
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 8px 0;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fp-section {
+  margin-bottom: 36px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: 1fr;
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"] {
+  display: none;
+}
+
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+.fp-pill--jump {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.fp-card-title {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 4px 0 4px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+
+/* ============================================================================
+   Theme Preset: warm-editorial（暖纸编辑风 · 默认）
+   适合：深度访谈精读、人物故事、双语知识卡片
+   ============================================================================ */
+:root {
+  --bg-page: #f6f4ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-pill: #ece9e1;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --border-color: #e4e0d8;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+
+  --stage-start: #0f766e;
+  --stage-obstacle: #b45309;
+  --stage-conflict: #be123c;
+  --stage-turn: #6d28d9;
+  --stage-development: #1d4ed8;
+
+  --card-radius: 16px;
+  --inner-radius: 10px;
+}
+
+.fp-card-title {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <header class="fp-header">
+      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <h1 class="fp-episode-title">
+        <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg" target="_blank" rel="noopener noreferrer">Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini)</a>
+      </h1>
+      <p class="fp-episode-meta">YouTube · Lenny&#x27;s Podcast · Lenny Rachitsky（Host, Lenny&#x27;s Podcast）、Tulsee Doshi（Head of Product, Gemini (Google)） · 2026-11-25 · 本次核对范围 / Reviewed range · P1–P225</p>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-btn-group"><button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button></div></nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (10)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · Gemini 前沿模型版图里还有哪些被低估的产品？为什么说做模型 PM 像上“斯内普的魔药课”？
+核心回应：除 Gemini 外，她还掌管生成媒体（Nano Banana、Lyria）、开源 Gemma 与音频/对话模型；前沿模型不像传统软件那样按需求文档确定交付，而是像斯内普的魔药课——PM 既要精心设定输入与评测，更要在模型出炉后读懂其意料之外的“魔法”与体感（vibes）。
+- 模型版图覆盖 Gemini、生成媒体、开源 Gemma 以及常被忽略的音频/对话/TTS/翻译模型。
+- 模型训练兼具科学与不可预测性，PM 不能只管输入目标，还要发现出炉后的独特闪光点。
+“like Snape&#x27;s potions class, right? So you can put all the ingredients in and you should be thoughtful about what you expect” — Tulsee Doshi (P15 · 00:03:16.480–00:03:46.560)
+结论边界：嘉宾未披露模型训练的具体参数规模或内部评测分数；自动字幕将 Lyria 误识为 Liria。
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=75s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=75s" target="_blank" rel="noopener noreferrer">▶ P9–P21 · 01:15–05:31</a><span class="fp-pill">模型PM</span><span class="fp-pill">Gemini</span><span class="fp-pill">模型体感</span><span class="fp-pill">魔药课</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">Gemini 前沿模型版图里还有哪些被低估的产品？为什么说做模型 PM 像上“斯内普的魔药课”？</h3><p class="fp-answer"><strong>核心回应：</strong>除 Gemini 外，她还掌管生成媒体（Nano Banana、Lyria）、开源 Gemma 与音频/对话模型；前沿模型不像传统软件那样按需求文档确定交付，而是像斯内普的魔药课——PM 既要精心设定输入与评测，更要在模型出炉后读懂其意料之外的“魔法”与体感（vibes）。</p><ul class="fp-points"><li>模型版图覆盖 Gemini、生成媒体、开源 Gemma 以及常被忽略的音频/对话/TTS/翻译模型。<span class="fp-claim-tag">(C1)</span></li><li>模型训练兼具科学与不可预测性，PM 不能只管输入目标，还要发现出炉后的独特闪光点。<span class="fp-claim-tag">(C2, C3)</span></li></ul><blockquote class="fp-quote">“like Snape&#x27;s potions class, right? So you can put all the ingredients in and you should be thoughtful about what you expect”<p class="fp-quote-trans">这有点像斯内普的魔药课：你可以把所有原料放进去并认真规划预期，但也要做好迎接意料之外魔法的准备。</p><cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=196s" target="_blank" rel="noopener noreferrer">P15 · 00:03:16.480–00:03:46.560</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾未披露模型训练的具体参数规模或内部评测分数；自动字幕将 Lyria 误识为 Liria。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · What models sit under her umbrella—and why is model PMing like &#x27;Snape&#x27;s potions class&#x27;?
+Core Answer：Beyond Gemini, her portfolio covers GenMedia (Nano Banana, Lyria), open Gemma models, and audio/dialogue/TTS models. Unlike deterministic software, model PMing resembles Snape&#x27;s potions class: you set intentional inputs and evals, then read the surprising &#x27;magic&#x27; and vibes that emerge on the other side.
+- Portfolio spans Gemini, GenMedia, Gemma open models, and under-discussed audio/dialogue models.
+- Model training mixes rigorous monitoring with emergent surprises, requiring PMs to shape both inputs and emergent strengths.
+“like Snape&#x27;s potions class, right? So you can put all the ingredients in and you should be thoughtful about what you expect” — Tulsee Doshi (P15 · 00:03:16.480–00:03:46.560)
+Boundary：No internal training hyperparameters or benchmark tables are disclosed; captions transcribed &#x27;Lyria&#x27; as &#x27;Liria&#x27;.
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=75s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=75s" target="_blank" rel="noopener noreferrer">▶ P9–P21 · 01:15–05:31</a><span class="fp-pill">model-pm</span><span class="fp-pill">gemini</span><span class="fp-pill">model-vibes</span><span class="fp-pill">snapes-potions</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What models sit under her umbrella—and why is model PMing like &#x27;Snape&#x27;s potions class&#x27;?</h3><p class="fp-answer"><strong>Core Answer：</strong>Beyond Gemini, her portfolio covers GenMedia (Nano Banana, Lyria), open Gemma models, and audio/dialogue/TTS models. Unlike deterministic software, model PMing resembles Snape&#x27;s potions class: you set intentional inputs and evals, then read the surprising &#x27;magic&#x27; and vibes that emerge on the other side.</p><ul class="fp-points"><li>Portfolio spans Gemini, GenMedia, Gemma open models, and under-discussed audio/dialogue models.<span class="fp-claim-tag">(C1)</span></li><li>Model training mixes rigorous monitoring with emergent surprises, requiring PMs to shape both inputs and emergent strengths.<span class="fp-claim-tag">(C2, C3)</span></li></ul><blockquote class="fp-quote">“like Snape&#x27;s potions class, right? So you can put all the ingredients in and you should be thoughtful about what you expect”<cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=196s" target="_blank" rel="noopener noreferrer">P15 · 00:03:16.480–00:03:46.560</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>No internal training hyperparameters or benchmark tables are disclosed; captions transcribed &#x27;Lyria&#x27; as &#x27;Liria&#x27;.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · 外界觉得 Google 有时落后于头部竞品，Google 内部真正的 AI 竞争战略是什么？
+核心回应：Google 的底牌是“全栈 + 双轨”：一方面凭 Gemini 4 Argon 正面争夺最前沿智力桂冠，另一方面打通硬件、模型到十亿级终端产品，并沿成本与质量的帕累托曲线提供适配搜索、编程到安全防御的多档模型。
+- 从芯片硬件、基础模型到十余款十亿级用户产品，全栈打通形成完整反馈闭环。
+- 既不放弃前沿第一阵营（Gemini 4 Argon），也在成本-质量帕累托曲线上覆盖多元场景。
+“build models across this paro curve of cost to quality that can serve different users at different points in their lifestyle.” — Tulsee Doshi (P28 · 00:07:44.960–00:08:15.120)
+结论边界：嘉宾口头提到“约 14 款超十亿用户产品”并主动提醒需核实数字；未公开 Gemini 4 Argon 具体定价或跑分。
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=395s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=395s" target="_blank" rel="noopener noreferrer">▶ P25–P35 · 06:35–10:23</a><span class="fp-pill">Google全栈战略</span><span class="fp-pill">Gemini 4 Argon</span><span class="fp-pill">帕累托前沿</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">外界觉得 Google 有时落后于头部竞品，Google 内部真正的 AI 竞争战略是什么？</h3><p class="fp-answer"><strong>核心回应：</strong>Google 的底牌是“全栈 + 双轨”：一方面凭 Gemini 4 Argon 正面争夺最前沿智力桂冠，另一方面打通硬件、模型到十亿级终端产品，并沿成本与质量的帕累托曲线提供适配搜索、编程到安全防御的多档模型。</p><ul class="fp-points"><li>从芯片硬件、基础模型到十余款十亿级用户产品，全栈打通形成完整反馈闭环。<span class="fp-claim-tag">(C4)</span></li><li>既不放弃前沿第一阵营（Gemini 4 Argon），也在成本-质量帕累托曲线上覆盖多元场景。<span class="fp-claim-tag">(C5)</span></li></ul><blockquote class="fp-quote">“build models across this paro curve of cost to quality that can serve different users at different points in their lifestyle.”<p class="fp-quote-trans">沿着成本与质量的帕累托曲线构建不同档位模型，服务不同场景下的各类用户。</p><cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=464s" target="_blank" rel="noopener noreferrer">P28 · 00:07:44.960–00:08:15.120</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾口头提到“约 14 款超十亿用户产品”并主动提醒需核实数字；未公开 Gemini 4 Argon 具体定价或跑分。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · How does Google actually view its strategy in the frontier AI race?
+Core Answer：Google plays a full-stack, dual-track game: competing head-on at the frontier with Gemini 4 Argon while connecting hardware, models, and billion-user products across the cost-to-quality Pareto curve.
+- Full-stack integration spans custom hardware, models, and roughly 14 billion-user products (speaker notes stat should be verified).
+- Goal is winning the frontier conversation while also serving search, coding, and cyber-defense use cases across the Pareto curve.
+“build models across this paro curve of cost to quality that can serve different users at different points in their lifestyle.” — Tulsee Doshi (P28 · 00:07:44.960–00:08:15.120)
+Boundary：No Gemini 4 Argon pricing or benchmark figures are shared; captions rendered &#x27;Pareto&#x27; as &#x27;paro&#x27;.
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=395s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=395s" target="_blank" rel="noopener noreferrer">▶ P25–P35 · 06:35–10:23</a><span class="fp-pill">full-stack-ai</span><span class="fp-pill">gemini-4-argon</span><span class="fp-pill">pareto-frontier</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How does Google actually view its strategy in the frontier AI race?</h3><p class="fp-answer"><strong>Core Answer：</strong>Google plays a full-stack, dual-track game: competing head-on at the frontier with Gemini 4 Argon while connecting hardware, models, and billion-user products across the cost-to-quality Pareto curve.</p><ul class="fp-points"><li>Full-stack integration spans custom hardware, models, and roughly 14 billion-user products (speaker notes stat should be verified).<span class="fp-claim-tag">(C4)</span></li><li>Goal is winning the frontier conversation while also serving search, coding, and cyber-defense use cases across the Pareto curve.<span class="fp-claim-tag">(C5)</span></li></ul><blockquote class="fp-quote">“build models across this paro curve of cost to quality that can serve different users at different points in their lifestyle.”<cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=464s" target="_blank" rel="noopener noreferrer">P28 · 00:07:44.960–00:08:15.120</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>No Gemini 4 Argon pricing or benchmark figures are shared; captions rendered &#x27;Pareto&#x27; as &#x27;paro&#x27;.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q3 · 面对 AI 失控与网络攻击担忧，带过 6 年负责任 AI 团队的她为什么仍能保持谨慎乐观？
+核心回应：她的乐观不是盲目相信“一切会好”，而是来自落地中的两类硬措施：部署思维链监控器及时发现并拦截对齐偏移，以及把 AI 用于网络防御（如联合 Wiz 的 Scan for Good 帮医院修补真实漏洞）。
+- 用监控器监测模型思维链（CoT），实时识别对齐偏移并介入，同时反哺模型改进。
+- 攻防并重：用 Gemini 4 与 Wiz 合作开展 Scan for Good，已帮医院发现并修补真实漏洞。
+- “通往乐观的路径恰恰是持续担忧并审慎追问”，安全必须嵌入训练到部署全链路。
+“the path to optimism is through thinking about it um and being like very careful and very thoughtful and very intentional” — Tulsee Doshi (P44 · 00:13:12.079–00:13:36.240)
+结论边界：仅分享医院漏洞修补单个案例，未披露思维链监控器的具体拦截率或误报率。
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=595s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=595s" target="_blank" rel="noopener noreferrer">▶ P35–P47 · 09:55–14:12</a><span class="fp-pill">AI安全</span><span class="fp-pill">思维链监控</span><span class="fp-pill">网络防御</span><span class="fp-pill">负责任AI</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">面对 AI 失控与网络攻击担忧，带过 6 年负责任 AI 团队的她为什么仍能保持谨慎乐观？</h3><p class="fp-answer"><strong>核心回应：</strong>她的乐观不是盲目相信“一切会好”，而是来自落地中的两类硬措施：部署思维链监控器及时发现并拦截对齐偏移，以及把 AI 用于网络防御（如联合 Wiz 的 Scan for Good 帮医院修补真实漏洞）。</p><ul class="fp-points"><li>用监控器监测模型思维链（CoT），实时识别对齐偏移并介入，同时反哺模型改进。<span class="fp-claim-tag">(C6)</span></li><li>攻防并重：用 Gemini 4 与 Wiz 合作开展 Scan for Good，已帮医院发现并修补真实漏洞。<span class="fp-claim-tag">(C7)</span></li><li>“通往乐观的路径恰恰是持续担忧并审慎追问”，安全必须嵌入训练到部署全链路。<span class="fp-claim-tag">(C8)</span></li></ul><blockquote class="fp-quote">“the path to optimism is through thinking about it um and being like very careful and very thoughtful and very intentional”<p class="fp-quote-trans">通往乐观的路径，恰恰在于持续思考它，并极其审慎、周密且有意识地推进每一步。</p><cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=792s" target="_blank" rel="noopener noreferrer">P44 · 00:13:12.079–00:13:36.240</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>仅分享医院漏洞修补单个案例，未披露思维链监控器的具体拦截率或误报率。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q3 · After 6 years leading Responsible AI, how does she balance AI safety fears with optimism?
+Core Answer：Her optimism is earned through intentional vigilance: deploying chain-of-thought monitors to catch misalignment and using AI defensively—like partnering with Wiz&#x27;s Scan for Good to find and patch a real hospital vulnerability.
+- Chain-of-thought monitors detect misaligned actions early and feed insights back into model training.
+- AI also hardens infrastructure—partnering with Wiz&#x27;s Scan for Good to patch a hospital system vulnerability.
+- The path to optimism runs through staying worried, careful, and intentional at every stage.
+“the path to optimism is through thinking about it um and being like very careful and very thoughtful and very intentional” — Tulsee Doshi (P44 · 00:13:12.079–00:13:36.240)
+Boundary：Monitoring precision/recall metrics are not disclosed; auto-captions transcribed &#x27;Wiz&#x27; as &#x27;whiz&#x27;.
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=595s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=595s" target="_blank" rel="noopener noreferrer">▶ P35–P47 · 09:55–14:12</a><span class="fp-pill">ai-safety</span><span class="fp-pill">cot-monitoring</span><span class="fp-pill">cyber-defense</span><span class="fp-pill">responsible-ai</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">After 6 years leading Responsible AI, how does she balance AI safety fears with optimism?</h3><p class="fp-answer"><strong>Core Answer：</strong>Her optimism is earned through intentional vigilance: deploying chain-of-thought monitors to catch misalignment and using AI defensively—like partnering with Wiz&#x27;s Scan for Good to find and patch a real hospital vulnerability.</p><ul class="fp-points"><li>Chain-of-thought monitors detect misaligned actions early and feed insights back into model training.<span class="fp-claim-tag">(C6)</span></li><li>AI also hardens infrastructure—partnering with Wiz&#x27;s Scan for Good to patch a hospital system vulnerability.<span class="fp-claim-tag">(C7)</span></li><li>The path to optimism runs through staying worried, careful, and intentional at every stage.<span class="fp-claim-tag">(C8)</span></li></ul><blockquote class="fp-quote">“the path to optimism is through thinking about it um and being like very careful and very thoughtful and very intentional”<cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=792s" target="_blank" rel="noopener noreferrer">P44 · 00:13:12.079–00:13:36.240</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Monitoring precision/recall metrics are not disclosed; auto-captions transcribed &#x27;Wiz&#x27; as &#x27;whiz&#x27;.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q4 · AI 产品界面越来越复杂，该如何平衡极速上线与好 UX？什么是“模型即 UX”？
+核心回应：一方面必须按人群做交互分层——十亿级大众入口（如 AI Mode）要极简可达，重度工具（如 Antigravity）可放开终端、IDE 与斜杠命令；另一方面更要把模型自身的沟通、透明度与追问方式当成 UX，写进规范、评测细则与奖励模型。
+- 新形态值得持续探索（如 NotebookLM、Flow），但必须按用户层级区分大众简洁与专家深度。
+- 模型本身就是 UX：是否透明、如何表达、何时反问，直接决定使用体感。
+- PM 与研究者协作，把理想行为沉淀为 spec、rubrics、训练数据与 reward modeling。
+“it&#x27;s also important to think about the model as having a UX also” — Tulsee Doshi (P58 · 00:17:03.519–00:17:26.240)
+结论边界：嘉宾未公开 Gemini 模型行为规范（spec）的具体条目或内部 A/B 指标。
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=849s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=849s" target="_blank" rel="noopener noreferrer">▶ P48–P65 · 14:09–19:23</a><span class="fp-pill">AI产品UX</span><span class="fp-pill">模型即UX</span><span class="fp-pill">分层体验</span><span class="fp-pill">行为规范</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">AI 产品界面越来越复杂，该如何平衡极速上线与好 UX？什么是“模型即 UX”？</h3><p class="fp-answer"><strong>核心回应：</strong>一方面必须按人群做交互分层——十亿级大众入口（如 AI Mode）要极简可达，重度工具（如 Antigravity）可放开终端、IDE 与斜杠命令；另一方面更要把模型自身的沟通、透明度与追问方式当成 UX，写进规范、评测细则与奖励模型。</p><ul class="fp-points"><li>新形态值得持续探索（如 NotebookLM、Flow），但必须按用户层级区分大众简洁与专家深度。<span class="fp-claim-tag">(C9)</span></li><li>模型本身就是 UX：是否透明、如何表达、何时反问，直接决定使用体感。<span class="fp-claim-tag">(C10)</span></li><li>PM 与研究者协作，把理想行为沉淀为 spec、rubrics、训练数据与 reward modeling。<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“it&#x27;s also important to think about the model as having a UX also”<p class="fp-quote-trans">同样重要的是，要把模型本身也看作拥有一套 UX。</p><cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1023s" target="_blank" rel="noopener noreferrer">P58 · 00:17:03.519–00:17:26.240</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾未公开 Gemini 模型行为规范（spec）的具体条目或内部 A/B 指标。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q4 · As AI UIs grow crowded, how do you balance shipping fast with UX—and what is &#x27;Model as UX&#x27;?
+Core Answer：Match form factor to audience—simple accessibility for billions in AI Mode versus terminal/IDE slash-command power in Antigravity—and treat the model&#x27;s own transparency, voice, and clarifying questions as UX translated into specs, rubrics, and reward modeling.
+- Keep experimenting with new form factors (NotebookLM, Flow) while tailoring complexity to casual vs. power users.
+- The model itself has a UX: transparency, communication style, and what clarifying questions it asks.
+- PMs partner with researchers to convert &#x27;what good looks like&#x27; into specs, rubrics, data, and reward models.
+“it&#x27;s also important to think about the model as having a UX also” — Tulsee Doshi (P58 · 00:17:03.519–00:17:26.240)
+Boundary：Specific rubric items and internal A/B test results are not shared.
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=849s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=849s" target="_blank" rel="noopener noreferrer">▶ P48–P65 · 14:09–19:23</a><span class="fp-pill">ai-ux</span><span class="fp-pill">model-as-ux</span><span class="fp-pill">segmented-ux</span><span class="fp-pill">model-behavior</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">As AI UIs grow crowded, how do you balance shipping fast with UX—and what is &#x27;Model as UX&#x27;?</h3><p class="fp-answer"><strong>Core Answer：</strong>Match form factor to audience—simple accessibility for billions in AI Mode versus terminal/IDE slash-command power in Antigravity—and treat the model&#x27;s own transparency, voice, and clarifying questions as UX translated into specs, rubrics, and reward modeling.</p><ul class="fp-points"><li>Keep experimenting with new form factors (NotebookLM, Flow) while tailoring complexity to casual vs. power users.<span class="fp-claim-tag">(C9)</span></li><li>The model itself has a UX: transparency, communication style, and what clarifying questions it asks.<span class="fp-claim-tag">(C10)</span></li><li>PMs partner with researchers to convert &#x27;what good looks like&#x27; into specs, rubrics, data, and reward models.<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“it&#x27;s also important to think about the model as having a UX also”<cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1023s" target="_blank" rel="noopener noreferrer">P58 · 00:17:03.519–00:17:26.240</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Specific rubric items and internal A/B test results are not shared.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q5 · 为什么大家刚喊完“不需要 PM”，AI 反而让好 PM 突然更值钱？怎么练出 evals 与模型体感？
+核心回应：当人人都能极快造出东西时，品味（从噪音中抓洞察）与把极速带来的混乱理顺成秩序变得无比稀缺；她招聘看重“体感 + 动手写 eval + 敏捷迭代”，并建议写 eval 先从 5–20 条提示词、自己当评分员起步，用真心在乎的任务压测模型体感。
+- 构建太容易反而催生大量平庸与混乱，“做出好东西的品味”与“拉齐共识建立秩序”成核心稀缺力。
+- 招聘三大标准：天天玩模型有主见、肯卷袖子看数据写 eval、适应每两周洗牌的敏捷节奏。
+- 写 eval 别贪大：先拿 5–20 条能拉开模型差距的提示词，自己当 rater 明确“什么是好”。
+- 练体感（vibes）要挑你真心热爱的任务，专盯模型“已显微光却未完美”的区间反复压测。
+“when you can build anything and you can build anything so easily, building something great actually is now a a unique value ad” — Tulsee Doshi (P71 · 00:20:25.280–00:20:55.120)
+结论边界：嘉宾坦言自己作为 PM 天然带有一定立场视角；未给出具体评分量表模板。
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1161s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1161s" target="_blank" rel="noopener noreferrer">▶ P66–P88 · 19:21–26:37</a><span class="fp-pill">PM复兴</span><span class="fp-pill">产品品味</span><span class="fp-pill">Mini Eval</span><span class="fp-pill">模型体感</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么大家刚喊完“不需要 PM”，AI 反而让好 PM 突然更值钱？怎么练出 evals 与模型体感？</h3><p class="fp-answer"><strong>核心回应：</strong>当人人都能极快造出东西时，品味（从噪音中抓洞察）与把极速带来的混乱理顺成秩序变得无比稀缺；她招聘看重“体感 + 动手写 eval + 敏捷迭代”，并建议写 eval 先从 5–20 条提示词、自己当评分员起步，用真心在乎的任务压测模型体感。</p><ul class="fp-points"><li>构建太容易反而催生大量平庸与混乱，“做出好东西的品味”与“拉齐共识建立秩序”成核心稀缺力。<span class="fp-claim-tag">(C12, C13)</span></li><li>招聘三大标准：天天玩模型有主见、肯卷袖子看数据写 eval、适应每两周洗牌的敏捷节奏。<span class="fp-claim-tag">(C14)</span></li><li>写 eval 别贪大：先拿 5–20 条能拉开模型差距的提示词，自己当 rater 明确“什么是好”。<span class="fp-claim-tag">(C15)</span></li><li>练体感（vibes）要挑你真心热爱的任务，专盯模型“已显微光却未完美”的区间反复压测。<span class="fp-claim-tag">(C16)</span></li></ul><blockquote class="fp-quote">“when you can build anything and you can build anything so easily, building something great actually is now a a unique value ad”<p class="fp-quote-trans">当你几乎能轻而易举地造出任何东西时，“做出真正出色的东西”反而成了一种独特的核心价值。</p><cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1225s" target="_blank" rel="noopener noreferrer">P71 · 00:20:25.280–00:20:55.120</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾坦言自己作为 PM 天然带有一定立场视角；未给出具体评分量表模板。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q5 · Why are PMs suddenly valuable again—and how do you build evals and model &#x27;vibes&#x27; from scratch?
+Core Answer：When anyone can build fast, taste (pulling signal from noise) and turning speed-induced chaos into order become scarce. She hires PMs with strong daily model vibes, hands-on eval grit, and two-week agility—advising beginners to start with 5–20 prompts with yourself as rater.
+- Easy building creates noise and chaos, making product taste and consensus-building uniquely valuable.
+- Top hiring traits: daily hands-on model opinions, willingness to inspect data/write evals, and agility as roadmaps reset.
+- Skip giant benchmarks at first: build a 5–20 prompt mini eval with yourself as rater to clarify what &#x27;good&#x27; means.
+- Build vibes by stress-testing tasks you genuinely care about where models show &#x27;glimmers of light&#x27; but aren&#x27;t perfect yet.
+“when you can build anything and you can build anything so easily, building something great actually is now a a unique value ad” — Tulsee Doshi (P71 · 00:20:25.280–00:20:55.120)
+Boundary：Speaker playfully acknowledges her own bias as a PM; concrete prompt-scoring rubrics are not shown.
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1161s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1161s" target="_blank" rel="noopener noreferrer">▶ P66–P88 · 19:21–26:37</a><span class="fp-pill">pm-ascendance</span><span class="fp-pill">taste</span><span class="fp-pill">mini-evals</span><span class="fp-pill">model-vibes</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why are PMs suddenly valuable again—and how do you build evals and model &#x27;vibes&#x27; from scratch?</h3><p class="fp-answer"><strong>Core Answer：</strong>When anyone can build fast, taste (pulling signal from noise) and turning speed-induced chaos into order become scarce. She hires PMs with strong daily model vibes, hands-on eval grit, and two-week agility—advising beginners to start with 5–20 prompts with yourself as rater.</p><ul class="fp-points"><li>Easy building creates noise and chaos, making product taste and consensus-building uniquely valuable.<span class="fp-claim-tag">(C12, C13)</span></li><li>Top hiring traits: daily hands-on model opinions, willingness to inspect data/write evals, and agility as roadmaps reset.<span class="fp-claim-tag">(C14)</span></li><li>Skip giant benchmarks at first: build a 5–20 prompt mini eval with yourself as rater to clarify what &#x27;good&#x27; means.<span class="fp-claim-tag">(C15)</span></li><li>Build vibes by stress-testing tasks you genuinely care about where models show &#x27;glimmers of light&#x27; but aren&#x27;t perfect yet.<span class="fp-claim-tag">(C16)</span></li></ul><blockquote class="fp-quote">“when you can build anything and you can build anything so easily, building something great actually is now a a unique value ad”<cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1225s" target="_blank" rel="noopener noreferrer">P71 · 00:20:25.280–00:20:55.120</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Speaker playfully acknowledges her own bias as a PM; concrete prompt-scoring rubrics are not shown.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q6 · 如果沿用多年的行业评测基准早就过时了怎么办？Monk 肤色量表与端到端评测带来什么启示？
+核心回应：当年沿用的 Fitzpatrick 6 色量表源自医疗且严重偏浅肤色，Google 与哈佛 Monk 教授合作改用 10 色量表重构评测，显著改善了 Pixel 相机与生图效果；同样，今天的 AI 评测必须端到端检查——包括裁判模型质量、生产安全过滤与音频服务层。
+- 旧基准 Fitzpatrick 仅 6 色且面向医疗场景，无法代表全球多样肤色。
+- 引入哈佛 Ellis Monk 教授的 10 色量表重构评测，直接推动 Pixel 相机与图像生成优化。
+- 现代评测须有整体观：裁判模型（judge）本身准不准、线上过滤器与服务层都会改写最终用户体验。
+“The quality of the judge also matters, right?” — Tulsee Doshi (P95 · 00:28:37.919–00:29:02.320)
+结论边界：节目未披露 Pixel 相机或图像生成切换量表前后的量化指标增幅。
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1576s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1576s" target="_blank" rel="noopener noreferrer">▶ P88–P97 · 26:16–29:53</a><span class="fp-pill">Monk肤色量表</span><span class="fp-pill">评测重构</span><span class="fp-pill">端到端评测</span><span class="fp-pill">裁判模型</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">如果沿用多年的行业评测基准早就过时了怎么办？Monk 肤色量表与端到端评测带来什么启示？</h3><p class="fp-answer"><strong>核心回应：</strong>当年沿用的 Fitzpatrick 6 色量表源自医疗且严重偏浅肤色，Google 与哈佛 Monk 教授合作改用 10 色量表重构评测，显著改善了 Pixel 相机与生图效果；同样，今天的 AI 评测必须端到端检查——包括裁判模型质量、生产安全过滤与音频服务层。</p><ul class="fp-points"><li>旧基准 Fitzpatrick 仅 6 色且面向医疗场景，无法代表全球多样肤色。<span class="fp-claim-tag">(C17)</span></li><li>引入哈佛 Ellis Monk 教授的 10 色量表重构评测，直接推动 Pixel 相机与图像生成优化。<span class="fp-claim-tag">(C18)</span></li><li>现代评测须有整体观：裁判模型（judge）本身准不准、线上过滤器与服务层都会改写最终用户体验。<span class="fp-claim-tag">(C19)</span></li></ul><blockquote class="fp-quote">“The quality of the judge also matters, right?”<p class="fp-quote-trans">裁判模型本身的质量同样至关重要，对吧？</p><cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1717s" target="_blank" rel="noopener noreferrer">P95 · 00:28:37.919–00:29:02.320</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>节目未披露 Pixel 相机或图像生成切换量表前后的量化指标增幅。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q6 · What happens when legacy eval benchmarks are outdated—and why do end-to-end evals matter?
+Core Answer：Replacing the healthcare-skewed 6-tone Fitzpatrick scale with Harvard Prof. Ellis Monk&#x27;s 10-tone scale transformed Pixel camera and image-gen evals. Today, holistic evals must also audit judge quality, production safety filters, and serving layers like audio inflection.
+- The 6-tone Fitzpatrick scale was built for healthcare and skewed heavily toward light skin tones.
+- Partnering with Harvard&#x27;s Prof. Monk brought a research-backed 10-tone scale into Pixel and image-generation evals.
+- Holistic evals must test judge quality, production mitigations, and serving stacks—especially for audio naturalness.
+“The quality of the judge also matters, right?” — Tulsee Doshi (P95 · 00:28:37.919–00:29:02.320)
+Boundary：Before/after accuracy percentages on Pixel camera or image generation are not reported.
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1576s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1576s" target="_blank" rel="noopener noreferrer">▶ P88–P97 · 26:16–29:53</a><span class="fp-pill">monk-skin-tone</span><span class="fp-pill">eval-redesign</span><span class="fp-pill">end-to-end-evals</span><span class="fp-pill">llm-judge</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What happens when legacy eval benchmarks are outdated—and why do end-to-end evals matter?</h3><p class="fp-answer"><strong>Core Answer：</strong>Replacing the healthcare-skewed 6-tone Fitzpatrick scale with Harvard Prof. Ellis Monk&#x27;s 10-tone scale transformed Pixel camera and image-gen evals. Today, holistic evals must also audit judge quality, production safety filters, and serving layers like audio inflection.</p><ul class="fp-points"><li>The 6-tone Fitzpatrick scale was built for healthcare and skewed heavily toward light skin tones.<span class="fp-claim-tag">(C17)</span></li><li>Partnering with Harvard&#x27;s Prof. Monk brought a research-backed 10-tone scale into Pixel and image-generation evals.<span class="fp-claim-tag">(C18)</span></li><li>Holistic evals must test judge quality, production mitigations, and serving stacks—especially for audio naturalness.<span class="fp-claim-tag">(C19)</span></li></ul><blockquote class="fp-quote">“The quality of the judge also matters, right?”<cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1717s" target="_blank" rel="noopener noreferrer">P95 · 00:28:37.919–00:29:02.320</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Before/after accuracy percentages on Pixel camera or image generation are not reported.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q7 · 她 12 年前在斯坦福做的“闪聚团队”研究，为什么刚好预言了今天的 AI Agent 蜂群？
+核心回应：12 年前她在斯坦福研究的是如何把不同专长的众包人员按需瞬间编排成高效团队、任务结束即解散（flash teams）；如今把其中的“人”换成子智能体，这套动态分工与收放编排原则正重新派上用场。
+- 当年在 mTurk 上探索按专长动态拉起并解散“闪聚团队”，如今正直接映射到多 Agent / 子 Agent 协同设计。
+“you can spin up a team and spin it down and make it extremely efficient for both the individuals in the team and yourself.” — Tulsee Doshi (P103 · 00:31:45.600–00:32:09.760)
+结论边界：嘉宾聚焦在协作编排原则的迁移，未对主持人提及的 Hugging Face 蜂群事件展开技术复盘。
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1839s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1839s" target="_blank" rel="noopener noreferrer">▶ P100–P108 · 30:39–33:15</a><span class="fp-pill">闪聚团队</span><span class="fp-pill">Agent蜂群</span><span class="fp-pill">多智能体编排</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">她 12 年前在斯坦福做的“闪聚团队”研究，为什么刚好预言了今天的 AI Agent 蜂群？</h3><p class="fp-answer"><strong>核心回应：</strong>12 年前她在斯坦福研究的是如何把不同专长的众包人员按需瞬间编排成高效团队、任务结束即解散（flash teams）；如今把其中的“人”换成子智能体，这套动态分工与收放编排原则正重新派上用场。</p><ul class="fp-points"><li>当年在 mTurk 上探索按专长动态拉起并解散“闪聚团队”，如今正直接映射到多 Agent / 子 Agent 协同设计。<span class="fp-claim-tag">(C20)</span></li></ul><blockquote class="fp-quote">“you can spin up a team and spin it down and make it extremely efficient for both the individuals in the team and yourself.”<p class="fp-quote-trans">你可以按需瞬间拉起一支团队、完成后再解散，对团队成员和你自己都极其高效。</p><cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1905s" target="_blank" rel="noopener noreferrer">P103 · 00:31:45.600–00:32:09.760</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾聚焦在协作编排原则的迁移，未对主持人提及的 Hugging Face 蜂群事件展开技术复盘。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q7 · How does her 12-year-old Stanford &#x27;flash teams&#x27; research map onto today&#x27;s AI agent swarms?
+Core Answer：Twelve years ago with Prof. Michael Bernstein, she studied spinning up specialized crowdsourced &#x27;flash teams&#x27; on mTurk and spinning them down once done—coordination principles that now map directly onto orchestrating sub-agents.
+- Mobilizing specialized contributors briefly for a task and spinning down translates directly to sub-agent systems.
+“you can spin up a team and spin it down and make it extremely efficient for both the individuals in the team and yourself.” — Tulsee Doshi (P103 · 00:31:45.600–00:32:09.760)
+Boundary：Conceptual parallel rather than a technical postmortem of specific agent-swarm incidents.
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1839s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1839s" target="_blank" rel="noopener noreferrer">▶ P100–P108 · 30:39–33:15</a><span class="fp-pill">flash-teams</span><span class="fp-pill">agent-swarms</span><span class="fp-pill">multi-agent-orchestration</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How does her 12-year-old Stanford &#x27;flash teams&#x27; research map onto today&#x27;s AI agent swarms?</h3><p class="fp-answer"><strong>Core Answer：</strong>Twelve years ago with Prof. Michael Bernstein, she studied spinning up specialized crowdsourced &#x27;flash teams&#x27; on mTurk and spinning them down once done—coordination principles that now map directly onto orchestrating sub-agents.</p><ul class="fp-points"><li>Mobilizing specialized contributors briefly for a task and spinning down translates directly to sub-agent systems.<span class="fp-claim-tag">(C20)</span></li></ul><blockquote class="fp-quote">“you can spin up a team and spin it down and make it extremely efficient for both the individuals in the team and yourself.”<cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1905s" target="_blank" rel="noopener noreferrer">P103 · 00:31:45.600–00:32:09.760</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Conceptual parallel rather than a technical postmortem of specific agent-swarm incidents.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q8 · 模型每隔几周就升级，产品该提前多久去设计？什么是 60/20/20 法则与 Harness？
+核心回应：别只按传统 MVP 思路做“今天全跑通”的功能，而是按 60/20/20 组合押注（60% 今天稳定可用、20% 接近好用且随下次模型升级爆发、20% 押注已有微光的远期魔法），并定期重测外层封装（Harness：系统指令 + 工具 + 上下文 + 技能），避免旧规则反噬新模型。
+- AI 能力持续跃迁，产品组合里必须有意预留今天尚未完全成熟的前瞻特性。
+- 60% 当下稳妥交付 + 20% 近期随模型升级成熟 + 20% 押注“微光”级突破体验。
+- 模型变强后要持续重测旧架构，避免僵化封装反而限制新模型发挥。
+- Harness 极简定义：包在模型外的运行环境 = 系统提示词 + 工具 + 上下文 + 技能。
+“I think of a harness as like the wrapper around the model essentially, right?” — Tulsee Doshi (P124 · 00:36:56.960–00:37:21.359)
+结论边界：嘉宾明确说明 60/20/20 的具体比例可灵活调整，核心在于组合思路而非僵化数字。
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1994s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1994s" target="_blank" rel="noopener noreferrer">▶ P109–P126 · 33:14–37:34</a><span class="fp-pill">60/20/20法则</span><span class="fp-pill">Harness</span><span class="fp-pill">前瞻产品设计</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">模型每隔几周就升级，产品该提前多久去设计？什么是 60/20/20 法则与 Harness？</h3><p class="fp-answer"><strong>核心回应：</strong>别只按传统 MVP 思路做“今天全跑通”的功能，而是按 60/20/20 组合押注（60% 今天稳定可用、20% 接近好用且随下次模型升级爆发、20% 押注已有微光的远期魔法），并定期重测外层封装（Harness：系统指令 + 工具 + 上下文 + 技能），避免旧规则反噬新模型。</p><ul class="fp-points"><li>AI 能力持续跃迁，产品组合里必须有意预留今天尚未完全成熟的前瞻特性。<span class="fp-claim-tag">(C21)</span></li><li>60% 当下稳妥交付 + 20% 近期随模型升级成熟 + 20% 押注“微光”级突破体验。<span class="fp-claim-tag">(C22)</span></li><li>模型变强后要持续重测旧架构，避免僵化封装反而限制新模型发挥。<span class="fp-claim-tag">(C23)</span></li><li>Harness 极简定义：包在模型外的运行环境 = 系统提示词 + 工具 + 上下文 + 技能。<span class="fp-claim-tag">(C24)</span></li></ul><blockquote class="fp-quote">“I think of a harness as like the wrapper around the model essentially, right?”<p class="fp-quote-trans">我把 Harness 理解为包在模型外层的封装与运行环境。</p><cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2216s" target="_blank" rel="noopener noreferrer">P124 · 00:36:56.960–00:37:21.359</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾明确说明 60/20/20 的具体比例可灵活调整，核心在于组合思路而非僵化数字。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q8 · How far ahead of model capabilities should you build—and what are the 60/20/20 rule and a &#x27;harness&#x27;?
+Core Answer：Instead of classic &#x27;ship only what works today&#x27; MVPs, allocate 60% working now, 20% nearly there for near-future models, and 20% chasing &#x27;glimmers of light&#x27;—while regularly retesting your harness (system prompt + tools + context + skills) so legacy wrappers don&#x27;t throttle newer models.
+- Because models improve constantly, build features that don&#x27;t all need to be 100% solved today.
+- Portfolio split: 60% functional today, 20% well-enough for near-term upgrades, 20% aspirational glimmers of light.
+- Continuously retest rigid wrappers as models advance so existing structure doesn&#x27;t hamper new capabilities.
+- Harness in plain English: the operating wrapper around a model—system prompt, tools, context, and skills.
+“I think of a harness as like the wrapper around the model essentially, right?” — Tulsee Doshi (P124 · 00:36:56.960–00:37:21.359)
+Boundary：Tulsee notes the exact 60/20/20 percentages are fungible; it&#x27;s a portfolio mindset rather than a rigid formula.
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1994s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1994s" target="_blank" rel="noopener noreferrer">▶ P109–P126 · 33:14–37:34</a><span class="fp-pill">60-20-20-rule</span><span class="fp-pill">model-harness</span><span class="fp-pill">product-portfolio</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How far ahead of model capabilities should you build—and what are the 60/20/20 rule and a &#x27;harness&#x27;?</h3><p class="fp-answer"><strong>Core Answer：</strong>Instead of classic &#x27;ship only what works today&#x27; MVPs, allocate 60% working now, 20% nearly there for near-future models, and 20% chasing &#x27;glimmers of light&#x27;—while regularly retesting your harness (system prompt + tools + context + skills) so legacy wrappers don&#x27;t throttle newer models.</p><ul class="fp-points"><li>Because models improve constantly, build features that don&#x27;t all need to be 100% solved today.<span class="fp-claim-tag">(C21)</span></li><li>Portfolio split: 60% functional today, 20% well-enough for near-term upgrades, 20% aspirational glimmers of light.<span class="fp-claim-tag">(C22)</span></li><li>Continuously retest rigid wrappers as models advance so existing structure doesn&#x27;t hamper new capabilities.<span class="fp-claim-tag">(C23)</span></li><li>Harness in plain English: the operating wrapper around a model—system prompt, tools, context, and skills.<span class="fp-claim-tag">(C24)</span></li></ul><blockquote class="fp-quote">“I think of a harness as like the wrapper around the model essentially, right?”<cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2216s" target="_blank" rel="noopener noreferrer">P124 · 00:36:56.960–00:37:21.359</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Tulsee notes the exact 60/20/20 percentages are fungible; it&#x27;s a portfolio mindset rather than a rigid formula.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q9 · 如何带 PM 团队真正用起 AI、避免职业倦怠，并治住泛滥的“AI 垃圾文档（AI slop）”？
+核心回应：团队提效靠给脱产空间与共建共享技术 Skills 库；缓解倦怠靠消除混乱与机械杂活；治理 AI 垃圾文档的铁律是“人给洞察、AI 给数据”；而新时代 PM 的工作已不再是写完 PRD 就交差，必须靠原型、评测或数据拿出实质分量（heft）。
+- 留出专享学习空间（如两天 PM 工作坊），把个人跑通的自动化沉淀为共享技术 Skills，形成飞轮。
+- 坦承 Google 在整合 Gmail/日历/文档做个人 AI 助手上还需加把劲，敬请期待。
+- 倦怠多源于折腾混乱与枯燥杂活而非单纯加班，用 AI 剥离杂活反而能释放创造乐趣。
+- 反 AI slop 分工：AI 负责拉看板与社媒反馈数据，人类负责提供真正洞察；PM 要为想法提供原型/评测/数据分量。
+“what you should be providing is the insight. What the model should be providing is the data.” — Tulsee Doshi (P173 · 00:48:50.800–00:49:17.200)
+结论边界：嘉宾坦言如何长期可持续防止高强度团队倦怠仍在探索中；未透露 Google 个人数据助手的上线时间。
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2251s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2251s" target="_blank" rel="noopener noreferrer">▶ P127–P179 · 37:31–51:18</a><span class="fp-pill">团队赋能</span><span class="fp-pill">共享Skills</span><span class="fp-pill">职业倦怠</span><span class="fp-pill">反AI垃圾文档</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">如何带 PM 团队真正用起 AI、避免职业倦怠，并治住泛滥的“AI 垃圾文档（AI slop）”？</h3><p class="fp-answer"><strong>核心回应：</strong>团队提效靠给脱产空间与共建共享技术 Skills 库；缓解倦怠靠消除混乱与机械杂活；治理 AI 垃圾文档的铁律是“人给洞察、AI 给数据”；而新时代 PM 的工作已不再是写完 PRD 就交差，必须靠原型、评测或数据拿出实质分量（heft）。</p><ul class="fp-points"><li>留出专享学习空间（如两天 PM 工作坊），把个人跑通的自动化沉淀为共享技术 Skills，形成飞轮。<span class="fp-claim-tag">(C25)</span></li><li>坦承 Google 在整合 Gmail/日历/文档做个人 AI 助手上还需加把劲，敬请期待。<span class="fp-claim-tag">(C26)</span></li><li>倦怠多源于折腾混乱与枯燥杂活而非单纯加班，用 AI 剥离杂活反而能释放创造乐趣。<span class="fp-claim-tag">(C27)</span></li><li>反 AI slop 分工：AI 负责拉看板与社媒反馈数据，人类负责提供真正洞察；PM 要为想法提供原型/评测/数据分量。<span class="fp-claim-tag">(C28, C29)</span></li></ul><blockquote class="fp-quote">“what you should be providing is the insight. What the model should be providing is the data.”<p class="fp-quote-trans">你应该提供的是洞察，模型应该提供的是数据。</p><cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2930s" target="_blank" rel="noopener noreferrer">P173 · 00:48:50.800–00:49:17.200</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾坦言如何长期可持续防止高强度团队倦怠仍在探索中；未透露 Google 个人数据助手的上线时间。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q9 · How do you upskill PMs with AI, fight burnout, and stop workplace &#x27;AI slop&#x27;?
+Core Answer：Give teams dedicated breathing room and a shared repository of technical skills; fight burnout by cutting churn and grunt work; stop AI slop with &#x27;humans provide insight, AI provides data&#x27;; and expect PMs to bring real heft via prototypes, evals, and data beyond static PRDs.
+- Dedicate space (like a 2-day PM workshop) and share technical skills across the team to trigger a confidence flywheel.
+- Candidly agrees Google has more work to do on personal assistants over Gmail, Calendar, and Docs.
+- Burnout stems heavily from chaos and unenjoyable grunt work, not hours alone—where AI automation can help.
+- Anti-slop rule: AI aggregates dashboards and social feedback while humans supply insight; PMs now deliver &#x27;heft&#x27; beyond PRDs.
+“what you should be providing is the insight. What the model should be providing is the data.” — Tulsee Doshi (P173 · 00:48:50.800–00:49:17.200)
+Boundary：No launch dates are given for upcoming Google personal-data AI products; burnout sustainability remains an ongoing work in progress.
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2251s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2251s" target="_blank" rel="noopener noreferrer">▶ P127–P179 · 37:31–51:18</a><span class="fp-pill">team-upskilling</span><span class="fp-pill">shared-skills</span><span class="fp-pill">burnout</span><span class="fp-pill">anti-ai-slop</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How do you upskill PMs with AI, fight burnout, and stop workplace &#x27;AI slop&#x27;?</h3><p class="fp-answer"><strong>Core Answer：</strong>Give teams dedicated breathing room and a shared repository of technical skills; fight burnout by cutting churn and grunt work; stop AI slop with &#x27;humans provide insight, AI provides data&#x27;; and expect PMs to bring real heft via prototypes, evals, and data beyond static PRDs.</p><ul class="fp-points"><li>Dedicate space (like a 2-day PM workshop) and share technical skills across the team to trigger a confidence flywheel.<span class="fp-claim-tag">(C25)</span></li><li>Candidly agrees Google has more work to do on personal assistants over Gmail, Calendar, and Docs.<span class="fp-claim-tag">(C26)</span></li><li>Burnout stems heavily from chaos and unenjoyable grunt work, not hours alone—where AI automation can help.<span class="fp-claim-tag">(C27)</span></li><li>Anti-slop rule: AI aggregates dashboards and social feedback while humans supply insight; PMs now deliver &#x27;heft&#x27; beyond PRDs.<span class="fp-claim-tag">(C28, C29)</span></li></ul><blockquote class="fp-quote">“what you should be providing is the insight. What the model should be providing is the data.”<cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2930s" target="_blank" rel="noopener noreferrer">P173 · 00:48:50.800–00:49:17.200</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>No launch dates are given for upcoming Google personal-data AI products; burnout sustainability remains an ongoing work in progress.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q10 · 快问快答：她的私藏书单、最爱 AI 工具、人生信条与高压下的定力秘诀是什么？
+核心回应：书单涵盖《呼吸》与《创意公司》，因手腕劳损重度使用语音工具 Wispr Flow，信奉“主动寻找机缘（seek serendipity）”走出舒适区，并靠跳印度古典舞与组织波特兰万人印度文化节在前沿竞赛中找回专注与平静。
+- 推荐姜峯楠《呼吸》、皮克斯《创意公司》、剧集《人生切割术》以及语音输入工具 Wispr Flow。
+- 信条是“主动寻找机缘”，靠走出舒适区提高撞见好运的概率；跳印度古典舞让她彻底切换大脑专注当下。
+- 欢迎听众试用 Gemini 4 Argon、音频模型与 Pixel Gboard 语音功能并直接给坦诚反馈。
+“you should always try to put yourself in a position where you have the ability to get lucky.” — Tulsee Doshi (P200 · 00:54:37.839–00:54:58.800)
+结论边界：快问快答个人偏好分享，属于个人经验与生活方式而非普适方法论。
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=3076s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q10 · ZH</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=3076s" target="_blank" rel="noopener noreferrer">▶ P180–P221 · 51:16–58:03</a><span class="fp-pill">快问快答</span><span class="fp-pill">Wispr Flow</span><span class="fp-pill">主动寻找机缘</span><span class="fp-pill">印度古典舞</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">快问快答：她的私藏书单、最爱 AI 工具、人生信条与高压下的定力秘诀是什么？</h3><p class="fp-answer"><strong>核心回应：</strong>书单涵盖《呼吸》与《创意公司》，因手腕劳损重度使用语音工具 Wispr Flow，信奉“主动寻找机缘（seek serendipity）”走出舒适区，并靠跳印度古典舞与组织波特兰万人印度文化节在前沿竞赛中找回专注与平静。</p><ul class="fp-points"><li>推荐姜峯楠《呼吸》、皮克斯《创意公司》、剧集《人生切割术》以及语音输入工具 Wispr Flow。<span class="fp-claim-tag">(C30)</span></li><li>信条是“主动寻找机缘”，靠走出舒适区提高撞见好运的概率；跳印度古典舞让她彻底切换大脑专注当下。<span class="fp-claim-tag">(C31)</span></li><li>欢迎听众试用 Gemini 4 Argon、音频模型与 Pixel Gboard 语音功能并直接给坦诚反馈。<span class="fp-claim-tag">(C32)</span></li></ul><blockquote class="fp-quote">“you should always try to put yourself in a position where you have the ability to get lucky.”<p class="fp-quote-trans">主动寻找机缘——你应该总是把自己放到更有可能撞见好运的位置上。</p><cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=3277s" target="_blank" rel="noopener noreferrer">P200 · 00:54:37.839–00:54:58.800</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>快问快答个人偏好分享，属于个人经验与生活方式而非普适方法论。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q10 · Lightning round: What books, AI tools, life motto, and off-work practices keep her grounded?
+Core Answer：She recommends Ted Chiang&#x27;s Exhalation and Creativity, Inc., relies on Wispr Flow for wrist strain, lives by &#x27;seek serendipity&#x27; by stepping outside her comfort zone, and stays calm through classical Indian dance and directing Portland&#x27;s 10,000+ India Festival.
+- Favorites: Exhalation, Creativity, Inc., Severance, and Wispr Flow for voice dictation.
+- Motto: &#x27;seek serendipity&#x27;—put yourself where luck can find you; classical Indian dance resets her mind.
+- Asks listeners to try Gemini 4 Argon, audio models, and Gboard voice features and share candid feedback.
+“you should always try to put yourself in a position where you have the ability to get lucky.” — Tulsee Doshi (P200 · 00:54:37.839–00:54:58.800)
+Boundary：Personal lightning-round favorites rather than systematic frameworks.
+Source: https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=3076s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q10 · EN</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=3076s" target="_blank" rel="noopener noreferrer">▶ P180–P221 · 51:16–58:03</a><span class="fp-pill">lightning-round</span><span class="fp-pill">wispr-flow</span><span class="fp-pill">seek-serendipity</span><span class="fp-pill">classical-dance</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Lightning round: What books, AI tools, life motto, and off-work practices keep her grounded?</h3><p class="fp-answer"><strong>Core Answer：</strong>She recommends Ted Chiang&#x27;s Exhalation and Creativity, Inc., relies on Wispr Flow for wrist strain, lives by &#x27;seek serendipity&#x27; by stepping outside her comfort zone, and stays calm through classical Indian dance and directing Portland&#x27;s 10,000+ India Festival.</p><ul class="fp-points"><li>Favorites: Exhalation, Creativity, Inc., Severance, and Wispr Flow for voice dictation.<span class="fp-claim-tag">(C30)</span></li><li>Motto: &#x27;seek serendipity&#x27;—put yourself where luck can find you; classical Indian dance resets her mind.<span class="fp-claim-tag">(C31)</span></li><li>Asks listeners to try Gemini 4 Argon, audio models, and Gboard voice features and share candid feedback.<span class="fp-claim-tag">(C32)</span></li></ul><blockquote class="fp-quote">“you should always try to put yourself in a position where you have the ability to get lucky.”<cite class="fp-quote-cite">— Tulsee Doshi (<a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=3277s" target="_blank" rel="noopener noreferrer">P200 · 00:54:37.839–00:54:58.800</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Personal lightning-round favorites rather than systematic frameworks.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="从“不需要 PM”到 PM 突然更值钱：品味、秩序与防 AI Slop 的黄金分工
+大家刚喊完“AI 时代不需要 PM”，为什么好 PM 反而突然更值钱？怎么避开 AI 垃圾文档陷阱？
+
+【起点】过去一年科技圈热议一种论调：既然用 AI 谁都能迅速把原型和功能做出来，似乎不再需要产品经理这个角色，直接动手全造一遍就行。
+【阻力】极速构建很快暴露出反噬：团队一方面造出大量无人问津的平庸产物，另一方面在组织内疯狂产出冗长的 AI 文档（AI slop）与混乱，逼得大家花海量时间筛噪音。
+【冲突】冲突在于两头受压：只会写一纸 PRD 甩给研发和设计师的传统 PM 确实失去价值；可如果彻底不要 PM，极快的构建速度又会演变成缺乏方向与共识的失控混乱。
+【转折】Tulsee Doshi 指出好 PM 正迎来价值回升（PM ascendance），但打法已彻底换代：用品味从噪音里抓出真洞察、把混沌收拢为共识，亲自用 5–20 条提示词写 mini eval、做原型为想法注入实质分量（heft），并严守“模型汇数据、人类给洞察”的分工红线。
+【发展】在组织层面，她还用脱产工作坊与共享技术 Skills 库带团队建立信心，让 AI 接手机械杂活以减轻倦怠（节目未给出量化产出数据）。编辑判断：AI 淘汰的不是产品经理，而是“不碰模型、不看数据、只搬运需求”的旧式传话筒。
+
+Source: Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini) (https://www.youtube.com/watch?v=qGf2Yvan4Wg)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">AI 时代为什么 PM 突然更值钱：Gemini 产品负责人 Tulsee Doshi 深度访谈</span><span class="fp-pill fp-pill--mono">← tulsee-q05</span><span class="fp-pill fp-pill--mono">← tulsee-q09</span><span class="fp-pill">PM复兴</span><span class="fp-pill">产品品味</span><span class="fp-pill">Mini Eval</span><span class="fp-pill">反AI垃圾文档</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">从“不需要 PM”到 PM 突然更值钱：品味、秩序与防 AI Slop 的黄金分工</h3><p class="fp-core-q">大家刚喊完“AI 时代不需要 PM”，为什么好 PM 反而突然更值钱？怎么避开 AI 垃圾文档陷阱？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> AI 让写代码和出原型门槛暴跌，行业一度流行“不再需要 PM”。</p><p class="fp-preview-row"><strong>阻力</strong> 人人都能狂造，结果却堆出大量没人用的功能与读不完的 AI 垃圾文档。</p><p class="fp-preview-row"><strong>冲突</strong> 只写需求清单的旧 PM 确已过时，但没有清晰度与品味，速度只会制造混沌。</p><p class="fp-preview-row"><strong>转折</strong> Tulsee 亮出新标准：品味定方向、5–20 条 mini eval 验真、人给洞察 AI 给数据。</p><p class="fp-preview-row"><strong>发展</strong> 团队再把个人提效工具沉淀成共享 Skills，用 AI 剥离杂活专注创造。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C12</span><p class="fp-stage-body">过去一年科技圈热议一种论调：既然用 AI 谁都能迅速把原型和功能做出来，似乎不再需要产品经理这个角色，直接动手全造一遍就行。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C12, C13, C28</span><p class="fp-stage-body">极速构建很快暴露出反噬：团队一方面造出大量无人问津的平庸产物，另一方面在组织内疯狂产出冗长的 AI 文档（AI slop）与混乱，逼得大家花海量时间筛噪音。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C13, C29</span><p class="fp-stage-body">冲突在于两头受压：只会写一纸 PRD 甩给研发和设计师的传统 PM 确实失去价值；可如果彻底不要 PM，极快的构建速度又会演变成缺乏方向与共识的失控混乱。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C14, C15, C28, C29</span><p class="fp-stage-body">Tulsee Doshi 指出好 PM 正迎来价值回升（PM ascendance），但打法已彻底换代：用品味从噪音里抓出真洞察、把混沌收拢为共识，亲自用 5–20 条提示词写 mini eval、做原型为想法注入实质分量（heft），并严守“模型汇数据、人类给洞察”的分工红线。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C25, C27</span><p class="fp-stage-body">在组织层面，她还用脱产工作坊与共享技术 Skills 库带团队建立信心，让 AI 接手机械杂活以减轻倦怠（节目未给出量化产出数据）。编辑判断：AI 淘汰的不是产品经理，而是“不碰模型、不看数据、只搬运需求”的旧式传话筒。</p></div></div><details class="fp-sources"><summary>查看原文溯源（8 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C12</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1225s" target="_blank" rel="noopener noreferrer">P71 · 00:20:25.280–00:20:55.120</a> · Tulsee Doshi（推断） — “when you can build anything and you can build anything so easily, building something great actually is now a a unique value ad”</li><li><code>C13</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1276s" target="_blank" rel="noopener noreferrer">P73 · 00:21:16.320–00:21:44.640</a> · Tulsee Doshi（推断） — “speed can basically introduce chaos uh if you&#x27;re not actually able to kind of bring clarity to that and bring structure to that.”</li><li><code>C28</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2930s" target="_blank" rel="noopener noreferrer">P173 · 00:48:50.800–00:49:17.200</a> · Tulsee Doshi（推断） — “what you should be providing is the insight. What the model should be providing is the data.”</li><li><code>C29</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=3048s" target="_blank" rel="noopener noreferrer">P178 · 00:50:48.000–00:51:02.160</a> · Tulsee Doshi（推断） — “no longer just writing down a set of requirements. Your job is actually going one step further to have some heft to that”</li><li><code>C14</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1302s" target="_blank" rel="noopener noreferrer">P74 · 00:21:42.159–00:22:14.320</a> · Tulsee Doshi（推断） — “I want PMs who have an opinion um who are playing with these models every day”</li><li><code>C15</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1400s" target="_blank" rel="noopener noreferrer">P79 · 00:23:20.240–00:23:46.400</a> · Tulsee Doshi（推断） — “I think for me a big thing is start with even just five prompts, right?”</li><li><code>C25</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2399s" target="_blank" rel="noopener noreferrer">P136 · 00:39:59.760–00:40:17.119</a> · Tulsee Doshi（推断） — “that skill gets shared to others that builds more confidence that then leads to someone else building another skill or improving that skill”</li><li><code>C27</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2734s" target="_blank" rel="noopener noreferrer">P161 · 00:45:34.160–00:46:01.280</a> · Tulsee Doshi（推断） — “I think it comes one from when you feel like there&#x27;s churn and chaos.”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="PM Ascendance: Taste, Order, Mini Evals, and the &#x27;Human Insight / AI Data&#x27; Rule
+After everyone declared &#x27;we don&#x27;t need PMs anymore,&#x27; why did strong PMs suddenly become more valuable—and how do they beat AI slop?
+
+【Start】As AI coding tools lowered the cost of building anything, a popular narrative took hold: anyone can just build everything directly—why keep PMs in the loop?
+【Obstacle】Hyper-fast building quickly revealed a snag: teams shipped piles of unused features, speed bred chaos across products, and inboxes filled up with verbose AI-generated docs nobody wanted to read.
+【Conflict】Teams hit a twin bind: PMs who merely hand off text requirements to engineers are no longer enough, yet dropping PM leadership altogether turns raw building speed into fragmented noise.
+【Turn】Tulsee Doshi explains this &#x27;PM ascendance&#x27;: great PMs now win by bringing taste (signal from noise), turning chaos into consensus, running scrappy 5–20 prompt mini evals, backing ideas with real heft (prototypes and data), and enforcing one anti-slop line—models assemble data while humans supply insight.
+【Development】At the org level, dedicated workshops and shared PM skill repositories build team confidence while stripping out burnout-inducing grunt work (no team productivity metrics are cited). Editorial inference: AI didn&#x27;t kill product management—it killed passive spec-passing.
+
+Source: Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini) (https://www.youtube.com/watch?v=qGf2Yvan4Wg)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">AI 时代为什么 PM 突然更值钱：Gemini 产品负责人 Tulsee Doshi 深度访谈</span><span class="fp-pill fp-pill--mono">← tulsee-q05</span><span class="fp-pill fp-pill--mono">← tulsee-q09</span><span class="fp-pill">pm-ascendance</span><span class="fp-pill">taste</span><span class="fp-pill">mini-evals</span><span class="fp-pill">anti-ai-slop</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">PM Ascendance: Taste, Order, Mini Evals, and the &#x27;Human Insight / AI Data&#x27; Rule</h3><p class="fp-core-q">After everyone declared &#x27;we don&#x27;t need PMs anymore,&#x27; why did strong PMs suddenly become more valuable—and how do they beat AI slop?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Once AI made coding and prototyping effortless, tech Twitter loudly declared that product managers were obsolete.</p><p class="fp-preview-row"><strong>Obstacle</strong> Effortless building flooded teams with features nobody wanted, organizational chaos, and endless AI-written doc slop.</p><p class="fp-preview-row"><strong>Conflict</strong> Static PRD writers really are outdated—yet without taste and clarity, raw velocity just compounds noise.</p><p class="fp-preview-row"><strong>Turn</strong> Tulsee defines the new bar: sharp taste, 5–20 prompt mini evals, real prototype heft, and &#x27;humans give insight, AI gives data.&#x27;</p><p class="fp-preview-row"><strong>Development</strong> Pairing shared internal technical skills with AI-cleared grunt work turns velocity into sustainable creativity.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C12</span><p class="fp-stage-body">As AI coding tools lowered the cost of building anything, a popular narrative took hold: anyone can just build everything directly—why keep PMs in the loop?</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C12, C13, C28</span><p class="fp-stage-body">Hyper-fast building quickly revealed a snag: teams shipped piles of unused features, speed bred chaos across products, and inboxes filled up with verbose AI-generated docs nobody wanted to read.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C13, C29</span><p class="fp-stage-body">Teams hit a twin bind: PMs who merely hand off text requirements to engineers are no longer enough, yet dropping PM leadership altogether turns raw building speed into fragmented noise.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C14, C15, C28, C29</span><p class="fp-stage-body">Tulsee Doshi explains this &#x27;PM ascendance&#x27;: great PMs now win by bringing taste (signal from noise), turning chaos into consensus, running scrappy 5–20 prompt mini evals, backing ideas with real heft (prototypes and data), and enforcing one anti-slop line—models assemble data while humans supply insight.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C25, C27</span><p class="fp-stage-body">At the org level, dedicated workshops and shared PM skill repositories build team confidence while stripping out burnout-inducing grunt work (no team productivity metrics are cited). Editorial inference: AI didn&#x27;t kill product management—it killed passive spec-passing.</p></div></div><details class="fp-sources"><summary>Trace evidence (8 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C12</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1225s" target="_blank" rel="noopener noreferrer">P71 · 00:20:25.280–00:20:55.120</a> · Tulsee Doshi（推断） — “when you can build anything and you can build anything so easily, building something great actually is now a a unique value ad”</li><li><code>C13</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1276s" target="_blank" rel="noopener noreferrer">P73 · 00:21:16.320–00:21:44.640</a> · Tulsee Doshi（推断） — “speed can basically introduce chaos uh if you&#x27;re not actually able to kind of bring clarity to that and bring structure to that.”</li><li><code>C28</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2930s" target="_blank" rel="noopener noreferrer">P173 · 00:48:50.800–00:49:17.200</a> · Tulsee Doshi（推断） — “what you should be providing is the insight. What the model should be providing is the data.”</li><li><code>C29</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=3048s" target="_blank" rel="noopener noreferrer">P178 · 00:50:48.000–00:51:02.160</a> · Tulsee Doshi（推断） — “no longer just writing down a set of requirements. Your job is actually going one step further to have some heft to that”</li><li><code>C14</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1302s" target="_blank" rel="noopener noreferrer">P74 · 00:21:42.159–00:22:14.320</a> · Tulsee Doshi（推断） — “I want PMs who have an opinion um who are playing with these models every day”</li><li><code>C15</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1400s" target="_blank" rel="noopener noreferrer">P79 · 00:23:20.240–00:23:46.400</a> · Tulsee Doshi（推断） — “I think for me a big thing is start with even just five prompts, right?”</li><li><code>C25</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2399s" target="_blank" rel="noopener noreferrer">P136 · 00:39:59.760–00:40:17.119</a> · Tulsee Doshi（推断） — “that skill gets shared to others that builds more confidence that then leads to someone else building another skill or improving that skill”</li><li><code>C27</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2734s" target="_blank" rel="noopener noreferrer">P161 · 00:45:34.160–00:46:01.280</a> · Tulsee Doshi（推断） — “I think it comes one from when you feel like there&#x27;s churn and chaos.”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="60/20/20 前瞻构建法则：AI 产品如何既在今天可用，又不错过下一代模型红利？
+底模每两周都在变强，AI 产品经理该按“今天能用”还是“未来能力”做设计？旧封装怎么不反噬新模型？
+
+【起点】传统软件产品经理习惯的铁律是“只做今天就能稳定跑通的最小可行产品（MVP）”；但在 AI 时代，今天的能力边界往往几周后就被新一代模型彻底改写。
+【阻力】这让 AI 团队进退两难：盲目押注三个月后的模型能力，眼下根本交付不了可用体验；可如果死磕今天模型的局限、在外面套满刚性规则，模型升级后整套架构又瞬间过时。
+【冲突】Tulsee 坦言，哪怕身处前沿模型团队内部也很难拍胸脯预测三个月后模型到底有多强；更糟的是，许多客户为旧模型搭的僵化封装（harness），到了新模型时代反而会束手束脚、压低产出上限。
+【转折】Tulsee 给出的实用解法是 60/20/20 产品组合：60% 确保今天稳定可用、撑起当下价值；20% 现在勉强够用、下代模型一到就能大放异彩；最后 20% 专门投给已看见“微光（glimmers of light）”的前沿魔法体验，让产品自然随模型一起长大。
+【发展】同时她建议每逢底模升级就重测外层 Harness（系统指令、工具、上下文与技能组合），果断移除不再需要的强行约束（节目强调 60/20/20 比例可灵活调整）。编辑判断：把产品路线图当成三层风险组合并定期给 Harness 做减法，才是穿越模型迭代周期的稳健策略。
+
+Source: Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini) (https://www.youtube.com/watch?v=qGf2Yvan4Wg)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · ZH · r1</span><span class="fp-pill">AI 时代为什么 PM 突然更值钱：Gemini 产品负责人 Tulsee Doshi 深度访谈</span><span class="fp-pill fp-pill--mono">← tulsee-q08</span><span class="fp-pill">60/20/20法则</span><span class="fp-pill">Harness</span><span class="fp-pill">AI产品战略</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">60/20/20 前瞻构建法则：AI 产品如何既在今天可用，又不错过下一代模型红利？</h3><p class="fp-core-q">底模每两周都在变强，AI 产品经理该按“今天能用”还是“未来能力”做设计？旧封装怎么不反噬新模型？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 传统创业金科玉律是“做个当下跑通的 MVP”，但 AI 底模每周都在跃迁。</p><p class="fp-preview-row"><strong>阻力</strong> 纯赌未来会今天用不了，纯按今天做又容易把产品锁死在僵化封装里。</p><p class="fp-preview-row"><strong>冲突</strong> 连模型团队自己都难精准预测 3 个月后的能力，旧 Harness 更可能拖累新模型。</p><p class="fp-preview-row"><strong>转折</strong> 她提出 60/20/20 组合押注，把抽象的时间预测换成可观察的“微光”分层。</p><p class="fp-preview-row"><strong>发展</strong> 定期重测 Harness（提示词+工具+上下文+技能），敢于删掉过时拐杖。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C21</span><p class="fp-stage-body">传统软件产品经理习惯的铁律是“只做今天就能稳定跑通的最小可行产品（MVP）”；但在 AI 时代，今天的能力边界往往几周后就被新一代模型彻底改写。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C21, C23</span><p class="fp-stage-body">这让 AI 团队进退两难：盲目押注三个月后的模型能力，眼下根本交付不了可用体验；可如果死磕今天模型的局限、在外面套满刚性规则，模型升级后整套架构又瞬间过时。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C23, C24</span><p class="fp-stage-body">Tulsee 坦言，哪怕身处前沿模型团队内部也很难拍胸脯预测三个月后模型到底有多强；更糟的是，许多客户为旧模型搭的僵化封装（harness），到了新模型时代反而会束手束脚、压低产出上限。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C22</span><p class="fp-stage-body">Tulsee 给出的实用解法是 60/20/20 产品组合：60% 确保今天稳定可用、撑起当下价值；20% 现在勉强够用、下代模型一到就能大放异彩；最后 20% 专门投给已看见“微光（glimmers of light）”的前沿魔法体验，让产品自然随模型一起长大。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C23, C24</span><p class="fp-stage-body">同时她建议每逢底模升级就重测外层 Harness（系统指令、工具、上下文与技能组合），果断移除不再需要的强行约束（节目强调 60/20/20 比例可灵活调整）。编辑判断：把产品路线图当成三层风险组合并定期给 Harness 做减法，才是穿越模型迭代周期的稳健策略。</p></div></div><details class="fp-sources"><summary>查看原文溯源（4 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C21</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2018s" target="_blank" rel="noopener noreferrer">P110 · 00:33:38.640–00:34:07.200</a> · Tulsee Doshi（推断） — “you want to actually build features that aren&#x27;t necessarily always working today”</li><li><code>C23</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2192s" target="_blank" rel="noopener noreferrer">P122 · 00:36:32.960–00:36:45.280</a> · Tulsee Doshi（推断） — “hampering what you&#x27;re getting out of the model out of a new model because you&#x27;re trying to force fit it into your existing structure.”</li><li><code>C24</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2216s" target="_blank" rel="noopener noreferrer">P124 · 00:36:56.960–00:37:21.359</a> · Tulsee Doshi（推断） — “I think of a harness as like the wrapper around the model essentially, right?”</li><li><code>C22</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2045s" target="_blank" rel="noopener noreferrer">P111 · 00:34:05.200–00:34:30.879</a> · Tulsee Doshi（推断） — “60% of what you&#x27;ve built works now and your prototype is at least functional”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="The 60/20/20 Rule: Shipping AI Products That Work Today and Scale With Tomorrow&#x27;s Models
+When foundation models jump every few weeks, should you build for today or tomorrow—and how do you keep your harness from holding models back?
+
+【Start】Traditional product discipline focuses strictly on shipping features that work reliably right now. In AI, however, the capabilities you build against today will not be the capabilities available next quarter.
+【Obstacle】Teams get trapped between two extremes: building solely for hypothetical future models leaves users with broken software today, while hard-coding workarounds around today&#x27;s quirks creates rigid wrappers that age poorly.
+【Conflict】Tulsee admits even insiders struggle to predict exact capabilities three months out. Worse, customers who force-fit newer, stronger models into rigid legacy harnesses often throttle what the upgraded model can do.
+【Turn】Rather than guessing calendar dates, Tulsee proposes a 60/20/20 bet portfolio: 60% working reliably today, 20% good enough that near-term model upgrades will make it shine, and 20% aspirational bets where you already see &#x27;glimmers of light.&#x27;
+【Development】With a harness defined simply as the wrapper of system instructions, tools, context, and skills, regularly retesting it ensures your product grows alongside the model (she notes exact percentages are fungible). Editorial inference: portfolio roadmapping plus periodic harness pruning beats guessing model release dates.
+
+Source: Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini) (https://www.youtube.com/watch?v=qGf2Yvan4Wg)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · EN · r1</span><span class="fp-pill">AI 时代为什么 PM 突然更值钱：Gemini 产品负责人 Tulsee Doshi 深度访谈</span><span class="fp-pill fp-pill--mono">← tulsee-q08</span><span class="fp-pill">60-20-20-rule</span><span class="fp-pill">model-harness</span><span class="fp-pill">ai-product-strategy</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">The 60/20/20 Rule: Shipping AI Products That Work Today and Scale With Tomorrow&#x27;s Models</h3><p class="fp-core-q">When foundation models jump every few weeks, should you build for today or tomorrow—and how do you keep your harness from holding models back?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Classic startup wisdom says &#x27;build an MVP that works today&#x27;—but AI models evolve on a biweekly clock.</p><p class="fp-preview-row"><strong>Obstacle</strong> Betting only on future models breaks today&#x27;s UX, while over-engineering for today&#x27;s limits locks you into brittle wrappers.</p><p class="fp-preview-row"><strong>Conflict</strong> Even model leads can&#x27;t pinpoint where models will be in 3 months—and rigid harnesses can actively handicap newer models.</p><p class="fp-preview-row"><strong>Turn</strong> Use a 60/20/20 portfolio instead: 60% working now, 20% near-ready, and 20% chasing &#x27;glimmers of light.&#x27;</p><p class="fp-preview-row"><strong>Development</strong> Keep retesting your harness (prompt + tools + context + skills) and strip out crutches the new model no longer needs.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C21</span><p class="fp-stage-body">Traditional product discipline focuses strictly on shipping features that work reliably right now. In AI, however, the capabilities you build against today will not be the capabilities available next quarter.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C21, C23</span><p class="fp-stage-body">Teams get trapped between two extremes: building solely for hypothetical future models leaves users with broken software today, while hard-coding workarounds around today&#x27;s quirks creates rigid wrappers that age poorly.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C23, C24</span><p class="fp-stage-body">Tulsee admits even insiders struggle to predict exact capabilities three months out. Worse, customers who force-fit newer, stronger models into rigid legacy harnesses often throttle what the upgraded model can do.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C22</span><p class="fp-stage-body">Rather than guessing calendar dates, Tulsee proposes a 60/20/20 bet portfolio: 60% working reliably today, 20% good enough that near-term model upgrades will make it shine, and 20% aspirational bets where you already see &#x27;glimmers of light.&#x27;</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C23, C24</span><p class="fp-stage-body">With a harness defined simply as the wrapper of system instructions, tools, context, and skills, regularly retesting it ensures your product grows alongside the model (she notes exact percentages are fungible). Editorial inference: portfolio roadmapping plus periodic harness pruning beats guessing model release dates.</p></div></div><details class="fp-sources"><summary>Trace evidence (4 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C21</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2018s" target="_blank" rel="noopener noreferrer">P110 · 00:33:38.640–00:34:07.200</a> · Tulsee Doshi（推断） — “you want to actually build features that aren&#x27;t necessarily always working today”</li><li><code>C23</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2192s" target="_blank" rel="noopener noreferrer">P122 · 00:36:32.960–00:36:45.280</a> · Tulsee Doshi（推断） — “hampering what you&#x27;re getting out of the model out of a new model because you&#x27;re trying to force fit it into your existing structure.”</li><li><code>C24</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2216s" target="_blank" rel="noopener noreferrer">P124 · 00:36:56.960–00:37:21.359</a> · Tulsee Doshi（推断） — “I think of a harness as like the wrapper around the model essentially, right?”</li><li><code>C22</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=2045s" target="_blank" rel="noopener noreferrer">P111 · 00:34:05.200–00:34:30.879</a> · Tulsee Doshi（推断） — “60% of what you&#x27;ve built works now and your prototype is at least functional”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="当行业老基准悄悄骗了你：从 6 色 Fitzpatrick 到 10 色 Monk 的评测重构课
+为什么跑了很久的行业标准评测，反而会悄悄骗过你的团队？从肤色量表重构看现代 AI 评测怎么改？
+
+【起点】在负责任 AI 团队研究相机与图像模型的肤色还原时，Google 早期和行业一样，直接沿用了现成且广为人知的 6 色 Fitzpatrick 量表来给产品效果打分。
+【阻力】团队拆解后发现致命隐患：Fitzpatrick 量表原本是为皮肤医疗场景设计的，不仅只有 6 档，而且刻度严重向浅肤色倾斜，拿它衡量面向全球用户的消费电子与生图模型天然失真。
+【冲突】这意味着哪怕评测面板全线飘绿，也只说明模型在旧尺子上考了高分，却掩盖了真实世界多元用户的糟糕体验；换尺子又意味着必须推倒重做整套评测体系。
+【转折】团队主动找来哈佛大学人类学与社会学学者 Ellis Monk 教授，把他多年田野访谈沉淀的 10 色肤色量表纳入核心评测，全面改写了评估方式，实打实改进了 Pixel 相机和图像生成产品的肤色表现。
+【发展】Tulsee 将这一教训升级为今天的通用评测观：裁判模型（judge）本身是否准确、线上安全过滤器与音频服务栈都会改写最终体验，必须端到端一起测（节目未披露量化增幅）。编辑判断：当你觉得模型分数高但用户不买账时，先怀疑你的尺子和裁判，而不只怀疑模型。
+
+Source: Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini) (https://www.youtube.com/watch?v=qGf2Yvan4Wg)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · ZH · r1</span><span class="fp-pill">AI 时代为什么 PM 突然更值钱：Gemini 产品负责人 Tulsee Doshi 深度访谈</span><span class="fp-pill fp-pill--mono">← tulsee-q06</span><span class="fp-pill">Monk肤色量表</span><span class="fp-pill">评测陷阱</span><span class="fp-pill">端到端评测</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">当行业老基准悄悄骗了你：从 6 色 Fitzpatrick 到 10 色 Monk 的评测重构课</h3><p class="fp-core-q">为什么跑了很久的行业标准评测，反而会悄悄骗过你的团队？从肤色量表重构看现代 AI 评测怎么改？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 做影像与生成模型时，行业早期默认沿用现成的 Fitzpatrick 6 色量表做评测。</p><p class="fp-preview-row"><strong>阻力</strong> 深挖才发现这把尺子根本是为医疗设计的，严重偏向浅肤色且覆盖不全。</p><p class="fp-preview-row"><strong>冲突</strong> 如果继续用歪掉的尺子刷高分，模型在真实多元用户面前依然会翻车。</p><p class="fp-preview-row"><strong>转折</strong> 联合哈佛 Monk 教授引入 10 色量表重构评测，直接拉升 Pixel 相机与生图质量。</p><p class="fp-preview-row"><strong>发展</strong> 延伸到今天：不仅要审计基准，还要端到端审计裁判模型、过滤器与服务层。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">在负责任 AI 团队研究相机与图像模型的肤色还原时，Google 早期和行业一样，直接沿用了现成且广为人知的 6 色 Fitzpatrick 量表来给产品效果打分。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">团队拆解后发现致命隐患：Fitzpatrick 量表原本是为皮肤医疗场景设计的，不仅只有 6 档，而且刻度严重向浅肤色倾斜，拿它衡量面向全球用户的消费电子与生图模型天然失真。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C17, C18</span><p class="fp-stage-body">这意味着哪怕评测面板全线飘绿，也只说明模型在旧尺子上考了高分，却掩盖了真实世界多元用户的糟糕体验；换尺子又意味着必须推倒重做整套评测体系。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">团队主动找来哈佛大学人类学与社会学学者 Ellis Monk 教授，把他多年田野访谈沉淀的 10 色肤色量表纳入核心评测，全面改写了评估方式，实打实改进了 Pixel 相机和图像生成产品的肤色表现。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C19</span><p class="fp-stage-body">Tulsee 将这一教训升级为今天的通用评测观：裁判模型（judge）本身是否准确、线上安全过滤器与音频服务栈都会改写最终体验，必须端到端一起测（节目未披露量化增幅）。编辑判断：当你觉得模型分数高但用户不买账时，先怀疑你的尺子和裁判，而不只怀疑模型。</p></div></div><details class="fp-sources"><summary>查看原文溯源（3 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C17</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1644s" target="_blank" rel="noopener noreferrer">P91 · 00:27:24.400–00:27:47.039</a> · Tulsee Doshi（推断） — “it was built for like healthcare purposes. And so, it actually skewed extremely light skin tone”</li><li><code>C18</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1664s" target="_blank" rel="noopener noreferrer">P92 · 00:27:44.960–00:28:13.919</a> · Tulsee Doshi（推断） — “he had a scale of 10 skin tones that he had built through a number of user interviews and uh research”</li><li><code>C19</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1717s" target="_blank" rel="noopener noreferrer">P95 · 00:28:37.919–00:29:02.320</a> · Tulsee Doshi（推断） — “The quality of the judge also matters, right?”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="When Your Benchmark Lies: Rebuilding Evals From 6-Tone Fitzpatrick to 10-Tone Monk
+Why can a widely trusted legacy benchmark quietly mislead your team—and what does modern holistic eval require?
+
+【Start】While leading Responsible AI efforts on skin-tone representation, Tulsee&#x27;s team started where the industry stood: evaluating products against the established six-tone Fitzpatrick scale.
+【Obstacle】Digging into the ruler itself exposed a deep flaw: Fitzpatrick had been designed for clinical dermatology, skewing sharply toward light skin tones and failing to represent global diversity.
+【Conflict】Keeping the familiar benchmark meant teams could hit every target on paper while missing how global users actually experienced Pixel cameras and image generation—yet replacing it required rebuilding evaluations from the ground up.
+【Turn】Collaborating with Harvard sociologist Prof. Ellis Monk, Google integrated his interview-backed 10-tone Monk Skin Tone scale into product and model evaluations, directly improving Pixel camera and image-generation representation.
+【Development】Tulsee generalizes the lesson to modern AI: judge quality, production mitigations, and serving pipelines (crucial for audio naturalness) all shape real user experience and must be evaluated holistically (exact percentage gains are not cited). Editorial inference: when evals look great but users disagree, audit the ruler and the judge first.
+
+Source: Why PMs are suddenly valuable again | Tulsee Doshi (Head of Product, Gemini) (https://www.youtube.com/watch?v=qGf2Yvan4Wg)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · EN · r1</span><span class="fp-pill">AI 时代为什么 PM 突然更值钱：Gemini 产品负责人 Tulsee Doshi 深度访谈</span><span class="fp-pill fp-pill--mono">← tulsee-q06</span><span class="fp-pill">monk-skin-tone</span><span class="fp-pill">eval-pitfalls</span><span class="fp-pill">end-to-end-evals</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">When Your Benchmark Lies: Rebuilding Evals From 6-Tone Fitzpatrick to 10-Tone Monk</h3><p class="fp-core-q">Why can a widely trusted legacy benchmark quietly mislead your team—and what does modern holistic eval require?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Early computer-vision and image-model teams defaulted to the standard 6-tone Fitzpatrick scale to grade skin-tone accuracy.</p><p class="fp-preview-row"><strong>Obstacle</strong> A closer look revealed Fitzpatrick was built for healthcare and skewed heavily toward lighter skin tones.</p><p class="fp-preview-row"><strong>Conflict</strong> Optimizing a skewed yardstick produces green dashboards while still failing real users around the world.</p><p class="fp-preview-row"><strong>Turn</strong> Google partnered with Harvard&#x27;s Prof. Ellis Monk to adopt a research-backed 10-tone scale across Pixel and image gen.</p><p class="fp-preview-row"><strong>Development</strong> Today&#x27;s lesson goes further: audit your LLM judge, production safety filters, and serving stack end to end.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">While leading Responsible AI efforts on skin-tone representation, Tulsee&#x27;s team started where the industry stood: evaluating products against the established six-tone Fitzpatrick scale.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">Digging into the ruler itself exposed a deep flaw: Fitzpatrick had been designed for clinical dermatology, skewing sharply toward light skin tones and failing to represent global diversity.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C17, C18</span><p class="fp-stage-body">Keeping the familiar benchmark meant teams could hit every target on paper while missing how global users actually experienced Pixel cameras and image generation—yet replacing it required rebuilding evaluations from the ground up.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">Collaborating with Harvard sociologist Prof. Ellis Monk, Google integrated his interview-backed 10-tone Monk Skin Tone scale into product and model evaluations, directly improving Pixel camera and image-generation representation.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C19</span><p class="fp-stage-body">Tulsee generalizes the lesson to modern AI: judge quality, production mitigations, and serving pipelines (crucial for audio naturalness) all shape real user experience and must be evaluated holistically (exact percentage gains are not cited). Editorial inference: when evals look great but users disagree, audit the ruler and the judge first.</p></div></div><details class="fp-sources"><summary>Trace evidence (3 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C17</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1644s" target="_blank" rel="noopener noreferrer">P91 · 00:27:24.400–00:27:47.039</a> · Tulsee Doshi（推断） — “it was built for like healthcare purposes. And so, it actually skewed extremely light skin tone”</li><li><code>C18</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1664s" target="_blank" rel="noopener noreferrer">P92 · 00:27:44.960–00:28:13.919</a> · Tulsee Doshi（推断） — “he had a scale of 10 skin tones that he had built through a number of user interviews and uh research”</li><li><code>C19</code> · <a href="https://www.youtube.com/watch?v=qGf2Yvan4Wg&amp;t=1717s" target="_blank" rel="noopener noreferrer">P95 · 00:28:37.919–00:29:02.320</a> · Tulsee Doshi（推断） — “The quality of the judge also matters, right?”</li></ul></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+          root.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = "复制失败";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

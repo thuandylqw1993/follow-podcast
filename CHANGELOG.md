@@ -2,6 +2,15 @@
 
 记录 prompt、数据契约与脚本的每次变更，方便使用者评估对输出的影响。
 
+## [0.5.0] - 2026-12-09
+
+### 新增
+- **频道 CSV 极简入库流水线 `scripts/ingest_csv.py`**：零依赖自动识别 YouTube 频道导出表、B 站 AI 播客原声溯源表与通用 CSV，自动按 YouTube video ID 去重、过滤未核对条目与财报电话会、写入轻量 `library/watchlist.json` 并同步渲染 `library/CATALOG.md`；内置 `pick` 子命令跨频道轮转推荐下一批待精读条目及现成抓取命令。
+- **`CATALOG.md` 双区联动与状态自动翻转**：`publish_to_library.py` 升级自动将已发布故事卡与 `watchlist.json` 关联，新单集入库后自动把片单对应条目从 `⏳ 待精读` 翻转为 `✅ 已出故事卡`；`search_library.py search` 与 `catalog` 同时支持展示待精读片单命中并明确标注“尚未生成故事卡”，杜绝看标题脑补。
+- **公共库新增第 3、4 期旗舰双语故事卡**（各取自两大频道最新代表作，均已全集核验逐字稿、仅入库卡片与短摘录）：
+  - 第 3 期 `svg-yossi-matias`：*Silicon Valley Girl* 对话 Google Research 负责人 Yossi Matias（`W4TATlqBD0A`，8 组问题卡 · 2 组五段故事卡）。
+  - 第 4 期 `lenny-tulsee-doshi`：*Lenny's Podcast* 对话 Gemini 产品负责人 Tulsee Doshi（`qGf2Yvan4Wg`，10 组问题卡 · 3 组五段故事卡）。
+
 ## [0.4.0] - 2026-12-09
 
 ### 新增

@@ -49,8 +49,10 @@ python3 scripts/search_library.py weekly --limit 2
 python3 scripts/search_library.py search --query "Jolly logo" --format markdown
 ```
 
-Publish a new curated episode (updates `index.json` + `CATALOG.md`, never copies raw transcripts):
+Import channel CSVs locally (raw CSVs stay gitignored under `work/imports/`), pick queued episodes, and publish story cards (auto-syncs `watchlist.json` + `index.json` + `CATALOG.md`, never copies raw transcripts):
 ```bash
+python3 scripts/ingest_csv.py import work/imports/*.csv --since 2026-10-01 --exclude-non-podcast --limit-per-feed 20
+python3 scripts/ingest_csv.py pick --limit 2
 python3 scripts/publish_to_library.py --run runs/<ep>-full-r1 --slug <slug> --week 2026-W50 --editor-note "One-line takeaway" --reviewed-by thuandylqw1993
 ```
 
