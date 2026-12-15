@@ -137,17 +137,19 @@ python3 -m unittest discover -s tests -v
 
 | 文件 | 用途 |
 |---|---|
-| `cards.html` | **单文件可视化双语故事卡**（支持阶段筛选、双语对照/单语切换、深浅色切换、秒级跳转与打印导出；可用 `--no-html` 关闭） |
+| `cards.html` | **单文件可视化双语故事卡**（支持阶段筛选、双语对照/单语切换、五行主题切换、秒级跳转与打印导出；可用 `--no-html` 关闭） |
 | `units.md` | **阶段 A**：按原文顺序排列的中英双语讨论问题单元卡（含秒级跳转链接） |
 | `stories.md` | **阶段 B**：按「起点-阻力-冲突-转折-发展」重构的中英双语叙事故事卡 |
 | `review.md` | 人工审稿单：跳过广告范围、推断说话人提醒、引文长度警告、共享主张核查表、双语签核表 |
 | `package.json` | 完整结构化数据，含两类卡片与 `claims` 的双向引用 |
 | `run.json` | 审读范围、SHA-256 指纹、VTT 清洗状态、计数、配置上限与校验结果 |
 
-## 🎨 自定义故事卡 UI 风格（3 套内置预设 + 自由扩展）
+## 五行阅读主题
 
-视觉样式与内容规则完全解耦（详见 [templates/STYLE_PRESETS.md](templates/STYLE_PRESETS.md) 与 [templates/README.md](templates/README.md)）：
-- **3 套开箱即用的皮肤预设（`templates/themes/`）**：`warm-editorial`（暖纸编辑风，默认）、`ink-minimal`（极简报刊风）、`night-studio`（暗夜演播室风）；渲染时加 `--theme <名称>` 或在对话里直接说“换极简报刊风”即可切换。
+打开随包的 [演示故事卡](examples/runs/full-r1/cards.html)，点击工具栏中的色条。在金、木、水、火、土五行中，各有一套自然色与一套藏地色。点「仅此页」试读，点「设为默认」记住偏好，按 Esc 撤销。首次使用为自然·水「深海白浪」。
+
+- 口头指定「这次用自然·火」或「以后默认藏地·火」。命令行可在 `render` 后加 `--theme nature-fire` 或 `--theme tibet-fire`。
+- 已有的三套 CSS 皮肤和个人覆盖仍可用。切换配色保留语言、阶段、原文、证据和回听位置。详见[十套主题与兼容说明](templates/STYLE_PRESETS.md)。
 - **一键复制**：`cards.html` 每张卡片右上角内置「📋 复制」纯文本按钮，可直接粘贴到微信、飞书或 Notion。
 - **[templates/card-theme.css](templates/card-theme.css)** & **[templates/card-shell.html](templates/card-shell.html)**：基础布局、五段色条与 Logo/页脚插槽；复制到 `~/.follow-podcast/templates/` 即可安全覆盖，升级不丢（运行 `python3 scripts/podcast.py templates` 查看生效路径与全部主题）。
 
@@ -164,6 +166,7 @@ python3 -m unittest discover -s tests -v
 | `limits.narrative_body_max_chars_zh` | `800` | 五段叙事中文正文合计非空白字符硬上限 |
 | `limits.narrative_body_max_words_en` | `null` | 英文词数硬上限；`null` 表示不限并在审稿单提示 |
 | `labels.curated_tag` | `null` | 自定义人工精选标签（如 `"编辑精选"`），仅人工选中后使用 |
+| `output.theme` | `"auto"` | 读取浏览器的主题偏好，无记录时使用自然·水。指定主题 ID 可固定打开时的配色 |
 | `output.publish_target` | `null` | 目标发布平台说明（用于人工审核 SOP） |
 
 ### 覆盖 Prompt（升级仓库不丢修改）

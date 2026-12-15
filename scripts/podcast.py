@@ -104,7 +104,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     },
     "output": {
         "render_html": True,
-        "theme": "warm-editorial",
+        "theme": "auto",
         "include_attribution": True,
         "attribution_text": "Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)",
         "include_jump_links": True,
@@ -210,6 +210,83 @@ def resolve_templates(user_dir: Path | None = None) -> list[dict[str, Any]]:
     return resolved
 
 
+# The packaged manifest is the single source for the swatches and reading colors.
+# A generated page contains only CSS and static controls, no external assets.
+READING_THEMES = SKILL_ROOT / "templates" / "reading-themes.json"
+ELEMENTS = {"metal": "金", "wood": "木", "water": "水", "fire": "火", "earth": "土"}
+FAMILIES = {"nature": "自然五行", "tibet": "松赞 · 藏地"}
+
+
+def reading_themes() -> dict[str, Any]:
+    manifest = load_json(READING_THEMES)
+    themes = manifest["themes"]
+    required = {f"{family}-{element}" for element in ELEMENTS for family in FAMILIES}
+    check(set(themes) == required and manifest["default"] in themes, "Invalid reading themes")
+    for key, theme in themes.items():
+        check(text(theme["name"]) and text(theme["en"]), f"Invalid label for {key}")
+        colors = [theme[role] for role in ("paper", "ink", "accent")]
+        colors.extend(theme["swatches"].values())
+        check(len(colors) == 7 and all(re.fullmatch(r"#[a-fA-F0-9]{6}", c) for c in colors),
+              f"Invalid reading colors for {key}")
+    return manifest
+
+
+def reading_ui(requested: str, user_dir: Path | None = None) -> tuple[str, str]:
+    """Return CSS and an offline picker, preserving explicitly selected CSS skins."""
+    legacy_button = (
+        '<div class="fp-btn-group">'
+        '<button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button>'
+        '</div>'
+    )
+    # Keep CSS overrides independent of the bundled palettes.
+    if requested != "auto":
+        override = _read_theme_css(requested, user_dir=user_dir)
+        if override:
+            return override, legacy_button
+
+    template_dir = SKILL_ROOT / "templates"
+    try:
+        manifest = reading_themes()
+        css = (template_dir / "reading.css").read_text(encoding="utf-8")
+        picker = (template_dir / "reading-picker.html").read_text(encoding="utf-8")
+    except (OSError, KeyError, ValueError, TypeError, AttributeError) as error:
+        import warnings
+        warnings.warn(f"Reading themes unavailable ({error}). Using warm-editorial.")
+        return _read_theme_css("warm-editorial", user_dir=user_dir), legacy_button
+    themes = manifest["themes"]
+    initial = manifest["default"] if requested == "auto" else requested
+    check(initial in themes, f"Unknown theme {requested!r}. Run podcast.py templates for available names.")
+
+    rules = []
+    options = []
+    for element, glyph in ELEMENTS.items():
+        options.append(f'<span class="fp-element">{glyph}</span>')
+        for family, label in FAMILIES.items():
+            key = f"{family}-{element}"
+            item = themes[key]
+            name = _esc(item["name"])
+            swatches = "".join(
+                f'<i style="background:{color}" title="{_esc(tag)} {color}"></i>'
+                for tag, color in item["swatches"].items()
+            )
+            variables = (
+                f'--paper:{item["paper"]};--ink:{item["ink"]};--tone:{item["accent"]};'
+            )
+            # Leave a usable initial palette even when scripts or storage are blocked.
+            fallback = "html:root:not([data-reading])," if key == initial else ""
+            rules.append(f'{fallback}html:root[data-reading="{key}"]{{{variables}}}')
+            options.append(
+                f'<button type="button" data-palette="{key}" style="{variables}" '
+                f'aria-label="{label} · {glyph} · {name} / {_esc(item["en"])}" '
+                f'aria-pressed="{str(key == initial).lower()}">'
+                f'<span>{name}</span><span class="fp-ramp" aria-hidden="true">{swatches}</span></button>'
+            )
+    picker = (picker.replace("{{INITIAL}}", initial)
+              .replace("{{AUTO}}", str(requested == "auto").lower())
+              .replace("{{OPTIONS}}", "".join(options)))
+    return "\n" + "\n".join(rules) + "\n" + css, picker
+
+
 def resolve_themes(user_dir: Path | None = None) -> list[dict[str, Any]]:
     udir = user_dir if user_dir is not None else USER_DIR
     found: dict[str, dict[str, Any]] = {}
@@ -221,6 +298,13 @@ def resolve_themes(user_dir: Path | None = None) -> list[dict[str, Any]]:
                 "source": "skill_default",
                 "path": str(f),
             }
+    try:
+        palettes = reading_themes()["themes"]
+    except (OSError, KeyError, ValueError, TypeError, AttributeError):
+        palettes = {}
+    for key, palette in palettes.items():
+        found[key] = {"name": key, "source": "skill_default", "path": str(READING_THEMES),
+                      "label": palette["name"]}
     user_themes = udir / "templates" / "themes"
     if user_themes.exists():
         for f in sorted(user_themes.glob("*.css")):
@@ -996,8 +1080,9 @@ def render_cards_html(
     base_css = _read_template("card-theme.css", user_dir=user_dir)
     if shell is None or base_css is None:
         return None
-    theme_name = cfg.get("output", {}).get("theme") or "warm-editorial"
-    css = base_css + _read_theme_css(theme_name, user_dir=user_dir)
+    theme_name = cfg.get("output", {}).get("theme") or "auto"
+    theme_css, theme_control = reading_ui(theme_name, user_dir=user_dir)
+    css = base_css + theme_css
 
     source = package["sources"][0]
     q_cards = package.get("question_cards") or []
@@ -1055,9 +1140,7 @@ def render_cards_html(
         toolbar_html = (
             '<nav class="fp-toolbar" aria-label="Card view controls">'
             f'<div style="display:flex;flex-wrap:wrap;gap:8px;">{stage_group}{locale_group}</div>'
-            '<div class="fp-btn-group">'
-            '<button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button>'
-            "</div>"
+            f"{theme_control}"
             "</nav>"
         )
 
@@ -1674,7 +1757,7 @@ def main(argv: list[str] | None = None) -> int:
         if command == "render":
             p.add_argument("--draft", help="Path to Agent-authored draft.json")
             p.add_argument("--out", required=True, help="New output revision directory")
-            p.add_argument("--theme", help="Card HTML theme preset (warm-editorial, ink-minimal, night-studio, or custom)")
+            p.add_argument("--theme", help="HTML theme: auto (saved choice or nature-water), nature-wood, tibet-fire, or a CSS preset. See templates.")
             p.add_argument("--no-html", action="store_true", help="Skip generating cards.html preview")
             p.add_argument("--user-dir", help="Override ~/.follow-podcast directory for config/templates")
 

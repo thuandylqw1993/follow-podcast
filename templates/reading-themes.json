@@ -1,0 +1,136 @@
+{
+  "version": "06",
+  "default": "nature-water",
+  "themes": {
+    "nature-metal": {
+      "name": "雪脊银光",
+      "en": "Silver ridge",
+      "paper": "#FDFEFF",
+      "ink": "#102039",
+      "accent": "#2A5186",
+      "swatches": {
+        "雪白": "#F2F6FB",
+        "冰银": "#B0C4DA",
+        "岩蓝": "#57759B",
+        "天幕": "#122850"
+      }
+    },
+    "tibet-metal": {
+      "name": "金顶白墙",
+      "en": "Gilded roof",
+      "paper": "#FFF6E5",
+      "ink": "#412520",
+      "accent": "#85500B",
+      "swatches": {
+        "墙白": "#F3D7B8",
+        "金顶": "#E5A661",
+        "屋红": "#974838",
+        "檐褐": "#5A201A"
+      }
+    },
+    "nature-wood": {
+      "name": "竹林透日",
+      "en": "Bamboo light",
+      "paper": "#0B3626",
+      "ink": "#F8FDEF",
+      "accent": "#C5E986",
+      "swatches": {
+        "透光": "#F6F9CF",
+        "新竹": "#B8D85B",
+        "竹青": "#479245",
+        "林荫": "#124932"
+      }
+    },
+    "tibet-wood": {
+      "name": "青墙木窗",
+      "en": "Teal & timber",
+      "paper": "#E2F3EB",
+      "ink": "#123832",
+      "accent": "#006257",
+      "swatches": {
+        "窗光": "#6AE4D0",
+        "墙绿": "#356B58",
+        "孔雀青": "#015964",
+        "窗木": "#9F643E"
+      }
+    },
+    "nature-water": {
+      "name": "深海白浪",
+      "en": "Ocean swell",
+      "paper": "#042445",
+      "ink": "#F5FCFF",
+      "accent": "#89E2F6",
+      "swatches": {
+        "浪白": "#E9FBFF",
+        "浅潮": "#77D3E8",
+        "海蓝": "#137FAE",
+        "深靛": "#073765"
+      }
+    },
+    "tibet-water": {
+      "name": "拉萨暮云",
+      "en": "Blue hour",
+      "paper": "#20364C",
+      "ink": "#F0F4F9",
+      "accent": "#FFD596",
+      "swatches": {
+        "云杏": "#FFD596",
+        "天青": "#91BDE3",
+        "霞岩": "#77646E",
+        "山蓝": "#4D5A71"
+      }
+    },
+    "nature-fire": {
+      "name": "云海流火",
+      "en": "Sky on fire",
+      "paper": "#FFEBD8",
+      "ink": "#3C141D",
+      "accent": "#9E2030",
+      "swatches": {
+        "霞光": "#FFDBB4",
+        "云绯": "#F59672",
+        "丹红": "#BD3440",
+        "酒红": "#5B1024"
+      }
+    },
+    "tibet-fire": {
+      "name": "朱墙金檐",
+      "en": "Sunlit eaves",
+      "paper": "#41172F",
+      "ink": "#FFF4E7",
+      "accent": "#EBC583",
+      "swatches": {
+        "金箔": "#FFE4AF",
+        "哑金": "#D6A15F",
+        "绸紫": "#A05A77",
+        "绛紫": "#632441"
+      }
+    },
+    "nature-earth": {
+      "name": "土林岩影",
+      "en": "Clay cliffs",
+      "paper": "#382C24",
+      "ink": "#F8EAD7",
+      "accent": "#EEC38A",
+      "swatches": {
+        "沙砾": "#DCBA88",
+        "黄土": "#BC8D64",
+        "崖壁": "#896C49",
+        "岩影": "#4D3D30"
+      }
+    },
+    "tibet-earth": {
+      "name": "藤椅石庭",
+      "en": "Under the canopy",
+      "paper": "#F3E2C8",
+      "ink": "#40291E",
+      "accent": "#814122",
+      "swatches": {
+        "伞布": "#DAB9A8",
+        "砂石": "#B89181",
+        "藤木": "#7B4B31",
+        "檐影": "#5B2C0C"
+      }
+    }
+  }
+}

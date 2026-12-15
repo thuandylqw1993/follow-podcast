@@ -1,6 +1,6 @@
 ---
 name: follow-podcast
-description: Curated bilingual (zh/en) podcast story-card library & generator. Mode 1 (default, zero creator API cost): browse weekly curated podcast catalog (CATALOG.md), get weekly recommended story cards, or search by keyword/topic/guest (live GitHub sync + ChatGPT web fallback + offline bundled fallback). Mode 2: fetch YouTube podcast transcripts locally or ingest transcripts to produce traceable two-stage bilingual cards (Stage A per discussion question, Stage B 5-stage narrative 起点-阻力-冲突-转折-发展) with 3 switchable HTML themes. Use for 推荐本周播客、播客故事卡检索、关键词查播客、YouTube 播客抓取、访谈选题、五段叙事故事卡. Do not use for audio/video editing or summarizing secondary commentary articles.
+description: "Curated bilingual (zh/en) podcast story-card library & generator. Mode 1 (default, zero creator API cost): browse weekly curated podcast catalog (CATALOG.md), get weekly recommended story cards, or search by keyword/topic/guest (live GitHub sync + ChatGPT web fallback + offline bundled fallback). Mode 2: fetch YouTube podcast transcripts locally or ingest transcripts to produce traceable two-stage bilingual cards (Stage A per discussion question, Stage B 5-stage narrative 起点-阻力-冲突-转折-发展) with ten switchable Five Elements reading palettes and three legacy CSS themes. Use for 推荐本周播客、播客故事卡检索、关键词查播客、YouTube 播客抓取、访谈选题、五段叙事故事卡. Do not use for audio/video editing or summarizing secondary commentary articles."
 ---
 
 # Follow Podcast
@@ -36,7 +36,7 @@ description: Curated bilingual (zh/en) podcast story-card library & generator. M
    - 展示公共库最新播客链接总表；
    - **直接展示 1 张精选五段双语故事卡**，并提示「点击任意时间戳（如 `26:18`）可直接跳回原视频那一秒核对」；
    - 给出 3 个快捷入口：① 输入关键词查卡（如 `Jolly` / `PR` / `激活`）；② 回复“推荐本周播客”；③ 贴一条 YouTube 链接现生成。
-4. 看完样卡后再轻问一句：「以后想默认只看中文、字数更短、换卡片皮肤（`warm-editorial` / `ink-minimal` / `night-studio`），或切换全自动吗？直接说就行，不用改文件。」
+4. 看完样卡后再轻问一句：「以后想默认只看中文、字数更短、换五行阅读配色（例如自然·水或藏地·火），或切换全自动吗？直接说就行，不用改文件。」
 
 ---
 
@@ -93,7 +93,8 @@ python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limi
 
 - **半自动（默认）**：完成阶段 A 后，运行 `preview` 展示双语问题卡正文，并用 **3 个带张力的悬念钩子**请用户挑故事（如 `A. 最早出原型为何反等 7 个月？`）。
 - **全自动**（`workflow.mode: "auto"` 或用户明确要求"全自动"）：自动挑选 `high`（必要时含 `medium`）候选一次跑完两阶段。
-- **卡片主题**：支持 `--theme warm-editorial | ink-minimal | night-studio`（详见 [templates/STYLE_PRESETS.md](templates/STYLE_PRESETS.md)）；本地客户端渲染完可提示用户打开 `cards.html`（或在 macOS 上经用户同意执行 `open <path>/cards.html`）。
+- **阅读主题**　五行 × 自然、藏地两系，共十套。新导出默认 `--theme auto`，首次打开为自然·水。主题只影响 HTML。纯文本聊天按原顺序显示卡片，并提供可打开的 HTML。对公共库已有卡片，优先使用单集的 `cards.html`，无需重新生成逐字稿或故事。参见[主题表](templates/STYLE_PRESETS.md)。
+- **区分阅读配色与内容话题**　仅在用户说到换色、阅读风格或配色名时选主题。例如「用绛紫与哑金」对应 `--theme tibet-fire`，「用绯红与深红」对应 `--theme nature-fire`。只选元素时沿用已指定系列，否则取自然。临时试色不写入配置，不改变检索、语言、证据或卡片顺序。
 
 ### 策展人极简更新闭环（统一 7 列 CSV ↔ `CATALOG.md` 同步）
 
@@ -137,6 +138,7 @@ python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limi
 | 「以后只看中文 / 切换双语 / 只要英文」 | 更新 `workflow.locales`（`["zh"]` / `["zh","en"]` / `["en"]`）与 `workflow.bilingual` |
 | 「以后全自动，别停下问我选话题」 / 「改回半自动」 | 更新 `workflow.mode` 为 `"auto"` 或 `"semi_auto"` |
 | 「五段正文限制在 500 字」 / 「英文限制 250 词」 | 更新 `limits.narrative_body_max_chars_zh` / `limits.narrative_body_max_words_en` |
+| 「以后默认用藏地·火 / 自然·木」 | 分别写入 `output.theme` 的 `"tibet-fire"` 或 `"nature-wood"`，保留其余本地配置。恢复浏览器选择时设为 `"auto"` |
 | 「换极简报刊风 / 暗夜演播室风 / 暖纸编辑风」 | 更新 `output.theme` 为 `"ink-minimal"` / `"night-studio"` / `"warm-editorial"` |
 | 「不用生成 HTML」 | 更新 `output.render_html` 为 `false` |
 | 「改写某步 Prompt 或卡片配色」 | 复制到 `~/.follow-podcast/prompts/` 或 `~/.follow-podcast/templates/` 修改（升级不丢） |

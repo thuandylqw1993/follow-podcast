@@ -89,8 +89,13 @@ def run_doctor(
             remote_status["reachable"] = False
             remote_status["error"] = str(exc)
 
-    themes_dir = SKILL_ROOT / "templates" / "themes"
-    themes = sorted(p.stem for p in themes_dir.glob("*.css")) if themes_dir.exists() else []
+    dirs = (SKILL_ROOT / "templates" / "themes", udir / "templates" / "themes")
+    themes = {p.stem for directory in dirs for p in directory.glob("*.css")}
+    manifest = SKILL_ROOT / "templates" / "reading-themes.json"
+    try:
+        themes.update(json.loads(manifest.read_text(encoding="utf-8"))["themes"])
+    except (OSError, KeyError, ValueError, TypeError):
+        pass  # The legacy CSS presets remain available.
 
     return {
         "skill_root": str(SKILL_ROOT),
@@ -108,7 +113,7 @@ def run_doctor(
             "youtube_transcript_api": has_yta,
             "fallback": "Manual transcript paste (TXT/MD/SRT/VTT) or local Whisper always works offline.",
         },
-        "available_themes": themes,
+        "available_themes": sorted(themes),
     }
 
 

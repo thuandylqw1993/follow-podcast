@@ -83,6 +83,12 @@ python3 -m unittest discover -s tests -v
 
 Pre-rendered sample deliverables: [cards.html](examples/runs/full-r1/cards.html) (interactive bilingual cards) · [units.md](examples/runs/full-r1/units.md) · [stories.md](examples/runs/full-r1/stories.md) · [review.md](examples/runs/full-r1/review.md).
 
+## Reading themes
+
+Open the downloaded [sample HTML](examples/runs/full-r1/cards.html) in a browser and select the color strip in the toolbar. Each of the five elements has a nature palette and a Tibet-inspired palette. Preview one, apply it to this page (仅此页), save it as the browser default (设为默认), or press Esc to cancel. Switching preserves the card, language, filters, evidence and links.
+
+The default `output.theme` is `auto`. Without a saved preference, cards open in `nature-water`. Supply `--theme tibet-fire` to `render` to pin the opening palette for one export. All [ten IDs and three classic CSS presets](templates/STYLE_PRESETS.md) are available offline. Saving requires local browser storage and does not change your CLI configuration.
+
 ## Card UI Customization
 
 Visual theme files live separately under [templates/](templates/README.md) with clearly marked editing windows:

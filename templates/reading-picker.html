@@ -1,0 +1,82 @@
+<div class="fp-reading" data-initial="{{INITIAL}}" data-auto="{{AUTO}}" hidden>
+  <button type="button" class="fp-choose" aria-label="选择五行配色 / Reading theme" aria-haspopup="dialog">
+    <span aria-hidden="true"></span><span class="fp-current"></span>
+    <svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8">
+      <path d="M1 1L6 6L11 1" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    </svg>
+  </button>
+  <dialog class="fp-picker" aria-labelledby="fp-picker-title">
+    <div class="fp-picker-head">
+      <h2 id="fp-picker-title">五行，两种风景</h2>
+      <button type="button" class="fp-cancel" aria-label="取消 / Cancel">×</button>
+    </div>
+    <div class="fp-options" role="group" aria-label="五行色谱 / Reading themes">
+      <span></span><b>自然五行</b><b>松赞 · 藏地</b>
+      {{OPTIONS}}
+    </div>
+    <div class="fp-picker-actions">
+      <button type="button" class="fp-apply">仅此页</button>
+      <button type="button" class="fp-remember">设为默认</button>
+    </div>
+  </dialog>
+  <span class="fp-feedback" role="status"></span>
+</div>
+<script>
+(() => {
+  const box = document.currentScript.previousElementSibling;
+  const dialog = box.querySelector("dialog");
+  if (typeof dialog.showModal !== "function") return;
+  const button = box.querySelector(".fp-choose");
+  const entries = Array.from(dialog.querySelectorAll("[data-palette]"));
+  const find = id => entries.find(b => b.dataset.palette === id);
+  const status = box.querySelector(".fp-feedback");
+  const family = ["nature", "tibet"];
+  const storageKey = "arya.five.04";
+  let selected = box.dataset.initial;
+  let previous = selected;
+
+  function apply(id) {
+    const entry = find(id);
+    if (!entry) return;
+    selected = id;
+    document.documentElement.dataset.reading = id;
+    entries.forEach(b => b.setAttribute("aria-pressed", String(b === entry)));
+    button.querySelector(".fp-current").textContent = entry.firstElementChild.textContent;
+    button.firstElementChild.replaceChildren(entry.lastElementChild.cloneNode(true));
+    button.setAttribute("aria-label", "主题 / Theme · " + entry.getAttribute("aria-label"));
+  }
+
+  if (box.dataset.auto === "true") {
+    try {
+      const value = JSON.parse(localStorage.getItem(storageKey));
+      const saved = value && [0, 1].includes(value.family)
+        ? family[value.family] + "-" + value.id
+        : "tibet-" + localStorage.getItem("arya.window.03");
+      if (find(saved)) selected = saved;
+    } catch (_) { /* Private browsing and standalone files may deny storage. */ }
+  }
+  apply(selected);
+  box.hidden = false;
+  button.addEventListener("click", () => {
+    previous = selected;
+    status.textContent = "";
+    dialog.showModal();
+    find(selected).focus();
+  });
+  entries.forEach(entry => entry.addEventListener("click", () => apply(entry.dataset.palette)));
+  dialog.addEventListener("cancel", () => apply(previous));
+  dialog.querySelector(".fp-cancel").onclick = () => { apply(previous); dialog.close(); };
+  dialog.querySelector(".fp-apply").onclick = () => dialog.close();
+  dialog.querySelector(".fp-remember").onclick = () => {
+    const [series, id] = selected.split("-");
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({family: family.indexOf(series), id}));
+      status.textContent = "已记住，自动主题页将沿用";
+    } catch (_) {
+      status.textContent = "浏览器未允许保存，仅此页生效";
+    }
+    dialog.close();
+    window.setTimeout(() => { status.textContent = ""; }, 3000);
+  };
+})();
+</script>
