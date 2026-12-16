@@ -90,6 +90,7 @@ def summarize_episode(
     ep_dir: Path,
     pkg: dict[str, Any],
     existing_meta: dict[str, Any] | None = None,
+    watchlist_item: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     sources = pkg.get("sources") or []
     if not sources or not isinstance(sources[0], dict):
@@ -177,10 +178,17 @@ def summarize_episode(
     if editor_note is None:
         editor_note = old.get("editor_note")
 
+    title_zh = (
+        src.get("title_zh")
+        or (watchlist_item or {}).get("title_zh")
+        or old.get("title_zh")
+    )
+
     return {
         "episode_slug": slug,
         "source_id": src.get("source_id"),
         "original_title": src.get("original_title"),
+        "title_zh": title_zh,
         "platform": src.get("platform"),
         "source_url": src.get("source_url"),
         "published_at": src.get("source_published_at"),
@@ -359,14 +367,34 @@ def rebuild_index(
         except Exception:
             pass
 
+    wl_by_vid: dict[str, dict[str, Any]] = {}
+    wl_path = library_dir / "watchlist.json"
+    if wl_path.exists():
+        try:
+            wl_doc = load_json(wl_path)
+            for it in wl_doc.get("items") or []:
+                vid = it.get("video_id") or _extract_yt_vid(it.get("youtube_url") or it.get("url"))
+                if vid:
+                    wl_by_vid[vid] = it
+        except Exception:
+            pass
+
     entries: list[dict[str, Any]] = []
     for ep_dir in sorted(p for p in episodes_root.iterdir() if p.is_dir()):
         pkg_path = ep_dir / "package.json"
         if not pkg_path.exists():
             continue
         pkg = load_json(pkg_path)
+        src0 = (pkg.get("sources") or [{}])[0]
+        vid = _extract_yt_vid(src0.get("source_url"))
         entries.append(
-            summarize_episode(ep_dir.name, ep_dir, pkg, existing_meta=existing_by_slug.get(ep_dir.name))
+            summarize_episode(
+                ep_dir.name,
+                ep_dir,
+                pkg,
+                existing_meta=existing_by_slug.get(ep_dir.name),
+                watchlist_item=wl_by_vid.get(vid) if vid else None,
+            )
         )
 
     entries.sort(
@@ -408,6 +436,7 @@ def publish_run(
     library_dir: Path,
     slug: str | None = None,
     reviewed_by: str | None = None,
+    auto_approved: bool = False,
     week: str | None = None,
     editor_note: str | None = None,
     repo: str = DEFAULT_REPO,
@@ -434,7 +463,12 @@ def publish_run(
     dest_dir.mkdir(parents=True, exist_ok=True)
 
     now = utc_now()
-    review_status = "reviewed" if reviewed_by else "draft"
+    if reviewed_by:
+        review_status = "reviewed"
+    elif auto_approved:
+        review_status = "auto_approved"
+    else:
+        review_status = "draft"
     pkg_copy = dict(pkg)
     pkg_copy["library_meta"] = {
         "episode_slug": ep_slug,

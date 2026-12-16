@@ -1,4 +1,5 @@
 ﻿date,channel,title,url,note,status,cards
+2026-11-14,AI Engineer,"All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI",https://www.youtube.com/watch?v=O_zcc6Xl12g,"SpaceXSI/Grokbot 工程师 Lauren Tan 分享单月 11,000 PR、0.5% 回滚率秘诀：代码园艺、封禁 99% 注释与 70% Token 投入验证",published,episodes/ai-engineer-lauren-tan-all-code-is-slop/stories.md
 2026-12-10,什么电台,《什么电台》网飞收购华纳与华纳兄弟百年编年史：从卖马放电影、有声革命到孤勇反纳粹,,《什么电台》深扒网飞收购华纳与华纳兄弟百年史：卖马放电影、有声革命与孤勇反纳粹,published,episodes/shenme-radio-warner-bros-history/stories.md
 2026-12-10,沙拉看世界 Salad,《沙拉看世界》Ep06：AI 能像我们一样看见和理解这个世界吗？Physical AI、空间智能与 LVMM 视觉记忆,,Physical AI 与空间智能深度漫谈：拆解世界模型 3D 记忆、LVMM 视觉记事本与《苦涩的教训》,published,episodes/salad-ep06-physical-ai-lvmm/stories.md
 2026-12-10,AI 产业与投资访谈,共享蛋糕与 2026 AI 格局复盘：明浩谈 Agent 基础设施、多模态融合、五层蛋糕与投资方法论,,明浩 2026 AI 格局复盘：Agent 基础设施、全模态融合、五层蛋糕模型与“西游记”团队投资法,published,episodes/minghao-ai-2026-landscape-investing/stories.md
@@ -39,7 +40,6 @@
 2026-11-17,Silicon Valley Girl,Head of Instagram Reveals How the Top 1% Actually Work With AI,https://www.youtube.com/watch?v=CN8c1edTCew,,on_demand,
 2026-11-17,Firing Line with Margaret Hoover | PBS,Geoffrey Hinton | Full Episode 11.13.26 | Firing Line with Margaret Hoover | PBS,https://www.youtube.com/watch?v=-NTpJs_coXo,AI教父Hinton警告：超级智能逼近，现有监管形同虚设,on_demand,
 2026-11-17,Dr Brian Keating,AI Is the New Tower of Babel (And Its Builders Know It),https://www.youtube.com/watch?v=1hsn0F-09is,AI 是新的巴别塔：当技术领导者被神化，我们让渡了多少思维主权？,on_demand,
-2026-11-16,AI Engineer,"All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI",https://www.youtube.com/watch?v=O_zcc6Xl12g,"每月11,000个PR与0.5%回滚率：Lauren Tan谈AI代理的软件工厂模式",on_demand,
 2026-11-15,Latent Space,"⚡️ The 2026 Software Factory Standard — Zach Lloyd, Warp.dev",https://www.youtube.com/watch?v=LL0YmIyBKSU,AI软件工厂，不靠买agent,on_demand,
 2026-11-13,Practical AI,Abundant Intelligence at the Midwest AI Summit Part 2,https://www.youtube.com/watch?v=7UTjPnNkf2A,先立规矩的人反而走得远,on_demand,
 2026-11-10,Silicon Valley Girl,"AI’s Next Trillion-Dollar Market Isn’t Software | Max Jaderberg, President of Isomorphic Labs",https://www.youtube.com/watch?v=yIFhTVMOH98,,on_demand,

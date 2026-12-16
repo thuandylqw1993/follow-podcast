@@ -5,6 +5,11 @@
     "locales": ["zh", "en"],
     "stop_after_stage_a": true
   },
+  "profile": {
+    "interests": [],
+    "preferred_channels": [],
+    "timezone": null
+  },
   "library": {
     "remote_base": "https://raw.githubusercontent.com/thuandylqw1993/follow-podcast/main/library",
     "source_mode": "auto",

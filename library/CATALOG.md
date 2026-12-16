@@ -1,8 +1,14 @@
 # Follow Podcast · 公共精选播客总表 / Curated Podcast Catalog
 
-> 更新时间：`2026-12-09T16:36:17+00:00` · 现货双语故事卡 **18** 期（**146** 组问题卡 · **49** 组五段叙事卡） · 可点播生成池 **154** 期
+> 更新时间：`2026-12-16T14:37:18+00:00` · 现货双语故事卡 **19** 期（**154** 组问题卡 · **52** 组五段叙事卡） · 可点播生成池 **153** 期
 >
 > 同步表格：[catalog.csv](catalog.csv)（7 列标准结构：`date, channel, title, url, note, status, cards`，与下表字段 1:1 对应；由脚本自动生成，请勿手工修改）。公共库仅保留核验故事卡与公开片单索引，不含第三方完整逐字稿。
+
+## 2026-W51 · 已出双语故事卡 / Published Story Cards
+
+| 发布日期 | 频道 | 标题与原链接 | 看点 / 中文标题 | 状态 | 故事卡 |
+|---|---|---|---|---|---|
+| 2026-11-14 | AI Engineer | [All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI](https://www.youtube.com/watch?v=O_zcc6Xl12g) | SpaceXSI/Grokbot 工程师 Lauren Tan 分享单月 11,000 PR、0.5% 回滚率秘诀：代码园艺、封禁 99% 注释与 70% Token 投入验证 | ✅ 已出故事卡 | [五段卡(3)](episodes/ai-engineer-lauren-tan-all-code-is-slop/stories.md) · [问题卡(8)](episodes/ai-engineer-lauren-tan-all-code-is-slop/units.md) · [HTML](episodes/ai-engineer-lauren-tan-all-code-is-slop/cards.html) |
 
 ## 2026-W50 · 已出双语故事卡 / Published Story Cards
 
@@ -27,7 +33,7 @@
 | 2026-10-01 | Silicon Valley Girl | [Brian Chesky: People Who Know What to Build With AI Will Pull Ahead](https://www.youtube.com/watch?v=iJlyNupMOzA) | Airbnb CEO Brian Chesky：为何押注 Agent 否定 Chatbot、废掉 Token 排行榜与年写 30 万字烂笔记配 AI 筛点子、屏幕尺寸专注定律。 | ✅ 已出故事卡 | [五段卡(3)](episodes/svg-brian-chesky/stories.md) · [问题卡(8)](episodes/svg-brian-chesky/units.md) · [HTML](episodes/svg-brian-chesky/cards.html) |
 | 2025-09-24 | Uncapped with Jack Altman | [Helping Founders Go Direct in a New Era of PR & Comms with Lulu Cheng Meservey ｜ Ep. 25](https://www.youtube.com/watch?v=GRoU1T4E9rQ) | 创始人亲自下场做 PR 与传播：AI 家教开场白三圆减法、爆红短片的信任代价与如何把“破独木舟”销售叙事反过来讲。 | ✅ 已出故事卡 | [五段卡(3)](episodes/uncapped-25-lulu/stories.md) · [问题卡(11)](episodes/uncapped-25-lulu/units.md) · [HTML](episodes/uncapped-25-lulu/cards.html) |
 
-## 可点播生成池 / On-Demand Story-Card Pool (154)
+## 可点播生成池 / On-Demand Story-Card Pool (153)
 
 > 供用户推荐与关键词搜索触发生成故事卡的精选原版播客池（仅含公开元信息；用户在对话中搜到或选中任意一期后，Agent 自动拉取原字幕现场生成双语故事卡；策展人正式入库后自动移入上方「✅ 已出故事卡」并同步 `catalog.csv`）。
 
@@ -55,7 +61,6 @@
 | 2026-11-17 | Silicon Valley Girl | [Head of Instagram Reveals How the Top 1% Actually Work With AI](https://www.youtube.com/watch?v=CN8c1edTCew) | — | ⚡ 可点播生成 | — |
 | 2026-11-17 | Firing Line with Margaret Hoover ｜ PBS | [Geoffrey Hinton ｜ Full Episode 11.13.26 ｜ Firing Line with Margaret Hoover ｜ PBS](https://www.youtube.com/watch?v=-NTpJs_coXo) | [AI教父Hinton警告：超级智能逼近，现有监管形同虚设](https://www.bilibili.com/video/BV14asr6fEDk) | ⚡ 可点播生成 | — |
 | 2026-11-17 | Dr Brian Keating | [AI Is the New Tower of Babel (And Its Builders Know It)](https://www.youtube.com/watch?v=1hsn0F-09is) | [AI 是新的巴别塔：当技术领导者被神化，我们让渡了多少思维主权？](https://www.bilibili.com/video/BV1Tesu6MEC9) | ⚡ 可点播生成 | — |
-| 2026-11-16 | AI Engineer | [All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI](https://www.youtube.com/watch?v=O_zcc6Xl12g) | [每月11,000个PR与0.5%回滚率：Lauren Tan谈AI代理的软件工厂模式](https://www.bilibili.com/video/BV1hJsN6wE2Y) | ⚡ 可点播生成 | — |
 | 2026-11-15 | Latent Space | [⚡️ The 2026 Software Factory Standard — Zach Lloyd, Warp.dev](https://www.youtube.com/watch?v=LL0YmIyBKSU) | [AI软件工厂，不靠买agent](https://www.bilibili.com/video/BV1ZNsj6gE6a) | ⚡ 可点播生成 | — |
 | 2026-11-13 | Practical AI | [Abundant Intelligence at the Midwest AI Summit Part 2](https://www.youtube.com/watch?v=7UTjPnNkf2A) | [先立规矩的人反而走得远](https://www.bilibili.com/video/BV1SuWi6LE8S) | ⚡ 可点播生成 | — |
 | 2026-11-10 | Silicon Valley Girl | [AI’s Next Trillion-Dollar Market Isn’t Software ｜ Max Jaderberg, President of Isomorphic Labs](https://www.youtube.com/watch?v=yIFhTVMOH98) | — | ⚡ 可点播生成 | — |
@@ -190,5 +195,5 @@
 
 ## 全库热门关键词 / Top Tags
 
-`网飞收购华纳`, `PhysicalAI`, `中美AI格局`, `李飞飞`, `精力管理`, `具身大脑`, `Acquired`, `Anthropic招股书`, `哈佛商学院`, `AI出海`, `投资纪律`, `本体论`, `Vibe Coding`, `模型PM`, `产品起源`, `Claude用法`, `Agent vs Chatbot`, `创始人传播`, `HBO`, `具身智能`, `NewLab`, `以人为本AI`, `第六个愿望`, `人形机器人`, `播客选题`, `企业级AI`, `沟通科学`, `卖Token`, `2015股灾`, `业务买单`, `AI Agent`, `Gemini`
+`AI工程`, `网飞收购华纳`, `PhysicalAI`, `中美AI格局`, `李飞飞`, `精力管理`, `具身大脑`, `Acquired`, `Anthropic招股书`, `哈佛商学院`, `AI出海`, `投资纪律`, `本体论`, `Vibe Coding`, `模型PM`, `产品起源`, `Claude用法`, `Agent vs Chatbot`, `创始人传播`, `软件工厂`, `HBO`, `具身智能`, `NewLab`, `以人为本AI`, `第六个愿望`, `人形机器人`, `播客选题`, `企业级AI`, `沟通科学`, `卖Token`, `2015股灾`, `业务买单`
 

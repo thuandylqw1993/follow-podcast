@@ -94,8 +94,17 @@ git add library/ && git commit -m "content: sync catalog & publish <episode-slug
 ```bash
 python3 scripts/doctor.py
 python3 scripts/search_library.py catalog
-python3 scripts/search_library.py weekly --limit 2
+python3 scripts/search_library.py weekly --basis published --query "AI,GTM" --limit 5
+python3 scripts/search_library.py weekly --basis curated --week 2026-W51 --limit 5
 python3 scripts/search_library.py search --query "Jolly Logo" --format markdown
+```
+
+个人常用兴趣保存、每周订阅周报与主题清单校验（均仅存于 `~/.follow-podcast/`，绝不写入公共库）：
+```bash
+python3 scripts/digest.py profile set-interests --interests "企业 AI,GTM,具身智能"
+python3 scripts/digest.py subscribe configure --weekday mon --time 08:00 --window 7d --theme nature-wood
+python3 scripts/digest.py run --preview
+python3 scripts/theme_manager.py verify
 ```
 
 ## 本地离线复现示例

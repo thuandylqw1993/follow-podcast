@@ -2,6 +2,27 @@
 
 记录 prompt、数据契约与脚本的每次变更，方便使用者评估对输出的影响。
 
+## [0.11.0] - 2026-12-16
+
+### PRD v3.2 推荐排序、严格时间口径与订阅周报引擎
+- **升级 `scripts/search_library.py weekly` 统一排序引擎**：
+  - 成品与可点播池按可靠身份去重合并，仅按共享字段（`title`、`title_zh`、`channel`）及公开双语同义词表计算兴趣匹配数，排序为「命中兴趣项数降序 → 原发布日期降序 → 稳定 ID 升序」，成品状态不抬升排名。
+  - 严格区分 `--basis published`（默认，支持 `--window week|7d|30d` 与 ISO 跨年周，排除未知/未来日期且绝不跨周回退）与 `--basis curated` / `latest-curated`（显式展示 `YYYY-MM-DD 发布 · YYYY-Www 精选`）。
+  - 区分空结果原因（`empty_window`、`no_topic_match`、部分索引缺失、离线不可用），JSON 与 Markdown 严格同序。
+- **新增 `scripts/digest.py`、`scripts/theme_manager.py` 与 `scripts/auto_update.py`**：
+  - 读者侧周报订阅（支持夏令时顺延/防重复、同日发送后补录、试读预览、无缝复用 `v0.10.0` 十套五行配色选择器）全部仅写 `~/.follow-podcast/`；
+  - 主题清单校验与按组增量缓存同步（兼容 `templates/reading-themes.json` 与老版 3 套主题，校验失败自动回退）；
+  - 维护端暂存批量发布严格区分人工审核与白名单自动审核，拒绝未授权写入/残缺字幕并在校验或隐私扫描失败时原子回滚。
+- **更新 `SKILL.md`、`prompts/6-library-query.md`、`README.md`、`README.en.md`、`config/config.example.json`**：纳入来源严格隔离红线（禁止外部全网搜索结果混入公共库推荐列表）。
+
+### 现货故事卡扩充（18 → 19 期）与全量回归测试（T01–T27）
+- **第 19 期 `ai-engineer-lauren-tan-all-code-is-slop`**（*AI Engineer* · Lauren Tan / Potato，SpaceXSI / Grokbot，`O_zcc6Xl12g`，`2026-W51`）：原生使用 `v0.10.0` 双语对齐阅读器渲染，含 8 组双语问题卡 + 3 组五段故事卡（单月 11,000 PR / 0.5% 回滚率背后的“代码园艺” / 封禁 99% 注释与 React `useEffect` / 70% 日常 Token 投入 CDP + Feature Map + TLA+/Lean/Bombadil 验证与先打地基再造软件工厂）。
+- 公共库同步更新至 **19 期现货双语故事卡**（154 组问题卡 · 52 组五段叙事卡）+ **153 期⚡可点播生成池**（`O_zcc6Xl12g` 自动从点播池升格，总表 172 期零重复）；18 期 v0.9 归档视图保持原样通过 `refresh_themes.py --check`。
+
+## [0.10.0] - 2026-12-16
+
+- 阅读器升级为问题前置、双语卡片网格对齐、响应式目录与可折叠证据溯源，保留十套五行阅读配色与本地归档导出能力（`tests/test_reading_layout.py`）。
+
 ## [0.9.0] - 2026-12-15
 
 - 五行阅读主题现有自然与藏地两系，共十套离线配色。新导出默认使用 `auto`，无偏好时从自然·水开始。

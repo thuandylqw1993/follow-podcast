@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0",
-  "updated_at": "2026-12-09T15:19:10+00:00",
+  "updated_at": "2026-12-16T14:37:18+00:00",
   "total_items": 158,
-  "published_count": 4,
-  "queued_count": 154,
+  "published_count": 5,
+  "queued_count": 153,
   "feeds": [
     "AI 播客中文精选",
     "Silicon Valley Girl"
@@ -356,8 +356,8 @@
       "published_at": "2026-11-16",
       "bilibili_url": "https://www.bilibili.com/video/BV1hJsN6wE2Y",
       "suggested_slug": "ai-engineer-all-code-o_zc",
-      "status": "on_demand",
-      "episode_slug": null
+      "status": "published",
+      "episode_slug": "ai-engineer-lauren-tan-all-code-is-slop"
     },
     {
       "video_id": "LL0YmIyBKSU",

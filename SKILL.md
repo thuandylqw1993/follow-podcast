@@ -1,6 +1,6 @@
 ---
 name: follow-podcast
-description: "Curated bilingual (zh/en) podcast story-card library & generator. Mode 1 (default, zero creator API cost): browse weekly curated podcast catalog (CATALOG.md), get weekly recommended story cards, or search by keyword/topic/guest (live GitHub sync + ChatGPT web fallback + offline bundled fallback). Mode 2: fetch YouTube podcast transcripts locally or ingest transcripts to produce traceable two-stage bilingual cards (Stage A per discussion question, Stage B 5-stage narrative 起点-阻力-冲突-转折-发展) with ten switchable Five Elements reading palettes and three legacy CSS themes. Use for 推荐本周播客、播客故事卡检索、关键词查播客、YouTube 播客抓取、访谈选题、五段叙事故事卡. Do not use for audio/video editing or summarizing secondary commentary articles."
+description: "Curated bilingual (zh/en) podcast story-card library & generator. Mode 1 (default, zero creator API cost): browse curated catalog (CATALOG.md), get date-accurate & interest-ranked weekly recommendations (search_library.py weekly), search by keyword/topic/guest (live GitHub sync + offline fallback), or generate personal themed weekly digests (digest.py). Mode 2: fetch YouTube podcast transcripts locally or ingest transcripts to produce traceable two-stage bilingual cards (Stage A Q-units, Stage B 5-stage 起点-阻力-冲突-转折-发展) with ten switchable Five Elements reading palettes and three legacy CSS themes. Use for 推荐本周播客、播客故事卡检索、关键词查播客、YouTube 播客抓取、每周订阅周报、五行阅读主题. Do not use for audio/video editing or summarizing secondary commentary articles."
 ---
 
 # Follow Podcast
@@ -26,17 +26,17 @@ description: "Curated bilingual (zh/en) podcast story-card library & generator. 
    ```bash
    python3 $SKILL_DIR/scripts/doctor.py
    ```
-2. 立刻运行 `catalog` 与 `weekly --limit 1`：
+2. 立刻运行 `catalog` 与 `weekly --basis latest-curated --limit 1`（展示最近一期完整成品迎新，不混标跨周时间）：
    ```bash
    python3 $SKILL_DIR/scripts/search_library.py catalog
-   python3 $SKILL_DIR/scripts/search_library.py weekly --limit 1
+   python3 $SKILL_DIR/scripts/search_library.py weekly --basis latest-curated --limit 1
    ```
 3. **第一屏直接端上「迎新包」**：
    - 1 句话自我介绍；
    - 展示公共库最新播客链接总表；
    - **直接展示 1 张精选五段双语故事卡**，并提示「点击任意时间戳（如 `26:18`）可直接跳回原视频那一秒核对」；
-   - 给出 3 个快捷入口：① 输入关键词查卡（如 `Jolly` / `PR` / `激活`）；② 回复“推荐本周播客”；③ 贴一条 YouTube 链接现生成。
-4. 看完样卡后再轻问一句：「以后想默认只看中文、字数更短、换五行阅读配色（例如自然·水或藏地·火），或切换全自动吗？直接说就行，不用改文件。」
+   - 给出 4 个快捷入口：① 输入关键词查卡（如 `世界模型` / `PR`）；② 回复“推荐本周播客”（按原发布时间与兴趣排序）；③ 说出「以后优先推荐 <方向>」或「每周一早 8 点发周报」开启订阅；④ 贴一条 YouTube 链接现生成。
+4. 看完样卡后再轻问一句：「以后想默认只看中文、保存常用兴趣、换五行阅读配色（例如自然·水或藏地·火），或开启每周自动周报吗？直接说就行，不用改文件。」
 
 ---
 
@@ -45,11 +45,17 @@ description: "Curated bilingual (zh/en) podcast story-card library & generator. 
 当用户问「推荐本周播客」「看你整理的播客链接表」或输入关键词/话题/嘉宾名时，先读 [prompts/6-library-query.md](prompts/6-library-query.md) 并按需调用：
 
 ```bash
-# 1. 推荐本周最新播客（展示现货双语五段卡 + 本周可点播推荐，极省 Token）
-python3 $SKILL_DIR/scripts/search_library.py weekly --limit 2
+# 1. 推荐本周新发布播客（严格按原节目发布日期，成品与可点播池按兴趣统一合并排序，绝不跨周凑数）
+python3 $SKILL_DIR/scripts/search_library.py weekly --basis published --limit 5
+# 如需在本次指定主题（不改动本地偏好）：
+python3 $SKILL_DIR/scripts/search_library.py weekly --basis published --query "企业 AI,GTM" --limit 5
+# 如看最近一期精选或指定周精选：
+python3 $SKILL_DIR/scripts/search_library.py weekly --basis curated --week 2026-W51 --limit 5
 
-# 2. 按主题推荐播客（现货 + 可点播池联合推荐，回复编号即刻生成故事卡）
-python3 $SKILL_DIR/scripts/search_library.py recommend --query "<可选主题>" --limit 4
+# 2. 用户兴趣设置与个人每周订阅周报（全部仅保存在本地 ~/.follow-podcast/，绝不进公共库）
+python3 $SKILL_DIR/scripts/digest.py profile set-interests --interests "AI 商业化,企业部署,出海"
+python3 $SKILL_DIR/scripts/digest.py subscribe configure --weekday mon --time 08:00 --window 7d --theme nature-wood
+python3 $SKILL_DIR/scripts/digest.py run --preview
 
 # 3. 查看统一 7 列总表（现货故事卡 + 可点播生成池）
 python3 $SKILL_DIR/scripts/search_library.py catalog
@@ -138,7 +144,9 @@ python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limi
 | 「以后只看中文 / 切换双语 / 只要英文」 | 更新 `workflow.locales`（`["zh"]` / `["zh","en"]` / `["en"]`）与 `workflow.bilingual` |
 | 「以后全自动，别停下问我选话题」 / 「改回半自动」 | 更新 `workflow.mode` 为 `"auto"` 或 `"semi_auto"` |
 | 「五段正文限制在 500 字」 / 「英文限制 250 词」 | 更新 `limits.narrative_body_max_chars_zh` / `limits.narrative_body_max_words_en` |
-| 「以后默认用藏地·火 / 自然·木」 | 分别写入 `output.theme` 的 `"tibet-fire"` 或 `"nature-wood"`，保留其余本地配置。恢复浏览器选择时设为 `"auto"` |
+| 「以后默认用藏地·火 / 自然·木」 | 分别写入 `output.theme` 的 `"tibet-fire"` 或 `"nature-wood"`（或运行 `theme_manager.py set`），恢复浏览器选择时设为 `"auto"` |
+| 「以后优先推荐 AI、GTM」 / 「查看/清空我的兴趣」 | 运行 `digest.py profile set-interests` / `show` / `clear-interests`（仅明确要求时持久化） |
+| 「每周一早 8 点自动发周报」 / 「暂停/取消周报」 | 运行 `digest.py subscribe configure / pause / resume / cancel`（先展示下一次执行日期与时区） |
 | 「换极简报刊风 / 暗夜演播室风 / 暖纸编辑风」 | 更新 `output.theme` 为 `"ink-minimal"` / `"night-studio"` / `"warm-editorial"` |
 | 「不用生成 HTML」 | 更新 `output.render_html` 为 `false` |
 | 「改写某步 Prompt 或卡片配色」 | 复制到 `~/.follow-podcast/prompts/` 或 `~/.follow-podcast/templates/` 修改（升级不丢） |
@@ -157,7 +165,7 @@ python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limi
 | 4 | **Substack 等网站付费墙** | **严禁绕过付费墙**。优先检查公开页头部是否有官方免费 YouTube 链接并询问用户改抓免费版，或由用户自行粘贴已购文本。 |
 | 5 | **无字幕纯音频（小宇宙 / Podcast / B 站）** | 给出 2 条 \$0 路径：① 飞书妙记 / 通义听悟导出带说话人的 `.srt`/`.txt`（最省审稿）；② 本机用免费 `mlx-whisper` 转 `.vtt` 后接入 `podcast.py prepare`。 |
 | 6 | **长播客在 Token 吃紧客户端爆额** | 模式 1 始终走 `search_library.py` 只加载命中 1–3 张卡（≤ 2,000 tokens）；模式 2 若 `prepare` 超过 150 段，主动询问“先挑 1–2 个章节试跑，还是分块全跑”，不硬塞爆上下文。 |
-| 7 | **关键词 0 命中 / 命中可点播推荐池 / 本周未更新** | 0 命中先对照 `all_tags` 做 1 次同义词重试；若命中「⚡ 可点播生成」池，**严禁凭标题脑补故事卡**，带编号呈现推荐并提示“回复编号（如生成 #1）立即拉字幕出卡”，用户确认后直接用对应 `youtube_url` 自动跑模式 2。本周尚无新期时，`weekly` 自动展示最近一期并标明周次。 |
+| 7 | **关键词 0 命中 / 本周无新节目 / 来源隔离（硬红线）** | 0 命中先按 `all_tags` 做 1 次同义词重试；`weekly --basis published` 严格按原始发布日期不跨周凑数，若为空则给出“看近 7 天 / 看最近一期精选 / 扩大 30 天”供用户选择。命中 `⚡ 可点播` **严禁凭标题脑补正文**，确认编号后才拉字幕。**严禁将外部全网搜索结果悄悄混入公共库推荐列表**——如宿主额外补充全网内容，必须另起「额外全网补充（非公共库）」独立分节。 |
 
 ---
 

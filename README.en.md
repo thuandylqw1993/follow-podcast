@@ -45,8 +45,17 @@ Search the curated library (see [library/CATALOG.md](library/CATALOG.md)) from C
 ```bash
 python3 scripts/doctor.py
 python3 scripts/search_library.py catalog
-python3 scripts/search_library.py weekly --limit 2
+python3 scripts/search_library.py weekly --basis published --query "Enterprise AI,GTM" --limit 5
+python3 scripts/search_library.py weekly --basis curated --week 2026-W51 --limit 5
 python3 scripts/search_library.py search --query "Jolly logo" --format markdown
+```
+
+Personal interests, scheduled weekly digests & theme manifest verification (stored strictly under `~/.follow-podcast/`, never written to `library/`):
+```bash
+python3 scripts/digest.py profile set-interests --interests "Enterprise AI,GTM,Robotics"
+python3 scripts/digest.py subscribe configure --weekday mon --time 08:00 --window 7d --theme nature-wood
+python3 scripts/digest.py run --preview
+python3 scripts/theme_manager.py verify
 ```
 
 Unified 7-column URL CSV (`date,channel,title,url,note,status,cards`, template at [templates/urls.template.csv](templates/urls.template.csv)) stays 1:1 synced with `library/catalog.csv` and `library/CATALOG.md` under shared filtering rules (`scripts/catalog_rules.py` — skips Shorts, `<3` min clips, earnings calls, and unverified rows automatically):
