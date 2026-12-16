@@ -769,7 +769,7 @@ def main(argv: list[str] | None = None) -> int:
     p_sub.add_argument("--window", default="7d", choices=("7d", "week", "latest-curated"))
     p_sub.add_argument("--limit", type=int, default=5)
     p_sub.add_argument("--theme")
-    p_sub.add_argument("--landscape", choices=("nature", "tibet", "tibetan"))
+    p_sub.add_argument("--landscape", choices=("song", "tibet", "tibetan", "editorial", "nature"))
     p_sub.add_argument("--delivery", default="agent_session")
     p_sub.add_argument("--scheduler-mode", default="local", choices=("local", "cron", "launchd", "none"))
     p_sub.add_argument("--now")

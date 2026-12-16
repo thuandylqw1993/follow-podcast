@@ -1,5 +1,5 @@
 /* ============================================================================
-   Theme Preset: warm-editorial（暖纸编辑风 · 默认）
+   Theme Preset: warm-editorial（暖纸编辑风 · 经典）
    适合：深度访谈精读、人物故事、双语知识卡片
    ============================================================================ */
 :root {
@@ -7,12 +7,15 @@
   --bg-card: #ffffff;
   --bg-subtle: #f1efe9;
   --bg-pill: #ece9e1;
-  --text-primary: #1a1917;
+  --text-primary: #1c1917;
   --text-secondary: #57534e;
   --text-muted: #78716c;
   --border-color: #e4e0d8;
-  --accent: #2563eb;
-  --accent-soft: #eff6ff;
+  --accent: #7D6333;
+  --accent-text: #7D6333;
+  --accent-soft: rgba(125, 99, 51, 0.10);
+  --accent-border: rgba(125, 99, 51, 0.22);
+  --accent-ink: #ffffff;
 
   --stage-start: #0f766e;
   --stage-obstacle: #b45309;

@@ -102,7 +102,7 @@ python3 scripts/search_library.py search --query "Jolly Logo" --format markdown
 个人常用兴趣保存、每周订阅周报与主题清单校验（均仅存于 `~/.follow-podcast/`，绝不写入公共库）：
 ```bash
 python3 scripts/digest.py profile set-interests --interests "企业 AI,GTM,具身智能"
-python3 scripts/digest.py subscribe configure --weekday mon --time 08:00 --window 7d --theme nature-wood
+python3 scripts/digest.py subscribe configure --weekday mon --time 08:00 --window 7d --theme song-wood
 python3 scripts/digest.py run --preview
 python3 scripts/theme_manager.py verify
 ```
@@ -153,26 +153,16 @@ python3 -m unittest discover -s tests -v
 | `package.json` | 完整结构化数据，含两类卡片与 `claims` 的双向引用 |
 | `run.json` | 审读范围、SHA-256 指纹、VTT 清洗状态、计数、配置上限与校验结果 |
 
-## 中英双语阅读 · v0.10.0
+## 极简双语卡片与三组五行点缀色 · v0.12.0
 
-用浏览器打开 [演示故事卡](examples/runs/full-r1/cards.html)，从「本期目录」跳到指定问题。在宽屏上，左右两列的核心回应与要点分别对齐。窄屏按同一问题先中文、后英文排列。选「中文」或「EN」可以连续阅读单一语言。
-
-问题卡先看主问题和核心回应，再读关键词、要点及适用边界。点「核对原话」查看带位置的短引文。故事卡先读五行提要，按需展开五段正文。打开末尾的「查看原文溯源」可核对证据、系列与关联问题编号。字号、行距和离线字体见[排版说明](templates/README.md#双语排版)。
-
-GitHub 保留 18 期旧版节目页。运行下列命令在新目录阅读新版，原始页面和数据保持不动。替换命令末尾的路径可另存一份。
-
-```bash
-python3 scripts/refresh_themes.py --out work/reader-v010
-```
-
-## 五行阅读主题
-
-打开随包的 [演示故事卡](examples/runs/full-r1/cards.html)，点击工具栏中的色条。在金、木、水、火、土五行中，各有一套自然色与一套藏地色。点「仅此页」试读，点「设为默认」记住偏好，按 Esc 撤销。首次使用为自然·水「深海白浪」。
-
-- 口头指定「这次用自然·火」或「以后默认藏地·火」。命令行可在 `render` 后加 `--theme nature-fire` 或 `--theme tibet-fire`。
-- 已有的三套 CSS 皮肤和个人覆盖仍可用。切换配色保留语言、阶段、原文、证据和回听位置。详见[十套主题与兼容说明](templates/STYLE_PRESETS.md)。
-- **一键复制**：`cards.html` 每张卡片右上角内置「复制」纯文本按钮，可直接粘贴到微信、飞书或 Notion。
-- **[templates/card-theme.css](templates/card-theme.css)** & **[templates/card-shell.html](templates/card-shell.html)**：基础布局、目录与 Logo/页脚插槽；复制到 `~/.follow-podcast/templates/` 即可安全覆盖，升级不丢（运行 `python3 scripts/podcast.py templates` 查看生效路径与全部主题）。
+用浏览器打开 [演示故事卡](examples/runs/full-r1/cards.html) 或公共库任意一期 `cards.html`：
+- **极简暖纸白卡**：浅色 `#f6f4ef` 暖纸底 + 纯白圆角卡片 + 暖炭黑衬线标题（`#1c1917`），无侧边目录栏与弹窗干扰；双语默认左右对照，支持一键切「中文」或「EN」单栏精读。
+- **正文直出 + 底部溯源**：阶段 A 问题卡直接展示核心回应、要点、原文金句与边界；阶段 B 故事卡采用「5 行速览提要 + 直接展开的五段彩色竖条正文 + 底部可折叠原文溯源」，全部 19 期公共库现货卡片已同步刷新至最新模板。
+- **三组五行自选（默认 A · 宋瓷 · 金）**：右上角工具栏内嵌 `[ A · 宋瓷 ▾ | ● ● ● ● ● ]`，支持一键在 **A 宋瓷矿石 / B 藏地唐卡 / C 莫兰迪纸刊** 三套配方与金木水火土 5 颗点缀圆点间自由切换（自动记忆在浏览器本地，零弹窗、离线可用）。
+- **深色保真校准 & 对称主题按钮**：工具栏右上角浅色显示 `🌙 深色`、深色显示 `☀️ 浅色`；深色模式采用同色相双 Token 矿物色校准（填充按钮/圆点保持深沉矿物原色 + 暖白字，标签/链接文字适度提亮至 WCAG AA ≥ 5.3:1），同时校准五段竖条色彩，深浅切换零失真。
+- 口头指定「这次用藏地·火」或「以后默认纸刊·木」。命令行可在 `render` 后加 `--theme song-wood` / `--theme tibet-fire` / `--theme editorial-water`（兼容旧名 `nature-*` 与三套经典 CSS 皮肤），详见[三组五行配色与兼容说明](templates/STYLE_PRESETS.md)。
+- **一键复制**：`cards.html` 每张卡片右上角内置「📋 复制」纯文本按钮，可直接粘贴到微信、飞书或 Notion。
+- **[templates/card-theme.css](templates/card-theme.css)** & **[templates/card-shell.html](templates/card-shell.html)**：基础布局与 Logo/页脚插槽；复制到 `~/.follow-podcast/templates/` 即可安全覆盖，升级不丢（运行 `python3 scripts/podcast.py templates` 查看生效路径与全部主题）。
 
 ## 配置与自定义 Prompt
 

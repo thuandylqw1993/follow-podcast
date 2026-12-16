@@ -12,7 +12,10 @@
   --text-muted: #6b6b6b;
   --border-color: #1a1a1a;
   --accent: #111111;
+  --accent-text: #111111;
   --accent-soft: #ebebeb;
+  --accent-border: #cfcfcf;
+  --accent-ink: #ffffff;
 
   --stage-start: #111111;
   --stage-obstacle: #404040;

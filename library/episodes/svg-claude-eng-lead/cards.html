@@ -14,7 +14,7 @@
        EPISODE_TITLE 原单集标题
        EPISODE_URL   原单集链接
        EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
-       TOOLBAR       阶段与语言切换按钮
+       TOOLBAR       阶段、语言、五行点缀与深浅色切换按钮
        CONTENT       卡片主体（阶段 A + 阶段 B）
        FOOTER        页脚署名
      ========================================================================== -->
@@ -28,6 +28,7 @@
    🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
    ============================================================================
    这是整个仓库里【唯一的视觉样式主入口】。
+   默认采用极简暖纸白卡 + 暖炭黑衬线标题 + 右上角三组五行点缀色（A 宋瓷 / B 唐卡 / C 纸刊，默认 A·金）。
    改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
 
    安全覆盖方式（升级仓库不丢修改）：
@@ -37,19 +38,24 @@
    ============================================================================ */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  /* ── [窗口 1] 浅色模式基础配色 / Light Palette ─────────────────────────── */
+  /* ── [窗口 1] 浅色模式基础配色 / Light Editorial Palette ────────────────── */
   --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
-  --bg-card: #ffffff;          /* 卡片底色 */
+  --bg-card: #ffffff;          /* 卡片纯白底色 */
   --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
   --bg-pill: #ece9e1;          /* 标签胶囊底色 */
-  --text-primary: #1a1917;     /* 主文字 */
+  --text-primary: #1c1917;     /* 暖炭黑主文字 & 标题 */
   --text-secondary: #57534e;   /* 次文字 / 元数据 */
   --text-muted: #78716c;       /* 辅助说明 */
-  --border-color: #e4e0d8;     /* 卡片边框 */
-  --accent: #2563eb;           /* 主强调色（链接、激活按钮） */
-  --accent-soft: #eff6ff;      /* 主强调浅底 */
+  --border-color: #e4e0d8;     /* 卡片细边框 */
+
+  /* 默认点缀色：A 组 · 宋瓷矿石 · 金（鎏金青铜） */
+  --accent: #7D6333;           /* 激活按钮/圆点/引用竖线 */
+  --accent-text: #7D6333;      /* 标签文字/链接悬停色 */
+  --accent-soft: rgba(125, 99, 51, 0.10);
+  --accent-border: rgba(125, 99, 51, 0.22);
+  --accent-ink: #ffffff;       /* 激活胶囊内文字 */
 
   /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
   --stage-start: #0f766e;        /* 起点 / Start */
@@ -69,11 +75,11 @@
   /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
     "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, Cambria, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --title-size: 1.35rem;       /* 故事卡标题字号 */
-  --body-size: 0.96rem;        /* 正文字号 */
+  --title-size: 1.24rem;       /* 故事卡标题字号 */
+  --body-size: 0.94rem;        /* 正文字号 */
   --line-height: 1.72;         /* 正文行高 */
 
   /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
@@ -86,47 +92,39 @@
   --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
 }
 
-/* ── [窗口 6] 深色模式配色 / Dark Palette ────────────────────────────────── */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg-page: #121211;
-    --bg-card: #1c1b19;
-    --bg-subtle: #252420;
-    --bg-pill: #2c2a26;
-    --text-primary: #f5f3ee;
-    --text-secondary: #b8b2a8;
-    --text-muted: #8e887e;
-    --border-color: #312f2a;
-    --accent: #60a5fa;
-    --accent-soft: #1e293b;
-    --pot-high-bg: #14532d;
-    --pot-high-fg: #bbf7d0;
-    --pot-medium-bg: #78350f;
-    --pot-medium-fg: #fde68a;
-    --pot-low-bg: #292524;
-    --pot-low-fg: #d6d3d1;
-    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
-  }
-}
-
+/* ── [窗口 6] 深色模式配色 / Dark Editorial Palette ───────────────────────── */
 :root[data-theme="dark"] {
-  --bg-page: #121211;
-  --bg-card: #1c1b19;
-  --bg-subtle: #252420;
-  --bg-pill: #2c2a26;
-  --text-primary: #f5f3ee;
-  --text-secondary: #b8b2a8;
-  --text-muted: #8e887e;
-  --border-color: #312f2a;
-  --accent: #60a5fa;
-  --accent-soft: #1e293b;
-  --pot-high-bg: #14532d;
-  --pot-high-fg: #bbf7d0;
-  --pot-medium-bg: #78350f;
-  --pot-medium-fg: #fde68a;
-  --pot-low-bg: #292524;
-  --pot-low-fg: #d6d3d1;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+  --bg-page: #141311;
+  --bg-card: #1d1b18;
+  --bg-subtle: #262420;
+  --bg-pill: #2e2b26;
+  --text-primary: #f5f2eb;
+  --text-secondary: #c2bcb2;
+  --text-muted: #938d83;
+  --border-color: #33302a;
+
+  /* 默认深色双 Token：A 组 · 宋瓷矿石 · 金（同色相保真，按钮深沉 + 标签清晰） */
+  --accent: #856A36;
+  --accent-text: #B89A60;
+  --accent-soft: rgba(133, 106, 54, 0.22);
+  --accent-border: rgba(133, 106, 54, 0.42);
+  --accent-ink: #f7f4ee;
+
+  /* 深色校准五段竖条与标签（WCAG AA >= 5.0:1 vs #1d1b18，低饱和矿石感） */
+  --stage-start: #3ca39a;
+  --stage-obstacle: #d49048;
+  --stage-conflict: #d6687e;
+  --stage-turn: #a382dc;
+  --stage-development: #6a9ce2;
+
+  --pot-high-bg: #14432a;
+  --pot-high-fg: #a7e4be;
+  --pot-medium-bg: #4c2d0d;
+  --pot-medium-fg: #f3cc84;
+  --pot-low-bg: #2e2b26;
+  --pot-low-fg: #d6d3cd;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.42), 0 8px 24px rgba(0, 0, 0, 0.34);
 }
 
 /* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
@@ -140,13 +138,18 @@ body {
   font-size: var(--body-size);
   line-height: var(--line-height);
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
 }
-a:hover { text-decoration: underline; }
+a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 
 .fp-wrap {
   max-width: var(--page-max-width);
@@ -158,34 +161,46 @@ a:hover { text-decoration: underline; }
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--card-radius);
-  padding: 24px var(--card-padding);
+  padding: 22px var(--card-padding);
   box-shadow: var(--card-shadow);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .fp-brand {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .fp-episode-title {
   margin: 0 0 8px;
-  font-size: 1.65rem;
-  line-height: 1.3;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.62rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
   text-wrap: balance;
+}
+
+.fp-episode-title a {
+  color: inherit;
+  transition: color 0.15s ease;
+}
+.fp-episode-title a:hover {
+  color: var(--accent-text);
+  text-decoration: none;
 }
 
 .fp-episode-meta {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
 }
 
 .fp-toolbar {
@@ -194,17 +209,25 @@ a:hover { text-decoration: underline; }
   gap: 10px;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   position: sticky;
-  top: 10px;
+  top: 8px;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  background: color-mix(in srgb, var(--bg-page) 90%, transparent);
   backdrop-filter: blur(8px);
-  padding: 8px 0;
+  padding: 6px 0;
+}
+
+.fp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .fp-btn-group {
   display: inline-flex;
+  align-items: center;
   gap: 4px;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -218,22 +241,30 @@ a:hover { text-decoration: underline; }
   background: transparent;
   color: var(--text-secondary);
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  padding: 6px 13px;
+  padding: 5px 13px;
   border-radius: 999px;
   cursor: pointer;
+  white-space: nowrap;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .fp-btn:hover { color: var(--text-primary); }
 .fp-btn[aria-pressed="true"] {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--accent-ink);
+}
+.fp-btn[data-theme-toggle][aria-pressed="true"] {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.fp-btn[data-theme-toggle][aria-pressed="true"]:hover {
+  color: var(--text-primary);
 }
 
 .fp-section {
-  margin-bottom: 36px;
+  margin-bottom: 34px;
 }
 
 .fp-section-title {
@@ -241,13 +272,15 @@ a:hover { text-decoration: underline; }
   align-items: baseline;
   gap: 10px;
   margin: 0 0 14px;
-  font-size: 1.05rem;
+  font-size: 0.98rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
 .fp-section-badge {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--bg-pill);
@@ -259,19 +292,17 @@ a:hover { text-decoration: underline; }
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: var(--card-gap);
   margin-bottom: var(--card-gap);
+  align-items: start;
 }
 
 body[data-locale="zh"] .fp-pair,
 body[data-locale="en"] .fp-pair {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   max-width: var(--single-max-width);
 }
 
 body[data-locale="zh"] .fp-card[data-locale="en"],
-body[data-locale="en"] .fp-card[data-locale="zh"] {
-  display: none;
-}
-
+body[data-locale="en"] .fp-card[data-locale="zh"],
 body[data-stage="a"] .fp-section[data-stage-section="b"],
 body[data-stage="b"] .fp-section[data-stage-section="a"] {
   display: none;
@@ -286,6 +317,11 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+}
+
+.fp-card[lang="en"] {
+  line-height: 1.62;
 }
 
 .fp-card-top {
@@ -293,28 +329,35 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  font-size: 0.76rem;
 }
 
 .fp-pill {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   padding: 2px 9px;
   border-radius: 999px;
   background: var(--bg-pill);
   color: var(--text-secondary);
   font-size: 0.75rem;
+  line-height: 1.5;
 }
 
 .fp-pill--mono { font-family: var(--font-mono); }
 .fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
 .fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
 .fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+
 .fp-pill--jump {
   background: var(--accent-soft);
-  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-weight: 600;
+}
+.fp-pill--jump:hover {
+  text-decoration: none;
+  border-color: var(--accent-text);
 }
 
 .fp-copy-btn {
@@ -332,25 +375,47 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
 }
 .fp-copy-btn:hover {
   color: var(--text-primary);
-  border-color: var(--accent);
+  border-color: var(--accent-text);
 }
 .fp-copy-btn[data-copied="true"] {
   background: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: var(--accent-ink);
 }
 
 .fp-card-title {
   margin: 0;
+  font-family: var(--font-serif);
   font-size: var(--title-size);
+  font-weight: 700;
   line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
   text-wrap: balance;
+}
+
+.fp-card-title a {
+  color: inherit;
+}
+.fp-card-title a:hover {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.fp-followup {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-top: 6px;
 }
 
 .fp-core-q {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .fp-answer {
@@ -358,6 +423,7 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
   border-radius: var(--inner-radius);
   padding: 12px 14px;
   margin: 0;
+  font-size: 0.92rem;
 }
 
 .fp-points {
@@ -372,7 +438,7 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--text-muted);
-  margin-left: 4px;
+  margin-left: 5px;
 }
 
 .fp-quote {
@@ -382,14 +448,14 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
   background: var(--bg-subtle);
   border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
   font-family: var(--font-serif);
-  font-size: 0.94rem;
+  font-size: 0.93rem;
 }
 
 .fp-quote-trans {
   margin: 6px 0 0;
   font-family: var(--font-sans);
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 
 .fp-quote-cite {
@@ -416,7 +482,7 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
 }
 
 .fp-preview-row { margin: 0; }
@@ -424,12 +490,12 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
 .fp-stages {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .fp-stage {
   border-left: 3.5px solid var(--border-color);
-  padding: 4px 0 4px 12px;
+  padding: 2px 0 2px 12px;
 }
 .fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
 .fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
@@ -439,9 +505,9 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
 
 .fp-stage-label {
   display: inline-block;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   margin-bottom: 2px;
 }
 .fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
@@ -473,6 +539,18 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
   gap: 4px;
 }
 
+.fp-sources code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.fp-provenance:not(:empty) {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.78rem;
+}
+
 .fp-footer {
   margin-top: 32px;
   text-align: center;
@@ -488,131 +566,168 @@ body[data-stage="b"] .fp-section[data-stage-section="a"] {
   color: var(--text-secondary);
 }
 
+@media (max-width: 720px) {
+  .fp-wrap { padding: 18px 14px 44px; }
+  .fp-toolbar { position: static; }
+  .fp-pair { grid-template-columns: minmax(0, 1fr); }
+  .fp-card { padding: 18px; }
+}
+
 /* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
 @media print {
   .fp-toolbar,
   .fp-copy-btn { display: none !important; }
-  body { background: #ffffff; }
+  body { background: #ffffff; color: #111111; }
   .fp-card { break-inside: avoid; box-shadow: none; }
 }
 
-html:root[data-reading="nature-metal"]{--paper:#FDFEFF;--ink:#102039;--tone:#2A5186;}
-html:root[data-reading="tibet-metal"]{--paper:#FFF6E5;--ink:#412520;--tone:#85500B;}
-html:root[data-reading="nature-wood"]{--paper:#0B3626;--ink:#F8FDEF;--tone:#C5E986;}
-html:root[data-reading="tibet-wood"]{--paper:#E2F3EB;--ink:#123832;--tone:#006257;}
-html:root:not([data-reading]),html:root[data-reading="nature-water"]{--paper:#042445;--ink:#F5FCFF;--tone:#89E2F6;}
-html:root[data-reading="tibet-water"]{--paper:#20364C;--ink:#F0F4F9;--tone:#FFD596;}
-html:root[data-reading="nature-fire"]{--paper:#FFEBD8;--ink:#3C141D;--tone:#9E2030;}
-html:root[data-reading="tibet-fire"]{--paper:#41172F;--ink:#FFF4E7;--tone:#EBC583;}
-html:root[data-reading="nature-earth"]{--paper:#382C24;--ink:#F8EAD7;--tone:#EEC38A;}
-html:root[data-reading="tibet-earth"]{--paper:#F3E2C8;--ink:#40291E;--tone:#814122;}
-/* Reading palettes. Paper, ink and a single accent also drive secondary controls. */
-html:root:not([data-theme]) {
-  color-scheme: normal;
-  --bg-page: var(--paper);
-  --bg-card: var(--paper);
-  --bg-subtle: color-mix(in srgb, var(--ink) 4%, var(--paper));
-  --bg-pill: color-mix(in srgb, var(--ink) 7%, var(--paper));
-  --text-primary: var(--ink);
-  --text-secondary: color-mix(in srgb, var(--ink) 85%, var(--paper));
-  --text-muted: color-mix(in srgb, var(--ink) 75%, var(--paper));
-  --border-color: color-mix(in srgb, var(--ink) 22%, var(--paper));
-  --accent: var(--tone);
-  --accent-soft: color-mix(in srgb, var(--tone) 7%, var(--paper));
-  --stage-start: var(--text-secondary);
-  --stage-obstacle: var(--text-secondary);
-  --stage-conflict: var(--text-secondary);
-  --stage-turn: var(--tone);
-  --stage-development: var(--text-secondary);
-  --pot-high-fg: var(--tone);
-  --pot-high-bg: var(--accent-soft);
-  --pot-medium-fg: var(--text-secondary);
-  --pot-medium-bg: var(--bg-pill);
-  --pot-low-fg: var(--text-secondary);
-  --pot-low-bg: var(--bg-pill);
-  --card-radius: 0;
-  --inner-radius: 0;
-  --card-shadow: none;
-  --font-serif: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+html:root:not([data-palette-set]),html:root[data-palette-set="song"]{--dot-metal:#7D6333;--dot-wood:#2F5D46;--dot-water:#2C4E6E;--dot-fire:#9B3B2E;--dot-earth:#6E4B32;}
+html:root[data-theme="dark"]:not([data-palette-set]),html:root[data-theme="dark"][data-palette-set="song"]{--dot-metal:#856A36;--dot-wood:#3A7156;--dot-water:#3B6891;--dot-fire:#AD4234;--dot-earth:#8A5E3E;}
+html:root[data-palette-set="tibet"]{--dot-metal:#8A5A16;--dot-wood:#1F5E54;--dot-water:#34506B;--dot-fire:#7A2E46;--dot-earth:#7B4326;}
+html:root[data-theme="dark"][data-palette-set="tibet"]{--dot-metal:#96641C;--dot-wood:#277568;--dot-water:#466A8E;--dot-fire:#A13E5D;--dot-earth:#9B5531;}
+html:root[data-palette-set="editorial"]{--dot-metal:#565E68;--dot-wood:#3F6152;--dot-water:#3A5F78;--dot-fire:#8F4742;--dot-earth:#6F533E;}
+html:root[data-theme="dark"][data-palette-set="editorial"]{--dot-metal:#626B77;--dot-wood:#4C7563;--dot-water:#46718E;--dot-fire:#9E4F49;--dot-earth:#86644B;}
+html:root:not([data-reading]),html:root[data-reading="song-metal"]{--accent:#7D6333;--accent-text:#7D6333;--accent-soft:rgba(125, 99, 51, 0.10);--accent-border:rgba(125, 99, 51, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"]:not([data-reading]),html:root[data-theme="dark"][data-reading="song-metal"]{--accent:#856A36;--accent-text:#B89A60;--accent-soft:rgba(133, 106, 54, 0.22);--accent-border:rgba(133, 106, 54, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-wood"]{--accent:#2F5D46;--accent-text:#2F5D46;--accent-soft:rgba(47, 93, 70, 0.10);--accent-border:rgba(47, 93, 70, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-wood"]{--accent:#3A7156;--accent-text:#64A585;--accent-soft:rgba(58, 113, 86, 0.22);--accent-border:rgba(58, 113, 86, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-water"]{--accent:#2C4E6E;--accent-text:#2C4E6E;--accent-soft:rgba(44, 78, 110, 0.10);--accent-border:rgba(44, 78, 110, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-water"]{--accent:#3B6891;--accent-text:#6D99C1;--accent-soft:rgba(59, 104, 145, 0.22);--accent-border:rgba(59, 104, 145, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-fire"]{--accent:#9B3B2E;--accent-text:#9B3B2E;--accent-soft:rgba(155, 59, 46, 0.10);--accent-border:rgba(155, 59, 46, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-fire"]{--accent:#AD4234;--accent-text:#D07C70;--accent-soft:rgba(173, 66, 52, 0.22);--accent-border:rgba(173, 66, 52, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-earth"]{--accent:#6E4B32;--accent-text:#6E4B32;--accent-soft:rgba(110, 75, 50, 0.10);--accent-border:rgba(110, 75, 50, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-earth"]{--accent:#8A5E3E;--accent-text:#B68866;--accent-soft:rgba(138, 94, 62, 0.22);--accent-border:rgba(138, 94, 62, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-metal"]{--accent:#8A5A16;--accent-text:#8A5A16;--accent-soft:rgba(138, 90, 22, 0.10);--accent-border:rgba(138, 90, 22, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-metal"]{--accent:#96641C;--accent-text:#C29046;--accent-soft:rgba(150, 100, 28, 0.22);--accent-border:rgba(150, 100, 28, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-wood"]{--accent:#1F5E54;--accent-text:#1F5E54;--accent-soft:rgba(31, 94, 84, 0.10);--accent-border:rgba(31, 94, 84, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-wood"]{--accent:#277568;--accent-text:#4DA899;--accent-soft:rgba(39, 117, 104, 0.22);--accent-border:rgba(39, 117, 104, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-water"]{--accent:#34506B;--accent-text:#34506B;--accent-soft:rgba(52, 80, 107, 0.10);--accent-border:rgba(52, 80, 107, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-water"]{--accent:#466A8E;--accent-text:#7294B6;--accent-soft:rgba(70, 106, 142, 0.22);--accent-border:rgba(70, 106, 142, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-fire"]{--accent:#7A2E46;--accent-text:#7A2E46;--accent-soft:rgba(122, 46, 70, 0.10);--accent-border:rgba(122, 46, 70, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-fire"]{--accent:#A13E5D;--accent-text:#C57890;--accent-soft:rgba(161, 62, 93, 0.22);--accent-border:rgba(161, 62, 93, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-earth"]{--accent:#7B4326;--accent-text:#7B4326;--accent-soft:rgba(123, 67, 38, 0.10);--accent-border:rgba(123, 67, 38, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-earth"]{--accent:#9B5531;--accent-text:#C47F5B;--accent-soft:rgba(155, 85, 49, 0.22);--accent-border:rgba(155, 85, 49, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-metal"]{--accent:#565E68;--accent-text:#565E68;--accent-soft:rgba(86, 94, 104, 0.10);--accent-border:rgba(86, 94, 104, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-metal"]{--accent:#626B77;--accent-text:#8E98A4;--accent-soft:rgba(98, 107, 119, 0.22);--accent-border:rgba(98, 107, 119, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-wood"]{--accent:#3F6152;--accent-text:#3F6152;--accent-soft:rgba(63, 97, 82, 0.10);--accent-border:rgba(63, 97, 82, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-wood"]{--accent:#4C7563;--accent-text:#709D89;--accent-soft:rgba(76, 117, 99, 0.22);--accent-border:rgba(76, 117, 99, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-water"]{--accent:#3A5F78;--accent-text:#3A5F78;--accent-soft:rgba(58, 95, 120, 0.10);--accent-border:rgba(58, 95, 120, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-water"]{--accent:#46718E;--accent-text:#709BB7;--accent-soft:rgba(70, 113, 142, 0.22);--accent-border:rgba(70, 113, 142, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-fire"]{--accent:#8F4742;--accent-text:#8F4742;--accent-soft:rgba(143, 71, 66, 0.10);--accent-border:rgba(143, 71, 66, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-fire"]{--accent:#9E4F49;--accent-text:#C27E79;--accent-soft:rgba(158, 79, 73, 0.22);--accent-border:rgba(158, 79, 73, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-earth"]{--accent:#6F533E;--accent-text:#6F533E;--accent-soft:rgba(111, 83, 62, 0.10);--accent-border:rgba(111, 83, 62, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-earth"]{--accent:#86644B;--accent-text:#AF8C72;--accent-soft:rgba(134, 100, 75, 0.22);--accent-border:rgba(134, 100, 75, 0.42);--accent-ink:#f7f4ee;}
+/* Five-Element inline accent picker (A Song Mineral / B Tibetan Thangka / C Morandi Print) */
+.fp-reading {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
-body { overflow-wrap: anywhere; }
-.fp-header, .fp-card { border: 0; border-top: 1px solid var(--border-color); }
-.fp-header { padding: 18px 0 0; border: 0; }
-.fp-brand, .fp-section-badge { color: var(--tone); letter-spacing: .12em; }
-.fp-episode-title, .fp-card-title { font-family: var(--font-serif); line-height: 1.48; }
-.fp-episode-title { text-wrap: pretty; font-size: clamp(1.65rem, 3vw, 2.45rem); }
-.fp-episode-meta { text-wrap: balance; }
-.fp-episode-title a { color: inherit; }
-.fp-toolbar { top: 0; background: var(--paper); border-block: 1px solid var(--border-color); padding: 12px 0; }
-.fp-btn-group { flex-wrap: wrap; border: 0; padding: 0; }
-.fp-btn-group, .fp-btn, .fp-pill, .fp-copy-btn, .fp-section-badge { border-radius: 3px; }
-.fp-btn[aria-pressed="true"], .fp-copy-btn[data-copied="true"] { color: var(--paper); }
-.fp-btn, .fp-copy-btn { transition: none; }
-.fp-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px),1fr)); gap: clamp(16px,4vw,48px); }
-.fp-card { padding: 23px 0; min-width: 0; }
-.fp-card-top { gap: 7px; }
-.fp-card-title { font-size: 1.35rem; }
-.fp-section-title { flex-wrap: wrap; }
-.fp-stage { border-left: 1px solid var(--border-color) !important; }
-.fp-stage[data-stage="turn"] { border-color: var(--tone) !important; }
-.fp-stage-label { font-size: .86rem; }
-.fp-quote { background: transparent; border-width: 2px; }
-.fp-preview-box, .fp-answer { line-height: 1.85; padding: 16px 18px; }
-.fp-wrap :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.fp-wrap .fp-btn:focus-visible { outline-color: var(--tone); }
-.fp-reading { position: relative; }
-.fp-reading button { cursor: pointer; color: inherit; font: inherit; border: 0; background: none; padding: 0; }
-.fp-reading .fp-choose { display: flex; align-items: center; gap: 10px; font-size: .9rem; min-height: 36px; }
-.fp-ramp { display: flex; width: 100%; gap: 2px; }
-.fp-ramp i { display: block; height: 12px; flex: 1; }
-.fp-choose .fp-ramp { width: 56px; gap: 1px; }
-.fp-picker {
-  color: #242323; background: #f6f3eb; border: 0; padding: clamp(14px, 3vw, 28px);
-  width: min(590px, 96vw); max-width: 96vw; max-height: 94vh;
-  overscroll-behavior: contain; line-height: 1.45;
+
+.fp-palette-group {
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
 }
-.fp-picker::backdrop { background: rgb(9 12 18 / .44); }
-.fp-picker-head, .fp-picker-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.fp-picker-head { padding-bottom: 12px; border-bottom: 1px solid #ccc6b9; }
-.fp-picker-head h2 { font: 600 1.45rem var(--font-serif); margin: 0; letter-spacing: .06em; }
-.fp-picker .fp-cancel { font-size: 1.5rem; width: 36px; }
-.fp-options { display: grid; align-items: center; grid-template-columns: auto repeat(2, minmax(0,1fr)); gap: 10px 14px; margin: 16px 0 20px; }
-.fp-options b { font-size: .82rem; font-weight: 500; letter-spacing: .08em; }
-.fp-element { font: 600 1.35rem var(--font-serif); }
-.fp-options [data-palette] {
-  position: relative; text-align: left; background: var(--paper); color: var(--ink);
-  padding: 12px 16px; font: 600 1.05rem var(--font-serif); letter-spacing: .05em;
-  border: 1px solid #342b1e19; height: 100%;
+
+.fp-set-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
 }
-.fp-options [aria-pressed="true"] { outline: 2px solid #614032; outline-offset: 1px; }
-.fp-options [aria-pressed="true"]::after { content: "✓"; position: absolute; top: 11px; right: 10px; color: var(--tone); }
-.fp-options [data-palette]:focus-visible { outline: 2px dashed #242323; outline-offset: 2px; }
-.fp-options .fp-ramp { margin-top: 8px; }
-.fp-picker-actions { justify-content: flex-end; border-top: 1px solid #ccc6b9; padding-top: 16px; flex-wrap: wrap; }
-.fp-picker-actions button { padding: 10px 18px; font-size: .88rem; }
-.fp-picker-actions .fp-remember { background: var(--paper); color: var(--ink); border: 1px solid #766f62; }
-.fp-picker-actions .fp-remember:focus-visible { outline-color: #242323; }
-.fp-feedback:not(:empty) { position: absolute; right: 0; top: 100%; width: max-content; max-width: 80vw; padding: 8px; color: var(--paper); background: var(--ink); font-size: .78rem; }
-@media (max-width: 760px) {
-  .fp-wrap { padding: 14px 16px 40px; }
-  .fp-toolbar { gap: 8px; }
-  .fp-toolbar > div:first-child { width: 100%; }
-  .fp-btn { font-size: .78rem; padding: 7px 8px; }
-  .fp-card { padding: 17px 0; }
-  .fp-options { gap: 10px 9px; }
-  .fp-options [data-palette] { padding: 10px; font-size: .94rem; }
-  .fp-element { font-size: 1.1rem; }
-  .fp-options [aria-pressed="true"]::after { top: 9px; right: 6px; }
-  .fp-feedback:not(:empty) { position: fixed; inset: auto auto 15px 10%; }
+
+.fp-set-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 600 0.78rem/1.3 var(--font-sans);
+  padding: 4px 18px 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.15s ease, background 0.15s ease;
 }
-@media (max-width: 350px) {
-  .fp-options [data-palette] { padding-inline: 5px; font-size: .85rem; }
-  .fp-picker-actions button { padding-inline: 10px; }
+
+.fp-set-select:hover,
+.fp-set-select:focus-visible {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
 }
-@media (max-height: 620px), (max-width: 480px) { .fp-toolbar { position: static; } }
+
+.fp-set-select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.fp-set-caret {
+  position: absolute;
+  right: 5px;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+.fp-pill-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border-color);
+  flex-shrink: 0;
+}
+
+.fp-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fp-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(128, 128, 128, 0.24);
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.fp-dot[data-element="metal"] { background: var(--dot-metal); }
+.fp-dot[data-element="wood"] { background: var(--dot-wood); }
+.fp-dot[data-element="water"] { background: var(--dot-water); }
+.fp-dot[data-element="fire"] { background: var(--dot-fire); }
+.fp-dot[data-element="earth"] { background: var(--dot-earth); }
+
+.fp-dot:hover {
+  transform: scale(1.16);
+}
+
+.fp-dot:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.fp-dot[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 3.7px var(--accent-text);
+  transform: scale(1.1);
+}
+
+@media (max-width: 640px) {
+  .fp-palette-group {
+    padding: 4px 8px 4px 4px;
+  }
+  .fp-dots {
+    gap: 5px;
+  }
+}
+
 @media print {
-  html:root:not([data-theme]) { --paper: white; --ink: black; --tone: #333; }
-  .fp-picker { display: none; }
+  .fp-reading {
+    display: none !important;
+  }
 }
 
   </style>
@@ -628,143 +743,136 @@ body { overflow-wrap: anywhere; }
       <p class="fp-episode-meta">YouTube · Silicon Valley Girl · Marina Mogilko（Host (Silicon Valley Girl)）、Felix Rieseberg（Guest (Engineering Lead for Claude at Anthropic)） · 2026-10-20 · 本次核对范围 / Reviewed range · P1–P287</p>
     </header>
 
-    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
-    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-reading" data-initial="nature-water" data-auto="true" hidden>
-  <button type="button" class="fp-choose" aria-label="选择五行配色 / Reading theme" aria-haspopup="dialog">
-    <span aria-hidden="true"></span><span class="fp-current"></span>
-    <svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8">
-      <path d="M1 1L6 6L11 1" fill="none" stroke="currentColor" stroke-width="1.3"/>
-    </svg>
-  </button>
-  <dialog class="fp-picker" aria-labelledby="fp-picker-title">
-    <div class="fp-picker-head">
-      <h2 id="fp-picker-title">五行，两种风景</h2>
-      <button type="button" class="fp-cancel" aria-label="取消 / Cancel">×</button>
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 三组五行点缀 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div class="fp-filters"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true" aria-label="双语对照 / Bilingual">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-reading" data-initial="song-metal" data-auto="true">
+  <div class="fp-btn-group fp-palette-group" role="group" aria-label="五行点缀配色 / Five-element accent">
+    <label class="fp-set-wrap">
+      <select class="fp-set-select" data-set-select aria-label="选择五行色系 / Palette set">
+        <option value="song" selected>A · 宋瓷</option><option value="tibet">B · 唐卡</option><option value="editorial">C · 纸刊</option>
+      </select>
+      <svg class="fp-set-caret" aria-hidden="true" width="10" height="10" viewBox="0 0 12 12">
+        <path d="M2.5 4.2L6 7.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </label>
+    <span class="fp-pill-sep" aria-hidden="true"></span>
+    <div class="fp-dots" role="group" aria-label="五行圆点 / Five elements">
+      <button type="button" class="fp-dot" data-element="metal" data-label-song="A · 宋瓷 · 金 鎏金青铜" data-label-tibet="B · 唐卡 · 金 佛顶暗金" data-label-editorial="C · 纸刊 · 金 铂灰银锡" title="A · 宋瓷 · 金 鎏金青铜" aria-label="A · 宋瓷 · 金 鎏金青铜" aria-pressed="true"></button><button type="button" class="fp-dot" data-element="wood" data-label-song="A · 宋瓷 · 木 竹影青苔" data-label-tibet="B · 唐卡 · 木 藏青绿松" data-label-editorial="C · 纸刊 · 木 鼠尾草墨" title="A · 宋瓷 · 木 竹影青苔" aria-label="A · 宋瓷 · 木 竹影青苔" aria-pressed="false"></button><button type="button" class="fp-dot" data-element="water" data-label-song="A · 宋瓷 · 水 远山徽靛" data-label-tibet="B · 唐卡 · 水 拉萨暮青" data-label-editorial="C · 纸刊 · 水 雾海灰蓝" title="A · 宋瓷 · 水 远山徽靛" aria-label="A · 宋瓷 · 水 远山徽靛" aria-pressed="false"></button><button type="button" class="fp-dot" data-element="fire" data-label-song="A · 宋瓷 · 火 哑光朱砂" data-label-tibet="B · 唐卡 · 火 宫墙绛紫" data-label-editorial="C · 纸刊 · 火 枯玫瑰陶" title="A · 宋瓷 · 火 哑光朱砂" aria-label="A · 宋瓷 · 火 哑光朱砂" aria-pressed="false"></button><button type="button" class="fp-dot" data-element="earth" data-label-song="A · 宋瓷 · 土 赭石茶棕" data-label-tibet="B · 唐卡 · 土 庭院藤褐" data-label-editorial="C · 纸刊 · 土 焦糖胡桃" title="A · 宋瓷 · 土 赭石茶棕" aria-label="A · 宋瓷 · 土 赭石茶棕" aria-pressed="false"></button>
     </div>
-    <div class="fp-options" role="group" aria-label="五行色谱 / Reading themes">
-      <span></span><b>自然五行</b><b>松赞 · 藏地</b>
-      <span class="fp-element">金</span><button type="button" data-palette="nature-metal" style="--paper:#FDFEFF;--ink:#102039;--tone:#2A5186;" aria-label="自然五行 · 金 · 雪脊银光 / Silver ridge" aria-pressed="false"><span>雪脊银光</span><span class="fp-ramp" aria-hidden="true"><i style="background:#F2F6FB" title="雪白 #F2F6FB"></i><i style="background:#B0C4DA" title="冰银 #B0C4DA"></i><i style="background:#57759B" title="岩蓝 #57759B"></i><i style="background:#122850" title="天幕 #122850"></i></span></button><button type="button" data-palette="tibet-metal" style="--paper:#FFF6E5;--ink:#412520;--tone:#85500B;" aria-label="松赞 · 藏地 · 金 · 金顶白墙 / Gilded roof" aria-pressed="false"><span>金顶白墙</span><span class="fp-ramp" aria-hidden="true"><i style="background:#F3D7B8" title="墙白 #F3D7B8"></i><i style="background:#E5A661" title="金顶 #E5A661"></i><i style="background:#974838" title="屋红 #974838"></i><i style="background:#5A201A" title="檐褐 #5A201A"></i></span></button><span class="fp-element">木</span><button type="button" data-palette="nature-wood" style="--paper:#0B3626;--ink:#F8FDEF;--tone:#C5E986;" aria-label="自然五行 · 木 · 竹林透日 / Bamboo light" aria-pressed="false"><span>竹林透日</span><span class="fp-ramp" aria-hidden="true"><i style="background:#F6F9CF" title="透光 #F6F9CF"></i><i style="background:#B8D85B" title="新竹 #B8D85B"></i><i style="background:#479245" title="竹青 #479245"></i><i style="background:#124932" title="林荫 #124932"></i></span></button><button type="button" data-palette="tibet-wood" style="--paper:#E2F3EB;--ink:#123832;--tone:#006257;" aria-label="松赞 · 藏地 · 木 · 青墙木窗 / Teal &amp; timber" aria-pressed="false"><span>青墙木窗</span><span class="fp-ramp" aria-hidden="true"><i style="background:#6AE4D0" title="窗光 #6AE4D0"></i><i style="background:#356B58" title="墙绿 #356B58"></i><i style="background:#015964" title="孔雀青 #015964"></i><i style="background:#9F643E" title="窗木 #9F643E"></i></span></button><span class="fp-element">水</span><button type="button" data-palette="nature-water" style="--paper:#042445;--ink:#F5FCFF;--tone:#89E2F6;" aria-label="自然五行 · 水 · 深海白浪 / Ocean swell" aria-pressed="true"><span>深海白浪</span><span class="fp-ramp" aria-hidden="true"><i style="background:#E9FBFF" title="浪白 #E9FBFF"></i><i style="background:#77D3E8" title="浅潮 #77D3E8"></i><i style="background:#137FAE" title="海蓝 #137FAE"></i><i style="background:#073765" title="深靛 #073765"></i></span></button><button type="button" data-palette="tibet-water" style="--paper:#20364C;--ink:#F0F4F9;--tone:#FFD596;" aria-label="松赞 · 藏地 · 水 · 拉萨暮云 / Blue hour" aria-pressed="false"><span>拉萨暮云</span><span class="fp-ramp" aria-hidden="true"><i style="background:#FFD596" title="云杏 #FFD596"></i><i style="background:#91BDE3" title="天青 #91BDE3"></i><i style="background:#77646E" title="霞岩 #77646E"></i><i style="background:#4D5A71" title="山蓝 #4D5A71"></i></span></button><span class="fp-element">火</span><button type="button" data-palette="nature-fire" style="--paper:#FFEBD8;--ink:#3C141D;--tone:#9E2030;" aria-label="自然五行 · 火 · 云海流火 / Sky on fire" aria-pressed="false"><span>云海流火</span><span class="fp-ramp" aria-hidden="true"><i style="background:#FFDBB4" title="霞光 #FFDBB4"></i><i style="background:#F59672" title="云绯 #F59672"></i><i style="background:#BD3440" title="丹红 #BD3440"></i><i style="background:#5B1024" title="酒红 #5B1024"></i></span></button><button type="button" data-palette="tibet-fire" style="--paper:#41172F;--ink:#FFF4E7;--tone:#EBC583;" aria-label="松赞 · 藏地 · 火 · 朱墙金檐 / Sunlit eaves" aria-pressed="false"><span>朱墙金檐</span><span class="fp-ramp" aria-hidden="true"><i style="background:#FFE4AF" title="金箔 #FFE4AF"></i><i style="background:#D6A15F" title="哑金 #D6A15F"></i><i style="background:#A05A77" title="绸紫 #A05A77"></i><i style="background:#632441" title="绛紫 #632441"></i></span></button><span class="fp-element">土</span><button type="button" data-palette="nature-earth" style="--paper:#382C24;--ink:#F8EAD7;--tone:#EEC38A;" aria-label="自然五行 · 土 · 土林岩影 / Clay cliffs" aria-pressed="false"><span>土林岩影</span><span class="fp-ramp" aria-hidden="true"><i style="background:#DCBA88" title="沙砾 #DCBA88"></i><i style="background:#BC8D64" title="黄土 #BC8D64"></i><i style="background:#896C49" title="崖壁 #896C49"></i><i style="background:#4D3D30" title="岩影 #4D3D30"></i></span></button><button type="button" data-palette="tibet-earth" style="--paper:#F3E2C8;--ink:#40291E;--tone:#814122;" aria-label="松赞 · 藏地 · 土 · 藤椅石庭 / Under the canopy" aria-pressed="false"><span>藤椅石庭</span><span class="fp-ramp" aria-hidden="true"><i style="background:#DAB9A8" title="伞布 #DAB9A8"></i><i style="background:#B89181" title="砂石 #B89181"></i><i style="background:#7B4B31" title="藤木 #7B4B31"></i><i style="background:#5B2C0C" title="檐影 #5B2C0C"></i></span></button>
-    </div>
-    <div class="fp-picker-actions">
-      <button type="button" class="fp-apply">仅此页</button>
-      <button type="button" class="fp-remember">设为默认</button>
-    </div>
-  </dialog>
-  <span class="fp-feedback" role="status"></span>
+  </div>
+  <div class="fp-btn-group">
+    <button class="fp-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至深色主题" title="切换至深色主题">🌙 深色</button>
+  </div>
 </div>
 <script>
 (() => {
   const box = document.currentScript.previousElementSibling;
-  const dialog = box.querySelector("dialog");
-  if (typeof dialog.showModal !== "function") return;
-  const button = box.querySelector(".fp-choose");
-  const entries = Array.from(dialog.querySelectorAll("[data-palette]"));
-  const find = id => entries.find(b => b.dataset.palette === id);
-  const status = box.querySelector(".fp-feedback");
-  const family = ["nature", "tibet"];
-  const storageKey = "arya.five.04";
-  let selected = box.dataset.initial;
-  let previous = selected;
+  const root = document.documentElement;
+  const select = box.querySelector("[data-set-select]");
+  const dots = Array.from(box.querySelectorAll("[data-element]"));
+  const storageKey = "follow-podcast.five.v1";
+  const validSets = Array.from(select.options).map(o => o.value);
+  const validEls = dots.map(d => d.dataset.element);
 
-  function apply(id) {
-    const entry = find(id);
-    if (!entry) return;
-    selected = id;
-    document.documentElement.dataset.reading = id;
-    entries.forEach(b => b.setAttribute("aria-pressed", String(b === entry)));
-    button.querySelector(".fp-current").textContent = entry.firstElementChild.textContent;
-    button.firstElementChild.replaceChildren(entry.lastElementChild.cloneNode(true));
-    button.setAttribute("aria-label", "主题 / Theme · " + entry.getAttribute("aria-label"));
+  function parseKey(key) {
+    const parts = String(key || "").split("-");
+    const s = validSets.includes(parts[0]) ? parts[0] : validSets[0];
+    const e = validEls.includes(parts[1]) ? parts[1] : validEls[0];
+    return [s, e];
+  }
+
+  let [curSet, curEl] = parseKey(box.dataset.initial);
+
+  function apply(setKey, elKey, persist) {
+    curSet = validSets.includes(setKey) ? setKey : validSets[0];
+    curEl = validEls.includes(elKey) ? elKey : validEls[0];
+    const full = curSet + "-" + curEl;
+    root.setAttribute("data-palette-set", curSet);
+    root.setAttribute("data-reading", full);
+    select.value = curSet;
+    dots.forEach(btn => {
+      const el = btn.dataset.element;
+      const active = el === curEl;
+      btn.setAttribute("aria-pressed", String(active));
+      const tip = btn.getAttribute("data-label-" + curSet);
+      if (tip) {
+        btn.title = tip;
+        btn.setAttribute("aria-label", tip);
+      }
+    });
+    if (persist) {
+      try { localStorage.setItem(storageKey, full); } catch (_) {}
+    }
   }
 
   if (box.dataset.auto === "true") {
     try {
-      const value = JSON.parse(localStorage.getItem(storageKey));
-      const saved = value && [0, 1].includes(value.family)
-        ? family[value.family] + "-" + value.id
-        : "tibet-" + localStorage.getItem("arya.window.03");
-      if (find(saved)) selected = saved;
-    } catch (_) { /* Private browsing and standalone files may deny storage. */ }
+      const saved = localStorage.getItem(storageKey);
+      if (saved) [curSet, curEl] = parseKey(saved);
+    } catch (_) {}
   }
-  apply(selected);
-  box.hidden = false;
-  button.addEventListener("click", () => {
-    previous = selected;
-    status.textContent = "";
-    dialog.showModal();
-    find(selected).focus();
+
+  apply(curSet, curEl, false);
+
+  select.addEventListener("change", () => apply(select.value, curEl, true));
+  dots.forEach(btn => {
+    btn.addEventListener("click", () => apply(curSet, btn.dataset.element, true));
   });
-  entries.forEach(entry => entry.addEventListener("click", () => apply(entry.dataset.palette)));
-  dialog.addEventListener("cancel", () => apply(previous));
-  dialog.querySelector(".fp-cancel").onclick = () => { apply(previous); dialog.close(); };
-  dialog.querySelector(".fp-apply").onclick = () => dialog.close();
-  dialog.querySelector(".fp-remember").onclick = () => {
-    const [series, id] = selected.split("-");
-    try {
-      localStorage.setItem(storageKey, JSON.stringify({family: family.indexOf(series), id}));
-      status.textContent = "已记住，自动主题页将沿用";
-    } catch (_) {
-      status.textContent = "浏览器未允许保存，仅此页生效";
-    }
-    dialog.close();
-    window.setTimeout(() => { status.textContent = ""; }, 3000);
-  };
 })();
 </script>
 </nav>
 
     <!-- [插槽 C] 故事卡主体内容 -->
-    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (10)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · 做 Claude 最让他感到意外的用户玩法是什么？
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (10)</h2><div class="fp-pair" id="q-1"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q1 · 做 Claude 最让他感到意外的用户玩法是什么？
 核心回应：相比 Slack 这种用途明确的工具，Claude 让他惊喜的是普通知识工作者也能把大模型指向公共科学数据——例如产品经理 Pavel 让 Claude 扫海量 NASA 数据，居然发现了疑似新行星。
 - 一位产品经理把 Claude 指向大量 NASA 公开太空数据找新行星，疑似有所发现（NASA 仍在核实中）。
 “he pointed Claude at a large amount of NASA data and asked Claude to like find them a new planet and it did.” — Felix Rieseberg (P16 · 00:02:09.279–00:02:26.720)
 结论边界：嘉宾明确说明该发现尚未经 NASA 正式确认，自己也非天体物理学家。
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=40s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=40s" target="_blank" rel="noopener noreferrer">▶ P8–P20 · 00:40–03:06</a><span class="fp-pill">Claude用法</span><span class="fp-pill">太空数据</span><span class="fp-pill">能力突破</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">做 Claude 最让他感到意外的用户玩法是什么？</h3><p class="fp-answer"><strong>核心回应：</strong>相比 Slack 这种用途明确的工具，Claude 让他惊喜的是普通知识工作者也能把大模型指向公共科学数据——例如产品经理 Pavel 让 Claude 扫海量 NASA 数据，居然发现了疑似新行星。</p><ul class="fp-points"><li>一位产品经理把 Claude 指向大量 NASA 公开太空数据找新行星，疑似有所发现（NASA 仍在核实中）。<span class="fp-claim-tag">(C1)</span></li></ul><blockquote class="fp-quote">“he pointed Claude at a large amount of NASA data and asked Claude to like find them a new planet and it did.”<p class="fp-quote-trans">他把 Claude 指向海量 NASA 数据，让它找一颗新行星，它还真找到了。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=129s" target="_blank" rel="noopener noreferrer">P16 · 00:02:09.279–00:02:26.720</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾明确说明该发现尚未经 NASA 正式确认，自己也非天体物理学家。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · What is the most surprising way he has seen someone use Claude?
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=40s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--low">低潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=40s" target="_blank" rel="noopener noreferrer">▶ P8–P20 · 00:40–03:06</a><span class="fp-pill">Claude用法</span><span class="fp-pill">太空数据</span><span class="fp-pill">能力突破</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">做 Claude 最让他感到意外的用户玩法是什么？</h3><p class="fp-answer"><strong>核心回应：</strong>相比 Slack 这种用途明确的工具，Claude 让他惊喜的是普通知识工作者也能把大模型指向公共科学数据——例如产品经理 Pavel 让 Claude 扫海量 NASA 数据，居然发现了疑似新行星。</p><ul class="fp-points"><li>一位产品经理把 Claude 指向大量 NASA 公开太空数据找新行星，疑似有所发现（NASA 仍在核实中）。<span class="fp-claim-tag">(C1)</span></li></ul><blockquote class="fp-quote">“he pointed Claude at a large amount of NASA data and asked Claude to like find them a new planet and it did.”<p class="fp-quote-trans">他把 Claude 指向海量 NASA 数据，让它找一颗新行星，它还真找到了。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=129s" target="_blank" rel="noopener noreferrer">P16 · 00:02:09.279–00:02:26.720</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾明确说明该发现尚未经 NASA 正式确认，自己也非天体物理学家。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q1 · What is the most surprising way he has seen someone use Claude?
 Core Answer：Unlike tools with fixed use cases like Slack, Claude lets everyday builders aim AI at huge public datasets—such as a PM named Pavel pointing Claude at NASA data and spotting a candidate new planet.
 - A product manager aimed Claude at public NASA space data to search for a new planet and found a candidate (still pending NASA confirmation).
 “he pointed Claude at a large amount of NASA data and asked Claude to like find them a new planet and it did.” — Felix Rieseberg (P16 · 00:02:09.279–00:02:26.720)
 Boundary：Felix explicitly cautions that NASA has not yet confirmed the discovery.
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=40s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=40s" target="_blank" rel="noopener noreferrer">▶ P8–P20 · 00:40–03:06</a><span class="fp-pill">claude-use-cases</span><span class="fp-pill">nasa-data</span><span class="fp-pill">emergent-usage</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What is the most surprising way he has seen someone use Claude?</h3><p class="fp-answer"><strong>Core Answer：</strong>Unlike tools with fixed use cases like Slack, Claude lets everyday builders aim AI at huge public datasets—such as a PM named Pavel pointing Claude at NASA data and spotting a candidate new planet.</p><ul class="fp-points"><li>A product manager aimed Claude at public NASA space data to search for a new planet and found a candidate (still pending NASA confirmation).<span class="fp-claim-tag">(C1)</span></li></ul><blockquote class="fp-quote">“he pointed Claude at a large amount of NASA data and asked Claude to like find them a new planet and it did.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=129s" target="_blank" rel="noopener noreferrer">P16 · 00:02:09.279–00:02:26.720</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Felix explicitly cautions that NASA has not yet confirmed the discovery.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · 不再写代码的 Claude 工程负责人每天在做什么？原型泛滥时代怎么判断好产品？
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=40s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=40s" target="_blank" rel="noopener noreferrer">▶ P8–P20 · 00:40–03:06</a><span class="fp-pill">claude-use-cases</span><span class="fp-pill">nasa-data</span><span class="fp-pill">emergent-usage</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What is the most surprising way he has seen someone use Claude?</h3><p class="fp-answer"><strong>Core Answer：</strong>Unlike tools with fixed use cases like Slack, Claude lets everyday builders aim AI at huge public datasets—such as a PM named Pavel pointing Claude at NASA data and spotting a candidate new planet.</p><ul class="fp-points"><li>A product manager aimed Claude at public NASA space data to search for a new planet and found a candidate (still pending NASA confirmation).<span class="fp-claim-tag">(C1)</span></li></ul><blockquote class="fp-quote">“he pointed Claude at a large amount of NASA data and asked Claude to like find them a new planet and it did.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=129s" target="_blank" rel="noopener noreferrer">P16 · 00:02:09.279–00:02:26.720</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Felix explicitly cautions that NASA has not yet confirmed the discovery.</p></article></div><div class="fp-pair" id="q-2"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q2 · 不再写代码的 Claude 工程负责人每天在做什么？原型泛滥时代怎么判断好产品？
 核心回应：他如今把大部分时间花在让 Claude 批量做原型并挑刺筛选；当一天能造出一千个原型时，稀缺的是人类注意力，因此好产品反而要有更少的按钮、让人一用就懂。
 - 角色跨界融合 PM/工程/数据，日常核心工作是让 Claude 批量出变体原型并做批判筛选。
 - 构建成本趋零但人类注意力有限，好产品讲究删到不能再删、更少按钮、让人迅速上手。
 “I can easily build a thousand. I can&#x27;t show you a thousand.” — Felix Rieseberg (P28 · 00:04:59.200–00:05:19.119)
 结论边界：属于嘉宾个人研发管理观察，未给出量化产品指标。
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=184s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=184s" target="_blank" rel="noopener noreferrer">▶ P21–P30 · 03:04–05:45</a><span class="fp-pill">快速原型</span><span class="fp-pill">做减法</span><span class="fp-pill">人类注意力</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">不再写代码的 Claude 工程负责人每天在做什么？原型泛滥时代怎么判断好产品？</h3><p class="fp-answer"><strong>核心回应：</strong>他如今把大部分时间花在让 Claude 批量做原型并挑刺筛选；当一天能造出一千个原型时，稀缺的是人类注意力，因此好产品反而要有更少的按钮、让人一用就懂。</p><ul class="fp-points"><li>角色跨界融合 PM/工程/数据，日常核心工作是让 Claude 批量出变体原型并做批判筛选。<span class="fp-claim-tag">(C2)</span></li><li>构建成本趋零但人类注意力有限，好产品讲究删到不能再删、更少按钮、让人迅速上手。<span class="fp-claim-tag">(C3)</span></li></ul><blockquote class="fp-quote">“I can easily build a thousand. I can&#x27;t show you a thousand.”<p class="fp-quote-trans">我可以轻轻松松造出一千个原型，但我不可能给你看一千个。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=299s" target="_blank" rel="noopener noreferrer">P28 · 00:04:59.200–00:05:19.119</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>属于嘉宾个人研发管理观察，未给出量化产品指标。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · What does the Claude Engineering Lead do all day without coding—and how does he judge good products?
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=184s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--medium">中潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=184s" target="_blank" rel="noopener noreferrer">▶ P21–P30 · 03:04–05:45</a><span class="fp-pill">快速原型</span><span class="fp-pill">做减法</span><span class="fp-pill">人类注意力</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">不再写代码的 Claude 工程负责人每天在做什么？<span class="fp-followup">原型泛滥时代怎么判断好产品？</span></h3><p class="fp-answer"><strong>核心回应：</strong>他如今把大部分时间花在让 Claude 批量做原型并挑刺筛选；当一天能造出一千个原型时，稀缺的是人类注意力，因此好产品反而要有更少的按钮、让人一用就懂。</p><ul class="fp-points"><li>角色跨界融合 PM/工程/数据，日常核心工作是让 Claude 批量出变体原型并做批判筛选。<span class="fp-claim-tag">(C2)</span></li><li>构建成本趋零但人类注意力有限，好产品讲究删到不能再删、更少按钮、让人迅速上手。<span class="fp-claim-tag">(C3)</span></li></ul><blockquote class="fp-quote">“I can easily build a thousand. I can&#x27;t show you a thousand.”<p class="fp-quote-trans">我可以轻轻松松造出一千个原型，但我不可能给你看一千个。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=299s" target="_blank" rel="noopener noreferrer">P28 · 00:04:59.200–00:05:19.119</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>属于嘉宾个人研发管理观察，未给出量化产品指标。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q2 · What does the Claude Engineering Lead do all day without coding—and how does he judge good products?
 Core Answer：He spends most days having Claude build multiple prototype variations and critiquing them. When you can build 1,000 ideas easily, human attention is the bottleneck—great products have fewer buttons and click immediately.
 - His role blends PM, engineering management, and data, centered on prototyping variations with Claude and critiquing them.
 - Human attention is finite, so good products strip away buttons until people immediately accomplish what they couldn&#x27;t before.
 “I can easily build a thousand. I can&#x27;t show you a thousand.” — Felix Rieseberg (P28 · 00:04:59.200–00:05:19.119)
 Boundary：Qualitative product philosophy from Felix&#x27;s workflow rather than formal A/B test data.
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=184s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=184s" target="_blank" rel="noopener noreferrer">▶ P21–P30 · 03:04–05:45</a><span class="fp-pill">rapid-prototyping</span><span class="fp-pill">product-simplicity</span><span class="fp-pill">human-attention</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What does the Claude Engineering Lead do all day without coding—and how does he judge good products?</h3><p class="fp-answer"><strong>Core Answer：</strong>He spends most days having Claude build multiple prototype variations and critiquing them. When you can build 1,000 ideas easily, human attention is the bottleneck—great products have fewer buttons and click immediately.</p><ul class="fp-points"><li>His role blends PM, engineering management, and data, centered on prototyping variations with Claude and critiquing them.<span class="fp-claim-tag">(C2)</span></li><li>Human attention is finite, so good products strip away buttons until people immediately accomplish what they couldn&#x27;t before.<span class="fp-claim-tag">(C3)</span></li></ul><blockquote class="fp-quote">“I can easily build a thousand. I can&#x27;t show you a thousand.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=299s" target="_blank" rel="noopener noreferrer">P28 · 00:04:59.200–00:05:19.119</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Qualitative product philosophy from Felix&#x27;s workflow rather than formal A/B test data.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q3 · 创意与知识工作怎么用 AI 出精品？应该看结果还是看过程？
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=184s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=184s" target="_blank" rel="noopener noreferrer">▶ P21–P30 · 03:04–05:45</a><span class="fp-pill">rapid-prototyping</span><span class="fp-pill">product-simplicity</span><span class="fp-pill">human-attention</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What does the Claude Engineering Lead do all day without coding—and how does he judge good products?</h3><p class="fp-answer"><strong>Core Answer：</strong>He spends most days having Claude build multiple prototype variations and critiquing them. When you can build 1,000 ideas easily, human attention is the bottleneck—great products have fewer buttons and click immediately.</p><ul class="fp-points"><li>His role blends PM, engineering management, and data, centered on prototyping variations with Claude and critiquing them.<span class="fp-claim-tag">(C2)</span></li><li>Human attention is finite, so good products strip away buttons until people immediately accomplish what they couldn&#x27;t before.<span class="fp-claim-tag">(C3)</span></li></ul><blockquote class="fp-quote">“I can easily build a thousand. I can&#x27;t show you a thousand.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=299s" target="_blank" rel="noopener noreferrer">P28 · 00:04:59.200–00:05:19.119</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Qualitative product philosophy from Felix&#x27;s workflow rather than formal A/B test data.</p></article></div><div class="fp-pair" id="q-3"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q3 · 创意与知识工作怎么用 AI 出精品？应该看结果还是看过程？
 核心回应：核心不在空喊“帮我改好”，而在于把 AI 用于“能力增强”并复刻顶级专家的真实步骤与工具——例如像资深记者那样让 Claude 找最强反驳，或让 Opus 5.5 直接操作 Blender 做 3D 动画，且评估应看过程是否严谨而非撞大运猜中。
 - 比起自动化省钱，真正惊艳的是用 AI 增强自己原本不会的能力、重构工作流。
 - 评判非确定性知识工作要看方法是否可靠，就像报天气不能靠瞎猜蒙对。
 - 不要只问“给我好结果”，而要让模型执行行业高手的工序与专业工具（如反驳测试、调用 Blender）。
 “for knowledge work, the secret sauce is like less than asking for a good output instead of doing one step in between” — Felix Rieseberg (P48 · 00:08:44.479–00:09:08.880)
 结论边界：嘉宾引用作家 Adam Davidson 与 Blender 3D 动画两个案例说明，未提供横向对比评测分数。
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=344s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=344s" target="_blank" rel="noopener noreferrer">▶ P31–P60 · 05:44–10:48</a><span class="fp-pill">能力增强</span><span class="fp-pill">专家工序</span><span class="fp-pill">工具调用</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">创意与知识工作怎么用 AI 出精品？应该看结果还是看过程？</h3><p class="fp-answer"><strong>核心回应：</strong>核心不在空喊“帮我改好”，而在于把 AI 用于“能力增强”并复刻顶级专家的真实步骤与工具——例如像资深记者那样让 Claude 找最强反驳，或让 Opus 5.5 直接操作 Blender 做 3D 动画，且评估应看过程是否严谨而非撞大运猜中。</p><ul class="fp-points"><li>比起自动化省钱，真正惊艳的是用 AI 增强自己原本不会的能力、重构工作流。<span class="fp-claim-tag">(C4)</span></li><li>评判非确定性知识工作要看方法是否可靠，就像报天气不能靠瞎猜蒙对。<span class="fp-claim-tag">(C5)</span></li><li>不要只问“给我好结果”，而要让模型执行行业高手的工序与专业工具（如反驳测试、调用 Blender）。<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“for knowledge work, the secret sauce is like less than asking for a good output instead of doing one step in between”<p class="fp-quote-trans">做知识工作的秘诀不在于直接讨要一个“好结果”，而在于中间多加一步：拆解行业顶尖高手是怎么干活的。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=524s" target="_blank" rel="noopener noreferrer">P48 · 00:08:44.479–00:09:08.880</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾引用作家 Adam Davidson 与 Blender 3D 动画两个案例说明，未提供横向对比评测分数。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q3 · How do you get great creative and knowledge work out of AI—and evaluate it fairly?
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=344s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--medium">中潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=344s" target="_blank" rel="noopener noreferrer">▶ P31–P60 · 05:44–10:48</a><span class="fp-pill">能力增强</span><span class="fp-pill">专家工序</span><span class="fp-pill">工具调用</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">创意与知识工作怎么用 AI 出精品？<span class="fp-followup">应该看结果还是看过程？</span></h3><p class="fp-answer"><strong>核心回应：</strong>核心不在空喊“帮我改好”，而在于把 AI 用于“能力增强”并复刻顶级专家的真实步骤与工具——例如像资深记者那样让 Claude 找最强反驳，或让 Opus 5.5 直接操作 Blender 做 3D 动画，且评估应看过程是否严谨而非撞大运猜中。</p><ul class="fp-points"><li>比起自动化省钱，真正惊艳的是用 AI 增强自己原本不会的能力、重构工作流。<span class="fp-claim-tag">(C4)</span></li><li>评判非确定性知识工作要看方法是否可靠，就像报天气不能靠瞎猜蒙对。<span class="fp-claim-tag">(C5)</span></li><li>不要只问“给我好结果”，而要让模型执行行业高手的工序与专业工具（如反驳测试、调用 Blender）。<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“for knowledge work, the secret sauce is like less than asking for a good output instead of doing one step in between”<p class="fp-quote-trans">做知识工作的秘诀不在于直接讨要一个“好结果”，而在于中间多加一步：拆解行业顶尖高手是怎么干活的。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=524s" target="_blank" rel="noopener noreferrer">P48 · 00:08:44.479–00:09:08.880</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾引用作家 Adam Davidson 与 Blender 3D 动画两个案例说明，未提供横向对比评测分数。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q3 · How do you get great creative and knowledge work out of AI—and evaluate it fairly?
 Core Answer：Focus on workflow augmentation over simple automation, grade reputable reasoning steps over lucky guesses, and prompt Claude to follow a top practitioner&#x27;s actual steps and tools (e.g., stress-testing arguments or driving Blender) instead of asking for &#x27;good output.&#x27;
 - Augmentation—unlocking capabilities you lacked by rethinking workflows—beats narrow task automation.
 - Evaluate process rigor, not lucky guesses (a weather agent guessing correctly should still fail).
 - Ask Claude to execute expert steps and real tools (like Adam Davidson&#x27;s counterargument prompts or Blender for 3D).
 “for knowledge work, the secret sauce is like less than asking for a good output instead of doing one step in between” — Felix Rieseberg (P48 · 00:08:44.479–00:09:08.880)
 Boundary：Illustrative examples (writing and 3D animation) without formal benchmark numbers.
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=344s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=344s" target="_blank" rel="noopener noreferrer">▶ P31–P60 · 05:44–10:48</a><span class="fp-pill">augmentation</span><span class="fp-pill">expert-process</span><span class="fp-pill">professional-tools</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How do you get great creative and knowledge work out of AI—and evaluate it fairly?</h3><p class="fp-answer"><strong>Core Answer：</strong>Focus on workflow augmentation over simple automation, grade reputable reasoning steps over lucky guesses, and prompt Claude to follow a top practitioner&#x27;s actual steps and tools (e.g., stress-testing arguments or driving Blender) instead of asking for &#x27;good output.&#x27;</p><ul class="fp-points"><li>Augmentation—unlocking capabilities you lacked by rethinking workflows—beats narrow task automation.<span class="fp-claim-tag">(C4)</span></li><li>Evaluate process rigor, not lucky guesses (a weather agent guessing correctly should still fail).<span class="fp-claim-tag">(C5)</span></li><li>Ask Claude to execute expert steps and real tools (like Adam Davidson&#x27;s counterargument prompts or Blender for 3D).<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“for knowledge work, the secret sauce is like less than asking for a good output instead of doing one step in between”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=524s" target="_blank" rel="noopener noreferrer">P48 · 00:08:44.479–00:09:08.880</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Illustrative examples (writing and 3D animation) without formal benchmark numbers.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q4 · 如何防止 AI 一本正经地胡说八道？多个模型意见打架听谁的？
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=344s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=344s" target="_blank" rel="noopener noreferrer">▶ P31–P60 · 05:44–10:48</a><span class="fp-pill">augmentation</span><span class="fp-pill">expert-process</span><span class="fp-pill">professional-tools</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How do you get great creative and knowledge work out of AI—and evaluate it fairly?</h3><p class="fp-answer"><strong>Core Answer：</strong>Focus on workflow augmentation over simple automation, grade reputable reasoning steps over lucky guesses, and prompt Claude to follow a top practitioner&#x27;s actual steps and tools (e.g., stress-testing arguments or driving Blender) instead of asking for &#x27;good output.&#x27;</p><ul class="fp-points"><li>Augmentation—unlocking capabilities you lacked by rethinking workflows—beats narrow task automation.<span class="fp-claim-tag">(C4)</span></li><li>Evaluate process rigor, not lucky guesses (a weather agent guessing correctly should still fail).<span class="fp-claim-tag">(C5)</span></li><li>Ask Claude to execute expert steps and real tools (like Adam Davidson&#x27;s counterargument prompts or Blender for 3D).<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“for knowledge work, the secret sauce is like less than asking for a good output instead of doing one step in between”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=524s" target="_blank" rel="noopener noreferrer">P48 · 00:08:44.479–00:09:08.880</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Illustrative examples (writing and 3D animation) without formal benchmark numbers.</p></article></div><div class="fp-pair" id="q-4"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q4 · 如何防止 AI 一本正经地胡说八道？多个模型意见打架听谁的？
 核心回应：最实用的办法是“对抗性评审 + 裁判模型”：先派 5–10 个独立红队线程专职挑刺证伪，再让一个裁判（Judge）Claude 裁决哪些批评站得住脚；若你本身能凭结果好坏验收（如 3D 网站效果），则当甲方把关即可，不懂的领域就砸更多 Token 交叉验真。
 - 用对抗性评审（红队/做空思路）开 5–10 个线程专门证明初稿哪里错了、事实哪有误。
 - 面对多方挑刺意见冲突，用另一个裁判 Claude 过滤有效反馈再回炉修改。
 - 审核分两桶：自己能看懂结果就当甲方验收（不懂 Blender 也能看网页），看不懂就加更多 AI 验证。
 “I have like a very practical easy answer, which is adversarial reviews” — Felix Rieseberg (P68 · 00:12:57.280–00:13:22.760)
 结论边界：嘉宾未给出具体幻觉下降百分比，但指出红队评审往往可用比主模型更轻一档的模型完成。
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=748s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=748s" target="_blank" rel="noopener noreferrer">▶ P66–P93 · 12:28–17:06</a><span class="fp-pill">对抗性评审</span><span class="fp-pill">裁判模型</span><span class="fp-pill">防幻觉</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">如何防止 AI 一本正经地胡说八道？多个模型意见打架听谁的？</h3><p class="fp-answer"><strong>核心回应：</strong>最实用的办法是“对抗性评审 + 裁判模型”：先派 5–10 个独立红队线程专职挑刺证伪，再让一个裁判（Judge）Claude 裁决哪些批评站得住脚；若你本身能凭结果好坏验收（如 3D 网站效果），则当甲方把关即可，不懂的领域就砸更多 Token 交叉验真。</p><ul class="fp-points"><li>用对抗性评审（红队/做空思路）开 5–10 个线程专门证明初稿哪里错了、事实哪有误。<span class="fp-claim-tag">(C7)</span></li><li>面对多方挑刺意见冲突，用另一个裁判 Claude 过滤有效反馈再回炉修改。<span class="fp-claim-tag">(C8)</span></li><li>审核分两桶：自己能看懂结果就当甲方验收（不懂 Blender 也能看网页），看不懂就加更多 AI 验证。<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“I have like a very practical easy answer, which is adversarial reviews”<p class="fp-quote-trans">我有一个非常实用又简单的办法，叫做“对抗性评审”。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=777s" target="_blank" rel="noopener noreferrer">P68 · 00:12:57.280–00:13:22.760</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾未给出具体幻觉下降百分比，但指出红队评审往往可用比主模型更轻一档的模型完成。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q4 · How do you stop AI from confidently presenting mistakes—and resolve conflicting feedback?
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=748s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=748s" target="_blank" rel="noopener noreferrer">▶ P66–P93 · 12:28–17:06</a><span class="fp-pill">对抗性评审</span><span class="fp-pill">裁判模型</span><span class="fp-pill">防幻觉</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">如何防止 AI 一本正经地胡说八道？<span class="fp-followup">多个模型意见打架听谁的？</span></h3><p class="fp-answer"><strong>核心回应：</strong>最实用的办法是“对抗性评审 + 裁判模型”：先派 5–10 个独立红队线程专职挑刺证伪，再让一个裁判（Judge）Claude 裁决哪些批评站得住脚；若你本身能凭结果好坏验收（如 3D 网站效果），则当甲方把关即可，不懂的领域就砸更多 Token 交叉验真。</p><ul class="fp-points"><li>用对抗性评审（红队/做空思路）开 5–10 个线程专门证明初稿哪里错了、事实哪有误。<span class="fp-claim-tag">(C7)</span></li><li>面对多方挑刺意见冲突，用另一个裁判 Claude 过滤有效反馈再回炉修改。<span class="fp-claim-tag">(C8)</span></li><li>审核分两桶：自己能看懂结果就当甲方验收（不懂 Blender 也能看网页），看不懂就加更多 AI 验证。<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“I have like a very practical easy answer, which is adversarial reviews”<p class="fp-quote-trans">我有一个非常实用又简单的办法，叫做“对抗性评审”。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=777s" target="_blank" rel="noopener noreferrer">P68 · 00:12:57.280–00:13:22.760</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾未给出具体幻觉下降百分比，但指出红队评审往往可用比主模型更轻一档的模型完成。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q4 · How do you stop AI from confidently presenting mistakes—and resolve conflicting feedback?
 Core Answer：Run adversarial reviews—spawning 5–10 red-team threads tasked with proving your draft wrong—then add a Judge Claude to filter valid criticism. If you can judge outcomes yourself (like 3D web design), act like a client; if not, throw more AI verification tokens at it.
 - Adversarial red-team threads actively try to break claims and prove facts wrong.
 - A Judge Claude evaluates conflicting critiques so only valid, actionable feedback returns to the author thread.
 - Two-bucket rule: judge outcomes directly when you have taste; throw more verification AI when you don&#x27;t.
 “I have like a very practical easy answer, which is adversarial reviews” — Felix Rieseberg (P68 · 00:12:57.280–00:13:22.760)
 Boundary：Practical workflow pattern without quantitative error-reduction rates; notes lighter models often suffice for critique.
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=748s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=748s" target="_blank" rel="noopener noreferrer">▶ P66–P93 · 12:28–17:06</a><span class="fp-pill">adversarial-review</span><span class="fp-pill">llm-judge</span><span class="fp-pill">hallucination-guard</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How do you stop AI from confidently presenting mistakes—and resolve conflicting feedback?</h3><p class="fp-answer"><strong>Core Answer：</strong>Run adversarial reviews—spawning 5–10 red-team threads tasked with proving your draft wrong—then add a Judge Claude to filter valid criticism. If you can judge outcomes yourself (like 3D web design), act like a client; if not, throw more AI verification tokens at it.</p><ul class="fp-points"><li>Adversarial red-team threads actively try to break claims and prove facts wrong.<span class="fp-claim-tag">(C7)</span></li><li>A Judge Claude evaluates conflicting critiques so only valid, actionable feedback returns to the author thread.<span class="fp-claim-tag">(C8)</span></li><li>Two-bucket rule: judge outcomes directly when you have taste; throw more verification AI when you don&#x27;t.<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“I have like a very practical easy answer, which is adversarial reviews”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=777s" target="_blank" rel="noopener noreferrer">P68 · 00:12:57.280–00:13:22.760</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Practical workflow pattern without quantitative error-reduction rates; notes lighter models often suffice for critique.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q5 · 为什么说“别再用 2024 年的方式用 Claude”？角色 Agent、Skills 和数据访问该怎么改？
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=748s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=748s" target="_blank" rel="noopener noreferrer">▶ P66–P93 · 12:28–17:06</a><span class="fp-pill">adversarial-review</span><span class="fp-pill">llm-judge</span><span class="fp-pill">hallucination-guard</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How do you stop AI from confidently presenting mistakes—and resolve conflicting feedback?</h3><p class="fp-answer"><strong>Core Answer：</strong>Run adversarial reviews—spawning 5–10 red-team threads tasked with proving your draft wrong—then add a Judge Claude to filter valid criticism. If you can judge outcomes yourself (like 3D web design), act like a client; if not, throw more AI verification tokens at it.</p><ul class="fp-points"><li>Adversarial red-team threads actively try to break claims and prove facts wrong.<span class="fp-claim-tag">(C7)</span></li><li>A Judge Claude evaluates conflicting critiques so only valid, actionable feedback returns to the author thread.<span class="fp-claim-tag">(C8)</span></li><li>Two-bucket rule: judge outcomes directly when you have taste; throw more verification AI when you don&#x27;t.<span class="fp-claim-tag">(C9)</span></li></ul><blockquote class="fp-quote">“I have like a very practical easy answer, which is adversarial reviews”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=777s" target="_blank" rel="noopener noreferrer">P68 · 00:12:57.280–00:13:22.760</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Practical workflow pattern without quantitative error-reduction rates; notes lighter models often suffice for critique.</p></article></div><div class="fp-pair" id="q-5"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q5 · 为什么说“别再用 2024 年的方式用 Claude”？角色 Agent、Skills 和数据访问该怎么改？
 核心回应：别再沉迷写“你是一位顶级专家”或拆一堆假角色 Agent——现代通用模型工具调用极强，正确姿势是给它全量原始数据工具（别自己当“传送带”）、定期删掉过时的 Skills 测裸模效果、用桌面端内置浏览器直接起步，且目前已可 100% 信任 Claude 做一手来源事实核查。
 - 编辑级一手来源事实核查已成为他 100% 放心交给单 Claude 的任务。
 - 过度拆分角色 Agent 与“2024式角色扮演提示词”已过时，通用大模型实力远强于窄人设。
@@ -772,7 +880,7 @@ Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=748s"><div class="fp-c
 - 站在“模型体验”看问题：停止当搬运崩溃日志的传送带，新手直接用桌面端内置浏览器交出键盘即可起步。
 “it very quickly dawned on me, I&#x27;m just a conveyor belt for Claude, right?” — Felix Rieseberg (P131 · 00:22:47.959–00:23:11.599)
 结论边界：嘉宾强调工作流无绝对标准，“如果现有流程对你好用就不必强行改”，上述为其最新一线实践。
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1024s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1024s" target="_blank" rel="noopener noreferrer">▶ P94–P149 · 17:04–26:08</a><span class="fp-pill">反角色扮演</span><span class="fp-pill">模型体验</span><span class="fp-pill">Skills半衰期</span><span class="fp-pill">工具调用</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么说“别再用 2024 年的方式用 Claude”？角色 Agent、Skills 和数据访问该怎么改？</h3><p class="fp-answer"><strong>核心回应：</strong>别再沉迷写“你是一位顶级专家”或拆一堆假角色 Agent——现代通用模型工具调用极强，正确姿势是给它全量原始数据工具（别自己当“传送带”）、定期删掉过时的 Skills 测裸模效果、用桌面端内置浏览器直接起步，且目前已可 100% 信任 Claude 做一手来源事实核查。</p><ul class="fp-points"><li>编辑级一手来源事实核查已成为他 100% 放心交给单 Claude 的任务。<span class="fp-claim-tag">(C10)</span></li><li>过度拆分角色 Agent 与“2024式角色扮演提示词”已过时，通用大模型实力远强于窄人设。<span class="fp-claim-tag">(C11, C16)</span></li><li>不要把数据切碎喂给多个小 Agent，而是提供文档清晰的完整工具让模型自主调取；并警惕 Skills 短半衰期。<span class="fp-claim-tag">(C12, C13)</span></li><li>站在“模型体验”看问题：停止当搬运崩溃日志的传送带，新手直接用桌面端内置浏览器交出键盘即可起步。<span class="fp-claim-tag">(C14, C15)</span></li></ul><blockquote class="fp-quote">“it very quickly dawned on me, I&#x27;m just a conveyor belt for Claude, right?”<p class="fp-quote-trans">我很快惊觉，自己其实只是给 Claude 搬运数据的传送带。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1367s" target="_blank" rel="noopener noreferrer">P131 · 00:22:47.959–00:23:11.599</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾强调工作流无绝对标准，“如果现有流程对你好用就不必强行改”，上述为其最新一线实践。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q5 · Why stop using Claude like it&#x27;s 2024—and how should agents, tools, and skills change?
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1024s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1024s" target="_blank" rel="noopener noreferrer">▶ P94–P149 · 17:04–26:08</a><span class="fp-pill">反角色扮演</span><span class="fp-pill">模型体验</span><span class="fp-pill">Skills半衰期</span><span class="fp-pill">工具调用</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么说“别再用 2024 年的方式用 Claude”？<span class="fp-followup">角色 Agent、Skills 和数据访问该怎么改？</span></h3><p class="fp-answer"><strong>核心回应：</strong>别再沉迷写“你是一位顶级专家”或拆一堆假角色 Agent——现代通用模型工具调用极强，正确姿势是给它全量原始数据工具（别自己当“传送带”）、定期删掉过时的 Skills 测裸模效果、用桌面端内置浏览器直接起步，且目前已可 100% 信任 Claude 做一手来源事实核查。</p><ul class="fp-points"><li>编辑级一手来源事实核查已成为他 100% 放心交给单 Claude 的任务。<span class="fp-claim-tag">(C10)</span></li><li>过度拆分角色 Agent 与“2024式角色扮演提示词”已过时，通用大模型实力远强于窄人设。<span class="fp-claim-tag">(C11, C16)</span></li><li>不要把数据切碎喂给多个小 Agent，而是提供文档清晰的完整工具让模型自主调取；并警惕 Skills 短半衰期。<span class="fp-claim-tag">(C12, C13)</span></li><li>站在“模型体验”看问题：停止当搬运崩溃日志的传送带，新手直接用桌面端内置浏览器交出键盘即可起步。<span class="fp-claim-tag">(C14, C15)</span></li></ul><blockquote class="fp-quote">“it very quickly dawned on me, I&#x27;m just a conveyor belt for Claude, right?”<p class="fp-quote-trans">我很快惊觉，自己其实只是给 Claude 搬运数据的传送带。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1367s" target="_blank" rel="noopener noreferrer">P131 · 00:22:47.959–00:23:11.599</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾强调工作流无绝对标准，“如果现有流程对你好用就不必强行改”，上述为其最新一线实践。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q5 · Why stop using Claude like it&#x27;s 2024—and how should agents, tools, and skills change?
 Core Answer：Drop 2024-style role-play prompts and fragmented persona agents. Give generalist models well-documented tools over full raw data (&#x27;stop being a conveyor belt&#x27;), test removing stale skills, start simply with the desktop app&#x27;s browser—and trust Claude for editorial primary-source fact checking.
 - Editorial primary-source fact checking is now something Felix trusts 100% to a single Claude.
 - Over-rotating on persona agents and &#x27;act like an accountant&#x27; role-play limits strong generalist models.
@@ -780,72 +888,72 @@ Core Answer：Drop 2024-style role-play prompts and fragmented persona agents. G
 - Adopt &#x27;Model Experience&#x27;: stop acting as a manual conveyor belt for crash logs; start with desktop app + built-in browser.
 “it very quickly dawned on me, I&#x27;m just a conveyor belt for Claude, right?” — Felix Rieseberg (P131 · 00:22:47.959–00:23:11.599)
 Boundary：Felix explicitly avoids being dogmatic—if a user&#x27;s current project setup works well, keep it.
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1024s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1024s" target="_blank" rel="noopener noreferrer">▶ P94–P149 · 17:04–26:08</a><span class="fp-pill">no-roleplay</span><span class="fp-pill">model-experience</span><span class="fp-pill">skills-half-life</span><span class="fp-pill">tool-calling</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why stop using Claude like it&#x27;s 2024—and how should agents, tools, and skills change?</h3><p class="fp-answer"><strong>Core Answer：</strong>Drop 2024-style role-play prompts and fragmented persona agents. Give generalist models well-documented tools over full raw data (&#x27;stop being a conveyor belt&#x27;), test removing stale skills, start simply with the desktop app&#x27;s browser—and trust Claude for editorial primary-source fact checking.</p><ul class="fp-points"><li>Editorial primary-source fact checking is now something Felix trusts 100% to a single Claude.<span class="fp-claim-tag">(C10)</span></li><li>Over-rotating on persona agents and &#x27;act like an accountant&#x27; role-play limits strong generalist models.<span class="fp-claim-tag">(C11, C16)</span></li><li>Provide documented tools over full business data instead of data slices, and watch out for short skill half-lives.<span class="fp-claim-tag">(C12, C13)</span></li><li>Adopt &#x27;Model Experience&#x27;: stop acting as a manual conveyor belt for crash logs; start with desktop app + built-in browser.<span class="fp-claim-tag">(C14, C15)</span></li></ul><blockquote class="fp-quote">“it very quickly dawned on me, I&#x27;m just a conveyor belt for Claude, right?”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1367s" target="_blank" rel="noopener noreferrer">P131 · 00:22:47.959–00:23:11.599</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Felix explicitly avoids being dogmatic—if a user&#x27;s current project setup works well, keep it.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q6 · 还有什么是他不信任 AI 的？如何把创始人的“隐性品味”教给 AI 打破审核瓶颈？
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1024s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1024s" target="_blank" rel="noopener noreferrer">▶ P94–P149 · 17:04–26:08</a><span class="fp-pill">no-roleplay</span><span class="fp-pill">model-experience</span><span class="fp-pill">skills-half-life</span><span class="fp-pill">tool-calling</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why stop using Claude like it&#x27;s 2024—and how should agents, tools, and skills change?</h3><p class="fp-answer"><strong>Core Answer：</strong>Drop 2024-style role-play prompts and fragmented persona agents. Give generalist models well-documented tools over full raw data (&#x27;stop being a conveyor belt&#x27;), test removing stale skills, start simply with the desktop app&#x27;s browser—and trust Claude for editorial primary-source fact checking.</p><ul class="fp-points"><li>Editorial primary-source fact checking is now something Felix trusts 100% to a single Claude.<span class="fp-claim-tag">(C10)</span></li><li>Over-rotating on persona agents and &#x27;act like an accountant&#x27; role-play limits strong generalist models.<span class="fp-claim-tag">(C11, C16)</span></li><li>Provide documented tools over full business data instead of data slices, and watch out for short skill half-lives.<span class="fp-claim-tag">(C12, C13)</span></li><li>Adopt &#x27;Model Experience&#x27;: stop acting as a manual conveyor belt for crash logs; start with desktop app + built-in browser.<span class="fp-claim-tag">(C14, C15)</span></li></ul><blockquote class="fp-quote">“it very quickly dawned on me, I&#x27;m just a conveyor belt for Claude, right?”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1367s" target="_blank" rel="noopener noreferrer">P131 · 00:22:47.959–00:23:11.599</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Felix explicitly avoids being dogmatic—if a user&#x27;s current project setup works well, keep it.</p></article></div><div class="fp-pair" id="q-6"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q6 · 还有什么是他不信任 AI 的？如何把创始人的“隐性品味”教给 AI 打破审核瓶颈？
 核心回应：他最不信“让当前正在干活的单个会话自己给自己打分”；要打破老板事事亲审的瓶颈，先做 3 步反馈提炼（汇总历史 Slack/GitHub 反馈 → 压缩规则 → 挖隐性原则），再让 Claude 与你“并行盲测”几轮校准分歧，最后用 Slack 协作入口服务全队。
 - 绝不让正在运行的单个会话自我评价好坏，必须引入外部真实指标或独立新会话。
 - 三步提炼个人品味：汇集历史反馈 → 提炼显性规则 → 追问自己都没意识到的隐性原则。
 - 信任过渡靠“并行盲测（side-by-side）”几轮比对分歧，再通过 Claude in Slack 多人协作落地。
 “the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.” — Felix Rieseberg (P156 · 00:26:39.079–00:26:55.520)
 结论边界：嘉宾坦言对于非文本类的创意判断，闭环反馈难度仍高于代码评审。
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1567s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1567s" target="_blank" rel="noopener noreferrer">▶ P150–P186 · 26:07–31:14</a><span class="fp-pill">单会话不自审</span><span class="fp-pill">品味提炼</span><span class="fp-pill">并行盲测</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">还有什么是他不信任 AI 的？如何把创始人的“隐性品味”教给 AI 打破审核瓶颈？</h3><p class="fp-answer"><strong>核心回应：</strong>他最不信“让当前正在干活的单个会话自己给自己打分”；要打破老板事事亲审的瓶颈，先做 3 步反馈提炼（汇总历史 Slack/GitHub 反馈 → 压缩规则 → 挖隐性原则），再让 Claude 与你“并行盲测”几轮校准分歧，最后用 Slack 协作入口服务全队。</p><ul class="fp-points"><li>绝不让正在运行的单个会话自我评价好坏，必须引入外部真实指标或独立新会话。<span class="fp-claim-tag">(C17)</span></li><li>三步提炼个人品味：汇集历史反馈 → 提炼显性规则 → 追问自己都没意识到的隐性原则。<span class="fp-claim-tag">(C18)</span></li><li>信任过渡靠“并行盲测（side-by-side）”几轮比对分歧，再通过 Claude in Slack 多人协作落地。<span class="fp-claim-tag">(C19)</span></li></ul><blockquote class="fp-quote">“the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.”<p class="fp-quote-trans">当前正在运行的会话通常极不擅长自己判断刚干完的活到底好不好。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1599s" target="_blank" rel="noopener noreferrer">P156 · 00:26:39.079–00:26:55.520</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾坦言对于非文本类的创意判断，闭环反馈难度仍高于代码评审。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q6 · What won&#x27;t he trust an AI agent with—and how do you transfer a founder&#x27;s taste to break bottlenecks?
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1567s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1567s" target="_blank" rel="noopener noreferrer">▶ P150–P186 · 26:07–31:14</a><span class="fp-pill">单会话不自审</span><span class="fp-pill">品味提炼</span><span class="fp-pill">并行盲测</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">还有什么是他不信任 AI 的？<span class="fp-followup">如何把创始人的“隐性品味”教给 AI 打破审核瓶颈？</span></h3><p class="fp-answer"><strong>核心回应：</strong>他最不信“让当前正在干活的单个会话自己给自己打分”；要打破老板事事亲审的瓶颈，先做 3 步反馈提炼（汇总历史 Slack/GitHub 反馈 → 压缩规则 → 挖隐性原则），再让 Claude 与你“并行盲测”几轮校准分歧，最后用 Slack 协作入口服务全队。</p><ul class="fp-points"><li>绝不让正在运行的单个会话自我评价好坏，必须引入外部真实指标或独立新会话。<span class="fp-claim-tag">(C17)</span></li><li>三步提炼个人品味：汇集历史反馈 → 提炼显性规则 → 追问自己都没意识到的隐性原则。<span class="fp-claim-tag">(C18)</span></li><li>信任过渡靠“并行盲测（side-by-side）”几轮比对分歧，再通过 Claude in Slack 多人协作落地。<span class="fp-claim-tag">(C19)</span></li></ul><blockquote class="fp-quote">“the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.”<p class="fp-quote-trans">当前正在运行的会话通常极不擅长自己判断刚干完的活到底好不好。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1599s" target="_blank" rel="noopener noreferrer">P156 · 00:26:39.079–00:26:55.520</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾坦言对于非文本类的创意判断，闭环反馈难度仍高于代码评审。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q6 · What won&#x27;t he trust an AI agent with—and how do you transfer a founder&#x27;s taste to break bottlenecks?
 Core Answer：Never trust a single active session to judge its own work. To stop being your team&#x27;s review bottleneck, distill past Slack/GitHub feedback in 3 steps (collect → extract rules → surface implicit principles), run Claude side-by-side with your reviews, and share it via Claude in Slack.
 - Active sessions are poor self-judges; always pair with hard external signals or a fresh session.
 - 3-step taste transfer: gather past feedback, condense explicit rules, then uncover unstated implicit principles.
 - Build trust safely by running side-by-side reviews against your own edits before rolling out in Slack.
 “the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.” — Felix Rieseberg (P156 · 00:26:39.079–00:26:55.520)
 Boundary：Felix notes non-text creative feedback loops remain harder than code reviews.
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1567s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1567s" target="_blank" rel="noopener noreferrer">▶ P150–P186 · 26:07–31:14</a><span class="fp-pill">no-self-judging</span><span class="fp-pill">taste-distillation</span><span class="fp-pill">side-by-side-eval</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What won&#x27;t he trust an AI agent with—and how do you transfer a founder&#x27;s taste to break bottlenecks?</h3><p class="fp-answer"><strong>Core Answer：</strong>Never trust a single active session to judge its own work. To stop being your team&#x27;s review bottleneck, distill past Slack/GitHub feedback in 3 steps (collect → extract rules → surface implicit principles), run Claude side-by-side with your reviews, and share it via Claude in Slack.</p><ul class="fp-points"><li>Active sessions are poor self-judges; always pair with hard external signals or a fresh session.<span class="fp-claim-tag">(C17)</span></li><li>3-step taste transfer: gather past feedback, condense explicit rules, then uncover unstated implicit principles.<span class="fp-claim-tag">(C18)</span></li><li>Build trust safely by running side-by-side reviews against your own edits before rolling out in Slack.<span class="fp-claim-tag">(C19)</span></li></ul><blockquote class="fp-quote">“the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1599s" target="_blank" rel="noopener noreferrer">P156 · 00:26:39.079–00:26:55.520</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Felix notes non-text creative feedback loops remain harder than code reviews.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q7 · 两天就能手搓一套平台，软件创业者的护城河还剩什么？大家还会买软件吗？
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1567s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1567s" target="_blank" rel="noopener noreferrer">▶ P150–P186 · 26:07–31:14</a><span class="fp-pill">no-self-judging</span><span class="fp-pill">taste-distillation</span><span class="fp-pill">side-by-side-eval</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What won&#x27;t he trust an AI agent with—and how do you transfer a founder&#x27;s taste to break bottlenecks?</h3><p class="fp-answer"><strong>Core Answer：</strong>Never trust a single active session to judge its own work. To stop being your team&#x27;s review bottleneck, distill past Slack/GitHub feedback in 3 steps (collect → extract rules → surface implicit principles), run Claude side-by-side with your reviews, and share it via Claude in Slack.</p><ul class="fp-points"><li>Active sessions are poor self-judges; always pair with hard external signals or a fresh session.<span class="fp-claim-tag">(C17)</span></li><li>3-step taste transfer: gather past feedback, condense explicit rules, then uncover unstated implicit principles.<span class="fp-claim-tag">(C18)</span></li><li>Build trust safely by running side-by-side reviews against your own edits before rolling out in Slack.<span class="fp-claim-tag">(C19)</span></li></ul><blockquote class="fp-quote">“the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1599s" target="_blank" rel="noopener noreferrer">P156 · 00:26:39.079–00:26:55.520</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Felix notes non-text creative feedback loops remain harder than code reviews.</p></article></div><div class="fp-pair" id="q-7"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q7 · 两天就能手搓一套平台，软件创业者的护城河还剩什么？大家还会买软件吗？
 核心回应：创业护城河的内核其实没变——依然是对用户与痛点的深度同理心；Vibe Coding 消灭的是大家捏着鼻子勉强忍受的“烂软件”，而那些超越你自己想象的好产品大家照样愿意付费。
 - 前期开发成本暴跌催生一两人十亿美元公司，但好产品的护城河始终是对用户和付费价值的同理心。
 - 会消失的是“没得选才凑合用”的糟糕软件；像当年他误判没键盘的 iPhone 一样，顶级好产品仍无可替代。
 “the secret to building a good product has actually not changed. And I believe it&#x27;s empathy.” — Felix Rieseberg (P191 · 00:31:51.839–00:32:12.119)
 结论边界：属于嘉宾对软件行业护城河的观点判断，未列举具体 SaaS 财务数据。
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1872s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1872s" target="_blank" rel="noopener noreferrer">▶ P187–P205 · 31:12–34:30</a><span class="fp-pill">创业护城河</span><span class="fp-pill">用户同理心</span><span class="fp-pill">淘汰烂软件</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">两天就能手搓一套平台，软件创业者的护城河还剩什么？大家还会买软件吗？</h3><p class="fp-answer"><strong>核心回应：</strong>创业护城河的内核其实没变——依然是对用户与痛点的深度同理心；Vibe Coding 消灭的是大家捏着鼻子勉强忍受的“烂软件”，而那些超越你自己想象的好产品大家照样愿意付费。</p><ul class="fp-points"><li>前期开发成本暴跌催生一两人十亿美元公司，但好产品的护城河始终是对用户和付费价值的同理心。<span class="fp-claim-tag">(C20)</span></li><li>会消失的是“没得选才凑合用”的糟糕软件；像当年他误判没键盘的 iPhone 一样，顶级好产品仍无可替代。<span class="fp-claim-tag">(C21)</span></li></ul><blockquote class="fp-quote">“the secret to building a good product has actually not changed. And I believe it&#x27;s empathy.”<p class="fp-quote-trans">做出好产品的秘诀其实一直没变，我认为就是同理心。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1911s" target="_blank" rel="noopener noreferrer">P191 · 00:31:51.839–00:32:12.119</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>属于嘉宾对软件行业护城河的观点判断，未列举具体 SaaS 财务数据。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q7 · If anyone can rebuild a software platform in two days, what is a startup&#x27;s moat?
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1872s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--medium">中潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1872s" target="_blank" rel="noopener noreferrer">▶ P187–P205 · 31:12–34:30</a><span class="fp-pill">创业护城河</span><span class="fp-pill">用户同理心</span><span class="fp-pill">淘汰烂软件</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">两天就能手搓一套平台，软件创业者的护城河还剩什么？<span class="fp-followup">大家还会买软件吗？</span></h3><p class="fp-answer"><strong>核心回应：</strong>创业护城河的内核其实没变——依然是对用户与痛点的深度同理心；Vibe Coding 消灭的是大家捏着鼻子勉强忍受的“烂软件”，而那些超越你自己想象的好产品大家照样愿意付费。</p><ul class="fp-points"><li>前期开发成本暴跌催生一两人十亿美元公司，但好产品的护城河始终是对用户和付费价值的同理心。<span class="fp-claim-tag">(C20)</span></li><li>会消失的是“没得选才凑合用”的糟糕软件；像当年他误判没键盘的 iPhone 一样，顶级好产品仍无可替代。<span class="fp-claim-tag">(C21)</span></li></ul><blockquote class="fp-quote">“the secret to building a good product has actually not changed. And I believe it&#x27;s empathy.”<p class="fp-quote-trans">做出好产品的秘诀其实一直没变，我认为就是同理心。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1911s" target="_blank" rel="noopener noreferrer">P191 · 00:31:51.839–00:32:12.119</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>属于嘉宾对软件行业护城河的观点判断，未列举具体 SaaS 财务数据。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q7 · If anyone can rebuild a software platform in two days, what is a startup&#x27;s moat?
 Core Answer：The moat hasn&#x27;t changed—it&#x27;s still deep empathy for the user and what they&#x27;ll pay for. Vibe coding wipes out terrible software people only used grudgingly, while great products you wouldn&#x27;t have imagined yourself stay valuable.
 - Upfront build costs collapsed, yet founder empathy for real customer value remains the core moat.
 - Vibe coding kills bad &#x27;no other choice&#x27; tools, not inspired products (Felix recalls blogging the keyboardless iPhone was &#x27;stupid&#x27;).
 “the secret to building a good product has actually not changed. And I believe it&#x27;s empathy.” — Felix Rieseberg (P191 · 00:31:51.839–00:32:12.119)
 Boundary：Strategic founder opinion rather than empirical SaaS churn figures.
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1872s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1872s" target="_blank" rel="noopener noreferrer">▶ P187–P205 · 31:12–34:30</a><span class="fp-pill">startup-moat</span><span class="fp-pill">user-empathy</span><span class="fp-pill">bad-software</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">If anyone can rebuild a software platform in two days, what is a startup&#x27;s moat?</h3><p class="fp-answer"><strong>Core Answer：</strong>The moat hasn&#x27;t changed—it&#x27;s still deep empathy for the user and what they&#x27;ll pay for. Vibe coding wipes out terrible software people only used grudgingly, while great products you wouldn&#x27;t have imagined yourself stay valuable.</p><ul class="fp-points"><li>Upfront build costs collapsed, yet founder empathy for real customer value remains the core moat.<span class="fp-claim-tag">(C20)</span></li><li>Vibe coding kills bad &#x27;no other choice&#x27; tools, not inspired products (Felix recalls blogging the keyboardless iPhone was &#x27;stupid&#x27;).<span class="fp-claim-tag">(C21)</span></li></ul><blockquote class="fp-quote">“the secret to building a good product has actually not changed. And I believe it&#x27;s empathy.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1911s" target="_blank" rel="noopener noreferrer">P191 · 00:31:51.839–00:32:12.119</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Strategic founder opinion rather than empirical SaaS churn figures.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q8 · 当下被严重低估的 AI 创业金矿在哪？个人怎么打破“能力悬垂”？
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1872s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1872s" target="_blank" rel="noopener noreferrer">▶ P187–P205 · 31:12–34:30</a><span class="fp-pill">startup-moat</span><span class="fp-pill">user-empathy</span><span class="fp-pill">bad-software</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">If anyone can rebuild a software platform in two days, what is a startup&#x27;s moat?</h3><p class="fp-answer"><strong>Core Answer：</strong>The moat hasn&#x27;t changed—it&#x27;s still deep empathy for the user and what they&#x27;ll pay for. Vibe coding wipes out terrible software people only used grudgingly, while great products you wouldn&#x27;t have imagined yourself stay valuable.</p><ul class="fp-points"><li>Upfront build costs collapsed, yet founder empathy for real customer value remains the core moat.<span class="fp-claim-tag">(C20)</span></li><li>Vibe coding kills bad &#x27;no other choice&#x27; tools, not inspired products (Felix recalls blogging the keyboardless iPhone was &#x27;stupid&#x27;).<span class="fp-claim-tag">(C21)</span></li></ul><blockquote class="fp-quote">“the secret to building a good product has actually not changed. And I believe it&#x27;s empathy.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1911s" target="_blank" rel="noopener noreferrer">P191 · 00:31:51.839–00:32:12.119</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Strategic founder opinion rather than empirical SaaS churn figures.</p></article></div><div class="fp-pair" id="q-8"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q8 · 当下被严重低估的 AI 创业金矿在哪？个人怎么打破“能力悬垂”？
 核心回应：别只盯着硅谷 MacBook 圈，机场、酒店前台、牙医诊所等真实经济里跑着无数极其难用的老旧软件；执行变廉价后迎来“MBA 的大反攻”（同理心 + 客户关系胜出），而个人要跨越“能力悬垂”，就该把最终结果直接丢给模型直到撞上天花板，别只用来总结邮件。
 - 机场、酒店前台、牙医诊所等传统经济底层充斥着糟糕笨重的老软件，是巨大蓝海。
 - 执行极度廉价让懂业务与客户的“MBA 迎来大反攻”，机会在于把顶级智能融入软件而非侧边栏塞个 FAQ 聊天框。
 - 破解“能力悬垂（数据中心里的天才）”：把真正想要的目标结果交给模型去探顶，别停留在总结邮件。
 “whatever outcome you&#x27;re hoping for, give the model that task.” — Felix Rieseberg (P234 · 00:39:05.320–00:39:20.320)
 结论边界：嘉宾同时提醒目前也无法做到直接让模型“去帮我赚钱”，需要自己探索当下天花板的落点。
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2099s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2099s" target="_blank" rel="noopener noreferrer">▶ P208–P236 · 34:59–39:52</a><span class="fp-pill">传统行业软件</span><span class="fp-pill">MBA反攻</span><span class="fp-pill">能力悬垂</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">当下被严重低估的 AI 创业金矿在哪？个人怎么打破“能力悬垂”？</h3><p class="fp-answer"><strong>核心回应：</strong>别只盯着硅谷 MacBook 圈，机场、酒店前台、牙医诊所等真实经济里跑着无数极其难用的老旧软件；执行变廉价后迎来“MBA 的大反攻”（同理心 + 客户关系胜出），而个人要跨越“能力悬垂”，就该把最终结果直接丢给模型直到撞上天花板，别只用来总结邮件。</p><ul class="fp-points"><li>机场、酒店前台、牙医诊所等传统经济底层充斥着糟糕笨重的老软件，是巨大蓝海。<span class="fp-claim-tag">(C22)</span></li><li>执行极度廉价让懂业务与客户的“MBA 迎来大反攻”，机会在于把顶级智能融入软件而非侧边栏塞个 FAQ 聊天框。<span class="fp-claim-tag">(C23)</span></li><li>破解“能力悬垂（数据中心里的天才）”：把真正想要的目标结果交给模型去探顶，别停留在总结邮件。<span class="fp-claim-tag">(C24)</span></li></ul><blockquote class="fp-quote">“whatever outcome you&#x27;re hoping for, give the model that task.”<p class="fp-quote-trans">无论你最终期待达成什么结果，直接把那个任务交给模型。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2345s" target="_blank" rel="noopener noreferrer">P234 · 00:39:05.320–00:39:20.320</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾同时提醒目前也无法做到直接让模型“去帮我赚钱”，需要自己探索当下天花板的落点。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q8 · Where are the biggest untapped AI business opportunities—and how do individuals close the capability overhang?
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2099s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--medium">中潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2099s" target="_blank" rel="noopener noreferrer">▶ P208–P236 · 34:59–39:52</a><span class="fp-pill">传统行业软件</span><span class="fp-pill">MBA反攻</span><span class="fp-pill">能力悬垂</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">当下被严重低估的 AI 创业金矿在哪？<span class="fp-followup">个人怎么打破“能力悬垂”？</span></h3><p class="fp-answer"><strong>核心回应：</strong>别只盯着硅谷 MacBook 圈，机场、酒店前台、牙医诊所等真实经济里跑着无数极其难用的老旧软件；执行变廉价后迎来“MBA 的大反攻”（同理心 + 客户关系胜出），而个人要跨越“能力悬垂”，就该把最终结果直接丢给模型直到撞上天花板，别只用来总结邮件。</p><ul class="fp-points"><li>机场、酒店前台、牙医诊所等传统经济底层充斥着糟糕笨重的老软件，是巨大蓝海。<span class="fp-claim-tag">(C22)</span></li><li>执行极度廉价让懂业务与客户的“MBA 迎来大反攻”，机会在于把顶级智能融入软件而非侧边栏塞个 FAQ 聊天框。<span class="fp-claim-tag">(C23)</span></li><li>破解“能力悬垂（数据中心里的天才）”：把真正想要的目标结果交给模型去探顶，别停留在总结邮件。<span class="fp-claim-tag">(C24)</span></li></ul><blockquote class="fp-quote">“whatever outcome you&#x27;re hoping for, give the model that task.”<p class="fp-quote-trans">无论你最终期待达成什么结果，直接把那个任务交给模型。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2345s" target="_blank" rel="noopener noreferrer">P234 · 00:39:05.320–00:39:20.320</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾同时提醒目前也无法做到直接让模型“去帮我赚钱”，需要自己探索当下天花板的落点。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q8 · Where are the biggest untapped AI business opportunities—and how do individuals close the capability overhang?
 Core Answer：Look beyond Silicon Valley MacBooks to clunky legacy systems running airports, hotel check-ins, and dental offices—cheap execution sparks a &#x27;revenge of the MBAs&#x27; grounded in empathy and relationships. Individually, hand Claude your real desired outcome instead of &#x27;summarize this email.&#x27;
 - Real-economy businesses (airports, hotels, dentists) still suffer under clunky legacy software.
 - Ultra-cheap execution triggers a &#x27;revenge of the MBAs&#x27; who combine domain empathy with frontier intelligence beyond FAQ sidebars.
 - Close the capability overhang by delegating actual outcomes until you find the frontier ceiling.
 “whatever outcome you&#x27;re hoping for, give the model that task.” — Felix Rieseberg (P234 · 00:39:05.320–00:39:20.320)
 Boundary：Felix caveats that ultra-broad goals like &#x27;go make money&#x27; still exceed today&#x27;s ceiling.
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2099s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2099s" target="_blank" rel="noopener noreferrer">▶ P208–P236 · 34:59–39:52</a><span class="fp-pill">legacy-software</span><span class="fp-pill">revenge-of-mbas</span><span class="fp-pill">capability-overhang</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Where are the biggest untapped AI business opportunities—and how do individuals close the capability overhang?</h3><p class="fp-answer"><strong>Core Answer：</strong>Look beyond Silicon Valley MacBooks to clunky legacy systems running airports, hotel check-ins, and dental offices—cheap execution sparks a &#x27;revenge of the MBAs&#x27; grounded in empathy and relationships. Individually, hand Claude your real desired outcome instead of &#x27;summarize this email.&#x27;</p><ul class="fp-points"><li>Real-economy businesses (airports, hotels, dentists) still suffer under clunky legacy software.<span class="fp-claim-tag">(C22)</span></li><li>Ultra-cheap execution triggers a &#x27;revenge of the MBAs&#x27; who combine domain empathy with frontier intelligence beyond FAQ sidebars.<span class="fp-claim-tag">(C23)</span></li><li>Close the capability overhang by delegating actual outcomes until you find the frontier ceiling.<span class="fp-claim-tag">(C24)</span></li></ul><blockquote class="fp-quote">“whatever outcome you&#x27;re hoping for, give the model that task.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2345s" target="_blank" rel="noopener noreferrer">P234 · 00:39:05.320–00:39:20.320</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Felix caveats that ultra-broad goals like &#x27;go make money&#x27; still exceed today&#x27;s ceiling.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q9 · 给年轻工程师、求职者和下一代的核心建议是什么？为什么他最推崇滑铁卢大学？
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2099s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2099s" target="_blank" rel="noopener noreferrer">▶ P208–P236 · 34:59–39:52</a><span class="fp-pill">legacy-software</span><span class="fp-pill">revenge-of-mbas</span><span class="fp-pill">capability-overhang</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Where are the biggest untapped AI business opportunities—and how do individuals close the capability overhang?</h3><p class="fp-answer"><strong>Core Answer：</strong>Look beyond Silicon Valley MacBooks to clunky legacy systems running airports, hotel check-ins, and dental offices—cheap execution sparks a &#x27;revenge of the MBAs&#x27; grounded in empathy and relationships. Individually, hand Claude your real desired outcome instead of &#x27;summarize this email.&#x27;</p><ul class="fp-points"><li>Real-economy businesses (airports, hotels, dentists) still suffer under clunky legacy software.<span class="fp-claim-tag">(C22)</span></li><li>Ultra-cheap execution triggers a &#x27;revenge of the MBAs&#x27; who combine domain empathy with frontier intelligence beyond FAQ sidebars.<span class="fp-claim-tag">(C23)</span></li><li>Close the capability overhang by delegating actual outcomes until you find the frontier ceiling.<span class="fp-claim-tag">(C24)</span></li></ul><blockquote class="fp-quote">“whatever outcome you&#x27;re hoping for, give the model that task.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2345s" target="_blank" rel="noopener noreferrer">P234 · 00:39:05.320–00:39:20.320</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Felix caveats that ultra-broad goals like &#x27;go make money&#x27; still exceed today&#x27;s ceiling.</p></article></div><div class="fp-pair" id="q-9"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q9 · 给年轻工程师、求职者和下一代的核心建议是什么？为什么他最推崇滑铁卢大学？
 核心回应：死背 API 已贬值，现在核心是做真实可触碰的作品集、跨系统组合能力与商业影响力（永远比文凭重要）；他极推崇滑铁卢大学多轮实习培养出的“懂公司如何运作、懂跨部门推进”的实战力，并指出限制我们的最大瓶颈其实是自己认定的不可能。
 - 衡量工程师看真实用户影响而非炫技代码，新人应做真实作品集并锤炼跨系统组合力，作品永远胜过名校学历。
 - 滑铁卢实习生因在多家大厂实战过，懂公司运转与说服法务，初入职场往往比纯学术博士更能立刻产出。
 - 人类大脑对“何为可能”的自我设限，比模型上限更具束缚力。
 “The way I got my start in this career is by like building a strong portfolio.” — Felix Rieseberg (P242 · 00:40:56.080–00:41:07.879)
 结论边界：嘉宾坦言关于滑铁卢大学与德国计算机教育的对比基于个人作为招聘方的外部观察。
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2391s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2391s" target="_blank" rel="noopener noreferrer">▶ P237–P277 · 39:51–46:52</a><span class="fp-pill">工程师转型</span><span class="fp-pill">真实作品集</span><span class="fp-pill">滑铁卢实习制</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">给年轻工程师、求职者和下一代的核心建议是什么？为什么他最推崇滑铁卢大学？</h3><p class="fp-answer"><strong>核心回应：</strong>死背 API 已贬值，现在核心是做真实可触碰的作品集、跨系统组合能力与商业影响力（永远比文凭重要）；他极推崇滑铁卢大学多轮实习培养出的“懂公司如何运作、懂跨部门推进”的实战力，并指出限制我们的最大瓶颈其实是自己认定的不可能。</p><ul class="fp-points"><li>衡量工程师看真实用户影响而非炫技代码，新人应做真实作品集并锤炼跨系统组合力，作品永远胜过名校学历。<span class="fp-claim-tag">(C25)</span></li><li>滑铁卢实习生因在多家大厂实战过，懂公司运转与说服法务，初入职场往往比纯学术博士更能立刻产出。<span class="fp-claim-tag">(C26)</span></li><li>人类大脑对“何为可能”的自我设限，比模型上限更具束缚力。<span class="fp-claim-tag">(C27)</span></li></ul><blockquote class="fp-quote">“The way I got my start in this career is by like building a strong portfolio.”<p class="fp-quote-trans">我当年踏入这一行靠的是打造一份扎实的作品集，今天给年轻人的建议依然如此。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2456s" target="_blank" rel="noopener noreferrer">P242 · 00:40:56.080–00:41:07.879</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾坦言关于滑铁卢大学与德国计算机教育的对比基于个人作为招聘方的外部观察。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q9 · What should junior engineers focus on today—and why does he praise University of Waterloo grads?
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2391s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · ZH</span><span class="fp-pill fp-pill--medium">中潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2391s" target="_blank" rel="noopener noreferrer">▶ P237–P277 · 39:51–46:52</a><span class="fp-pill">工程师转型</span><span class="fp-pill">真实作品集</span><span class="fp-pill">滑铁卢实习制</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">给年轻工程师、求职者和下一代的核心建议是什么？<span class="fp-followup">为什么他最推崇滑铁卢大学？</span></h3><p class="fp-answer"><strong>核心回应：</strong>死背 API 已贬值，现在核心是做真实可触碰的作品集、跨系统组合能力与商业影响力（永远比文凭重要）；他极推崇滑铁卢大学多轮实习培养出的“懂公司如何运作、懂跨部门推进”的实战力，并指出限制我们的最大瓶颈其实是自己认定的不可能。</p><ul class="fp-points"><li>衡量工程师看真实用户影响而非炫技代码，新人应做真实作品集并锤炼跨系统组合力，作品永远胜过名校学历。<span class="fp-claim-tag">(C25)</span></li><li>滑铁卢实习生因在多家大厂实战过，懂公司运转与说服法务，初入职场往往比纯学术博士更能立刻产出。<span class="fp-claim-tag">(C26)</span></li><li>人类大脑对“何为可能”的自我设限，比模型上限更具束缚力。<span class="fp-claim-tag">(C27)</span></li></ul><blockquote class="fp-quote">“The way I got my start in this career is by like building a strong portfolio.”<p class="fp-quote-trans">我当年踏入这一行靠的是打造一份扎实的作品集，今天给年轻人的建议依然如此。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2456s" target="_blank" rel="noopener noreferrer">P242 · 00:40:56.080–00:41:07.879</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾坦言关于滑铁卢大学与德国计算机教育的对比基于个人作为招聘方的外部观察。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q9 · What should junior engineers focus on today—and why does he praise University of Waterloo grads?
 Core Answer：Memorizing APIs matters less than user impact, combining systems, and shipping a real portfolio (which beats degrees in hiring). He praises Waterloo co-op interns for learning how companies operate across 4–5 internships—making them immediately effective over pure-theory PhDs.
 - Ship real, touchable portfolio projects and master combining systems; shipped work beats elite degrees.
 - Waterloo interns who rotated through multiple companies understand org dynamics and cross-functional persuasion from day one.
 - Self-imposed beliefs about what is possible limit us far more than the models do.
 “The way I got my start in this career is by like building a strong portfolio.” — Felix Rieseberg (P242 · 00:40:56.080–00:41:07.879)
 Boundary：Personal hiring observations comparing German academic informatics with Waterloo co-op interns.
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2391s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2391s" target="_blank" rel="noopener noreferrer">▶ P237–P277 · 39:51–46:52</a><span class="fp-pill">software-engineering</span><span class="fp-pill">real-portfolio</span><span class="fp-pill">waterloo-coop</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What should junior engineers focus on today—and why does he praise University of Waterloo grads?</h3><p class="fp-answer"><strong>Core Answer：</strong>Memorizing APIs matters less than user impact, combining systems, and shipping a real portfolio (which beats degrees in hiring). He praises Waterloo co-op interns for learning how companies operate across 4–5 internships—making them immediately effective over pure-theory PhDs.</p><ul class="fp-points"><li>Ship real, touchable portfolio projects and master combining systems; shipped work beats elite degrees.<span class="fp-claim-tag">(C25)</span></li><li>Waterloo interns who rotated through multiple companies understand org dynamics and cross-functional persuasion from day one.<span class="fp-claim-tag">(C26)</span></li><li>Self-imposed beliefs about what is possible limit us far more than the models do.<span class="fp-claim-tag">(C27)</span></li></ul><blockquote class="fp-quote">“The way I got my start in this career is by like building a strong portfolio.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2456s" target="_blank" rel="noopener noreferrer">P242 · 00:40:56.080–00:41:07.879</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Personal hiring observations comparing German academic informatics with Waterloo co-op interns.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q10 · 未来 5 年我们的生活和 AI 产品会变成什么样？
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2391s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2391s" target="_blank" rel="noopener noreferrer">▶ P237–P277 · 39:51–46:52</a><span class="fp-pill">software-engineering</span><span class="fp-pill">real-portfolio</span><span class="fp-pill">waterloo-coop</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What should junior engineers focus on today—and why does he praise University of Waterloo grads?</h3><p class="fp-answer"><strong>Core Answer：</strong>Memorizing APIs matters less than user impact, combining systems, and shipping a real portfolio (which beats degrees in hiring). He praises Waterloo co-op interns for learning how companies operate across 4–5 internships—making them immediately effective over pure-theory PhDs.</p><ul class="fp-points"><li>Ship real, touchable portfolio projects and master combining systems; shipped work beats elite degrees.<span class="fp-claim-tag">(C25)</span></li><li>Waterloo interns who rotated through multiple companies understand org dynamics and cross-functional persuasion from day one.<span class="fp-claim-tag">(C26)</span></li><li>Self-imposed beliefs about what is possible limit us far more than the models do.<span class="fp-claim-tag">(C27)</span></li></ul><blockquote class="fp-quote">“The way I got my start in this career is by like building a strong portfolio.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2456s" target="_blank" rel="noopener noreferrer">P242 · 00:40:56.080–00:41:07.879</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Personal hiring observations comparing German academic informatics with Waterloo co-op interns.</p></article></div><div class="fp-pair" id="q-10"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q10 · 未来 5 年我们的生活和 AI 产品会变成什么样？
 核心回应：人类直觉极难跟上 AI 的指数跃迁（连懂缩放定律的他都没料到 2026 年中就能解未解数学题）；他确信今天的 AI 产品还处在“前 iPhone 时代”的奇形怪状手机阶段，未来形态会彻底重写，甚至今天分享的用法 10 周后就会迭代。
 - 今天的 AI 产品就像智能手机诞生前的各种怪手机，仍处“前 iPhone 时代”，10 周后最佳实践可能就会翻新。
 “AI products we use today are roughly in the same phase as all the funny phones that we had right before the smartphone came along.” — Felix Rieseberg (P283 · 00:48:15.600–00:48:30.120)
 结论边界：嘉宾对未来 5 年产品形态的宏观前瞻，未给出具体新硬件或交互形态预测。
-Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2810s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q10 · ZH</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2810s" target="_blank" rel="noopener noreferrer">▶ P278–P285 · 46:50–48:58</a><span class="fp-pill">前iPhone时代</span><span class="fp-pill">指数跃迁</span><span class="fp-pill">未来5年</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">未来 5 年我们的生活和 AI 产品会变成什么样？</h3><p class="fp-answer"><strong>核心回应：</strong>人类直觉极难跟上 AI 的指数跃迁（连懂缩放定律的他都没料到 2026 年中就能解未解数学题）；他确信今天的 AI 产品还处在“前 iPhone 时代”的奇形怪状手机阶段，未来形态会彻底重写，甚至今天分享的用法 10 周后就会迭代。</p><ul class="fp-points"><li>今天的 AI 产品就像智能手机诞生前的各种怪手机，仍处“前 iPhone 时代”，10 周后最佳实践可能就会翻新。<span class="fp-claim-tag">(C28)</span></li></ul><blockquote class="fp-quote">“AI products we use today are roughly in the same phase as all the funny phones that we had right before the smartphone came along.”<p class="fp-quote-trans">我们今天使用的所有 AI 产品，大致都还处在智能手机诞生前那些奇形怪状手机的阶段。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2895s" target="_blank" rel="noopener noreferrer">P283 · 00:48:15.600–00:48:30.120</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾对未来 5 年产品形态的宏观前瞻，未给出具体新硬件或交互形态预测。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q10 · How will AI products and daily life look different in five years?
+Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2810s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q10 · ZH</span><span class="fp-pill fp-pill--low">低潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2810s" target="_blank" rel="noopener noreferrer">▶ P278–P285 · 46:50–48:58</a><span class="fp-pill">前iPhone时代</span><span class="fp-pill">指数跃迁</span><span class="fp-pill">未来5年</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">未来 5 年我们的生活和 AI 产品会变成什么样？</h3><p class="fp-answer"><strong>核心回应：</strong>人类直觉极难跟上 AI 的指数跃迁（连懂缩放定律的他都没料到 2026 年中就能解未解数学题）；他确信今天的 AI 产品还处在“前 iPhone 时代”的奇形怪状手机阶段，未来形态会彻底重写，甚至今天分享的用法 10 周后就会迭代。</p><ul class="fp-points"><li>今天的 AI 产品就像智能手机诞生前的各种怪手机，仍处“前 iPhone 时代”，10 周后最佳实践可能就会翻新。<span class="fp-claim-tag">(C28)</span></li></ul><blockquote class="fp-quote">“AI products we use today are roughly in the same phase as all the funny phones that we had right before the smartphone came along.”<p class="fp-quote-trans">我们今天使用的所有 AI 产品，大致都还处在智能手机诞生前那些奇形怪状手机的阶段。</p><cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2895s" target="_blank" rel="noopener noreferrer">P283 · 00:48:15.600–00:48:30.120</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾对未来 5 年产品形态的宏观前瞻，未给出具体新硬件或交互形态预测。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q10 · How will AI products and daily life look different in five years?
 Core Answer：Humans consistently underestimate AI&#x27;s exponential curve—even insiders didn&#x27;t expect unsolved math breakthroughs by mid-2026. Today&#x27;s AI apps are still in the &#x27;pre-iPhone era&#x27; of awkward early phones, and even today&#x27;s best advice may need a revision in 10 weeks.
 - Today&#x27;s AI products resemble pre-smartphone &#x27;funny phones&#x27;—the real native form factors are still ahead.
 “AI products we use today are roughly in the same phase as all the funny phones that we had right before the smartphone came along.” — Felix Rieseberg (P283 · 00:48:15.600–00:48:30.120)
 Boundary：Macro foresight without predicting a specific winning post-chat form factor.
 Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2810s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q10 · EN</span><span class="fp-pill fp-pill--low">potential: low</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2810s" target="_blank" rel="noopener noreferrer">▶ P278–P285 · 46:50–48:58</a><span class="fp-pill">pre-iphone-era</span><span class="fp-pill">intelligence-exponential</span><span class="fp-pill">future-ux</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How will AI products and daily life look different in five years?</h3><p class="fp-answer"><strong>Core Answer：</strong>Humans consistently underestimate AI&#x27;s exponential curve—even insiders didn&#x27;t expect unsolved math breakthroughs by mid-2026. Today&#x27;s AI apps are still in the &#x27;pre-iPhone era&#x27; of awkward early phones, and even today&#x27;s best advice may need a revision in 10 weeks.</p><ul class="fp-points"><li>Today&#x27;s AI products resemble pre-smartphone &#x27;funny phones&#x27;—the real native form factors are still ahead.<span class="fp-claim-tag">(C28)</span></li></ul><blockquote class="fp-quote">“AI products we use today are roughly in the same phase as all the funny phones that we had right before the smartphone came along.”<cite class="fp-quote-cite">— Felix Rieseberg (<a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2895s" target="_blank" rel="noopener noreferrer">P283 · 00:48:15.600–00:48:30.120</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Macro foresight without predicting a specific winning post-chat form factor.</p></article></div></section>
-<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="别再用 2024 年的方式用 Claude：拆掉假角色人设，停止当 AI 的“传送带”
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair" id="s-1"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="别再用 2024 年的方式用 Claude：拆掉假角色人设，停止当 AI 的“传送带”
 为什么 Claude 工程负责人呼吁“别再用 2024 年的方式用 Claude”？角色 Agent、Skills 和喂数据到底踩了什么坑？
 
 【起点】许多重度用户至今沿用 2024 年的习惯：开头写“你是一位顶级会计师/工程师”，按岗位建一堆彼此隔离的 Agent，再人工挑数据片段或崩溃日志一条条贴进对话框。
@@ -854,7 +962,7 @@ Source: https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=2810s"><div class="fp-
 【转折】他彻底转向“模型体验（Model Experience）”：不再拆分一堆小角色，而是直接给通用 Claude 写清文档的完整工具入口与原始崩溃数据权，让它自己判断修什么；提示词里不求演戏，只要求它调用顶级专家的工具与步骤；并定期测试删掉旧 Skills 看裸模是否更强。
 【发展】对零基础用户，他建议直接下桌面端用内置浏览器让 Claude 先在系统里干活，跑出价值再接专业 Connector，并可放心把一手来源事实核查交给它（嘉宾同时强调若旧流程好用不必硬改）。编辑判断：模型每次换代，给它做“减法松绑”往往比叠加复杂人设更提效。
 
-Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; (https://www.youtube.com/watch?v=D-SVFneJ_Nk)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · ZH · r1</span><span class="fp-pill">别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论</span><span class="fp-pill fp-pill--mono">← felix-q05</span><span class="fp-pill">反角色扮演</span><span class="fp-pill">模型体验</span><span class="fp-pill">Skills半衰期</span><span class="fp-pill">Claude工作流</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">别再用 2024 年的方式用 Claude：拆掉假角色人设，停止当 AI 的“传送带”</h3><p class="fp-core-q">为什么 Claude 工程负责人呼吁“别再用 2024 年的方式用 Claude”？角色 Agent、Skills 和喂数据到底踩了什么坑？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 2024 年最流行的 AI 玩法是给模型套人设、拆一堆专职 Agent、手动喂数据切片。</p><p class="fp-preview-row"><strong>阻力</strong> 但角色提示词只换来廉价“cosplay 口吻”，旧 Skills 半衰期极短甚至拉低输出。</p><p class="fp-preview-row"><strong>冲突</strong> 他自己也曾手动搬崩溃日志给 Claude 修，突然惊觉“我只是 AI 的传送带”。</p><p class="fp-preview-row"><strong>转折</strong> 转向“模型体验”：给通用模型全量工具与原始数据，要工具和方法而非要戏服。</p><p class="fp-preview-row"><strong>发展</strong> 普通人上手更简单：下桌面端用内置浏览器“交出键盘”，跑通再补连接器。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C11, C14, C16</span><p class="fp-stage-body">许多重度用户至今沿用 2024 年的习惯：开头写“你是一位顶级会计师/工程师”，按岗位建一堆彼此隔离的 Agent，再人工挑数据片段或崩溃日志一条条贴进对话框。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C11, C13, C16</span><p class="fp-stage-body">Felix Rieseberg 指出三大反噬：套角色容易让模型沉迷学专业黑话“演戏”而非真用专业方法；切碎数据让模型看不见业务全貌；连过去好用的 Skills 半衰期也极短，留着过时规则有时反而拖垮新一代模型。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C14</span><p class="fp-stage-body">连身为 Claude 工程负责人的他，一年半前也曾陷入同一陷阱——每天人工翻崩溃报告、捡出一条扔给 Claude 修，直到某天猛然醒悟：人把大把时间花在了给更聪明的模型当“人肉传送带”。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C12, C13, C14, C16</span><p class="fp-stage-body">他彻底转向“模型体验（Model Experience）”：不再拆分一堆小角色，而是直接给通用 Claude 写清文档的完整工具入口与原始崩溃数据权，让它自己判断修什么；提示词里不求演戏，只要求它调用顶级专家的工具与步骤；并定期测试删掉旧 Skills 看裸模是否更强。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C10, C15</span><p class="fp-stage-body">对零基础用户，他建议直接下桌面端用内置浏览器让 Claude 先在系统里干活，跑出价值再接专业 Connector，并可放心把一手来源事实核查交给它（嘉宾同时强调若旧流程好用不必硬改）。编辑判断：模型每次换代，给它做“减法松绑”往往比叠加复杂人设更提效。</p></div></div><details class="fp-sources"><summary>查看原文溯源（7 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C11</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1064s" target="_blank" rel="noopener noreferrer">P98 · 00:17:44.119–00:17:54.800</a> · Felix Rieseberg（推断） — “I think we&#x27;re kind of over-rotating on this agents thing.”</li><li><code>C14</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1367s" target="_blank" rel="noopener noreferrer">P131 · 00:22:47.959–00:23:11.599</a> · Felix Rieseberg（推断） — “it very quickly dawned on me, I&#x27;m just a conveyor belt for Claude, right?”</li><li><code>C16</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1550s" target="_blank" rel="noopener noreferrer">P149 · 00:25:50.199–00:26:08.880</a> · Felix Rieseberg（推断） — “We want the techniques, the tools, the knowledge that a professional would use. We don&#x27;t really want just the vocabulary”</li><li><code>C13</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1298s" target="_blank" rel="noopener noreferrer">P122 · 00:21:38.319–00:22:03.280</a> · Felix Rieseberg（推断） — “the half-life of a good skill is very short. And sometimes what we see is if you completely remove the skill, you actually get better”</li><li><code>C12</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1188s" target="_blank" rel="noopener noreferrer">P109 · 00:19:48.359–00:20:01.359</a> · Felix Rieseberg（推断） — “You give them tools and you document really well what kind of data is behind this tool”</li><li><code>C10</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1033s" target="_blank" rel="noopener noreferrer">P95 · 00:17:13.599–00:17:35.920</a> · Felix Rieseberg（推断） — “Yeah, fact checking. Like editorial fact checking. I fully trust now the output I get 100%.”</li><li><code>C15</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1447s" target="_blank" rel="noopener noreferrer">P136 · 00:24:07.000–00:24:29.119</a> · Felix Rieseberg（推断） — “step one, download the desktop app. It has a built-in browser where you can lock Claude into some system you&#x27;re using”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Stop Using Claude Like It&#x27;s 2024: Drop Persona Role-Play and Quit Being AI&#x27;s Conveyor Belt
+Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; (https://www.youtube.com/watch?v=D-SVFneJ_Nk)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1064s" target="_blank" rel="noopener noreferrer">▶ S1 · 00:17:44.119–00:17:54.800</a><span class="fp-pill">反角色扮演</span><span class="fp-pill">模型体验</span><span class="fp-pill">Skills半衰期</span><span class="fp-pill">Claude工作流</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">别再用 2024 年的方式用 Claude：拆掉假角色人设，停止当 AI 的“传送带”</h3><p class="fp-core-q">为什么 Claude 工程负责人呼吁“别再用 2024 年的方式用 Claude”？角色 Agent、Skills 和喂数据到底踩了什么坑？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 2024 年最流行的 AI 玩法是给模型套人设、拆一堆专职 Agent、手动喂数据切片。</p><p class="fp-preview-row"><strong>阻力</strong> 但角色提示词只换来廉价“cosplay 口吻”，旧 Skills 半衰期极短甚至拉低输出。</p><p class="fp-preview-row"><strong>冲突</strong> 他自己也曾手动搬崩溃日志给 Claude 修，突然惊觉“我只是 AI 的传送带”。</p><p class="fp-preview-row"><strong>转折</strong> 转向“模型体验”：给通用模型全量工具与原始数据，要工具和方法而非要戏服。</p><p class="fp-preview-row"><strong>发展</strong> 普通人上手更简单：下桌面端用内置浏览器“交出键盘”，跑通再补连接器。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C11, C14, C16</span><p class="fp-stage-body">许多重度用户至今沿用 2024 年的习惯：开头写“你是一位顶级会计师/工程师”，按岗位建一堆彼此隔离的 Agent，再人工挑数据片段或崩溃日志一条条贴进对话框。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C11, C13, C16</span><p class="fp-stage-body">Felix Rieseberg 指出三大反噬：套角色容易让模型沉迷学专业黑话“演戏”而非真用专业方法；切碎数据让模型看不见业务全貌；连过去好用的 Skills 半衰期也极短，留着过时规则有时反而拖垮新一代模型。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C14</span><p class="fp-stage-body">连身为 Claude 工程负责人的他，一年半前也曾陷入同一陷阱——每天人工翻崩溃报告、捡出一条扔给 Claude 修，直到某天猛然醒悟：人把大把时间花在了给更聪明的模型当“人肉传送带”。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C12, C13, C14, C16</span><p class="fp-stage-body">他彻底转向“模型体验（Model Experience）”：不再拆分一堆小角色，而是直接给通用 Claude 写清文档的完整工具入口与原始崩溃数据权，让它自己判断修什么；提示词里不求演戏，只要求它调用顶级专家的工具与步骤；并定期测试删掉旧 Skills 看裸模是否更强。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C10, C15</span><p class="fp-stage-body">对零基础用户，他建议直接下桌面端用内置浏览器让 Claude 先在系统里干活，跑出价值再接专业 Connector，并可放心把一手来源事实核查交给它（嘉宾同时强调若旧流程好用不必硬改）。编辑判断：模型每次换代，给它做“减法松绑”往往比叠加复杂人设更提效。</p></div></div><details class="fp-sources"><summary>查看原文溯源（7 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C11</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1064s" target="_blank" rel="noopener noreferrer">P98 · 00:17:44.119–00:17:54.800</a> · Felix Rieseberg（推断） — “I think we&#x27;re kind of over-rotating on this agents thing.”</li><li><code>C14</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1367s" target="_blank" rel="noopener noreferrer">P131 · 00:22:47.959–00:23:11.599</a> · Felix Rieseberg（推断） — “it very quickly dawned on me, I&#x27;m just a conveyor belt for Claude, right?”</li><li><code>C16</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1550s" target="_blank" rel="noopener noreferrer">P149 · 00:25:50.199–00:26:08.880</a> · Felix Rieseberg（推断） — “We want the techniques, the tools, the knowledge that a professional would use. We don&#x27;t really want just the vocabulary”</li><li><code>C13</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1298s" target="_blank" rel="noopener noreferrer">P122 · 00:21:38.319–00:22:03.280</a> · Felix Rieseberg（推断） — “the half-life of a good skill is very short. And sometimes what we see is if you completely remove the skill, you actually get better”</li><li><code>C12</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1188s" target="_blank" rel="noopener noreferrer">P109 · 00:19:48.359–00:20:01.359</a> · Felix Rieseberg（推断） — “You give them tools and you document really well what kind of data is behind this tool”</li><li><code>C10</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1033s" target="_blank" rel="noopener noreferrer">P95 · 00:17:13.599–00:17:35.920</a> · Felix Rieseberg（推断） — “Yeah, fact checking. Like editorial fact checking. I fully trust now the output I get 100%.”</li><li><code>C15</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1447s" target="_blank" rel="noopener noreferrer">P136 · 00:24:07.000–00:24:29.119</a> · Felix Rieseberg（推断） — “step one, download the desktop app. It has a built-in browser where you can lock Claude into some system you&#x27;re using”</li></ul><div class="fp-provenance">别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论<br>← felix-q05</div></details></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Stop Using Claude Like It&#x27;s 2024: Drop Persona Role-Play and Quit Being AI&#x27;s Conveyor Belt
 Why does Anthropic&#x27;s Claude Engineering Lead say to stop using Claude like it&#x27;s 2024—and what replaces persona agents and stale skills?
 
 【Start】Power users built elaborate 2024 habits: assigning costumes (&#x27;you are a world-class engineer&#x27;), isolating separate role-based agents, and manually copying individual logs or data snippets into each chat.
@@ -863,7 +971,7 @@ Why does Anthropic&#x27;s Claude Engineering Lead say to stop using Claude like 
 【Turn】Thinking from &#x27;Model Experience,&#x27; Felix stopped slicing roles and gave Claude documented tools over full crash and business data so it decides what matters. Instead of role-play costumes, he asks Claude to use the actual tools and steps top practitioners use—and regularly tests dropping old skills.
 【Development】For everyday knowledge workers, Felix recommends starting with the desktop app&#x27;s built-in browser before investing in connectors—and already trusts Claude 100% for primary-source fact checking (noting users shouldn&#x27;t break workflows that already work). Editorial inference: pruning stale constraints beats piling on personas.
 
-Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; (https://www.youtube.com/watch?v=D-SVFneJ_Nk)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#1 · EN · r1</span><span class="fp-pill">别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论</span><span class="fp-pill fp-pill--mono">← felix-q05</span><span class="fp-pill">no-roleplay</span><span class="fp-pill">model-experience</span><span class="fp-pill">skills-half-life</span><span class="fp-pill">claude-workflow</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Stop Using Claude Like It&#x27;s 2024: Drop Persona Role-Play and Quit Being AI&#x27;s Conveyor Belt</h3><p class="fp-core-q">Why does Anthropic&#x27;s Claude Engineering Lead say to stop using Claude like it&#x27;s 2024—and what replaces persona agents and stale skills?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> The 2024 AI playbook meant writing &#x27;act like a top expert,&#x27; splitting narrow persona agents, and hand-feeding sliced data.</p><p class="fp-preview-row"><strong>Obstacle</strong> Role-play triggers shallow vocabulary cosplay, data slicing blinds the model, and stale skills quickly degrade new models.</p><p class="fp-preview-row"><strong>Conflict</strong> Even Felix caught himself hand-carrying crash logs to Claude before realizing, &#x27;I&#x27;m just a conveyor belt for Claude.&#x27;</p><p class="fp-preview-row"><strong>Turn</strong> Shift to &#x27;Model Experience&#x27;: give one generalist model documented tools over raw data and ask for expert tools, not costumes.</p><p class="fp-preview-row"><strong>Development</strong> Newcomers don&#x27;t need heavy setup: start with the desktop app&#x27;s browser, hand over the keyboard, and wire connectors later.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C11, C14, C16</span><p class="fp-stage-body">Power users built elaborate 2024 habits: assigning costumes (&#x27;you are a world-class engineer&#x27;), isolating separate role-based agents, and manually copying individual logs or data snippets into each chat.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C11, C13, C16</span><p class="fp-stage-body">Felix Rieseberg spots three traps: persona prompts provoke superficial role-play instead of real methodology; sliced context starves the model of full business visibility; and skills have a very short half-life—sometimes removing a skill outright improves output.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C14</span><p class="fp-stage-body">A year and a half ago, Felix himself kept picking crashes one by one and dropping them in front of Claude to fix—until it hit him that he was acting as a manual conveyor belt for a system capable of triaging the data itself.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C12, C13, C14, C16</span><p class="fp-stage-body">Thinking from &#x27;Model Experience,&#x27; Felix stopped slicing roles and gave Claude documented tools over full crash and business data so it decides what matters. Instead of role-play costumes, he asks Claude to use the actual tools and steps top practitioners use—and regularly tests dropping old skills.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C10, C15</span><p class="fp-stage-body">For everyday knowledge workers, Felix recommends starting with the desktop app&#x27;s built-in browser before investing in connectors—and already trusts Claude 100% for primary-source fact checking (noting users shouldn&#x27;t break workflows that already work). Editorial inference: pruning stale constraints beats piling on personas.</p></div></div><details class="fp-sources"><summary>Trace evidence (7 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C11</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1064s" target="_blank" rel="noopener noreferrer">P98 · 00:17:44.119–00:17:54.800</a> · Felix Rieseberg（推断） — “I think we&#x27;re kind of over-rotating on this agents thing.”</li><li><code>C14</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1367s" target="_blank" rel="noopener noreferrer">P131 · 00:22:47.959–00:23:11.599</a> · Felix Rieseberg（推断） — “it very quickly dawned on me, I&#x27;m just a conveyor belt for Claude, right?”</li><li><code>C16</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1550s" target="_blank" rel="noopener noreferrer">P149 · 00:25:50.199–00:26:08.880</a> · Felix Rieseberg（推断） — “We want the techniques, the tools, the knowledge that a professional would use. We don&#x27;t really want just the vocabulary”</li><li><code>C13</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1298s" target="_blank" rel="noopener noreferrer">P122 · 00:21:38.319–00:22:03.280</a> · Felix Rieseberg（推断） — “the half-life of a good skill is very short. And sometimes what we see is if you completely remove the skill, you actually get better”</li><li><code>C12</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1188s" target="_blank" rel="noopener noreferrer">P109 · 00:19:48.359–00:20:01.359</a> · Felix Rieseberg（推断） — “You give them tools and you document really well what kind of data is behind this tool”</li><li><code>C10</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1033s" target="_blank" rel="noopener noreferrer">P95 · 00:17:13.599–00:17:35.920</a> · Felix Rieseberg（推断） — “Yeah, fact checking. Like editorial fact checking. I fully trust now the output I get 100%.”</li><li><code>C15</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1447s" target="_blank" rel="noopener noreferrer">P136 · 00:24:07.000–00:24:29.119</a> · Felix Rieseberg（推断） — “step one, download the desktop app. It has a built-in browser where you can lock Claude into some system you&#x27;re using”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="别让当前会话自己给自己打分：红队对抗评审 + 裁判模型双层防错法
+Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; (https://www.youtube.com/watch?v=D-SVFneJ_Nk)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1064s" target="_blank" rel="noopener noreferrer">▶ S1 · 00:17:44.119–00:17:54.800</a><span class="fp-pill">no-roleplay</span><span class="fp-pill">model-experience</span><span class="fp-pill">skills-half-life</span><span class="fp-pill">claude-workflow</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Stop Using Claude Like It&#x27;s 2024: Drop Persona Role-Play and Quit Being AI&#x27;s Conveyor Belt</h3><p class="fp-core-q">Why does Anthropic&#x27;s Claude Engineering Lead say to stop using Claude like it&#x27;s 2024—and what replaces persona agents and stale skills?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> The 2024 AI playbook meant writing &#x27;act like a top expert,&#x27; splitting narrow persona agents, and hand-feeding sliced data.</p><p class="fp-preview-row"><strong>Obstacle</strong> Role-play triggers shallow vocabulary cosplay, data slicing blinds the model, and stale skills quickly degrade new models.</p><p class="fp-preview-row"><strong>Conflict</strong> Even Felix caught himself hand-carrying crash logs to Claude before realizing, &#x27;I&#x27;m just a conveyor belt for Claude.&#x27;</p><p class="fp-preview-row"><strong>Turn</strong> Shift to &#x27;Model Experience&#x27;: give one generalist model documented tools over raw data and ask for expert tools, not costumes.</p><p class="fp-preview-row"><strong>Development</strong> Newcomers don&#x27;t need heavy setup: start with the desktop app&#x27;s browser, hand over the keyboard, and wire connectors later.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C11, C14, C16</span><p class="fp-stage-body">Power users built elaborate 2024 habits: assigning costumes (&#x27;you are a world-class engineer&#x27;), isolating separate role-based agents, and manually copying individual logs or data snippets into each chat.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C11, C13, C16</span><p class="fp-stage-body">Felix Rieseberg spots three traps: persona prompts provoke superficial role-play instead of real methodology; sliced context starves the model of full business visibility; and skills have a very short half-life—sometimes removing a skill outright improves output.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C14</span><p class="fp-stage-body">A year and a half ago, Felix himself kept picking crashes one by one and dropping them in front of Claude to fix—until it hit him that he was acting as a manual conveyor belt for a system capable of triaging the data itself.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C12, C13, C14, C16</span><p class="fp-stage-body">Thinking from &#x27;Model Experience,&#x27; Felix stopped slicing roles and gave Claude documented tools over full crash and business data so it decides what matters. Instead of role-play costumes, he asks Claude to use the actual tools and steps top practitioners use—and regularly tests dropping old skills.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C10, C15</span><p class="fp-stage-body">For everyday knowledge workers, Felix recommends starting with the desktop app&#x27;s built-in browser before investing in connectors—and already trusts Claude 100% for primary-source fact checking (noting users shouldn&#x27;t break workflows that already work). Editorial inference: pruning stale constraints beats piling on personas.</p></div></div><details class="fp-sources"><summary>Trace evidence (7 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C11</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1064s" target="_blank" rel="noopener noreferrer">P98 · 00:17:44.119–00:17:54.800</a> · Felix Rieseberg（推断） — “I think we&#x27;re kind of over-rotating on this agents thing.”</li><li><code>C14</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1367s" target="_blank" rel="noopener noreferrer">P131 · 00:22:47.959–00:23:11.599</a> · Felix Rieseberg（推断） — “it very quickly dawned on me, I&#x27;m just a conveyor belt for Claude, right?”</li><li><code>C16</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1550s" target="_blank" rel="noopener noreferrer">P149 · 00:25:50.199–00:26:08.880</a> · Felix Rieseberg（推断） — “We want the techniques, the tools, the knowledge that a professional would use. We don&#x27;t really want just the vocabulary”</li><li><code>C13</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1298s" target="_blank" rel="noopener noreferrer">P122 · 00:21:38.319–00:22:03.280</a> · Felix Rieseberg（推断） — “the half-life of a good skill is very short. And sometimes what we see is if you completely remove the skill, you actually get better”</li><li><code>C12</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1188s" target="_blank" rel="noopener noreferrer">P109 · 00:19:48.359–00:20:01.359</a> · Felix Rieseberg（推断） — “You give them tools and you document really well what kind of data is behind this tool”</li><li><code>C10</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1033s" target="_blank" rel="noopener noreferrer">P95 · 00:17:13.599–00:17:35.920</a> · Felix Rieseberg（推断） — “Yeah, fact checking. Like editorial fact checking. I fully trust now the output I get 100%.”</li><li><code>C15</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1447s" target="_blank" rel="noopener noreferrer">P136 · 00:24:07.000–00:24:29.119</a> · Felix Rieseberg（推断） — “step one, download the desktop app. It has a built-in browser where you can lock Claude into some system you&#x27;re using”</li></ul><div class="fp-provenance">别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论<br>← felix-q05</div></details></article></div><div class="fp-pair" id="s-2"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="别让当前会话自己给自己打分：红队对抗评审 + 裁判模型双层防错法
 AI 经常一本正经地胡说八道，多模型挑刺又互相打架，该如何搭一套低成本防错机制？
 
 【起点】当普通人让 AI 跨界写报告、做调研或分析陌生领域时，最头疼的不是它不会写，而是它经常用极度笃定的口吻把错误事实包装得天衣无缝。
@@ -872,7 +980,7 @@ AI 经常一本正经地胡说八道，多模型挑刺又互相打架，该如�
 【转折】Felix 给出一套极简双层法：先开 5–10 个独立线程做“对抗性评审（如做空者/红队）”，目标只有一个——证明初稿逻辑错、事实假；再起一个独立“裁判（Judge）”Claude 逐条核验哪些批评真站得住脚，只把有效意见回传修改。
 【发展】他补充了放权边界：能凭直觉看懂结果的活（如他不懂 Blender 却能看 3D 网页好不好看），当甲方验收即可；完全看不懂的领域就多砸 Token 让外部信号和独立会话验真（节目未提供幻觉下降量化比例）。编辑判断：把“生成者、红队、裁判”拆进独立上下文，是当前性价比最高的防幻觉工程。
 
-Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; (https://www.youtube.com/watch?v=D-SVFneJ_Nk)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · ZH · r1</span><span class="fp-pill">别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论</span><span class="fp-pill fp-pill--mono">← felix-q04</span><span class="fp-pill fp-pill--mono">← felix-q06</span><span class="fp-pill">对抗性评审</span><span class="fp-pill">裁判模型</span><span class="fp-pill">单会话不自审</span><span class="fp-pill">防幻觉</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">别让当前会话自己给自己打分：红队对抗评审 + 裁判模型双层防错法</h3><p class="fp-core-q">AI 经常一本正经地胡说八道，多模型挑刺又互相打架，该如何搭一套低成本防错机制？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 越用 AI 干复杂活，越怕它用极其自信的语气端出藏着硬伤的答案。</p><p class="fp-preview-row"><strong>阻力</strong> 让干活的同一个对话“再检查一遍”几乎没用——单会话自审极不靠谱。</p><p class="fp-preview-row"><strong>冲突</strong> 可如果同时找好几个模型挑刺，又会收到一堆互相矛盾的修改意见，人更难选。</p><p class="fp-preview-row"><strong>转折</strong> 解法是两层架构：5–10 个红队线程专职证伪 + 1 个独立“裁判”Claude 过滤裁决。</p><p class="fp-preview-row"><strong>发展</strong> 再按两类场景分配精力：懂结果就当甲方验收，不懂的领域就砸更多 AI 验真。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C7</span><p class="fp-stage-body">当普通人让 AI 跨界写报告、做调研或分析陌生领域时，最头疼的不是它不会写，而是它经常用极度笃定的口吻把错误事实包装得天衣无缝。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">Felix 明确指出，不管是在 Claude Code、Cowork 还是普通对话里，让“当前正在运行的同一个会话”自己当裁判评判刚写完的活到底好不好，结果一直很不靠谱。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C8</span><p class="fp-stage-body">主持人也道出真实痛点：她备采时会拿多个模型互相交叉挑刺，结果每个模型各执一词、互相打架，最后反而让人陷入“到底该听谁的”新泥潭。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C7, C8</span><p class="fp-stage-body">Felix 给出一套极简双层法：先开 5–10 个独立线程做“对抗性评审（如做空者/红队）”，目标只有一个——证明初稿逻辑错、事实假；再起一个独立“裁判（Judge）”Claude 逐条核验哪些批评真站得住脚，只把有效意见回传修改。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C9, C17</span><p class="fp-stage-body">他补充了放权边界：能凭直觉看懂结果的活（如他不懂 Blender 却能看 3D 网页好不好看），当甲方验收即可；完全看不懂的领域就多砸 Token 让外部信号和独立会话验真（节目未提供幻觉下降量化比例）。编辑判断：把“生成者、红队、裁判”拆进独立上下文，是当前性价比最高的防幻觉工程。</p></div></div><details class="fp-sources"><summary>查看原文溯源（4 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C7</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=777s" target="_blank" rel="noopener noreferrer">P68 · 00:12:57.280–00:13:22.760</a> · Felix Rieseberg（推断） — “I have like a very practical easy answer, which is adversarial reviews”</li><li><code>C17</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1599s" target="_blank" rel="noopener noreferrer">P156 · 00:26:39.079–00:26:55.520</a> · Felix Rieseberg（推断） — “the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.”</li><li><code>C8</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=909s" target="_blank" rel="noopener noreferrer">P84 · 00:15:09.239–00:15:17.559</a> · Felix Rieseberg（推断） — “your job is to validate and verify and like opinionate whether or not this is valid feedback.”</li><li><code>C9</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=991s" target="_blank" rel="noopener noreferrer">P90 · 00:16:31.080–00:16:41.919</a> · Felix Rieseberg（推断） — “either you really have no idea what good looks like good looks like. There my answer is more AI. Just throw more tokens at it.”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Never Let a Session Judge Itself: Red-Team Adversarial Reviews Plus a Judge Model
+Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; (https://www.youtube.com/watch?v=D-SVFneJ_Nk)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=777s" target="_blank" rel="noopener noreferrer">▶ S2 · 00:12:57.280–00:13:22.760</a><span class="fp-pill">对抗性评审</span><span class="fp-pill">裁判模型</span><span class="fp-pill">单会话不自审</span><span class="fp-pill">防幻觉</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">别让当前会话自己给自己打分：红队对抗评审 + 裁判模型双层防错法</h3><p class="fp-core-q">AI 经常一本正经地胡说八道，多模型挑刺又互相打架，该如何搭一套低成本防错机制？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 越用 AI 干复杂活，越怕它用极其自信的语气端出藏着硬伤的答案。</p><p class="fp-preview-row"><strong>阻力</strong> 让干活的同一个对话“再检查一遍”几乎没用——单会话自审极不靠谱。</p><p class="fp-preview-row"><strong>冲突</strong> 可如果同时找好几个模型挑刺，又会收到一堆互相矛盾的修改意见，人更难选。</p><p class="fp-preview-row"><strong>转折</strong> 解法是两层架构：5–10 个红队线程专职证伪 + 1 个独立“裁判”Claude 过滤裁决。</p><p class="fp-preview-row"><strong>发展</strong> 再按两类场景分配精力：懂结果就当甲方验收，不懂的领域就砸更多 AI 验真。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C7</span><p class="fp-stage-body">当普通人让 AI 跨界写报告、做调研或分析陌生领域时，最头疼的不是它不会写，而是它经常用极度笃定的口吻把错误事实包装得天衣无缝。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">Felix 明确指出，不管是在 Claude Code、Cowork 还是普通对话里，让“当前正在运行的同一个会话”自己当裁判评判刚写完的活到底好不好，结果一直很不靠谱。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C8</span><p class="fp-stage-body">主持人也道出真实痛点：她备采时会拿多个模型互相交叉挑刺，结果每个模型各执一词、互相打架，最后反而让人陷入“到底该听谁的”新泥潭。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C7, C8</span><p class="fp-stage-body">Felix 给出一套极简双层法：先开 5–10 个独立线程做“对抗性评审（如做空者/红队）”，目标只有一个——证明初稿逻辑错、事实假；再起一个独立“裁判（Judge）”Claude 逐条核验哪些批评真站得住脚，只把有效意见回传修改。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C9, C17</span><p class="fp-stage-body">他补充了放权边界：能凭直觉看懂结果的活（如他不懂 Blender 却能看 3D 网页好不好看），当甲方验收即可；完全看不懂的领域就多砸 Token 让外部信号和独立会话验真（节目未提供幻觉下降量化比例）。编辑判断：把“生成者、红队、裁判”拆进独立上下文，是当前性价比最高的防幻觉工程。</p></div></div><details class="fp-sources"><summary>查看原文溯源（4 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C7</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=777s" target="_blank" rel="noopener noreferrer">P68 · 00:12:57.280–00:13:22.760</a> · Felix Rieseberg（推断） — “I have like a very practical easy answer, which is adversarial reviews”</li><li><code>C17</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1599s" target="_blank" rel="noopener noreferrer">P156 · 00:26:39.079–00:26:55.520</a> · Felix Rieseberg（推断） — “the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.”</li><li><code>C8</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=909s" target="_blank" rel="noopener noreferrer">P84 · 00:15:09.239–00:15:17.559</a> · Felix Rieseberg（推断） — “your job is to validate and verify and like opinionate whether or not this is valid feedback.”</li><li><code>C9</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=991s" target="_blank" rel="noopener noreferrer">P90 · 00:16:31.080–00:16:41.919</a> · Felix Rieseberg（推断） — “either you really have no idea what good looks like good looks like. There my answer is more AI. Just throw more tokens at it.”</li></ul><div class="fp-provenance">别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论<br>← felix-q04<br>← felix-q06</div></details></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Never Let a Session Judge Itself: Red-Team Adversarial Reviews Plus a Judge Model
 When AI confidently invents errors—and multiple reviewers give conflicting advice—how do you build a practical safeguard?
 
 【Start】Whenever knowledge workers use AI to draft posts, decks, or research outside their specialty, the core danger is AI presenting factual or logical errors with total confidence.
@@ -881,7 +989,7 @@ When AI confidently invents errors—and multiple reviewers give conflicting adv
 【Turn】Felix runs a two-stage loop: spawn 5–10 adversarial threads tasked solely with proving the draft wrong (like short-sellers), then send their critiques to a separate Judge Claude that validates which objections hold water before passing actionable items back.
 【Development】If you have taste for the output (like Felix judging his 3D site without knowing Blender), review outcomes like a client; where you truly can&#x27;t tell, spend more verification tokens (no exact hallucination-drop percentage is cited). Editorial inference: separating author, attacker, and judge into distinct contexts is the cleanest anti-hallucination pattern today.
 
-Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; (https://www.youtube.com/watch?v=D-SVFneJ_Nk)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#2 · EN · r1</span><span class="fp-pill">别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论</span><span class="fp-pill fp-pill--mono">← felix-q04</span><span class="fp-pill fp-pill--mono">← felix-q06</span><span class="fp-pill">adversarial-review</span><span class="fp-pill">llm-judge</span><span class="fp-pill">no-self-judging</span><span class="fp-pill">hallucination-guard</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Never Let a Session Judge Itself: Red-Team Adversarial Reviews Plus a Judge Model</h3><p class="fp-core-q">When AI confidently invents errors—and multiple reviewers give conflicting advice—how do you build a practical safeguard?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Using AI in unfamiliar domains creates a scary risk: polished outputs hiding confident mistakes.</p><p class="fp-preview-row"><strong>Obstacle</strong> Asking the same chat to &#x27;double-check itself&#x27; fails—an active session is a notoriously poor self-judge.</p><p class="fp-preview-row"><strong>Conflict</strong> Yet throwing a draft at multiple reviewers creates another headache: contradictory feedback you can&#x27;t easily reconcile.</p><p class="fp-preview-row"><strong>Turn</strong> Split roles across fresh threads: 5–10 red-team threads try to break the work, then a Judge Claude filters valid critiques.</p><p class="fp-preview-row"><strong>Development</strong> Pair that with the two-bucket rule: act like a client when you can judge outcomes; throw more verification tokens when you can&#x27;t.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C7</span><p class="fp-stage-body">Whenever knowledge workers use AI to draft posts, decks, or research outside their specialty, the core danger is AI presenting factual or logical errors with total confidence.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">Felix warns that whether in chat, projects, or coding sessions, trusting the currently running session to grade its own work remains unreliable.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C8</span><p class="fp-stage-body">As Marina notes from her own podcast prep, cross-checking across models often yields a pile of conflicting critiques that leave the human stuck deciding whose edits to trust.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C7, C8</span><p class="fp-stage-body">Felix runs a two-stage loop: spawn 5–10 adversarial threads tasked solely with proving the draft wrong (like short-sellers), then send their critiques to a separate Judge Claude that validates which objections hold water before passing actionable items back.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C9, C17</span><p class="fp-stage-body">If you have taste for the output (like Felix judging his 3D site without knowing Blender), review outcomes like a client; where you truly can&#x27;t tell, spend more verification tokens (no exact hallucination-drop percentage is cited). Editorial inference: separating author, attacker, and judge into distinct contexts is the cleanest anti-hallucination pattern today.</p></div></div><details class="fp-sources"><summary>Trace evidence (4 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C7</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=777s" target="_blank" rel="noopener noreferrer">P68 · 00:12:57.280–00:13:22.760</a> · Felix Rieseberg（推断） — “I have like a very practical easy answer, which is adversarial reviews”</li><li><code>C17</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1599s" target="_blank" rel="noopener noreferrer">P156 · 00:26:39.079–00:26:55.520</a> · Felix Rieseberg（推断） — “the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.”</li><li><code>C8</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=909s" target="_blank" rel="noopener noreferrer">P84 · 00:15:09.239–00:15:17.559</a> · Felix Rieseberg（推断） — “your job is to validate and verify and like opinionate whether or not this is valid feedback.”</li><li><code>C9</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=991s" target="_blank" rel="noopener noreferrer">P90 · 00:16:31.080–00:16:41.919</a> · Felix Rieseberg（推断） — “either you really have no idea what good looks like good looks like. There my answer is more AI. Just throw more tokens at it.”</li></ul></details></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="当老板成了 AI 团队的最大瓶颈：3 步提炼隐性品味 + “并行盲测”放权法
+Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; (https://www.youtube.com/watch?v=D-SVFneJ_Nk)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=777s" target="_blank" rel="noopener noreferrer">▶ S2 · 00:12:57.280–00:13:22.760</a><span class="fp-pill">adversarial-review</span><span class="fp-pill">llm-judge</span><span class="fp-pill">no-self-judging</span><span class="fp-pill">hallucination-guard</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Never Let a Session Judge Itself: Red-Team Adversarial Reviews Plus a Judge Model</h3><p class="fp-core-q">When AI confidently invents errors—and multiple reviewers give conflicting advice—how do you build a practical safeguard?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Using AI in unfamiliar domains creates a scary risk: polished outputs hiding confident mistakes.</p><p class="fp-preview-row"><strong>Obstacle</strong> Asking the same chat to &#x27;double-check itself&#x27; fails—an active session is a notoriously poor self-judge.</p><p class="fp-preview-row"><strong>Conflict</strong> Yet throwing a draft at multiple reviewers creates another headache: contradictory feedback you can&#x27;t easily reconcile.</p><p class="fp-preview-row"><strong>Turn</strong> Split roles across fresh threads: 5–10 red-team threads try to break the work, then a Judge Claude filters valid critiques.</p><p class="fp-preview-row"><strong>Development</strong> Pair that with the two-bucket rule: act like a client when you can judge outcomes; throw more verification tokens when you can&#x27;t.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C7</span><p class="fp-stage-body">Whenever knowledge workers use AI to draft posts, decks, or research outside their specialty, the core danger is AI presenting factual or logical errors with total confidence.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">Felix warns that whether in chat, projects, or coding sessions, trusting the currently running session to grade its own work remains unreliable.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C8</span><p class="fp-stage-body">As Marina notes from her own podcast prep, cross-checking across models often yields a pile of conflicting critiques that leave the human stuck deciding whose edits to trust.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C7, C8</span><p class="fp-stage-body">Felix runs a two-stage loop: spawn 5–10 adversarial threads tasked solely with proving the draft wrong (like short-sellers), then send their critiques to a separate Judge Claude that validates which objections hold water before passing actionable items back.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C9, C17</span><p class="fp-stage-body">If you have taste for the output (like Felix judging his 3D site without knowing Blender), review outcomes like a client; where you truly can&#x27;t tell, spend more verification tokens (no exact hallucination-drop percentage is cited). Editorial inference: separating author, attacker, and judge into distinct contexts is the cleanest anti-hallucination pattern today.</p></div></div><details class="fp-sources"><summary>Trace evidence (4 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C7</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=777s" target="_blank" rel="noopener noreferrer">P68 · 00:12:57.280–00:13:22.760</a> · Felix Rieseberg（推断） — “I have like a very practical easy answer, which is adversarial reviews”</li><li><code>C17</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1599s" target="_blank" rel="noopener noreferrer">P156 · 00:26:39.079–00:26:55.520</a> · Felix Rieseberg（推断） — “the current session tends to be quite bad at being a being a judge of whether or not the work could tell quite good.”</li><li><code>C8</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=909s" target="_blank" rel="noopener noreferrer">P84 · 00:15:09.239–00:15:17.559</a> · Felix Rieseberg（推断） — “your job is to validate and verify and like opinionate whether or not this is valid feedback.”</li><li><code>C9</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=991s" target="_blank" rel="noopener noreferrer">P90 · 00:16:31.080–00:16:41.919</a> · Felix Rieseberg（推断） — “either you really have no idea what good looks like good looks like. There my answer is more AI. Just throw more tokens at it.”</li></ul><div class="fp-provenance">别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论<br>← felix-q04<br>← felix-q06</div></details></article></div><div class="fp-pair" id="s-3"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="当老板成了 AI 团队的最大瓶颈：3 步提炼隐性品味 + “并行盲测”放权法
 AI 让团队产出暴增，但每条内容仍要老板亲自改最后 30% 品味、老板成了最大瓶颈怎么办？
 
 【起点】Marina 带着 35 人内容团队全员用 Claude 运营频道和通讯，产能大幅提升，可真正发出去的作品总要经过她的团队和她本人层层修改。
@@ -890,7 +998,7 @@ AI 让团队产出暴增，但每条内容仍要老板亲自改最后 30% 品味
 【转折】Felix 给出两步解法：先做 3 步提炼——汇总你在 Slack/GitHub 给过的所有历史反馈、让 Claude 压缩成原则清单、再多追问一轮“你自己都没意识到的隐性原则”；接着别急着一步交权，而是和 Claude 跑几轮“并行盲测（side by side）”，各自写评语比对分歧点不断打磨。
 【发展】等并行测试建立起真实信任后，即可通过 Claude in Slack 这类多人协作入口让团队直接和这套校准过的评审流对话（嘉宾提醒非文本创意校准难度仍高于代码）。编辑判断：别等“100% 信任”才用 AI 审稿，用历史反馈提炼隐性标准 + 并行盲测，才是把个人品味变成团队资产的可执行路径。
 
-Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; (https://www.youtube.com/watch?v=D-SVFneJ_Nk)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · ZH · r1</span><span class="fp-pill">别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论</span><span class="fp-pill fp-pill--mono">← felix-q06</span><span class="fp-pill">品味提炼</span><span class="fp-pill">并行盲测</span><span class="fp-pill">团队协作</span><span class="fp-pill">老板瓶颈</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">当老板成了 AI 团队的最大瓶颈：3 步提炼隐性品味 + “并行盲测”放权法</h3><p class="fp-core-q">AI 让团队产出暴增，但每条内容仍要老板亲自改最后 30% 品味、老板成了最大瓶颈怎么办？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 35 人内容团队全员用上 Claude 后产出狂飙，但创始人却越干越累。</p><p class="fp-preview-row"><strong>阻力</strong> AI 给初稿占 70%，决定成败的最后 30% 全靠老板说不清的“个人品味”。</p><p class="fp-preview-row"><strong>冲突</strong> 不亲自审怕掉品质、不敢 100% 信 Agent；亲自审又让自己变成全公司最大瓶颈。</p><p class="fp-preview-row"><strong>转折</strong> Felix 给出组合拳：3 步从历史聊天挖出隐性原则 + 先跑几轮“并行盲测”校准。</p><p class="fp-preview-row"><strong>发展</strong> 等评语对齐后再放进 Slack 多人协作入口，让整个团队直接调用“老板品味”。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">Marina 带着 35 人内容团队全员用 Claude 运营频道和通讯，产能大幅提升，可真正发出去的作品总要经过她的团队和她本人层层修改。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">关键卡点在于：团队发出去的成稿大约 70% 与 AI 建议一致，但真正决定调性和效果的最后 30% 全藏在创始人散落在聊天群里的零碎修改意见中，AI 根本学不到。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C19</span><p class="fp-stage-body">创始人陷入典型两难：一边没有哪个 Agent 敢 100% 放手托付，一边所有产出全卡在自己手里审批，AI 越快反而把老板压成了整个组织最慢的瓶颈。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C18, C19</span><p class="fp-stage-body">Felix 给出两步解法：先做 3 步提炼——汇总你在 Slack/GitHub 给过的所有历史反馈、让 Claude 压缩成原则清单、再多追问一轮“你自己都没意识到的隐性原则”；接着别急着一步交权，而是和 Claude 跑几轮“并行盲测（side by side）”，各自写评语比对分歧点不断打磨。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C18, C19</span><p class="fp-stage-body">等并行测试建立起真实信任后，即可通过 Claude in Slack 这类多人协作入口让团队直接和这套校准过的评审流对话（嘉宾提醒非文本创意校准难度仍高于代码）。编辑判断：别等“100% 信任”才用 AI 审稿，用历史反馈提炼隐性标准 + 并行盲测，才是把个人品味变成团队资产的可执行路径。</p></div></div><details class="fp-sources"><summary>查看原文溯源（2 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C18</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1725s" target="_blank" rel="noopener noreferrer">P173 · 00:28:45.239–00:29:08.640</a> · Felix Rieseberg（推断） — “step one, assemble all the feedback you&#x27;ve ever given. Step two, tell Claude to like condense that down into a list of rules or principles”</li><li><code>C19</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1815s" target="_blank" rel="noopener noreferrer">P180 · 00:30:15.079–00:30:36.079</a> · Felix Rieseberg（推断） — “sort of run it side by side. Like you read something, you write down your feedback, and um, you do that for a few rounds”</li></ul></details></article><article class="fp-card" data-locale="en" data-copy-text="Breaking the Founder Review Bottleneck: 3-Step Taste Distillation and Side-by-Side Calibration
+Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; (https://www.youtube.com/watch?v=D-SVFneJ_Nk)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1725s" target="_blank" rel="noopener noreferrer">▶ S3 · 00:28:45.239–00:29:08.640</a><span class="fp-pill">品味提炼</span><span class="fp-pill">并行盲测</span><span class="fp-pill">团队协作</span><span class="fp-pill">老板瓶颈</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">当老板成了 AI 团队的最大瓶颈：3 步提炼隐性品味 + “并行盲测”放权法</h3><p class="fp-core-q">AI 让团队产出暴增，但每条内容仍要老板亲自改最后 30% 品味、老板成了最大瓶颈怎么办？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 35 人内容团队全员用上 Claude 后产出狂飙，但创始人却越干越累。</p><p class="fp-preview-row"><strong>阻力</strong> AI 给初稿占 70%，决定成败的最后 30% 全靠老板说不清的“个人品味”。</p><p class="fp-preview-row"><strong>冲突</strong> 不亲自审怕掉品质、不敢 100% 信 Agent；亲自审又让自己变成全公司最大瓶颈。</p><p class="fp-preview-row"><strong>转折</strong> Felix 给出组合拳：3 步从历史聊天挖出隐性原则 + 先跑几轮“并行盲测”校准。</p><p class="fp-preview-row"><strong>发展</strong> 等评语对齐后再放进 Slack 多人协作入口，让整个团队直接调用“老板品味”。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">Marina 带着 35 人内容团队全员用 Claude 运营频道和通讯，产能大幅提升，可真正发出去的作品总要经过她的团队和她本人层层修改。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">关键卡点在于：团队发出去的成稿大约 70% 与 AI 建议一致，但真正决定调性和效果的最后 30% 全藏在创始人散落在聊天群里的零碎修改意见中，AI 根本学不到。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C19</span><p class="fp-stage-body">创始人陷入典型两难：一边没有哪个 Agent 敢 100% 放手托付，一边所有产出全卡在自己手里审批，AI 越快反而把老板压成了整个组织最慢的瓶颈。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C18, C19</span><p class="fp-stage-body">Felix 给出两步解法：先做 3 步提炼——汇总你在 Slack/GitHub 给过的所有历史反馈、让 Claude 压缩成原则清单、再多追问一轮“你自己都没意识到的隐性原则”；接着别急着一步交权，而是和 Claude 跑几轮“并行盲测（side by side）”，各自写评语比对分歧点不断打磨。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C18, C19</span><p class="fp-stage-body">等并行测试建立起真实信任后，即可通过 Claude in Slack 这类多人协作入口让团队直接和这套校准过的评审流对话（嘉宾提醒非文本创意校准难度仍高于代码）。编辑判断：别等“100% 信任”才用 AI 审稿，用历史反馈提炼隐性标准 + 并行盲测，才是把个人品味变成团队资产的可执行路径。</p></div></div><details class="fp-sources"><summary>查看原文溯源（2 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C18</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1725s" target="_blank" rel="noopener noreferrer">P173 · 00:28:45.239–00:29:08.640</a> · Felix Rieseberg（推断） — “step one, assemble all the feedback you&#x27;ve ever given. Step two, tell Claude to like condense that down into a list of rules or principles”</li><li><code>C19</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1815s" target="_blank" rel="noopener noreferrer">P180 · 00:30:15.079–00:30:36.079</a> · Felix Rieseberg（推断） — “sort of run it side by side. Like you read something, you write down your feedback, and um, you do that for a few rounds”</li></ul><div class="fp-provenance">别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论<br>← felix-q06</div></details></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Breaking the Founder Review Bottleneck: 3-Step Taste Distillation and Side-by-Side Calibration
 When AI boosts team output but every deliverable still waits on the founder&#x27;s final 30% taste edit, how do you break the bottleneck?
 
 【Start】Marina&#x27;s 35-person media team uses Claude projects across channels, newsletters, and LinkedIn, dramatically increasing how much they can produce.
@@ -899,7 +1007,7 @@ When AI boosts team output but every deliverable still waits on the founder&#x27
 【Turn】Felix prescribes a concrete ramp: first, gather past Slack/GitHub feedback, condense explicit rules, and ask Claude to surface hidden principles you didn&#x27;t realize you hold; second, run Claude side-by-side with your own edits for a few rounds to compare where you agree or diverge.
 【Development】After side-by-side calibration earns real trust, deploying the workflow inside Claude in Slack gives the whole team multiplayer access (Felix notes non-text creative judgment remains harder than code). Editorial inference: shadow-testing distilled feedback beats waiting for mythical 100% autonomy.
 
-Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; (https://www.youtube.com/watch?v=D-SVFneJ_Nk)"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">#3 · EN · r1</span><span class="fp-pill">别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论</span><span class="fp-pill fp-pill--mono">← felix-q06</span><span class="fp-pill">taste-distillation</span><span class="fp-pill">side-by-side-eval</span><span class="fp-pill">team-workflow</span><span class="fp-pill">founder-bottleneck</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Breaking the Founder Review Bottleneck: 3-Step Taste Distillation and Side-by-Side Calibration</h3><p class="fp-core-q">When AI boosts team output but every deliverable still waits on the founder&#x27;s final 30% taste edit, how do you break the bottleneck?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> A 35-person creator team adopts Claude across every workflow—and production explodes.</p><p class="fp-preview-row"><strong>Obstacle</strong> AI gets drafts 70% there, but the decisive final 30% lives only in scattered chat feedback expressing the founder&#x27;s taste.</p><p class="fp-preview-row"><strong>Conflict</strong> Without 100% trust in any agent, every piece routes through the founder—turning her into the company&#x27;s biggest bottleneck.</p><p class="fp-preview-row"><strong>Turn</strong> Distill implicit taste from past feedback in 3 steps, then calibrate safely with side-by-side shadow reviews.</p><p class="fp-preview-row"><strong>Development</strong> Once calibrated, deploy it into multiplayer Slack so the whole team taps founder-grade critique before escalating.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">Marina&#x27;s 35-person media team uses Claude projects across channels, newsletters, and LinkedIn, dramatically increasing how much they can produce.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">Published pieces remain roughly 70% aligned with Claude&#x27;s output while the crucial final 30% reflects the founder&#x27;s personal taste—trapped in informal Slack and Telegram notes Claude never sees.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C19</span><p class="fp-stage-body">Unable to hand over the reins overnight yet drowning in faster AI output, the founder ends up reviewing everything herself and choking team throughput.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C18, C19</span><p class="fp-stage-body">Felix prescribes a concrete ramp: first, gather past Slack/GitHub feedback, condense explicit rules, and ask Claude to surface hidden principles you didn&#x27;t realize you hold; second, run Claude side-by-side with your own edits for a few rounds to compare where you agree or diverge.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C18, C19</span><p class="fp-stage-body">After side-by-side calibration earns real trust, deploying the workflow inside Claude in Slack gives the whole team multiplayer access (Felix notes non-text creative judgment remains harder than code). Editorial inference: shadow-testing distilled feedback beats waiting for mythical 100% autonomy.</p></div></div><details class="fp-sources"><summary>Trace evidence (2 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C18</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1725s" target="_blank" rel="noopener noreferrer">P173 · 00:28:45.239–00:29:08.640</a> · Felix Rieseberg（推断） — “step one, assemble all the feedback you&#x27;ve ever given. Step two, tell Claude to like condense that down into a list of rules or principles”</li><li><code>C19</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1815s" target="_blank" rel="noopener noreferrer">P180 · 00:30:15.079–00:30:36.079</a> · Felix Rieseberg（推断） — “sort of run it side by side. Like you read something, you write down your feedback, and um, you do that for a few rounds”</li></ul></details></article></div></section>
+Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; (https://www.youtube.com/watch?v=D-SVFneJ_Nk)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1725s" target="_blank" rel="noopener noreferrer">▶ S3 · 00:28:45.239–00:29:08.640</a><span class="fp-pill">taste-distillation</span><span class="fp-pill">side-by-side-eval</span><span class="fp-pill">team-workflow</span><span class="fp-pill">founder-bottleneck</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Breaking the Founder Review Bottleneck: 3-Step Taste Distillation and Side-by-Side Calibration</h3><p class="fp-core-q">When AI boosts team output but every deliverable still waits on the founder&#x27;s final 30% taste edit, how do you break the bottleneck?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> A 35-person creator team adopts Claude across every workflow—and production explodes.</p><p class="fp-preview-row"><strong>Obstacle</strong> AI gets drafts 70% there, but the decisive final 30% lives only in scattered chat feedback expressing the founder&#x27;s taste.</p><p class="fp-preview-row"><strong>Conflict</strong> Without 100% trust in any agent, every piece routes through the founder—turning her into the company&#x27;s biggest bottleneck.</p><p class="fp-preview-row"><strong>Turn</strong> Distill implicit taste from past feedback in 3 steps, then calibrate safely with side-by-side shadow reviews.</p><p class="fp-preview-row"><strong>Development</strong> Once calibrated, deploy it into multiplayer Slack so the whole team taps founder-grade critique before escalating.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">Marina&#x27;s 35-person media team uses Claude projects across channels, newsletters, and LinkedIn, dramatically increasing how much they can produce.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">Published pieces remain roughly 70% aligned with Claude&#x27;s output while the crucial final 30% reflects the founder&#x27;s personal taste—trapped in informal Slack and Telegram notes Claude never sees.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C19</span><p class="fp-stage-body">Unable to hand over the reins overnight yet drowning in faster AI output, the founder ends up reviewing everything herself and choking team throughput.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C18, C19</span><p class="fp-stage-body">Felix prescribes a concrete ramp: first, gather past Slack/GitHub feedback, condense explicit rules, and ask Claude to surface hidden principles you didn&#x27;t realize you hold; second, run Claude side-by-side with your own edits for a few rounds to compare where you agree or diverge.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C18, C19</span><p class="fp-stage-body">After side-by-side calibration earns real trust, deploying the workflow inside Claude in Slack gives the whole team multiplayer access (Felix notes non-text creative judgment remains harder than code). Editorial inference: shadow-testing distilled feedback beats waiting for mythical 100% autonomy.</p></div></div><details class="fp-sources"><summary>Trace evidence (2 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C18</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1725s" target="_blank" rel="noopener noreferrer">P173 · 00:28:45.239–00:29:08.640</a> · Felix Rieseberg（推断） — “step one, assemble all the feedback you&#x27;ve ever given. Step two, tell Claude to like condense that down into a list of rules or principles”</li><li><code>C19</code> · <a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk&amp;t=1815s" target="_blank" rel="noopener noreferrer">P180 · 00:30:15.079–00:30:36.079</a> · Felix Rieseberg（推断） — “sort of run it side by side. Like you read something, you write down your feedback, and um, you do that for a few rounds”</li></ul><div class="fp-provenance">别再用 2024 年的方式用 Claude：Anthropic 工程负责人 Felix Rieseberg 实战方法论<br>← felix-q06</div></details></article></div></section>
 
     <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
     <footer class="fp-footer">
@@ -911,6 +1019,20 @@ Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; 
     (function () {
       const root = document.documentElement;
       const body = document.body;
+      const modeKey = "follow-podcast.mode.v1";
+
+      // Expand evidence drawers when printing without changing the on-screen state.
+      let closedDrawers = [];
+      window.addEventListener("beforeprint", () => {
+        for (const el of document.querySelectorAll(".fp-sources:not([open])")) {
+          closedDrawers.push(el);
+          el.open = true;
+        }
+      });
+      window.addEventListener("afterprint", () => {
+        for (const el of closedDrawers) el.open = false;
+        closedDrawers = [];
+      });
 
       function bindGroup(selector, attr) {
         const btns = document.querySelectorAll(selector);
@@ -927,14 +1049,33 @@ Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; 
       bindGroup("[data-stage-btn]", "data-stage");
       bindGroup("[data-locale-btn]", "data-locale");
 
+      // Symmetric Light/Dark toggle: Light shows "🌙 深色", Dark shows "☀️ 浅色".
       const themeBtn = document.querySelector("[data-theme-toggle]");
+      function syncThemeBtn(mode) {
+        if (!themeBtn) return;
+        const dark = mode === "dark";
+        themeBtn.textContent = dark ? "☀️ 浅色" : "🌙 深色";
+        themeBtn.setAttribute("aria-pressed", String(dark));
+        themeBtn.setAttribute("aria-label", dark ? "切换至浅色主题" : "切换至深色主题");
+        themeBtn.title = dark ? "切换至浅色主题" : "切换至深色主题";
+      }
+
       if (themeBtn) {
+        let initialMode = root.getAttribute("data-theme") || "light";
+        try {
+          const saved = localStorage.getItem(modeKey);
+          if (saved === "dark" || saved === "light") initialMode = saved;
+        } catch (_) {}
+        if (initialMode === "dark") root.setAttribute("data-theme", "dark");
+        else root.removeAttribute("data-theme");
+        syncThemeBtn(initialMode);
+
         themeBtn.addEventListener("click", () => {
-          const cur = root.getAttribute("data-theme");
-          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
-          root.setAttribute("data-theme", next);
-          themeBtn.textContent = next === "dark" ? "☀️ 浅色" : "🌙 深色";
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          if (next === "dark") root.setAttribute("data-theme", "dark");
+          else root.removeAttribute("data-theme");
+          syncThemeBtn(next);
+          try { localStorage.setItem(modeKey, next); } catch (_) {}
         });
       }
 
@@ -962,13 +1103,13 @@ Source: Claude Engineering Lead: &quot;Stop Using Claude Like It’s 2024&quot; 
             await copyText(payload);
             const orig = btn.textContent;
             btn.setAttribute("data-copied", "true");
-            btn.textContent = "✅ 已复制";
+            btn.textContent = card.lang === "en" ? "✅ Copied" : "✅ 已复制";
             setTimeout(() => {
               btn.removeAttribute("data-copied");
               btn.textContent = orig;
             }, 1600);
           } catch (_) {
-            btn.textContent = "复制失败";
+            btn.textContent = card.lang === "en" ? "Copy failed" : "复制失败";
           }
         });
       });

@@ -14,8 +14,11 @@
   --text-secondary: #b4bfd1;
   --text-muted: #7f8da3;
   --border-color: #273142;
-  --accent: #38bdf8;
+  --accent: #2563eb;
+  --accent-text: #38bdf8;
   --accent-soft: #102a3c;
+  --accent-border: #1e4260;
+  --accent-ink: #f8fafc;
 
   --stage-start: #2dd4bf;
   --stage-obstacle: #fbbf24;

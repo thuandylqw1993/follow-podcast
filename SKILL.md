@@ -54,7 +54,7 @@ python3 $SKILL_DIR/scripts/search_library.py weekly --basis curated --week 2026-
 
 # 2. 用户兴趣设置与个人每周订阅周报（全部仅保存在本地 ~/.follow-podcast/，绝不进公共库）
 python3 $SKILL_DIR/scripts/digest.py profile set-interests --interests "AI 商业化,企业部署,出海"
-python3 $SKILL_DIR/scripts/digest.py subscribe configure --weekday mon --time 08:00 --window 7d --theme nature-wood
+python3 $SKILL_DIR/scripts/digest.py subscribe configure --weekday mon --time 08:00 --window 7d --theme song-wood
 python3 $SKILL_DIR/scripts/digest.py run --preview
 
 # 3. 查看统一 7 列总表（现货故事卡 + 可点播生成池）
@@ -99,8 +99,8 @@ python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limi
 
 - **半自动（默认）**：完成阶段 A 后，运行 `preview` 展示双语问题卡正文，并用 **3 个带张力的悬念钩子**请用户挑故事（如 `A. 最早出原型为何反等 7 个月？`）。
 - **全自动**（`workflow.mode: "auto"` 或用户明确要求"全自动"）：自动挑选 `high`（必要时含 `medium`）候选一次跑完两阶段。
-- **阅读主题**　五行 × 自然、藏地两系，共十套。新导出默认 `--theme auto`，首次打开为自然·水。主题只影响 HTML。纯文本聊天按原顺序显示卡片，并提供可打开的 HTML。对公共库已有卡片，优先使用单集的 `cards.html`，无需重新生成逐字稿或故事。参见[主题表](templates/STYLE_PRESETS.md)。
-- **区分阅读配色与内容话题**　仅在用户说到换色、阅读风格或配色名时选主题。例如「用绛紫与哑金」对应 `--theme tibet-fire`，「用绯红与深红」对应 `--theme nature-fire`。只选元素时沿用已指定系列，否则取自然。临时试色不写入配置，不改变检索、语言、证据或卡片顺序。
+- **阅读主题**　极简暖纸白卡 + 右上角三组五行点缀色自选（A 宋瓷 `song-*` / B 唐卡 `tibet-*` / C 纸刊 `editorial-*`，共 15 色，含深色同色相双 Token 校准）+ 对称 `🌙 深色 / ☀️ 浅色` 切换。新导出默认 `--theme auto`，首次打开为 **A 宋瓷 · 金（`song-metal`）**。主题只影响 HTML；对公共库已有卡片，优先直接打开单集的 `cards.html`，无需重新生成逐字稿或故事。参见[主题表](templates/STYLE_PRESETS.md)。
+- **区分阅读配色与内容话题**　仅在用户说到换色、阅读风格或配色名时选主题。例如「用藏地·火 / 宫墙绛紫」对应 `--theme tibet-fire`，「用宋瓷·木 / 竹影青苔」对应 `--theme song-wood`（兼容旧名 `nature-*`），「用纸刊·金 / 莫兰迪」对应 `--theme editorial-metal`。只选元素时沿用已指定色系，否则取宋瓷（`song`）。临时试色不写入配置，不改变检索、语言、证据或卡片顺序。
 
 ### 策展人极简更新闭环（统一 7 列 CSV ↔ `CATALOG.md` 同步）
 
@@ -144,7 +144,7 @@ python3 $SKILL_DIR/scripts/search_library.py search --query "<关键词>" --limi
 | 「以后只看中文 / 切换双语 / 只要英文」 | 更新 `workflow.locales`（`["zh"]` / `["zh","en"]` / `["en"]`）与 `workflow.bilingual` |
 | 「以后全自动，别停下问我选话题」 / 「改回半自动」 | 更新 `workflow.mode` 为 `"auto"` 或 `"semi_auto"` |
 | 「五段正文限制在 500 字」 / 「英文限制 250 词」 | 更新 `limits.narrative_body_max_chars_zh` / `limits.narrative_body_max_words_en` |
-| 「以后默认用藏地·火 / 自然·木」 | 分别写入 `output.theme` 的 `"tibet-fire"` 或 `"nature-wood"`（或运行 `theme_manager.py set`），恢复浏览器选择时设为 `"auto"` |
+| 「以后默认用藏地·火 / 宋瓷·木 / 纸刊·水」 | 分别写入 `output.theme` 的 `"tibet-fire"` / `"song-wood"` / `"editorial-water"`（或运行 `theme_manager.py set`），恢复浏览器选择时设为 `"auto"` |
 | 「以后优先推荐 AI、GTM」 / 「查看/清空我的兴趣」 | 运行 `digest.py profile set-interests` / `show` / `clear-interests`（仅明确要求时持久化） |
 | 「每周一早 8 点自动发周报」 / 「暂停/取消周报」 | 运行 `digest.py subscribe configure / pause / resume / cancel`（先展示下一次执行日期与时区） |
 | 「换极简报刊风 / 暗夜演播室风 / 暖纸编辑风」 | 更新 `output.theme` 为 `"ink-minimal"` / `"night-studio"` / `"warm-editorial"` |

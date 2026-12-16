@@ -1,136 +1,183 @@
 {
-  "version": "06",
-  "default": "nature-water",
+  "version": "07",
+  "min_renderer_version": "2.0",
+  "default": "song-metal",
+  "sets": {
+    "song": {
+      "code": "A",
+      "short": "A · 宋瓷",
+      "name": "宋瓷矿石",
+      "en": "Song Mineral"
+    },
+    "tibet": {
+      "code": "B",
+      "short": "B · 唐卡",
+      "name": "藏地唐卡",
+      "en": "Tibetan Thangka"
+    },
+    "editorial": {
+      "code": "C",
+      "short": "C · 纸刊",
+      "name": "莫兰迪纸刊",
+      "en": "Morandi Print"
+    }
+  },
+  "elements": {
+    "metal": "金",
+    "wood": "木",
+    "water": "水",
+    "fire": "火",
+    "earth": "土"
+  },
+  "surfaces": {
+    "light": {
+      "page": "#f6f4ef",
+      "card": "#ffffff",
+      "ink": "#1c1917",
+      "accent_ink": "#ffffff"
+    },
+    "dark": {
+      "page": "#141311",
+      "card": "#1d1b18",
+      "ink": "#f5f2eb",
+      "accent_ink": "#f7f4ee"
+    }
+  },
   "themes": {
-    "nature-metal": {
-      "name": "雪脊银光",
-      "en": "Silver ridge",
-      "paper": "#FDFEFF",
-      "ink": "#102039",
-      "accent": "#2A5186",
-      "swatches": {
-        "雪白": "#F2F6FB",
-        "冰银": "#B0C4DA",
-        "岩蓝": "#57759B",
-        "天幕": "#122850"
-      }
+    "song-metal": {
+      "set": "song",
+      "element": "metal",
+      "name": "鎏金青铜",
+      "en": "Gilded Bronze",
+      "light": "#7D6333",
+      "dark_fill": "#856A36",
+      "dark_text": "#B89A60"
+    },
+    "song-wood": {
+      "set": "song",
+      "element": "wood",
+      "name": "竹影青苔",
+      "en": "Bamboo Moss",
+      "light": "#2F5D46",
+      "dark_fill": "#3A7156",
+      "dark_text": "#64A585"
+    },
+    "song-water": {
+      "set": "song",
+      "element": "water",
+      "name": "远山徽靛",
+      "en": "Hui Indigo",
+      "light": "#2C4E6E",
+      "dark_fill": "#3B6891",
+      "dark_text": "#6D99C1"
+    },
+    "song-fire": {
+      "set": "song",
+      "element": "fire",
+      "name": "哑光朱砂",
+      "en": "Matte Cinnabar",
+      "light": "#9B3B2E",
+      "dark_fill": "#AD4234",
+      "dark_text": "#D07C70"
+    },
+    "song-earth": {
+      "set": "song",
+      "element": "earth",
+      "name": "赭石茶棕",
+      "en": "Ochre Tea",
+      "light": "#6E4B32",
+      "dark_fill": "#8A5E3E",
+      "dark_text": "#B68866"
     },
     "tibet-metal": {
-      "name": "金顶白墙",
-      "en": "Gilded roof",
-      "paper": "#FFF6E5",
-      "ink": "#412520",
-      "accent": "#85500B",
-      "swatches": {
-        "墙白": "#F3D7B8",
-        "金顶": "#E5A661",
-        "屋红": "#974838",
-        "檐褐": "#5A201A"
-      }
-    },
-    "nature-wood": {
-      "name": "竹林透日",
-      "en": "Bamboo light",
-      "paper": "#0B3626",
-      "ink": "#F8FDEF",
-      "accent": "#C5E986",
-      "swatches": {
-        "透光": "#F6F9CF",
-        "新竹": "#B8D85B",
-        "竹青": "#479245",
-        "林荫": "#124932"
-      }
+      "set": "tibet",
+      "element": "metal",
+      "name": "佛顶暗金",
+      "en": "Temple Gold",
+      "light": "#8A5A16",
+      "dark_fill": "#96641C",
+      "dark_text": "#C29046"
     },
     "tibet-wood": {
-      "name": "青墙木窗",
-      "en": "Teal & timber",
-      "paper": "#E2F3EB",
-      "ink": "#123832",
-      "accent": "#006257",
-      "swatches": {
-        "窗光": "#6AE4D0",
-        "墙绿": "#356B58",
-        "孔雀青": "#015964",
-        "窗木": "#9F643E"
-      }
-    },
-    "nature-water": {
-      "name": "深海白浪",
-      "en": "Ocean swell",
-      "paper": "#042445",
-      "ink": "#F5FCFF",
-      "accent": "#89E2F6",
-      "swatches": {
-        "浪白": "#E9FBFF",
-        "浅潮": "#77D3E8",
-        "海蓝": "#137FAE",
-        "深靛": "#073765"
-      }
+      "set": "tibet",
+      "element": "wood",
+      "name": "藏青绿松",
+      "en": "Tibetan Turquoise",
+      "light": "#1F5E54",
+      "dark_fill": "#277568",
+      "dark_text": "#4DA899"
     },
     "tibet-water": {
-      "name": "拉萨暮云",
-      "en": "Blue hour",
-      "paper": "#20364C",
-      "ink": "#F0F4F9",
-      "accent": "#FFD596",
-      "swatches": {
-        "云杏": "#FFD596",
-        "天青": "#91BDE3",
-        "霞岩": "#77646E",
-        "山蓝": "#4D5A71"
-      }
-    },
-    "nature-fire": {
-      "name": "云海流火",
-      "en": "Sky on fire",
-      "paper": "#FFEBD8",
-      "ink": "#3C141D",
-      "accent": "#9E2030",
-      "swatches": {
-        "霞光": "#FFDBB4",
-        "云绯": "#F59672",
-        "丹红": "#BD3440",
-        "酒红": "#5B1024"
-      }
+      "set": "tibet",
+      "element": "water",
+      "name": "拉萨暮青",
+      "en": "Lhasa Dusk",
+      "light": "#34506B",
+      "dark_fill": "#466A8E",
+      "dark_text": "#7294B6"
     },
     "tibet-fire": {
-      "name": "朱墙金檐",
-      "en": "Sunlit eaves",
-      "paper": "#41172F",
-      "ink": "#FFF4E7",
-      "accent": "#EBC583",
-      "swatches": {
-        "金箔": "#FFE4AF",
-        "哑金": "#D6A15F",
-        "绸紫": "#A05A77",
-        "绛紫": "#632441"
-      }
-    },
-    "nature-earth": {
-      "name": "土林岩影",
-      "en": "Clay cliffs",
-      "paper": "#382C24",
-      "ink": "#F8EAD7",
-      "accent": "#EEC38A",
-      "swatches": {
-        "沙砾": "#DCBA88",
-        "黄土": "#BC8D64",
-        "崖壁": "#896C49",
-        "岩影": "#4D3D30"
-      }
+      "set": "tibet",
+      "element": "fire",
+      "name": "宫墙绛紫",
+      "en": "Palace Crimson",
+      "light": "#7A2E46",
+      "dark_fill": "#A13E5D",
+      "dark_text": "#C57890"
     },
     "tibet-earth": {
-      "name": "藤椅石庭",
-      "en": "Under the canopy",
-      "paper": "#F3E2C8",
-      "ink": "#40291E",
-      "accent": "#814122",
-      "swatches": {
-        "伞布": "#DAB9A8",
-        "砂石": "#B89181",
-        "藤木": "#7B4B31",
-        "檐影": "#5B2C0C"
-      }
+      "set": "tibet",
+      "element": "earth",
+      "name": "庭院藤褐",
+      "en": "Courtyard Timber",
+      "light": "#7B4326",
+      "dark_fill": "#9B5531",
+      "dark_text": "#C47F5B"
+    },
+    "editorial-metal": {
+      "set": "editorial",
+      "element": "metal",
+      "name": "铂灰银锡",
+      "en": "Pewter Silver",
+      "light": "#565E68",
+      "dark_fill": "#626B77",
+      "dark_text": "#8E98A4"
+    },
+    "editorial-wood": {
+      "set": "editorial",
+      "element": "wood",
+      "name": "鼠尾草墨",
+      "en": "Sage Ink",
+      "light": "#3F6152",
+      "dark_fill": "#4C7563",
+      "dark_text": "#709D89"
+    },
+    "editorial-water": {
+      "set": "editorial",
+      "element": "water",
+      "name": "雾海灰蓝",
+      "en": "Mist Slate",
+      "light": "#3A5F78",
+      "dark_fill": "#46718E",
+      "dark_text": "#709BB7"
+    },
+    "editorial-fire": {
+      "set": "editorial",
+      "element": "fire",
+      "name": "枯玫瑰陶",
+      "en": "Dried Rose Clay",
+      "light": "#8F4742",
+      "dark_fill": "#9E4F49",
+      "dark_text": "#C27E79"
+    },
+    "editorial-earth": {
+      "set": "editorial",
+      "element": "earth",
+      "name": "焦糖胡桃",
+      "en": "Walnut Caramel",
+      "light": "#6F533E",
+      "dark_fill": "#86644B",
+      "dark_text": "#AF8C72"
     }
   }
 }

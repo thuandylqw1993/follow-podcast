@@ -1567,33 +1567,38 @@ class V09Prd32Tests(unittest.TestCase):
             self.assertEqual(idx_after["episode_count"], 2)
 
     def test_T23_to_T27_five_element_themes_sync_rollback_a11y_and_privacy(self):
-        # T23: Verify reading-themes.json (10 Five-Element palettes) + offline HTML switching without mutating package.json
+        # T23: Verify reading-themes.json (3 sets × 5 elements = 15 mineral accents) + offline switching without mutating package.json
         ver = self.tm.verify_manifest(ROOT / "templates")
         self.assertTrue(ver["valid"])
-        self.assertEqual(ver["verified_count"], 10)
+        self.assertEqual(ver["verified_count"], 15)
+        self.assertEqual(ver["default"], "song-metal")
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             udir = root / "user"
             run_dir = root / "run-wood"
             proc = subprocess.run(
-                [sys.executable, str(PODCAST), "render", "--theme", "nature-wood", "--source", str(EX / "source.json"), "--transcript", str(EX / "transcript.md"), "--draft", str(EX / "draft-full.json"), "--out", str(run_dir)],
+                [sys.executable, str(PODCAST), "render", "--theme", "song-wood", "--source", str(EX / "source.json"), "--transcript", str(EX / "transcript.md"), "--draft", str(EX / "draft-full.json"), "--out", str(run_dir)],
                 capture_output=True, text=True, timeout=10,
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             html_wood = (run_dir / "cards.html").read_text(encoding="utf-8")
             pkg_hash_before = self.tm.sha256_file(run_dir / "package.json")
 
-            # All 10 palettes + key refined 06-draft hexes embedded for instant offline switching
-            self.assertEqual(html_wood.count('data-palette="'), 10)
-            for hex_marker in ("#FDFEFF", "#0B3626", "#042445", "#FFEBD8", "#382C24", "#FFF6E5", "#E2F3EB", "#20364C", "#41172F", "#F3E2C8"):
+            # All 3 sets (A/B/C), 5 dots, and calibrated light/dark mineral hexes embedded offline
+            self.assertIn('data-initial="song-wood" data-auto="false"', html_wood)
+            self.assertEqual(html_wood.count('<option value="'), 3)
+            self.assertEqual(html_wood.count('class="fp-dot"'), 5)
+            for hex_marker in ("#7D6333", "#856A36", "#B89A60", "#2F5D46", "#3A7156", "#8A5A16", "#A13E5D", "#565E68", "#8F4742"):
                 self.assertIn(hex_marker, html_wood)
 
-            # T26: Responsive layout, dialog picker, details disclosures, standalone digest HTML
-            self.assertIn("<dialog class=\"fp-picker\"", html_wood)
-            self.assertIn("<details", html_wood)
+            # T26: Minimal warm-paper layout, inline picker (no dialog modal), symmetric theme toggle, evidence drawer
+            self.assertNotIn("<dialog", html_wood)
+            self.assertIn("🌙 深色", html_wood)
+            self.assertIn("☀️ 浅色", html_wood)
+            self.assertIn("<details class=\"fp-sources\"", html_wood)
 
-            # Save water theme -> next digest uses tibet-water while package hash stays untouched (T23)
+            # Save water theme in Tibet set -> next digest uses tibet-water while package hash stays untouched (T23)
             self.tm.set_user_theme_preference("water", landscape="tibet", user_dir=udir)
             self.assertEqual(self.dig.load_user_config(udir)["output"]["theme"], "tibet-water")
             lib_dir = root / "lib_t23"
@@ -1603,32 +1608,32 @@ class V09Prd32Tests(unittest.TestCase):
             self.assertIn('data-initial="tibet-water"', dig_html)
             self.assertEqual(pkg_hash_before, self.tm.sha256_file(run_dir / "package.json"))
 
-            # T24: Incremental sync updates ONLY changed nature-wood palette, reuses the other 9
+            # T24: Incremental sync updates ONLY changed song-wood palette, reuses the other 14
             src_tpl = root / "remote_templates"
             src_tpl.mkdir()
             for fn in ("reading-themes.json", "reading.css", "reading-picker.html"):
                 shutil.copy2(ROOT / "templates" / fn, src_tpl / fn)
             s_init = self.tm.sync_themes(src_tpl, user_dir=udir)
             self.assertEqual(s_init["status"], "updated")
-            self.assertEqual(len(s_init["updated_palettes"]), 10)
+            self.assertEqual(len(s_init["updated_palettes"]), 15)
 
             m_doc = json.loads((src_tpl / "reading-themes.json").read_text(encoding="utf-8"))
-            m_doc["themes"]["nature-wood"]["name"] = "竹林透日 · 精调"
+            m_doc["themes"]["song-wood"]["name"] = "竹影青苔 · 精调"
             (src_tpl / "reading-themes.json").write_text(json.dumps(m_doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
             s_inc = self.tm.sync_themes(src_tpl, user_dir=udir)
             self.assertEqual(s_inc["status"], "updated")
-            self.assertEqual(s_inc["updated_palettes"], ["nature-wood"])
-            self.assertEqual(len(s_inc["reused_palettes"]), 9)
+            self.assertEqual(s_inc["updated_palettes"], ["song-wood"])
+            self.assertEqual(len(s_inc["reused_palettes"]), 14)
 
-            # T25: Corrupted contrast / incompatible min_renderer_version fall back safely; legacy user preserved
-            m_doc["themes"]["nature-wood"]["ink"] = "#0B3626"  # contrast 1:1 -> rejected
+            # T25: Corrupted dark/light contrast or incompatible min_renderer_version fall back safely; legacy user preserved
+            m_doc["themes"]["song-wood"]["dark_text"] = "#1D1B18"  # contrast 1:1 on dark card -> rejected
             (src_tpl / "reading-themes.json").write_text(json.dumps(m_doc, ensure_ascii=False, indent=2), encoding="utf-8")
             s_bad = self.tm.sync_themes(src_tpl, user_dir=udir)
             self.assertTrue(s_bad["fallback_used"])
             self.assertEqual(s_bad["fallback_source"], "previous_cache")
 
-            m_doc["themes"]["nature-wood"]["ink"] = "#F8FDEF"
+            m_doc["themes"]["song-wood"]["dark_text"] = "#64A585"
             m_doc["min_renderer_version"] = "9.9"
             (src_tpl / "reading-themes.json").write_text(json.dumps(m_doc, ensure_ascii=False, indent=2), encoding="utf-8")
             s_incompat = self.tm.sync_themes(src_tpl, user_dir=udir)
@@ -1642,7 +1647,7 @@ class V09Prd32Tests(unittest.TestCase):
                 [sys.executable, str(PODCAST), "render", "--user-dir", str(u_leg), "--source", str(EX / "source.json"), "--transcript", str(EX / "transcript.md"), "--draft", str(EX / "draft-full.json"), "--out", str(run_leg)],
                 check=True, capture_output=True, text=True, timeout=10,
             )
-            self.assertNotIn('data-palette="', (run_leg / "cards.html").read_text(encoding="utf-8"))
+            self.assertNotIn("data-set-select", (run_leg / "cards.html").read_text(encoding="utf-8"))
 
         # T27: Privacy & copyright audit on public repo library/ & templates/
         forbidden_re = re.compile(r"aryashri|shopify|<your-username>|\[Your Name|\[\[FILL|<!-- EDIT|\]\(None\)", re.IGNORECASE)

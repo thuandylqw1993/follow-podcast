@@ -53,7 +53,7 @@ python3 scripts/search_library.py search --query "Jolly logo" --format markdown
 Personal interests, scheduled weekly digests & theme manifest verification (stored strictly under `~/.follow-podcast/`, never written to `library/`):
 ```bash
 python3 scripts/digest.py profile set-interests --interests "Enterprise AI,GTM,Robotics"
-python3 scripts/digest.py subscribe configure --weekday mon --time 08:00 --window 7d --theme nature-wood
+python3 scripts/digest.py subscribe configure --weekday mon --time 08:00 --window 7d --theme song-wood
 python3 scripts/digest.py run --preview
 python3 scripts/theme_manager.py verify
 ```
@@ -92,15 +92,15 @@ python3 -m unittest discover -s tests -v
 
 Pre-rendered sample deliverables: [cards.html](examples/runs/full-r1/cards.html) (interactive bilingual cards) · [units.md](examples/runs/full-r1/units.md) · [stories.md](examples/runs/full-r1/stories.md) · [review.md](examples/runs/full-r1/review.md).
 
-## Bilingual reading
+## Minimal Bilingual Cards & Three Five-Element Accent Sets (`v0.12.0`)
 
-Open [the offline demo](examples/runs/full-r1/cards.html) in a browser. Use Contents to jump to a question or story. Choose EN for one reading column. Parallel columns align the answers and key points on wide screens, then stack each translation directly below its original on small screens. The lead question anchors each card. Read the answer, original topic labels, key points and limitations, then expand the quote. Each story opens with a five-line preview and an expandable full text. Expand Trace evidence for citations and question IDs. The page needs no remote fonts. The repository retains 18 archived episode pages. Run `python3 scripts/refresh_themes.py --out work/reader-v010` to generate current views in a new directory without editing those pages.
+Open [the offline demo](examples/runs/full-r1/cards.html) or any of the 19 ready episodes in a browser:
+- **Warm-paper editorial skeleton**: Warm paper (`#f6f4ef`) + crisp white rounded cards + charcoal serif headings (`#1c1917`), zero sidebars or modal dialogs; side-by-side bilingual cards on desktop with 1-click `中文` / `EN` focus modes.
+- **Directly expanded 5-stage stories**: Stage A question cards display core answer, key points, direct quote, and boundary note upfront; Stage B story cards pair a 5-line preview box with directly expanded color-coded 5-stage bars and a collapsible `Trace evidence` drawer at the bottom.
+- **3 Five-Element accent sets × 5 mineral dots (default `A · Song Mineral · Metal`)**: Pick between **A Song Mineral (`song-*`)**, **B Tibetan Thangka (`tibet-*`)**, and **C Morandi Print (`editorial-*`)** plus `Metal / Wood / Water / Fire / Earth` dots inline in the top-right toolbar—completely offline, persisted locally in the browser.
+- **Hue-faithful dark mode & symmetric theme toggle**: Light mode shows `🌙 深色` and Dark mode shows `☀️ 浅色`. Dark mode uses calibrated dual-token mineral colors (rich matte pill fills with `#f7f4ee` text + readable stone-lit badge/link text, WCAG AA compliant) alongside dark-calibrated 5-stage bars.
 
-## Reading themes
-
-Open the downloaded [sample HTML](examples/runs/full-r1/cards.html) in a browser and select the color strip in the toolbar. Each of the five elements has a nature palette and a Tibet-inspired palette. Preview one, apply it to this page (仅此页), save it as the browser default (设为默认), or press Esc to cancel. Switching preserves the card, language, filters, evidence and links.
-
-The default `output.theme` is `auto`. Without a saved preference, cards open in `nature-water`. Supply `--theme tibet-fire` to `render` to pin the opening palette for one export. All [ten IDs and three classic CSS presets](templates/STYLE_PRESETS.md) are available offline. Saving requires local browser storage and does not change your CLI configuration.
+The default `output.theme` is `auto` (opens on `song-metal`). Pass `--theme tibet-fire`, `--theme song-wood`, or `--theme editorial-water` to pin an opening accent (legacy `nature-*` aliases and classic CSS skins remain supported; see [templates/STYLE_PRESETS.md](templates/STYLE_PRESETS.md)).
 
 ## Card UI Customization
 

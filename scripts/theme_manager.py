@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Manage Five-Element ten-palette manifest verification, incremental sync & preferences.
+"""Manage three-set Five-Element accent manifest verification, incremental sync & preferences.
 
 Zero external dependencies (Python 3.9+ standard library only).
 
-Integrates directly with ``templates/reading-themes.json`` (5 elements × 2 landscapes:
-nature-* and tibet-*) plus legacy CSS presets (warm-editorial, ink-minimal, night-studio).
+Integrates directly with ``templates/reading-themes.json`` (3 sets × 5 elements = 15
+mineral accents: song-* [A 宋瓷], tibet-* [B 唐卡], editorial-* [C 纸刊], each with
+calibrated light, dark_fill, and dark_text tokens) plus legacy CSS presets
+(warm-editorial, ink-minimal, night-studio).
 """
 
 from __future__ import annotations
@@ -26,9 +28,20 @@ USER_DIR = Path.home() / ".follow-podcast"
 RENDERER_VERSION = "2.0"
 
 ELEMENTS: tuple[str, ...] = ("metal", "wood", "water", "fire", "earth")
-FAMILIES: tuple[str, ...] = ("nature", "tibet")
-TEN_PALETTES: tuple[str, ...] = tuple(f"{fam}-{el}" for el in ELEMENTS for fam in FAMILIES)
+PALETTE_SETS: tuple[str, ...] = ("song", "tibet", "editorial")
+FIFTEEN_PALETTES: tuple[str, ...] = tuple(f"{s}-{el}" for s in PALETTE_SETS for el in ELEMENTS)
 LEGACY_THEMES: tuple[str, ...] = ("warm-editorial", "ink-minimal", "night-studio")
+SET_ALIASES: dict[str, str] = {
+    "a": "song",
+    "song": "song",
+    "nature": "song",
+    "b": "tibet",
+    "tibet": "tibet",
+    "tibetan": "tibet",
+    "c": "editorial",
+    "editorial": "editorial",
+    "morandi": "editorial",
+}
 
 UNSAFE_CSS_RE = re.compile(
     r"(<script|</script|javascript:|@import\b|expression\s*\(|url\(\s*['\"]?(?:https?:|//))",
@@ -73,38 +86,50 @@ def verify_manifest(
     *,
     renderer_version: str = RENDERER_VERSION,
 ) -> dict[str, Any]:
-    """Validate reading-themes.json palettes, contrast ratios, optional SHA-256s & CSS safety."""
+    """Validate reading-themes.json sets, 15 palettes, light/dark contrast, checksums & CSS safety."""
     manifest_path = templates_dir / "reading-themes.json"
     if not manifest_path.exists():
         raise ValueError(f"Missing reading-themes.json in {templates_dir}")
     doc = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
-    if not isinstance(doc, dict) or not isinstance(doc.get("themes"), dict):
+    if not isinstance(doc, dict) or not isinstance(doc.get("themes"), dict) or not isinstance(doc.get("sets"), dict):
         raise ValueError("Invalid reading-themes.json schema")
     min_r = str(doc.get("min_renderer_version") or "1.0")
     if _ver_tuple(renderer_version) < _ver_tuple(min_r):
         raise ValueError(f"Renderer {renderer_version} older than required {min_r}")
 
+    sets = doc["sets"]
+    if set(sets.keys()) != set(PALETTE_SETS):
+        raise ValueError(f"Expected 3 Five-Element sets ({', '.join(PALETTE_SETS)}), got: {sorted(sets.keys())}")
+
     themes = doc["themes"]
-    required = set(TEN_PALETTES)
+    required = set(FIFTEEN_PALETTES)
     if set(themes.keys()) != required:
-        raise ValueError(f"Expected ten Five-Element palettes, got: {sorted(themes.keys())}")
+        raise ValueError(f"Expected 15 Five-Element palettes, got: {sorted(themes.keys())}")
     if doc.get("default") not in themes:
         raise ValueError(f"Invalid default theme: {doc.get('default')!r}")
 
+    surfaces = doc.get("surfaces") or {}
+    light_card = (surfaces.get("light") or {}).get("card") or "#ffffff"
+    light_ink = (surfaces.get("light") or {}).get("accent_ink") or "#ffffff"
+    dark_card = (surfaces.get("dark") or {}).get("card") or "#1d1b18"
+    dark_ink = (surfaces.get("dark") or {}).get("accent_ink") or "#f7f4ee"
+
     for key, entry in themes.items():
-        for role in ("paper", "ink", "accent"):
+        for role in ("light", "dark_fill", "dark_text"):
             col = entry.get(role) or ""
             if not re.fullmatch(r"#[0-9a-fA-F]{6}", col):
                 raise ValueError(f"Invalid color {role}={col!r} in {key}")
-        if contrast_ratio(entry["paper"], entry["ink"]) < 4.5:
-            raise ValueError(f"Insufficient text contrast in {key}")
-        if contrast_ratio(entry["paper"], entry["accent"]) < 4.5:
-            raise ValueError(f"Insufficient accent contrast in {key}")
-        swatches = entry.get("swatches") or {}
-        if len(swatches) != 4 or not all(re.fullmatch(r"#[0-9a-fA-F]{6}", str(v)) for v in swatches.values()):
-            raise ValueError(f"Invalid 4-step swatches in {key}")
+        if contrast_ratio(light_card, entry["light"]) < 4.5:
+            raise ValueError(f"Insufficient light contrast on card in {key}")
+        if contrast_ratio(light_ink, entry["light"]) < 4.5:
+            raise ValueError(f"Insufficient light pill ink contrast in {key}")
+        if contrast_ratio(dark_ink, entry["dark_fill"]) < 4.5:
+            raise ValueError(f"Insufficient dark pill ink contrast in {key}")
+        if contrast_ratio(dark_card, entry["dark_fill"]) < 2.5:
+            raise ValueError(f"Insufficient dark fill visibility on card in {key}")
+        if contrast_ratio(dark_card, entry["dark_text"]) < 4.5:
+            raise ValueError(f"Insufficient dark text contrast on card in {key}")
 
-    # Verify bundled CSS safety & optional checksums map if present
     checksums = doc.get("asset_sha256") or {}
     for rel_name, expected_sha in checksums.items():
         if Path(rel_name).name != rel_name:
@@ -130,13 +155,14 @@ def verify_manifest(
         "default": doc.get("default"),
         "templates_dir": str(templates_dir),
         "verified_count": len(themes),
+        "sets": list(PALETTE_SETS),
         "palette_hashes": palette_hashes,
         "themes": themes,
     }
 
 
 def _default_fetcher(url: str, timeout: int = 8) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "follow-podcast-theme-client/1.1"})
+    req = urllib.request.Request(url, headers={"User-Agent": "follow-podcast-theme-client/1.2"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
 
@@ -151,8 +177,9 @@ def sync_themes(
     """Incrementally sync changed palettes/assets into <user_dir>/themes-cache/.
 
     Tracks per-palette hashes so only changed themes are reported updated;
-    validates full manifest, contrast, checksums, and CSS safety in staging before
-    atomic swap. Any error falls back to previous valid cache or bundled templates.
+    validates full manifest, light/dark contrast, checksums, and CSS safety in
+    staging before atomic swap. Any error falls back to previous valid cache or
+    bundled templates.
     """
     udir = user_dir if user_dir is not None else USER_DIR
     cache_dir = udir / "themes-cache"
@@ -178,7 +205,7 @@ def sync_themes(
                 old_hashes = {}
 
         manifest_bytes = load_asset("reading-themes.json")
-        remote_doc = json.loads(manifest_bytes.decode("utf-8-sig"))
+        json.loads(manifest_bytes.decode("utf-8-sig"))
 
         cache_dir.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=cache_dir.parent) as tmp:
@@ -241,13 +268,15 @@ def sync_themes(
 
 def resolve_theme_name(theme: str, landscape: str | None = None) -> str:
     t = theme.strip().lower()
-    if t == "auto" or t in TEN_PALETTES or t in LEGACY_THEMES:
+    if t == "auto" or t in FIFTEEN_PALETTES or t in LEGACY_THEMES:
         return t
+    if t.startswith("nature-") and t[len("nature-"):] in ELEMENTS:
+        return "song-" + t[len("nature-"):]
     if t in ELEMENTS:
-        fam = "tibet" if (landscape or "").strip().lower() in ("tibet", "tibetan") else "nature"
+        fam = SET_ALIASES.get((landscape or "").strip().lower(), "song")
         return f"{fam}-{t}"
     raise ValueError(
-        f"Unsupported theme {theme!r}. Use auto, one of {', '.join(TEN_PALETTES)}, "
+        f"Unsupported theme {theme!r}. Use auto, one of {', '.join(FIFTEEN_PALETTES)}, "
         f"element shorthand ({', '.join(ELEMENTS)}), or legacy ({', '.join(LEGACY_THEMES)})."
     )
 
@@ -277,7 +306,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
 
-    p_ver = sub.add_parser("verify", help="Verify reading-themes.json contrast, schema & CSS safety")
+    p_ver = sub.add_parser("verify", help="Verify reading-themes.json light/dark contrast, schema & CSS safety")
     p_ver.add_argument("--dir", default=str(BUNDLED_TEMPLATES_DIR))
     p_ver.add_argument("--renderer-version", default=RENDERER_VERSION)
 
@@ -288,7 +317,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_set = sub.add_parser("set", help="Save user default theme in ~/.follow-podcast/config.json")
     p_set.add_argument("--theme", required=True)
-    p_set.add_argument("--landscape", choices=("nature", "tibet", "tibetan"))
+    p_set.add_argument("--landscape", choices=("song", "tibet", "tibetan", "editorial", "nature"))
     p_set.add_argument("--user-dir")
 
     args = parser.parse_args(argv)

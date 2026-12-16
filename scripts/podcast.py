@@ -210,35 +210,54 @@ def resolve_templates(user_dir: Path | None = None) -> list[dict[str, Any]]:
     return resolved
 
 
-# The packaged manifest is the single source for the swatches and reading colors.
+# The packaged manifest is the single source for the three Five-Element accent sets
+# (A Song Mineral / B Tibetan Thangka / C Morandi Print) and calibrated dark tokens.
 # A generated page contains only CSS and static controls, no external assets.
 READING_THEMES = SKILL_ROOT / "templates" / "reading-themes.json"
 ELEMENTS = {"metal": "金", "wood": "木", "water": "水", "fire": "火", "earth": "土"}
-FAMILIES = {"nature": "自然五行", "tibet": "松赞 · 藏地"}
+PALETTE_SETS = {"song": "A · 宋瓷", "tibet": "B · 唐卡", "editorial": "C · 纸刊"}
+LEGACY_FAMILY_ALIASES = {"nature": "song"}
 
 
-def reading_themes() -> dict[str, Any]:
-    manifest = load_json(READING_THEMES)
+def _hex_rgba(hex_color: str, alpha: float) -> str:
+    h = hex_color.lstrip("#")
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    return f"rgba({r}, {g}, {b}, {alpha:.2f})"
+
+
+def _normalize_palette_key(name: str) -> str:
+    low = (name or "").strip().lower()
+    for old, new in LEGACY_FAMILY_ALIASES.items():
+        if low.startswith(old + "-"):
+            return new + low[len(old):]
+    return low
+
+
+def reading_themes(manifest_path: Path | None = None) -> dict[str, Any]:
+    manifest = load_json(manifest_path or READING_THEMES)
     themes = manifest["themes"]
-    required = {f"{family}-{element}" for element in ELEMENTS for family in FAMILIES}
-    check(set(themes) == required and manifest["default"] in themes, "Invalid reading themes")
+    sets = manifest["sets"]
+    required_sets = set(PALETTE_SETS)
+    required_keys = {f"{s}-{e}" for s in PALETTE_SETS for e in ELEMENTS}
+    check(set(sets) == required_sets, "Invalid reading theme sets")
+    check(set(themes) == required_keys and manifest["default"] in themes, "Invalid reading themes")
     for key, theme in themes.items():
-        check(text(theme["name"]) and text(theme["en"]), f"Invalid label for {key}")
-        colors = [theme[role] for role in ("paper", "ink", "accent")]
-        colors.extend(theme["swatches"].values())
-        check(len(colors) == 7 and all(re.fullmatch(r"#[a-fA-F0-9]{6}", c) for c in colors),
+        check(text(theme.get("name")) and text(theme.get("en")), f"Invalid label for {key}")
+        colors = [theme.get(role, "") for role in ("light", "dark_fill", "dark_text")]
+        check(all(re.fullmatch(r"#[a-fA-F0-9]{6}", str(c)) for c in colors),
               f"Invalid reading colors for {key}")
     return manifest
 
 
 def reading_ui(requested: str, user_dir: Path | None = None) -> tuple[str, str]:
-    """Return CSS and an offline picker, preserving explicitly selected CSS skins."""
+    """Return CSS and inline 3-set Five-Element dot picker + symmetric dark/light toggle."""
     legacy_button = (
         '<div class="fp-btn-group">'
-        '<button class="fp-btn" type="button" data-theme-toggle aria-label="Toggle color theme">🌓 主题</button>'
+        '<button class="fp-btn" type="button" data-theme-toggle aria-pressed="false" '
+        'aria-label="切换至深色主题" title="切换至深色主题">🌙 深色</button>'
         '</div>'
     )
-    # Keep CSS overrides independent of the bundled palettes.
+    # Keep classic/custom CSS overrides independent of the Five-Element accent picker.
     if requested != "auto":
         override = _read_theme_css(requested, user_dir=user_dir)
         if override:
@@ -253,37 +272,77 @@ def reading_ui(requested: str, user_dir: Path | None = None) -> tuple[str, str]:
         import warnings
         warnings.warn(f"Reading themes unavailable ({error}). Using warm-editorial.")
         return _read_theme_css("warm-editorial", user_dir=user_dir), legacy_button
-    themes = manifest["themes"]
-    initial = manifest["default"] if requested == "auto" else requested
-    check(initial in themes, f"Unknown theme {requested!r}. Run podcast.py templates for available names.")
 
-    rules = []
-    options = []
-    for element, glyph in ELEMENTS.items():
-        options.append(f'<span class="fp-element">{glyph}</span>')
-        for family, label in FAMILIES.items():
-            key = f"{family}-{element}"
+    themes = manifest["themes"]
+    sets = manifest["sets"]
+    initial = manifest["default"] if requested == "auto" else _normalize_palette_key(requested)
+    check(initial in themes, f"Unknown theme {requested!r}. Run podcast.py templates for available names.")
+    init_set, init_el = initial.split("-", 1)
+
+    rules: list[str] = []
+    # 1) Pure-CSS dot colors for each set in both light and dark modes (zero hue distortion).
+    for set_key in PALETTE_SETS:
+        light_dots = "".join(
+            f"--dot-{el}:{themes[f'{set_key}-{el}']['light']};" for el in ELEMENTS
+        )
+        dark_dots = "".join(
+            f"--dot-{el}:{themes[f'{set_key}-{el}']['dark_fill']};" for el in ELEMENTS
+        )
+        fb_l = "html:root:not([data-palette-set])," if set_key == init_set else ""
+        fb_d = 'html:root[data-theme="dark"]:not([data-palette-set]),' if set_key == init_set else ""
+        rules.append(f'{fb_l}html:root[data-palette-set="{set_key}"]{{{light_dots}}}')
+        rules.append(f'{fb_d}html:root[data-theme="dark"][data-palette-set="{set_key}"]{{{dark_dots}}}')
+
+    # 2) Per-palette light & dark dual-token accent rules (fill + text + soft tint).
+    for set_key in PALETTE_SETS:
+        for el in ELEMENTS:
+            key = f"{set_key}-{el}"
             item = themes[key]
-            name = _esc(item["name"])
-            swatches = "".join(
-                f'<i style="background:{color}" title="{_esc(tag)} {color}"></i>'
-                for tag, color in item["swatches"].items()
+            l_col = item["light"]
+            df_col = item["dark_fill"]
+            dt_col = item["dark_text"]
+            l_vars = (
+                f"--accent:{l_col};--accent-text:{l_col};"
+                f"--accent-soft:{_hex_rgba(l_col, 0.10)};"
+                f"--accent-border:{_hex_rgba(l_col, 0.22)};"
+                f"--accent-ink:#ffffff;"
             )
-            variables = (
-                f'--paper:{item["paper"]};--ink:{item["ink"]};--tone:{item["accent"]};'
+            d_vars = (
+                f"--accent:{df_col};--accent-text:{dt_col};"
+                f"--accent-soft:{_hex_rgba(df_col, 0.22)};"
+                f"--accent-border:{_hex_rgba(df_col, 0.42)};"
+                f"--accent-ink:#f7f4ee;"
             )
-            # Leave a usable initial palette even when scripts or storage are blocked.
-            fallback = "html:root:not([data-reading])," if key == initial else ""
-            rules.append(f'{fallback}html:root[data-reading="{key}"]{{{variables}}}')
-            options.append(
-                f'<button type="button" data-palette="{key}" style="{variables}" '
-                f'aria-label="{label} · {glyph} · {name} / {_esc(item["en"])}" '
-                f'aria-pressed="{str(key == initial).lower()}">'
-                f'<span>{name}</span><span class="fp-ramp" aria-hidden="true">{swatches}</span></button>'
-            )
-    picker = (picker.replace("{{INITIAL}}", initial)
-              .replace("{{AUTO}}", str(requested == "auto").lower())
-              .replace("{{OPTIONS}}", "".join(options)))
+            fb_l = "html:root:not([data-reading])," if key == initial else ""
+            fb_d = 'html:root[data-theme="dark"]:not([data-reading]),' if key == initial else ""
+            rules.append(f'{fb_l}html:root[data-reading="{key}"]{{{l_vars}}}')
+            rules.append(f'{fb_d}html:root[data-theme="dark"][data-reading="{key}"]{{{d_vars}}}')
+
+    set_options = "".join(
+        f'<option value="{sk}"{" selected" if sk == init_set else ""}>'
+        f'{_esc(sets[sk]["short"])}</option>'
+        for sk in PALETTE_SETS
+    )
+    dot_buttons = []
+    for el, glyph in ELEMENTS.items():
+        init_item = themes[f"{init_set}-{el}"]
+        init_label = f"{sets[init_set]['short']} · {glyph} {init_item['name']}"
+        label_attrs = "".join(
+            f' data-label-{sk}="{_esc(sets[sk]["short"] + " · " + glyph + " " + themes[f"{sk}-{el}"]["name"])}"'
+            for sk in PALETTE_SETS
+        )
+        dot_buttons.append(
+            f'<button type="button" class="fp-dot" data-element="{el}"{label_attrs} '
+            f'title="{_esc(init_label)}" aria-label="{_esc(init_label)}" '
+            f'aria-pressed="{str(el == init_el).lower()}"></button>'
+        )
+
+    picker = (
+        picker.replace("{{INITIAL}}", initial)
+        .replace("{{AUTO}}", str(requested == "auto").lower())
+        .replace("{{SET_OPTIONS}}", set_options)
+        .replace("{{DOT_BUTTONS}}", "".join(dot_buttons))
+    )
     return "\n" + "\n".join(rules) + "\n" + css, picker
 
 
@@ -1161,9 +1220,9 @@ def render_cards_html(
         if has_both_stages:
             stage_group = (
                 '<div class="fp-btn-group" role="group" aria-label="Stage filter">'
-                '<button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部</button>'
-                '<button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">问题卡</button>'
-                '<button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">故事卡</button>'
+                '<button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button>'
+                '<button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button>'
+                '<button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button>'
                 "</div>"
             )
         all_locales = {c["locale"] for c in q_cards} | {s["locale"] for s in n_cards}
@@ -1171,7 +1230,7 @@ def render_cards_html(
         if len(all_locales) > 1:
             locale_group = (
                 '<div class="fp-btn-group" role="group" aria-label="Language filter">'
-                '<button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true" aria-label="双语对照 / Bilingual">双语</button>'
+                '<button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true" aria-label="双语对照 / Bilingual">双语对照</button>'
                 '<button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button>'
                 '<button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button>'
                 "</div>"
@@ -1183,7 +1242,7 @@ def render_cards_html(
             "</nav>"
         )
 
-        # Stage B rendered cleanly in its own section; Stage A follows episode order.
+        # Stage A: Question Unit Cards (clean warm-paper editorial cards)
         if q_cards:
             grouped_q: dict[tuple[int, str], list[dict[str, Any]]] = {}
             for c in sorted(q_cards, key=lambda x: (x["episode_order"], _locale_rank(x["locale"]))):
@@ -1192,6 +1251,7 @@ def render_cards_html(
             for seq, group in enumerate(grouped_q.values(), 1):
                 cards_html: list[str] = []
                 for c in group:
+                    loc = c["locale"]
                     lo, hi = c["paragraph_range"]
                     loc_label = f"P{lo}–P{hi}" + (f" · {c['time_range']}" if c.get("time_range") else "")
                     if include_jump and web_url(c.get("jump_url")):
@@ -1200,11 +1260,16 @@ def render_cards_html(
                             f'target="_blank" rel="noopener noreferrer">▶ {_esc(loc_label)}</a>'
                         )
                     else:
-                        loc_pill = f'<span class="fp-pill fp-pill--mono">{_esc(loc_label)}</span>'
+                        loc_pill = f'<span class="fp-pill fp-pill--jump">{_esc(loc_label)}</span>'
                     pot = c["narrative_potential"]
-                    tags = c["topic_tags"]
+                    pot_txt = (
+                        {"high": "高潜力", "medium": "中潜力", "low": "低潜力"}[pot]
+                        if loc == "zh"
+                        else f"potential: {pot}"
+                    )
+                    tags_html = "".join(f'<span class="fp-pill">{_esc(t)}</span>' for t in c["topic_tags"])
                     pts_html = "".join(
-                        f'<li>{_emphasize(pt["point"], tags)}'
+                        f'<li>{_esc(pt["point"])}'
                         f'<span class="fp-claim-tag">({_esc(", ".join(pt["claim_ids"]))})</span></li>'
                         for pt in c["discussion_points"]
                     )
@@ -1223,13 +1288,9 @@ def render_cards_html(
                         if kq.get("translation")
                         else ""
                     )
-                    ans_lbl = "核心回应" if c["locale"] == "zh" else "Core Answer"
-                    bnd_lbl = "结论边界" if c["locale"] == "zh" else "Boundary"
-                    loc = c["locale"]
-                    quote_label = "核对原话" if loc == "zh" else "Check the quote"
-                    points_lbl = "讨论要点" if loc == "zh" else "Key points"
-                    pot_label = ("叙事潜力 · " + {"high": "高", "medium": "中", "low": "低"}[pot]
-                                 if loc == "zh" else f"Narrative potential · {pot}")
+                    ans_lbl = "核心回应" if loc == "zh" else "Core Answer"
+                    bnd_lbl = "结论边界" if loc == "zh" else "Boundary"
+                    copy_lbl = "📋 复制" if loc == "zh" else "📋 Copy"
                     copy_lines = [
                         f"Q{c['episode_order']} · {c['question']}",
                         f"{ans_lbl}：{c['core_answer']}",
@@ -1240,30 +1301,30 @@ def render_cards_html(
                     ]
                     cards_html.append(
                         f'<article class="fp-card" data-locale="{_esc(loc)}" lang="{_esc(loc)}" data-copy-text="{_esc(chr(10).join(copy_lines))}">'
-                        f'<div class="fp-opening"><div class="fp-card-top">'
-                        f'<span class="fp-number">Q{c["episode_order"]:02d} · {_esc(loc.upper())}</span>'
-                        f'{loc_pill}{_copy_button(loc)}</div>'
-                        f'<h3 class="fp-card-title">{_question_heading(c["question"])}</h3></div>'
-                        f'<div class="fp-answer"><h4>{ans_lbl}</h4>'
-                        f'<p>{_emphasize(c["core_answer"], tags)}</p>{_keywords(tags, loc)}</div>'
-                        f'<div class="fp-detail"><h4>{points_lbl}</h4>'
+                        f'<div class="fp-card-top">'
+                        f'<span class="fp-pill fp-pill--mono">Q{c["episode_order"]} · {_esc(loc.upper())}</span>'
+                        f'<span class="fp-pill fp-pill--{_esc(pot)}">{_esc(pot_txt)}</span>'
+                        f'{loc_pill}{tags_html}'
+                        f'<button class="fp-copy-btn" type="button" data-copy-card>{copy_lbl}</button>'
+                        f"</div>"
+                        f'<h3 class="fp-card-title">{_question_heading(c["question"])}</h3>'
+                        f'<p class="fp-answer"><strong>{ans_lbl}：</strong>{_esc(c["core_answer"])}</p>'
                         f'<ul class="fp-points">{pts_html}</ul>'
-                        f'<div class="fp-boundary"><h4>{bnd_lbl}</h4><p>{_esc(c["boundary_note"])}</p></div>'
-                        f'<details class="fp-context"><summary>{quote_label} · {_esc(kq_loc)}</summary>'
                         f'<blockquote class="fp-quote">“{_esc(kq["excerpt"])}”{trans_html}'
                         f'<cite class="fp-quote-cite">— {_esc(kq["speaker"])} ({kq_loc_html})</cite></blockquote>'
-                        f'<span class="fp-potential">{_esc(pot_label)}</span></details></div>'
+                        f'<p class="fp-boundary"><strong>{bnd_lbl}：</strong>{_esc(c["boundary_note"])}</p>'
                         f"</article>"
                     )
-                pairs_html.append(f'<div class="fp-pair" tabindex="-1" id="q-{seq}">{"".join(cards_html)}</div>')
+                pairs_html.append(f'<div class="fp-pair" id="q-{seq}">{"".join(cards_html)}</div>')
             sections.append(
                 '<section class="fp-section" data-stage-section="a">'
-                f'<h2 class="fp-section-title"><span>问题卡</span>'
-                f'<span lang="en">Questions</span><small>{len(grouped_q):02d}</small></h2>'
+                f'<h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>'
+                f'讨论问题单元卡 / Question Unit Cards ({len(grouped_q)})</h2>'
                 f'{"".join(pairs_html)}'
                 "</section>"
             )
 
+        # Stage B: 5-Stage Narrative Story Cards (directly expanded colored bars + bottom evidence drawer)
         if n_cards:
             series = package.get("series")
             grouped_n: dict[tuple[int, str], list[dict[str, Any]]] = {}
@@ -1278,24 +1339,34 @@ def render_cards_html(
                     if series:
                         provenance.append(_esc(series["series_title"]))
                     for qref in s.get("source_question_ids") or []:
-                        provenance.append(f'← {_esc(qref)}')
-                    source_notes = '<br>'.join(provenance)
+                        provenance.append(f"← {_esc(qref)}")
+                    source_notes = "<br>".join(provenance)
                     tags = s.get("topic_tags") or []
-                    body_label = "展开五段正文" if loc == "zh" else "Full story"
-                    preview_label = "故事提要" if loc == "zh" else "Story at a glance"
+                    used_ids = list(dict.fromkeys(i for p in s["stages"] for i in p["claim_ids"]))
+                    first_row = rows.get(by_id[used_ids[0]]["paragraph"], {}) if used_ids and used_ids[0] in by_id else {}
+                    first_clock = first_row.get("time") or format_short_clock(first_row.get("start_sec"))
+                    s_badge_txt = f"S{s['series_order']} · {first_clock}" if first_clock else f"S{s['series_order']} · r{s['revision']}"
+                    if include_jump and web_url(first_row.get("jump_url")):
+                        s_badge_html = (
+                            f'<a class="fp-pill fp-pill--jump" href="{_safe_href(first_row["jump_url"])}" '
+                            f'target="_blank" rel="noopener noreferrer">▶ {_esc(s_badge_txt)}</a>'
+                        )
+                    else:
+                        s_badge_html = f'<span class="fp-pill fp-pill--jump">{_esc(s_badge_txt)}</span>'
+                    tags_html = "".join(f'<span class="fp-pill">{_esc(t)}</span>' for t in tags)
+
                     prev_rows = "".join(
-                        f'<p class="fp-preview-row"><strong>{_esc(lbl)}</strong> <span>{_esc(part["preview"])}</span></p>'
+                        f'<p class="fp-preview-row"><strong>{_esc(lbl)}</strong> {_esc(part["preview"])}</p>'
                         for lbl, part in zip(LABELS[loc], s["stages"])
                     )
                     stage_rows = "".join(
                         f'<div class="fp-stage" data-stage="{_esc(part["stage"])}">'
                         f'<span class="fp-stage-label">{_esc(lbl)}</span>'
                         f'<span class="fp-claim-tag">{_esc(", ".join(part["claim_ids"]))}</span>'
-                        f'<p class="fp-stage-body">{_emphasize(part["body"], tags)}</p>'
+                        f'<p class="fp-stage-body">{_esc(part["body"])}</p>'
                         f"</div>"
                         for lbl, part in zip(LABELS[loc], s["stages"])
                     )
-                    used_ids = list(dict.fromkeys(i for p in s["stages"] for i in p["claim_ids"]))
                     trace_items = []
                     for cid in used_ids:
                         cl = by_id[cid]
@@ -1317,6 +1388,7 @@ def render_cards_html(
                         if loc == "zh"
                         else f"Trace evidence ({len(used_ids)} claims)"
                     )
+                    copy_lbl = "📋 复制" if loc == "zh" else "📋 Copy"
                     copy_lines = [
                         s["editorial_title"],
                         s["core_question"],
@@ -1327,26 +1399,23 @@ def render_cards_html(
                     ]
                     cards_html.append(
                         f'<article class="fp-card" data-locale="{_esc(loc)}" lang="{_esc(loc)}" data-copy-text="{_esc(chr(10).join(copy_lines))}">'
-                        f'<div class="fp-opening"><div class="fp-card-top">'
-                        f'<span class="fp-number">S{s["series_order"]:02d} · {_esc(loc.upper())}</span>'
-                        f'<span class="fp-pill">r{s["revision"]}</span>{_copy_button(loc)}</div>'
+                        f'<div class="fp-card-top">{s_badge_html}{tags_html}'
+                        f'<button class="fp-copy-btn" type="button" data-copy-card>{copy_lbl}</button></div>'
                         f'<h3 class="fp-card-title">{_esc(s["editorial_title"])}</h3>'
                         f'<p class="fp-core-q">{_esc(s["core_question"])}</p>'
-                        f'{_keywords(tags, loc)}</div>'
-                        f'<div class="fp-preview-box"><h4>{preview_label}</h4>{prev_rows}</div>'
-                        f'<div class="fp-detail"><details class="fp-longform"><summary>{body_label}</summary>'
-                        f'<div class="fp-stages">{stage_rows}</div></details>'
+                        f'<div class="fp-preview-box">{prev_rows}</div>'
+                        f'<div class="fp-stages">{stage_rows}</div>'
                         f'<details class="fp-sources"><summary>{src_summary}</summary>'
                         f'<p style="margin:6px 0 4px;">{_esc(clock_note)}</p>'
                         f'<ul>{"".join(trace_items)}</ul>'
-                        f'<div class="fp-provenance">{source_notes}</div></details></div>'
+                        f'<div class="fp-provenance">{source_notes}</div></details>'
                         f"</article>"
                     )
-                pairs_html.append(f'<div class="fp-pair" tabindex="-1" id="s-{seq}">{"".join(cards_html)}</div>')
+                pairs_html.append(f'<div class="fp-pair" id="s-{seq}">{"".join(cards_html)}</div>')
             sections.append(
                 '<section class="fp-section" data-stage-section="b">'
-                f'<h2 class="fp-section-title"><span>故事卡</span>'
-                f'<span lang="en">Stories</span><small>{len(grouped_n):02d}</small></h2>'
+                f'<h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>'
+                f'五段叙事故事卡 / 5-Stage Narrative Cards ({len(grouped_n)})</h2>'
                 f'{"".join(pairs_html)}'
                 "</section>"
             )
@@ -1804,7 +1873,7 @@ def main(argv: list[str] | None = None) -> int:
         if command == "render":
             p.add_argument("--draft", help="Path to Agent-authored draft.json")
             p.add_argument("--out", required=True, help="New output revision directory")
-            p.add_argument("--theme", help="HTML theme: auto (saved choice or nature-water), nature-wood, tibet-fire, or a CSS preset. See templates.")
+            p.add_argument("--theme", help="HTML theme: auto (default song-metal), song-*, tibet-*, editorial-*, or legacy CSS preset. See templates.")
             p.add_argument("--no-html", action="store_true", help="Skip generating cards.html preview")
             p.add_argument("--user-dir", help="Override ~/.follow-podcast directory for config/templates")
 
