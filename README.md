@@ -144,14 +144,26 @@ python3 -m unittest discover -s tests -v
 | `package.json` | 完整结构化数据，含两类卡片与 `claims` 的双向引用 |
 | `run.json` | 审读范围、SHA-256 指纹、VTT 清洗状态、计数、配置上限与校验结果 |
 
+## 中英双语阅读 · v0.10.0
+
+用浏览器打开 [演示故事卡](examples/runs/full-r1/cards.html)，从「本期目录」跳到指定问题。在宽屏上，左右两列的核心回应与要点分别对齐。窄屏按同一问题先中文、后英文排列。选「中文」或「EN」可以连续阅读单一语言。
+
+问题卡先看主问题和核心回应，再读关键词、要点及适用边界。点「核对原话」查看带位置的短引文。故事卡先读五行提要，按需展开五段正文。打开末尾的「查看原文溯源」可核对证据、系列与关联问题编号。字号、行距和离线字体见[排版说明](templates/README.md#双语排版)。
+
+GitHub 保留 18 期旧版节目页。运行下列命令在新目录阅读新版，原始页面和数据保持不动。替换命令末尾的路径可另存一份。
+
+```bash
+python3 scripts/refresh_themes.py --out work/reader-v010
+```
+
 ## 五行阅读主题
 
 打开随包的 [演示故事卡](examples/runs/full-r1/cards.html)，点击工具栏中的色条。在金、木、水、火、土五行中，各有一套自然色与一套藏地色。点「仅此页」试读，点「设为默认」记住偏好，按 Esc 撤销。首次使用为自然·水「深海白浪」。
 
 - 口头指定「这次用自然·火」或「以后默认藏地·火」。命令行可在 `render` 后加 `--theme nature-fire` 或 `--theme tibet-fire`。
 - 已有的三套 CSS 皮肤和个人覆盖仍可用。切换配色保留语言、阶段、原文、证据和回听位置。详见[十套主题与兼容说明](templates/STYLE_PRESETS.md)。
-- **一键复制**：`cards.html` 每张卡片右上角内置「📋 复制」纯文本按钮，可直接粘贴到微信、飞书或 Notion。
-- **[templates/card-theme.css](templates/card-theme.css)** & **[templates/card-shell.html](templates/card-shell.html)**：基础布局、五段色条与 Logo/页脚插槽；复制到 `~/.follow-podcast/templates/` 即可安全覆盖，升级不丢（运行 `python3 scripts/podcast.py templates` 查看生效路径与全部主题）。
+- **一键复制**：`cards.html` 每张卡片右上角内置「复制」纯文本按钮，可直接粘贴到微信、飞书或 Notion。
+- **[templates/card-theme.css](templates/card-theme.css)** & **[templates/card-shell.html](templates/card-shell.html)**：基础布局、目录与 Logo/页脚插槽；复制到 `~/.follow-podcast/templates/` 即可安全覆盖，升级不丢（运行 `python3 scripts/podcast.py templates` 查看生效路径与全部主题）。
 
 ## 配置与自定义 Prompt
 

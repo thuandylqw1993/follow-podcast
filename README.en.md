@@ -83,6 +83,10 @@ python3 -m unittest discover -s tests -v
 
 Pre-rendered sample deliverables: [cards.html](examples/runs/full-r1/cards.html) (interactive bilingual cards) · [units.md](examples/runs/full-r1/units.md) · [stories.md](examples/runs/full-r1/stories.md) · [review.md](examples/runs/full-r1/review.md).
 
+## Bilingual reading
+
+Open [the offline demo](examples/runs/full-r1/cards.html) in a browser. Use Contents to jump to a question or story. Choose EN for one reading column. Parallel columns align the answers and key points on wide screens, then stack each translation directly below its original on small screens. The lead question anchors each card. Read the answer, original topic labels, key points and limitations, then expand the quote. Each story opens with a five-line preview and an expandable full text. Expand Trace evidence for citations and question IDs. The page needs no remote fonts. The repository retains 18 archived episode pages. Run `python3 scripts/refresh_themes.py --out work/reader-v010` to generate current views in a new directory without editing those pages.
+
 ## Reading themes
 
 Open the downloaded [sample HTML](examples/runs/full-r1/cards.html) in a browser and select the color strip in the toolbar. Each of the five elements has a nature palette and a Tibet-inspired palette. Preview one, apply it to this page (仅此页), save it as the browser default (设为默认), or press Esc to cancel. Switching preserves the card, language, filters, evidence and links.

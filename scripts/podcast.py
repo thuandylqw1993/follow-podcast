@@ -1068,6 +1068,45 @@ def _locale_rank(loc: str) -> int:
 # 页面头部/页脚/Logo 插槽请优先改 templates/card-shell.html；
 # 仅当你需要调整单张卡片内部的 HTML 标签顺序时，再修改下面这个函数。
 # =============================================================================
+def _emphasize(value: str, tags: list[str]) -> str:
+    """Emphasize an authored lead-in or the first literal topic, never a paraphrase."""
+    # Do not treat timestamps or URL schemes as section labels.
+    lead = re.match(r"([^。！？；.!?;：:\n]{2,24})(?:：|: )", value)
+    if lead and not lead[1].isdigit():
+        return f"<strong>{_esc(lead[1])}</strong>" + _esc(value[len(lead[1]):])
+    words = sorted({t.strip() for t in tags if 2 <= len(t.strip()) <= 28}, key=len, reverse=True)
+    if words:
+        pattern = r"(?<![a-zA-Z0-9])(?:" + "|".join(map(re.escape, words)) + r")(?![a-zA-Z0-9])"
+        match = re.search(pattern, value, re.I)
+        if match:
+            return (_esc(value[:match.start()]) + f"<strong>{_esc(match[0])}</strong>"
+                    + _esc(value[match.end():]))
+    return _esc(value)
+
+
+def _keywords(tags: list[str], locale: str) -> str:
+    if not tags:
+        return ""
+    label = "关键词" if locale == "zh" else "Keywords"
+    terms = "".join(f"<li>{_esc(tag)}</li>" for tag in tags)
+    return (f'<div class="fp-keywords"><span>{label}</span>'
+            f'<ul aria-label="{label}">{terms}</ul></div>')
+
+
+def _question_heading(value: str) -> str:
+    """Give a follow-up question less visual weight without dropping source text."""
+    first = re.match(r"^(.+?(?:？|[?](?=\s)))(.+[？?]\s*)$", value)
+    if first and len(first[1].strip()) >= 4 and len(first[2].strip()) >= 4:
+        return _esc(first[1]) + f'<span class="fp-followup">{_esc(first[2])}</span>'
+    return _esc(value)
+
+
+def _copy_button(locale: str) -> str:
+    label = "复制" if locale == "zh" else "Copy"
+    return ('<button class="fp-copy-btn" type="button" data-copy-card>'
+            '<span aria-live="polite">' + label + '</span></button>')
+
+
 def render_cards_html(
     package: dict[str, Any],
     rows: dict[str, dict[str, Any]],
@@ -1122,9 +1161,9 @@ def render_cards_html(
         if has_both_stages:
             stage_group = (
                 '<div class="fp-btn-group" role="group" aria-label="Stage filter">'
-                '<button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button>'
-                '<button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button>'
-                '<button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button>'
+                '<button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部</button>'
+                '<button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">问题卡</button>'
+                '<button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">故事卡</button>'
                 "</div>"
             )
         all_locales = {c["locale"] for c in q_cards} | {s["locale"] for s in n_cards}
@@ -1132,14 +1171,14 @@ def render_cards_html(
         if len(all_locales) > 1:
             locale_group = (
                 '<div class="fp-btn-group" role="group" aria-label="Language filter">'
-                '<button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button>'
+                '<button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true" aria-label="双语对照 / Bilingual">双语</button>'
                 '<button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button>'
                 '<button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button>'
                 "</div>"
             )
         toolbar_html = (
             '<nav class="fp-toolbar" aria-label="Card view controls">'
-            f'<div style="display:flex;flex-wrap:wrap;gap:8px;">{stage_group}{locale_group}</div>'
+            f'<div class="fp-filters">{stage_group}{locale_group}</div>'
             f"{theme_control}"
             "</nav>"
         )
@@ -1150,7 +1189,7 @@ def render_cards_html(
             for c in sorted(q_cards, key=lambda x: (x["episode_order"], _locale_rank(x["locale"]))):
                 grouped_q.setdefault((c["episode_order"], c["card_id"]), []).append(c)
             pairs_html: list[str] = []
-            for (_order, _qid), group in grouped_q.items():
+            for seq, group in enumerate(grouped_q.values(), 1):
                 cards_html: list[str] = []
                 for c in group:
                     lo, hi = c["paragraph_range"]
@@ -1163,9 +1202,9 @@ def render_cards_html(
                     else:
                         loc_pill = f'<span class="fp-pill fp-pill--mono">{_esc(loc_label)}</span>'
                     pot = c["narrative_potential"]
-                    tags_html = "".join(f'<span class="fp-pill">{_esc(t)}</span>' for t in c["topic_tags"])
+                    tags = c["topic_tags"]
                     pts_html = "".join(
-                        f'<li>{_esc(pt["point"])}'
+                        f'<li>{_emphasize(pt["point"], tags)}'
                         f'<span class="fp-claim-tag">({_esc(", ".join(pt["claim_ids"]))})</span></li>'
                         for pt in c["discussion_points"]
                     )
@@ -1186,7 +1225,11 @@ def render_cards_html(
                     )
                     ans_lbl = "核心回应" if c["locale"] == "zh" else "Core Answer"
                     bnd_lbl = "结论边界" if c["locale"] == "zh" else "Boundary"
-                    copy_lbl = "📋 复制" if c["locale"] == "zh" else "📋 Copy"
+                    loc = c["locale"]
+                    quote_label = "核对原话" if loc == "zh" else "Check the quote"
+                    points_lbl = "讨论要点" if loc == "zh" else "Key points"
+                    pot_label = ("叙事潜力 · " + {"high": "高", "medium": "中", "low": "低"}[pot]
+                                 if loc == "zh" else f"Narrative potential · {pot}")
                     copy_lines = [
                         f"Q{c['episode_order']} · {c['question']}",
                         f"{ans_lbl}：{c['core_answer']}",
@@ -1196,26 +1239,27 @@ def render_cards_html(
                         f"Source: {c.get('jump_url') or source.get('source_url') or ''}",
                     ]
                     cards_html.append(
-                        f'<article class="fp-card" data-locale="{_esc(c["locale"])}" data-copy-text="{_esc(chr(10).join(copy_lines))}">'
-                        f'<div class="fp-card-top">'
-                        f'<span class="fp-pill fp-pill--mono">Q{c["episode_order"]} · {_esc(c["locale"].upper())}</span>'
-                        f'<span class="fp-pill fp-pill--{_esc(pot)}">potential: {_esc(pot)}</span>'
-                        f'{loc_pill}{tags_html}'
-                        f'<button class="fp-copy-btn" type="button" data-copy-card>{copy_lbl}</button>'
-                        f"</div>"
-                        f'<h3 class="fp-card-title">{_esc(c["question"])}</h3>'
-                        f'<p class="fp-answer"><strong>{ans_lbl}：</strong>{_esc(c["core_answer"])}</p>'
+                        f'<article class="fp-card" data-locale="{_esc(loc)}" lang="{_esc(loc)}" data-copy-text="{_esc(chr(10).join(copy_lines))}">'
+                        f'<div class="fp-opening"><div class="fp-card-top">'
+                        f'<span class="fp-number">Q{c["episode_order"]:02d} · {_esc(loc.upper())}</span>'
+                        f'{loc_pill}{_copy_button(loc)}</div>'
+                        f'<h3 class="fp-card-title">{_question_heading(c["question"])}</h3></div>'
+                        f'<div class="fp-answer"><h4>{ans_lbl}</h4>'
+                        f'<p>{_emphasize(c["core_answer"], tags)}</p>{_keywords(tags, loc)}</div>'
+                        f'<div class="fp-detail"><h4>{points_lbl}</h4>'
                         f'<ul class="fp-points">{pts_html}</ul>'
+                        f'<div class="fp-boundary"><h4>{bnd_lbl}</h4><p>{_esc(c["boundary_note"])}</p></div>'
+                        f'<details class="fp-context"><summary>{quote_label} · {_esc(kq_loc)}</summary>'
                         f'<blockquote class="fp-quote">“{_esc(kq["excerpt"])}”{trans_html}'
                         f'<cite class="fp-quote-cite">— {_esc(kq["speaker"])} ({kq_loc_html})</cite></blockquote>'
-                        f'<p class="fp-boundary"><strong>{bnd_lbl}：</strong>{_esc(c["boundary_note"])}</p>'
+                        f'<span class="fp-potential">{_esc(pot_label)}</span></details></div>'
                         f"</article>"
                     )
-                pairs_html.append(f'<div class="fp-pair">{"".join(cards_html)}</div>')
+                pairs_html.append(f'<div class="fp-pair" tabindex="-1" id="q-{seq}">{"".join(cards_html)}</div>')
             sections.append(
                 '<section class="fp-section" data-stage-section="a">'
-                f'<h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>'
-                f'讨论问题单元卡 / Question Unit Cards ({len(grouped_q)})</h2>'
+                f'<h2 class="fp-section-title"><span>问题卡</span>'
+                f'<span lang="en">Questions</span><small>{len(grouped_q):02d}</small></h2>'
                 f'{"".join(pairs_html)}'
                 "</section>"
             )
@@ -1226,29 +1270,28 @@ def render_cards_html(
             for s in sorted(n_cards, key=lambda x: (x["series_order"], _locale_rank(x["locale"]))):
                 grouped_n.setdefault((s["series_order"], s["story_id"]), []).append(s)
             pairs_html = []
-            for (_order, _sid), group in grouped_n.items():
+            for seq, group in enumerate(grouped_n.values(), 1):
                 cards_html = []
                 for s in group:
                     loc = s["locale"]
-                    pills = [
-                        f'<span class="fp-pill fp-pill--mono">#{s["series_order"]} · {_esc(loc.upper())} · r{s["revision"]}</span>'
-                    ]
+                    provenance = []
                     if series:
-                        pills.append(f'<span class="fp-pill">{_esc(series["series_title"])}</span>')
+                        provenance.append(_esc(series["series_title"]))
                     for qref in s.get("source_question_ids") or []:
-                        pills.append(f'<span class="fp-pill fp-pill--mono">← {_esc(qref)}</span>')
-                    for t in s.get("topic_tags") or []:
-                        pills.append(f'<span class="fp-pill">{_esc(t)}</span>')
-
+                        provenance.append(f'← {_esc(qref)}')
+                    source_notes = '<br>'.join(provenance)
+                    tags = s.get("topic_tags") or []
+                    body_label = "展开五段正文" if loc == "zh" else "Full story"
+                    preview_label = "故事提要" if loc == "zh" else "Story at a glance"
                     prev_rows = "".join(
-                        f'<p class="fp-preview-row"><strong>{_esc(lbl)}</strong> {_esc(part["preview"])}</p>'
+                        f'<p class="fp-preview-row"><strong>{_esc(lbl)}</strong> <span>{_esc(part["preview"])}</span></p>'
                         for lbl, part in zip(LABELS[loc], s["stages"])
                     )
                     stage_rows = "".join(
                         f'<div class="fp-stage" data-stage="{_esc(part["stage"])}">'
                         f'<span class="fp-stage-label">{_esc(lbl)}</span>'
                         f'<span class="fp-claim-tag">{_esc(", ".join(part["claim_ids"]))}</span>'
-                        f'<p class="fp-stage-body">{_esc(part["body"])}</p>'
+                        f'<p class="fp-stage-body">{_emphasize(part["body"], tags)}</p>'
                         f"</div>"
                         for lbl, part in zip(LABELS[loc], s["stages"])
                     )
@@ -1274,7 +1317,6 @@ def render_cards_html(
                         if loc == "zh"
                         else f"Trace evidence ({len(used_ids)} claims)"
                     )
-                    copy_lbl = "📋 复制" if loc == "zh" else "📋 Copy"
                     copy_lines = [
                         s["editorial_title"],
                         s["core_question"],
@@ -1284,22 +1326,27 @@ def render_cards_html(
                         f"Source: {source.get('original_title')} ({source.get('source_url') or source.get('platform')})",
                     ]
                     cards_html.append(
-                        f'<article class="fp-card" data-locale="{_esc(loc)}" data-copy-text="{_esc(chr(10).join(copy_lines))}">'
-                        f'<div class="fp-card-top">{"".join(pills)}<button class="fp-copy-btn" type="button" data-copy-card>{copy_lbl}</button></div>'
+                        f'<article class="fp-card" data-locale="{_esc(loc)}" lang="{_esc(loc)}" data-copy-text="{_esc(chr(10).join(copy_lines))}">'
+                        f'<div class="fp-opening"><div class="fp-card-top">'
+                        f'<span class="fp-number">S{s["series_order"]:02d} · {_esc(loc.upper())}</span>'
+                        f'<span class="fp-pill">r{s["revision"]}</span>{_copy_button(loc)}</div>'
                         f'<h3 class="fp-card-title">{_esc(s["editorial_title"])}</h3>'
                         f'<p class="fp-core-q">{_esc(s["core_question"])}</p>'
-                        f'<div class="fp-preview-box">{prev_rows}</div>'
-                        f'<div class="fp-stages">{stage_rows}</div>'
+                        f'{_keywords(tags, loc)}</div>'
+                        f'<div class="fp-preview-box"><h4>{preview_label}</h4>{prev_rows}</div>'
+                        f'<div class="fp-detail"><details class="fp-longform"><summary>{body_label}</summary>'
+                        f'<div class="fp-stages">{stage_rows}</div></details>'
                         f'<details class="fp-sources"><summary>{src_summary}</summary>'
                         f'<p style="margin:6px 0 4px;">{_esc(clock_note)}</p>'
-                        f'<ul>{"".join(trace_items)}</ul></details>'
+                        f'<ul>{"".join(trace_items)}</ul>'
+                        f'<div class="fp-provenance">{source_notes}</div></details></div>'
                         f"</article>"
                     )
-                pairs_html.append(f'<div class="fp-pair">{"".join(cards_html)}</div>')
+                pairs_html.append(f'<div class="fp-pair" tabindex="-1" id="s-{seq}">{"".join(cards_html)}</div>')
             sections.append(
                 '<section class="fp-section" data-stage-section="b">'
-                f'<h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>'
-                f'五段叙事故事卡 / 5-Stage Narrative Cards ({len(grouped_n)})</h2>'
+                f'<h2 class="fp-section-title"><span>故事卡</span>'
+                f'<span lang="en">Stories</span><small>{len(grouped_n):02d}</small></h2>'
                 f'{"".join(pairs_html)}'
                 "</section>"
             )

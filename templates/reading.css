@@ -25,32 +25,8 @@ html:root:not([data-theme]) {
   --card-radius: 0;
   --inner-radius: 0;
   --card-shadow: none;
-  --font-serif: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
 }
-body { overflow-wrap: anywhere; }
-.fp-header, .fp-card { border: 0; border-top: 1px solid var(--border-color); }
-.fp-header { padding: 18px 0 0; border: 0; }
-.fp-brand, .fp-section-badge { color: var(--tone); letter-spacing: .12em; }
-.fp-episode-title, .fp-card-title { font-family: var(--font-serif); line-height: 1.48; }
-.fp-episode-title { text-wrap: pretty; font-size: clamp(1.65rem, 3vw, 2.45rem); }
-.fp-episode-meta { text-wrap: balance; }
-.fp-episode-title a { color: inherit; }
-.fp-toolbar { top: 0; background: var(--paper); border-block: 1px solid var(--border-color); padding: 12px 0; }
-.fp-btn-group { flex-wrap: wrap; border: 0; padding: 0; }
-.fp-btn-group, .fp-btn, .fp-pill, .fp-copy-btn, .fp-section-badge { border-radius: 3px; }
 .fp-btn[aria-pressed="true"], .fp-copy-btn[data-copied="true"] { color: var(--paper); }
-.fp-btn, .fp-copy-btn { transition: none; }
-.fp-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px),1fr)); gap: clamp(16px,4vw,48px); }
-.fp-card { padding: 23px 0; min-width: 0; }
-.fp-card-top { gap: 7px; }
-.fp-card-title { font-size: 1.35rem; }
-.fp-section-title { flex-wrap: wrap; }
-.fp-stage { border-left: 1px solid var(--border-color) !important; }
-.fp-stage[data-stage="turn"] { border-color: var(--tone) !important; }
-.fp-stage-label { font-size: .86rem; }
-.fp-quote { background: transparent; border-width: 2px; }
-.fp-preview-box, .fp-answer { line-height: 1.85; padding: 16px 18px; }
-.fp-wrap :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .fp-wrap .fp-btn:focus-visible { outline-color: var(--tone); }
 .fp-reading { position: relative; }
 .fp-reading button { cursor: pointer; color: inherit; font: inherit; border: 0; background: none; padding: 0; }
@@ -86,11 +62,6 @@ body { overflow-wrap: anywhere; }
 .fp-picker-actions .fp-remember:focus-visible { outline-color: #242323; }
 .fp-feedback:not(:empty) { position: absolute; right: 0; top: 100%; width: max-content; max-width: 80vw; padding: 8px; color: var(--paper); background: var(--ink); font-size: .78rem; }
 @media (max-width: 760px) {
-  .fp-wrap { padding: 14px 16px 40px; }
-  .fp-toolbar { gap: 8px; }
-  .fp-toolbar > div:first-child { width: 100%; }
-  .fp-btn { font-size: .78rem; padding: 7px 8px; }
-  .fp-card { padding: 17px 0; }
   .fp-options { gap: 10px 9px; }
   .fp-options [data-palette] { padding: 10px; font-size: .94rem; }
   .fp-element { font-size: 1.1rem; }
@@ -101,7 +72,6 @@ body { overflow-wrap: anywhere; }
   .fp-options [data-palette] { padding-inline: 5px; font-size: .85rem; }
   .fp-picker-actions button { padding-inline: 10px; }
 }
-@media (max-height: 620px), (max-width: 480px) { .fp-toolbar { position: static; } }
 @media print {
   html:root:not([data-theme]) { --paper: white; --ink: black; --tone: #333; }
   .fp-picker { display: none; }

@@ -28,7 +28,7 @@ python3 scripts/podcast.py render --source examples/trade-demo/source.json \
 
 [reading-themes.json](reading-themes.json) 管理版本、默认 ID 和十套色值。每套的 `paper`、`ink`、`accent` 对应页面、文字和操作。四个色样按 `swatches` 的排列展示。细线与辅助文字取同组颜色的混合值。交互由 [reading-picker.html](reading-picker.html) 提供，样式见 [reading.css](reading.css)。
 
-修改色值后，维护者在仓库根目录依次运行以下命令。刷新脚本只处理仓库内的成品和示例，检测到主题之外的内容变化时停止。私人导出与旧版本的独立 HTML 保持原样。
+修改色值后，维护者在仓库根目录依次运行以下命令。刷新脚本只处理仓库内的成品和示例，检测到主题之外的内容变化时停止。私人导出与旧版本的独立 HTML 保持原样。v0.9 的 18 期旧版页面和数据由 `archive-v0.9.json` 中的 SHA-256 校验。检查时核对其复制内容与链接。使用 `--out <新目录>` 在本地按当前模板生成全部阅读页，保留原始文件。
 
 ```bash
 python3 scripts/refresh_themes.py

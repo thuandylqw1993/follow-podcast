@@ -67,22 +67,21 @@
   --pot-low-fg: #44403c;
 
   /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
-    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Songti SC", "Noto Serif CJK SC", Georgia, Cambria, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial,
+    "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  --title-size: 1.35rem;       /* 故事卡标题字号 */
-  --body-size: 0.96rem;        /* 正文字号 */
-  --line-height: 1.72;         /* 正文行高 */
-
-  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
-  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
-  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
-  --card-radius: 16px;         /* 卡片圆角 */
-  --inner-radius: 10px;        /* 内部区块圆角 */
-  --card-padding: 24px;        /* 卡片内边距 */
-  --card-gap: 20px;            /* 卡片间距 */
+  --title-size: clamp(1.875rem, 2.45vw, 2.25rem);
+  --body-size: 1.0625rem;
+  --line-height: 1.76;
+  --english-size: 1.125rem;
+  --english-leading: 1.56;
+  --page-max-width: 94rem;
+  --single-max-width: 46rem;
+  --inner-radius: 6px;
+  --card-padding: 12px;
+  --card-gap: clamp(1.5rem, 2.5vw, 2.75rem);
+  --toolbar-offset: 68px;
   --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
 }
 
@@ -130,370 +129,372 @@
 }
 
 /* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
-*, *::before, *::after { box-sizing: border-box; }
 
+/* Page and masthead */
+*, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--bg-page);
   color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: var(--body-size);
-  line-height: var(--line-height);
-  -webkit-font-smoothing: antialiased;
+  font: 1rem/1.5 var(--font-sans);
+  overflow-wrap: anywhere;
 }
-
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
-a:hover { text-decoration: underline; }
-
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: .22em; }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .fp-wrap {
   max-width: var(--page-max-width);
-  margin: 0 auto;
-  padding: 28px 20px 64px;
+  margin-inline: auto;
+  padding: clamp(20px, 2.7vw, 40px) clamp(20px, 3.5vw, 62px) 64px;
 }
-
-.fp-header {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--card-radius);
-  padding: 24px var(--card-padding);
-  box-shadow: var(--card-shadow);
-  margin-bottom: 20px;
+.fp-header { margin-bottom: 12px; }
+.fp-brand, .fp-number, .fp-section-title small, .fp-index b {
+  color: var(--accent);
+  font: 650 .78rem/1.5 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .07em;
 }
-
 .fp-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+.fp-episode-title {
+  max-width: 56em;
+  margin: 9px 0 4px;
+  font: 600 clamp(1.125rem, 1.6vw, 1.375rem)/1.4 var(--font-sans);
+  text-wrap: balance;
+}
+.fp-episode-title a { color: inherit; }
+.fp-episode-title a:hover { text-decoration-thickness: 1px; }
+.fp-episode-meta, .fp-footer, .fp-empty, .fp-pill, .fp-copy-btn, .fp-potential {
+  color: var(--text-secondary);
+  font: .875rem/1.55 var(--font-sans);
+  margin: 0;
+}
+.fp-episode-meta { text-wrap: pretty; }
+.fp-meta-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  font: .8125rem/1.6 var(--font-sans);
+  color: var(--text-secondary);
+}
+.fp-meta-toggle::after { content: "+"; color: var(--accent); font-size: 1.15rem; line-height: 1; }
+.fp-meta-toggle[aria-expanded="true"]::after { content: "−"; }
+.fp-meta-toggle[aria-expanded="false"] + .fp-episode-meta { display: none; }
+.fp-footer { border-top: 1px solid var(--border-color); padding-top: 18px; }
+.fp-empty { padding-block: 20px; font-size: 1rem; }
+
+/* Two filter groups stay independent of the reading palette. */
+.fp-toolbar, .fp-filters, .fp-btn-group, .fp-card-top, .fp-keywords, .fp-keywords ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.fp-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg-page);
+  border-block: 1px solid var(--border-color);
+  justify-content: space-between;
+  padding-block: 8px;
+  margin-bottom: 20px;
+  gap: 8px 18px;
+}
+.fp-filters { gap: 6px 22px; }
+.fp-btn-group { gap: 4px; }
+.fp-btn-group + .fp-btn-group {
+  border-inline-start: 1px solid var(--border-color);
+  padding-inline-start: 22px;
+}
+.fp-btn, .fp-copy-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 550 .875rem/1.4 var(--font-sans);
+  padding: 8px 15px;
+  min-height: 36px;
+  border-radius: 5px;
+}
+.fp-btn:hover, .fp-copy-btn:hover, .fp-index a:hover { background: var(--bg-subtle); color: var(--text-primary); }
+.fp-btn[aria-pressed="true"], .fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  color: var(--bg-page);
+  font-weight: 650;
+}
+.fp-copy-btn {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 10px;
+  padding: 6px 8px;
+  font-size: .8125rem;
+}
+.fp-copy-btn::before {
+  content: "";
+  width: 10px;
+  height: 12px;
+  border: 1.4px solid;
+  border-radius: 2px;
+  box-shadow: -3px -3px 0 -1px var(--bg-card), -3px -3px 0 currentColor;
 }
 
-.fp-episode-title {
-  margin: 0 0 8px;
-  font-size: 1.65rem;
-  line-height: 1.3;
-  text-wrap: balance;
-}
-
-.fp-episode-meta {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 0.88rem;
-}
-
-.fp-toolbar {
+/* Index and parallel reading columns */
+.fp-layout { display: grid; align-items: start; gap: var(--card-gap); grid-template-columns: minmax(0, 1fr); }
+.fp-index { font-size: .9rem; border-bottom: 1px solid var(--border-color); }
+.fp-index summary {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-  position: sticky;
-  top: 10px;
-  z-index: 10;
-  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
-  backdrop-filter: blur(8px);
-  padding: 8px 0;
+  gap: 10px;
+  font-weight: 650;
+  list-style: none;
+  min-height: 40px;
+  padding: 0 6px 10px;
 }
-
-.fp-btn-group {
-  display: inline-flex;
-  gap: 4px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  padding: 4px;
+.fp-index summary::-webkit-details-marker { display: none; }
+.fp-index summary::after {
+  content: ""; margin-left: auto; width: 8px; height: 8px; transform: rotate(45deg);
+  border: solid var(--text-muted); border-width: 0 1.4px 1.4px 0;
 }
-
-.fp-btn {
-  appearance: none;
-  border: 0;
-  background: transparent;
+.fp-index[open] summary::after { transform: rotate(225deg); }
+.fp-index nav { overflow: auto; max-height: 48vh; scrollbar-width: thin; padding-bottom: 12px; }
+.fp-index h3 { margin: 18px 4px 8px; color: var(--text-muted); font: 600 .8rem/1.5 var(--font-sans); }
+.fp-index a {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  padding: 10px 8px;
+  border-left: 2px solid transparent;
   color: var(--text-secondary);
-  font: inherit;
-  font-size: 0.84rem;
-  font-weight: 500;
-  padding: 6px 13px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  line-height: 1.55;
 }
-
-.fp-btn:hover { color: var(--text-primary); }
-.fp-btn[aria-pressed="true"] {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-.fp-section {
-  margin-bottom: 36px;
-}
-
+.fp-index a[aria-current] { border-color: var(--accent); background: var(--accent-soft); color: var(--text-primary); font-weight: 600; }
+.fp-index b { letter-spacing: 0; line-height: 1.8; }
+.fp-index a span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fp-index a:focus-visible span { display: block; }
+.fp-index a:focus-visible { outline-offset: -2px; }
+.fp-columns { min-width: 0; }
+.fp-section { margin: 0 0 36px; }
 .fp-section-title {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin: 0 0 14px;
-  font-size: 1.05rem;
-  color: var(--text-secondary);
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--text-secondary);
+  margin: 0;
+  font: 650 1rem/1.5 var(--font-sans);
 }
-
-.fp-section-badge {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--bg-pill);
-  color: var(--text-primary);
-}
-
+.fp-section-title span[lang] { font: 500 .875rem var(--font-sans); color: var(--text-secondary); }
+.fp-section-title small { margin-left: auto; font-size: .875rem; }
 .fp-pair {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: var(--card-gap);
-  margin-bottom: var(--card-gap);
-}
-
-body[data-locale="zh"] .fp-pair,
-body[data-locale="en"] .fp-pair {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0,1fr);
+  scroll-margin-top: calc(var(--toolbar-offset) + 10px);
+  column-gap: var(--card-gap);
   max-width: var(--single-max-width);
+  margin-inline: auto;
 }
-
+.fp-pair + .fp-pair { border-top: 1px solid var(--border-color); }
+.fp-pair:focus { outline: none; }
 body[data-locale="zh"] .fp-card[data-locale="en"],
-body[data-locale="en"] .fp-card[data-locale="zh"] {
-  display: none;
-}
-
+body[data-locale="en"] .fp-card[data-locale="zh"],
 body[data-stage="a"] .fp-section[data-stage-section="b"],
-body[data-stage="b"] .fp-section[data-stage-section="a"] {
-  display: none;
-}
-
+body[data-stage="b"] .fp-section[data-stage-section="a"] { display: none; }
+body:not([data-locale="both"]) .fp-columns { max-width: var(--single-max-width); width: 100%; margin-inline: auto; }
 .fp-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--card-radius);
-  padding: var(--card-padding);
-  box-shadow: var(--card-shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.fp-card-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.76rem;
-}
-
-.fp-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--bg-pill);
-  color: var(--text-secondary);
-  font-size: 0.75rem;
-}
-
-.fp-pill--mono { font-family: var(--font-mono); }
-.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
-.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
-.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
-.fp-pill--jump {
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-weight: 600;
-}
-
-.fp-copy-btn {
-  margin-left: auto;
-  appearance: none;
-  border: 1px solid var(--border-color);
-  background: var(--bg-subtle);
-  color: var(--text-secondary);
-  font: inherit;
-  font-size: 0.74rem;
-  padding: 3px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-.fp-copy-btn:hover {
+  min-width: 0;
+  padding: var(--card-padding) 0 32px;
   color: var(--text-primary);
-  border-color: var(--accent);
+  background: var(--bg-card);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  line-break: strict;
 }
-.fp-copy-btn[data-copied="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+.fp-card[lang="en"] {
+  font: var(--english-size)/var(--english-leading) var(--font-serif);
+  line-break: auto;
 }
-
+.fp-card p { margin: 0; }
+.fp-card-top { gap: 4px 14px; margin-bottom: 10px; }
+.fp-pill { font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.fp-pill--jump { color: var(--accent); }
 .fp-card-title {
-  margin: 0;
-  font-size: var(--title-size);
-  line-height: 1.35;
+  font: 800 var(--title-size)/1.25 var(--font-sans);
+  letter-spacing: -.015em;
   text-wrap: balance;
-}
-
-.fp-core-q {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 0.92rem;
-}
-
-.fp-answer {
-  background: var(--bg-subtle);
-  border-radius: var(--inner-radius);
-  padding: 12px 14px;
   margin: 0;
 }
-
-.fp-points {
-  margin: 0;
-  padding-left: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.fp-claim-tag {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  margin-left: 4px;
-}
-
-.fp-quote {
-  margin: 0;
-  padding: 12px 16px;
-  border-left: 3px solid var(--accent);
-  background: var(--bg-subtle);
-  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
-  font-family: var(--font-serif);
-  font-size: 0.94rem;
-}
-
-.fp-quote-trans {
-  margin: 6px 0 0;
-  font-family: var(--font-sans);
-  color: var(--text-secondary);
-  font-size: 0.88rem;
-}
-
-.fp-quote-cite {
+.fp-card[lang="en"] .fp-card-title { font: 700 var(--title-size)/1.14 var(--font-serif); letter-spacing: -.018em; }
+.fp-followup {
   display: block;
-  margin-top: 6px;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.fp-boundary {
-  font-size: 0.84rem;
+  font: 500 1.06rem/1.5 var(--font-sans);
+  letter-spacing: normal;
   color: var(--text-secondary);
-  border-top: 1px dashed var(--border-color);
-  padding-top: 10px;
-  margin: 0;
+  margin-top: 9px;
+  text-wrap: pretty;
 }
-
-/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
-.fp-preview-box {
+.fp-card .fp-core-q { margin-top: 12px; color: var(--text-secondary); }
+.fp-keywords {
+  margin: 15px 0 0;
+  gap: 6px 14px;
+  font: .875rem/1.6 var(--font-sans);
+}
+.fp-keywords span { color: var(--text-muted); font-size: .8125rem; }
+.fp-keywords ul { gap: 4px 0; margin: 0; padding: 0; list-style: none; }
+.fp-keywords li { color: var(--accent); font-weight: 650; }
+.fp-keywords li:not(:last-child)::after {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); margin: 0 10px;
+}
+.fp-opening { padding-bottom: 16px; }
+.fp-answer .fp-keywords { border-top: 1px solid var(--border-color); margin-top: 12px; padding-top: 10px; }
+.fp-card h4, .fp-stage-label {
+  color: var(--text-primary);
+  font: 700 1rem/1.5 var(--font-sans);
+  margin: 0 0 8px;
+}
+.fp-answer, .fp-preview-box {
+  padding: 16px 20px;
   background: var(--bg-subtle);
-  border-radius: var(--inner-radius);
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.88rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
 }
-
-.fp-preview-row { margin: 0; }
-
-.fp-stages {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.fp-answer h4, .fp-preview-box h4 { color: var(--accent); }
+.fp-preview-row { display: grid; grid-template-columns: 2.85em minmax(0, 1fr); align-items: baseline; }
+.fp-preview-row strong { font-family: var(--font-sans); font-size: .95em; }
+.fp-preview-row span { padding-left: .85em; border-left: 1px solid var(--border-color); }
+.fp-card[lang="en"] .fp-preview-row { grid-template-columns: 6.5em minmax(0, 1fr); }
+.fp-card[lang="en"] .fp-preview-row strong { font-size: .84em; }
+.fp-preview-box .fp-preview-row + .fp-preview-row { border-top: 1px solid var(--border-color); padding-top: 9px; margin-top: 9px; }
+.fp-detail { padding-top: 22px; }
+.fp-points { padding-left: 1.25em; margin: 0; }
+.fp-points li + li { margin-top: .6em; }
+.fp-points li::marker { color: var(--accent); font-size: .86em; }
+.fp-points li, .fp-stage-body { text-wrap: pretty; }
+.fp-claim-tag {
+  display: inline;
+  font: 500 .75rem/1.5 var(--font-sans);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  margin-left: 5px;
+  vertical-align: .17em;
 }
-
-.fp-stage {
-  border-left: 3.5px solid var(--border-color);
-  padding: 4px 0 4px 12px;
+.fp-quote {
+  margin: 8px 0 0;
+  font: 600 1.1em/1.55 var(--font-serif);
 }
-.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
-.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
-.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
-.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
-.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
-
-.fp-stage-label {
-  display: inline-block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  margin-bottom: 2px;
+.fp-quote .fp-quote-trans, .fp-quote-cite, .fp-boundary, .fp-sources {
+  margin-top: 8px;
+  font: .9375rem/1.7 var(--font-sans);
+  color: var(--text-secondary);
 }
+.fp-quote-cite { display: block; font-size: .8125rem; }
+.fp-boundary { margin-top: 18px; border-top: 1px solid var(--border-color); padding-top: 14px; }
+.fp-boundary h4 { font-size: .9375rem; margin-bottom: 5px; }
+.fp-potential { display: block; margin-top: 12px; font-size: .8rem; color: var(--text-muted); }
+.fp-stage + .fp-stage { margin-top: 22px; }
+.fp-stage-label { display: inline-block; }
+/* Classic skins can still distinguish individual narrative stages. */
 .fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
 .fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
 .fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
 .fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
 .fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
-
-.fp-stage-body { margin: 0; }
-
-.fp-sources {
-  border-top: 1px solid var(--border-color);
-  padding-top: 10px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+.fp-detail details { border-top: 1px solid var(--border-color); margin-top: 14px; }
+.fp-detail .fp-longform { margin: 0; border-top: 0; }
+.fp-detail .fp-sources { margin-top: 3px; }
+.fp-detail summary {
+  font: 650 .9375rem/1.55 var(--font-sans);
+  color: var(--accent);
+  padding-block: 10px;
 }
+.fp-stages { padding-block: 12px 20px; }
+.fp-sources ul { padding-left: 1.25em; margin-bottom: 0; }
+.fp-sources li + li { margin-top: .75em; }
+.fp-provenance:not(:empty) { font-size: .85rem; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-color); }
+.fp-sources code { font: 600 .85em var(--font-mono); }
 
-.fp-sources summary {
-  cursor: pointer;
-  font-weight: 500;
-  color: var(--text-secondary);
+@media (min-width: 62rem) {
+  body[data-locale="both"] .fp-pair:has(.fp-card + .fp-card) {
+    max-width: none;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+  @supports (grid-template-rows: subgrid) {
+    body[data-locale="both"] .fp-pair:has(.fp-card + .fp-card) .fp-card {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+    }
+  }
+  body:not([data-locale="both"]) .fp-wrap { max-width: 55rem; }
 }
-
-.fp-sources ul {
-  margin: 8px 0 0;
-  padding-left: 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+@media (min-width: 76rem) {
+  .fp-layout:has(.fp-index:not([hidden])) { grid-template-columns: clamp(13rem, 17vw, 16rem) minmax(0,1fr); }
+  .fp-index { position: sticky; top: calc(var(--toolbar-offset) + 26px); border-bottom: 0; }
+  .fp-index summary { border-bottom: 1px solid var(--border-color); }
+  .fp-index nav { max-height: calc(100dvh - var(--toolbar-offset) - 96px); }
+  body:not([data-locale="both"]) .fp-wrap { max-width: 73rem; }
 }
-
-.fp-footer {
-  margin-top: 32px;
-  text-align: center;
-  font-size: 0.82rem;
-  color: var(--text-muted);
+@media (max-width: 61.99rem) {
+  .fp-wrap { max-width: 52rem; }
+  .fp-card + .fp-card { border-top: 1px solid var(--border-color); }
+  .fp-pair + .fp-pair { border-top: 2px solid var(--text-secondary); }
 }
-
-.fp-empty {
-  background: var(--bg-card);
-  border: 1px dashed var(--border-color);
-  border-radius: var(--card-radius);
-  padding: 24px;
-  color: var(--text-secondary);
+@media (max-width: 47rem), (max-height: 36rem) {
+  .fp-toolbar, .fp-index { position: static; }
+  .fp-index nav { max-height: 54vh; }
 }
-
-/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media (max-width: 47rem) {
+  .fp-wrap { padding: 20px 17px 38px; }
+  .fp-toolbar { gap: 6px; margin-bottom: 14px; }
+  .fp-filters { display: contents; }
+  .fp-btn { font-size: .8125rem; min-height: 38px; padding: 7px clamp(6px, 2.45vw, 11px); }
+  .fp-btn-group + .fp-btn-group { border: 0; padding: 0; }
+  .fp-brand { font-size: .68rem; }
+  .fp-header { margin-bottom: 6px; }
+  .fp-card-top { margin-bottom: 6px; }
+  .fp-episode-title { font-size: 1rem; margin: 6px 0 3px; }
+  .fp-followup { font-size: 1rem; }
+  .fp-episode-meta { font-size: .8125rem; }
+  .fp-card { --body-size: 1rem; --line-height: 1.75; --english-size: 1.0625rem; --title-size: 1.625rem; padding: 9px 0 24px; }
+  .fp-card-top { gap: 4px 10px; }
+  body[data-locale="en"] .fp-btn { padding-inline: 5px; }
+  .fp-opening { padding-bottom: 15px; }
+  .fp-answer, .fp-preview-box { padding: 13px 15px; }
+  .fp-detail { padding-top: 18px; }
+  .fp-keywords { margin-top: 12px; font-size: .84rem; }
+  .fp-keywords ul { flex: 1 1 70%; }
+  .fp-keywords li:not(:last-child)::after { margin: 0 7px; }
+  .fp-index summary { min-height: 36px; }
+  .fp-layout { gap: 12px; }
+  .fp-card[lang="en"] .fp-preview-row { display: block; }
+  .fp-card[lang="en"] .fp-preview-row strong { display: block; }
+  .fp-card[lang="en"] .fp-preview-row span { border: 0; padding: 0; }
+}
+@media (max-width: 24rem) {
+  .fp-btn-group { gap: 1px; }
+  .fp-btn { padding-inline: 5px; }
+  body[data-locale="en"] .fp-btn { padding-inline: 4px; }
+}
 @media print {
-  .fp-toolbar,
-  .fp-copy-btn { display: none !important; }
-  body { background: #ffffff; }
-  .fp-card { break-inside: avoid; box-shadow: none; }
+  .fp-toolbar, .fp-index, .fp-meta-toggle, .fp-copy-btn { display: none !important; }
+  .fp-episode-meta { display: block !important; }
+  .fp-detail details::details-content { content-visibility: visible; display: block; }
+  .fp-layout, .fp-pair, .fp-card { display: block !important; }
+  body, .fp-card { color: black; background: white; }
+  body[data-locale="zh"] .fp-card[data-locale="en"],
+  body[data-locale="en"] .fp-card[data-locale="zh"] { display: none !important; }
+  .fp-card-title, .fp-card h4 { break-after: avoid; }
+  .fp-answer, .fp-quote, .fp-stage { break-inside: avoid; }
 }
 
 html:root[data-reading="nature-metal"]{--paper:#FDFEFF;--ink:#102039;--tone:#2A5186;}
@@ -533,32 +534,8 @@ html:root:not([data-theme]) {
   --card-radius: 0;
   --inner-radius: 0;
   --card-shadow: none;
-  --font-serif: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
 }
-body { overflow-wrap: anywhere; }
-.fp-header, .fp-card { border: 0; border-top: 1px solid var(--border-color); }
-.fp-header { padding: 18px 0 0; border: 0; }
-.fp-brand, .fp-section-badge { color: var(--tone); letter-spacing: .12em; }
-.fp-episode-title, .fp-card-title { font-family: var(--font-serif); line-height: 1.48; }
-.fp-episode-title { text-wrap: pretty; font-size: clamp(1.65rem, 3vw, 2.45rem); }
-.fp-episode-meta { text-wrap: balance; }
-.fp-episode-title a { color: inherit; }
-.fp-toolbar { top: 0; background: var(--paper); border-block: 1px solid var(--border-color); padding: 12px 0; }
-.fp-btn-group { flex-wrap: wrap; border: 0; padding: 0; }
-.fp-btn-group, .fp-btn, .fp-pill, .fp-copy-btn, .fp-section-badge { border-radius: 3px; }
 .fp-btn[aria-pressed="true"], .fp-copy-btn[data-copied="true"] { color: var(--paper); }
-.fp-btn, .fp-copy-btn { transition: none; }
-.fp-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px),1fr)); gap: clamp(16px,4vw,48px); }
-.fp-card { padding: 23px 0; min-width: 0; }
-.fp-card-top { gap: 7px; }
-.fp-card-title { font-size: 1.35rem; }
-.fp-section-title { flex-wrap: wrap; }
-.fp-stage { border-left: 1px solid var(--border-color) !important; }
-.fp-stage[data-stage="turn"] { border-color: var(--tone) !important; }
-.fp-stage-label { font-size: .86rem; }
-.fp-quote { background: transparent; border-width: 2px; }
-.fp-preview-box, .fp-answer { line-height: 1.85; padding: 16px 18px; }
-.fp-wrap :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .fp-wrap .fp-btn:focus-visible { outline-color: var(--tone); }
 .fp-reading { position: relative; }
 .fp-reading button { cursor: pointer; color: inherit; font: inherit; border: 0; background: none; padding: 0; }
@@ -594,11 +571,6 @@ body { overflow-wrap: anywhere; }
 .fp-picker-actions .fp-remember:focus-visible { outline-color: #242323; }
 .fp-feedback:not(:empty) { position: absolute; right: 0; top: 100%; width: max-content; max-width: 80vw; padding: 8px; color: var(--paper); background: var(--ink); font-size: .78rem; }
 @media (max-width: 760px) {
-  .fp-wrap { padding: 14px 16px 40px; }
-  .fp-toolbar { gap: 8px; }
-  .fp-toolbar > div:first-child { width: 100%; }
-  .fp-btn { font-size: .78rem; padding: 7px 8px; }
-  .fp-card { padding: 17px 0; }
   .fp-options { gap: 10px 9px; }
   .fp-options [data-palette] { padding: 10px; font-size: .94rem; }
   .fp-element { font-size: 1.1rem; }
@@ -609,7 +581,6 @@ body { overflow-wrap: anywhere; }
   .fp-options [data-palette] { padding-inline: 5px; font-size: .85rem; }
   .fp-picker-actions button { padding-inline: 10px; }
 }
-@media (max-height: 620px), (max-width: 480px) { .fp-toolbar { position: static; } }
 @media print {
   html:root:not([data-theme]) { --paper: white; --ink: black; --tone: #333; }
   .fp-picker { display: none; }
@@ -621,7 +592,11 @@ body { overflow-wrap: anywhere; }
   <main class="fp-wrap">
     <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
     <header class="fp-header">
-      <div class="fp-brand">Follow Podcast · Story Cards</div>
+      <div class="fp-brand">
+        <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 9v4m5-8v12m6-15v18m6-14v10m5-7v4"/>
+        </svg>Follow Podcast · Story Cards
+      </div>
       <h1 class="fp-episode-title">
         <a href="https://www.youtube.com/watch?v=dEmO0000001" target="_blank" rel="noopener noreferrer">一封等到第二天的报价 · AI 辅助外贸演练（虚构演示访谈）</a>
       </h1>
@@ -629,7 +604,7 @@ body { overflow-wrap: anywhere; }
     </header>
 
     <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 深浅色） -->
-    <nav class="fp-toolbar" aria-label="Card view controls"><div style="display:flex;flex-wrap:wrap;gap:8px;"><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-reading" data-initial="nature-water" data-auto="true" hidden>
+    <nav class="fp-toolbar" aria-label="Card view controls"><div class="fp-filters"><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true" aria-label="双语对照 / Bilingual">双语</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-reading" data-initial="nature-water" data-auto="true" hidden>
   <button type="button" class="fp-choose" aria-label="选择五行配色 / Reading theme" aria-haspopup="dialog">
     <span aria-hidden="true"></span><span class="fp-current"></span>
     <svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8">
@@ -714,33 +689,39 @@ body { overflow-wrap: anywhere; }
 </nav>
 
     <!-- [插槽 C] 故事卡主体内容 -->
-    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (2)</h2><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q1 · AI 两分钟写好的英文报价邮件，外贸运营能直接发给买家吗？
+    <div class="fp-layout">
+      <details class="fp-index" hidden>
+        <summary><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 4h2m2 0h12M1 9h2m2 0h12M1 14h2m2 0h12"/></svg><span>本期目录</span></summary>
+        <nav aria-label="本期目录 / Contents"></nav>
+      </details>
+      <div class="fp-columns"><section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span>问题卡</span><span lang="en">Questions</span><small>02</small></h2><div class="fp-pair" tabindex="-1" id="q-1"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q1 · AI 两分钟写好的英文报价邮件，外贸运营能直接发给买家吗？
 核心回应：不能直接发送。草稿虽在两分钟内完成，但表格缺少当天航线运价，必须人工标为待确认并向货代询价，次日才算出完整到岸价。
 - 用一封二十箱配件的旧询盘做演练，AI 不到两分钟生成英文邮件草稿。
 - 数量与单价已有记录，但缺少当天实时运价；直接沿用旧运价可能导致卖方自担差额。
 - 同事将运费改为待确认并联系货代，次日取得新运价后才算出到岸价。
 “如果按旧运价报到岸价，差额可能要我们自己承担。” — 周宁 (P3 · 00:46)
 结论边界：仅基于单封旧询盘演练；风险属于讲者预估，未发生真实亏损。
-Source: https://www.youtube.com/watch?v=dEmO0000001&amp;t=5s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=5s" target="_blank" rel="noopener noreferrer">▶ P1–P4 · 00:05–01:15</a><span class="fp-pill">AI工作流</span><span class="fp-pill">报价复核</span><span class="fp-pill">运价风险</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">AI 两分钟写好的英文报价邮件，外贸运营能直接发给买家吗？</h3><p class="fp-answer"><strong>核心回应：</strong>不能直接发送。草稿虽在两分钟内完成，但表格缺少当天航线运价，必须人工标为待确认并向货代询价，次日才算出完整到岸价。</p><ul class="fp-points"><li>用一封二十箱配件的旧询盘做演练，AI 不到两分钟生成英文邮件草稿。<span class="fp-claim-tag">(C1)</span></li><li>数量与单价已有记录，但缺少当天实时运价；直接沿用旧运价可能导致卖方自担差额。<span class="fp-claim-tag">(C2, C3)</span></li><li>同事将运费改为待确认并联系货代，次日取得新运价后才算出到岸价。<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“如果按旧运价报到岸价，差额可能要我们自己承担。”<cite class="fp-quote-cite">— 周宁 (<a href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=46s" target="_blank" rel="noopener noreferrer">P3 · 00:46</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>仅基于单封旧询盘演练；风险属于讲者预估，未发生真实亏损。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q1 · Can an export operator send an AI-drafted English quote email directly to the buyer?
+Source: https://www.youtube.com/watch?v=dEmO0000001&amp;t=5s"><div class="fp-opening"><div class="fp-card-top"><span class="fp-number">Q01 · ZH</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=5s" target="_blank" rel="noopener noreferrer">▶ P1–P4 · 00:05–01:15</a><button class="fp-copy-btn" type="button" data-copy-card><span aria-live="polite">复制</span></button></div><h3 class="fp-card-title">AI 两分钟写好的英文报价邮件，外贸运营能直接发给买家吗？</h3></div><div class="fp-answer"><h4>核心回应</h4><p>不能直接发送。草稿虽在两分钟内完成，但表格缺少当天航线运价，必须人工标为待确认并向货代询价，次日才算出完整到岸价。</p><div class="fp-keywords"><span>关键词</span><ul aria-label="关键词"><li>AI工作流</li><li>报价复核</li><li>运价风险</li></ul></div></div><div class="fp-detail"><h4>讨论要点</h4><ul class="fp-points"><li>用一封二十箱配件的旧询盘做演练，AI 不到两分钟生成英文邮件草稿。<span class="fp-claim-tag">(C1)</span></li><li>数量与单价已有记录，但缺少当天实时运价；直接沿用旧运价可能导致卖方自担差额。<span class="fp-claim-tag">(C2, C3)</span></li><li>同事将运费改为待确认并联系货代，次日取得新运价后才算出到岸价。<span class="fp-claim-tag">(C4)</span></li></ul><div class="fp-boundary"><h4>结论边界</h4><p>仅基于单封旧询盘演练；风险属于讲者预估，未发生真实亏损。</p></div><details class="fp-context"><summary>核对原话 · P3 · 00:46</summary><blockquote class="fp-quote">“如果按旧运价报到岸价，差额可能要我们自己承担。”<cite class="fp-quote-cite">— 周宁 (<a href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=46s" target="_blank" rel="noopener noreferrer">P3 · 00:46</a>)</cite></blockquote><span class="fp-potential">叙事潜力 · 高</span></details></div></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q1 · Can an export operator send an AI-drafted English quote email directly to the buyer?
 Core Answer：No. Even though the draft was ready in under two minutes, the table lacked that day&#x27;s freight rate, so a colleague marked shipping as pending and waited until the next day for the forwarder&#x27;s quote.
 - Using a past inquiry for twenty boxes of parts as a rehearsal, the assistant drafted the English email in under two minutes.
 - Quantity and unit price were on file, but current route freight was missing; quoting an old rate could leave the seller covering any shortfall.
 - A colleague flagged freight as pending and asked the forwarder; the delivered price was calculated the next day after the new rate arrived.
 “如果按旧运价报到岸价，差额可能要我们自己承担。” — 周宁 (P3 · 00:46)
 Boundary：Based on a single past inquiry rehearsal; the cost exposure describes a perceived risk rather than an actual loss.
-Source: https://www.youtube.com/watch?v=dEmO0000001&amp;t=5s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=5s" target="_blank" rel="noopener noreferrer">▶ P1–P4 · 00:05–01:15</a><span class="fp-pill">ai-workflow</span><span class="fp-pill">quote-review</span><span class="fp-pill">freight-risk</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Can an export operator send an AI-drafted English quote email directly to the buyer?</h3><p class="fp-answer"><strong>Core Answer：</strong>No. Even though the draft was ready in under two minutes, the table lacked that day&#x27;s freight rate, so a colleague marked shipping as pending and waited until the next day for the forwarder&#x27;s quote.</p><ul class="fp-points"><li>Using a past inquiry for twenty boxes of parts as a rehearsal, the assistant drafted the English email in under two minutes.<span class="fp-claim-tag">(C1)</span></li><li>Quantity and unit price were on file, but current route freight was missing; quoting an old rate could leave the seller covering any shortfall.<span class="fp-claim-tag">(C2, C3)</span></li><li>A colleague flagged freight as pending and asked the forwarder; the delivered price was calculated the next day after the new rate arrived.<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“如果按旧运价报到岸价，差额可能要我们自己承担。”<p class="fp-quote-trans">If we quoted a delivered price using an old freight rate, we might have to absorb the difference ourselves.</p><cite class="fp-quote-cite">— 周宁 (<a href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=46s" target="_blank" rel="noopener noreferrer">P3 · 00:46</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Based on a single past inquiry rehearsal; the cost exposure describes a perceived risk rather than an actual loss.</p></article></div><div class="fp-pair"><article class="fp-card" data-locale="zh" data-copy-text="Q2 · 两分钟出草稿说明省了多少人力？现在能全面推广吗？
+Source: https://www.youtube.com/watch?v=dEmO0000001&amp;t=5s"><div class="fp-opening"><div class="fp-card-top"><span class="fp-number">Q01 · EN</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=5s" target="_blank" rel="noopener noreferrer">▶ P1–P4 · 00:05–01:15</a><button class="fp-copy-btn" type="button" data-copy-card><span aria-live="polite">Copy</span></button></div><h3 class="fp-card-title">Can an export operator send an AI-drafted English quote email directly to the buyer?</h3></div><div class="fp-answer"><h4>Core Answer</h4><p>No. Even though the draft was ready in under two minutes, the table lacked that day&#x27;s freight rate, so a colleague marked shipping as pending and waited until the next day for the forwarder&#x27;s quote.</p><div class="fp-keywords"><span>Keywords</span><ul aria-label="Keywords"><li>ai-workflow</li><li>quote-review</li><li>freight-risk</li></ul></div></div><div class="fp-detail"><h4>Key points</h4><ul class="fp-points"><li>Using a past inquiry for twenty boxes of parts as a rehearsal, the assistant drafted the English email in under two minutes.<span class="fp-claim-tag">(C1)</span></li><li>Quantity and unit price were on file, but current route freight was missing; quoting an old rate could leave the seller covering any shortfall.<span class="fp-claim-tag">(C2, C3)</span></li><li>A colleague flagged freight as pending and asked the forwarder; the delivered price was calculated the next day after the new rate arrived.<span class="fp-claim-tag">(C4)</span></li></ul><div class="fp-boundary"><h4>Boundary</h4><p>Based on a single past inquiry rehearsal; the cost exposure describes a perceived risk rather than an actual loss.</p></div><details class="fp-context"><summary>Check the quote · P3 · 00:46</summary><blockquote class="fp-quote">“如果按旧运价报到岸价，差额可能要我们自己承担。”<p class="fp-quote-trans">If we quoted a delivered price using an old freight rate, we might have to absorb the difference ourselves.</p><cite class="fp-quote-cite">— 周宁 (<a href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=46s" target="_blank" rel="noopener noreferrer">P3 · 00:46</a>)</cite></blockquote><span class="fp-potential">Narrative potential · high</span></details></div></article></div><div class="fp-pair" tabindex="-1" id="q-2"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q2 · 两分钟出草稿说明省了多少人力？现在能全面推广吗？
 核心回应：目前无法判断总节省工时，也不适合立刻推广。团队未记录全流程耗时，计划下一步先用五笔真实询盘拆分计时后再决定。
 - 本次仅为旧询盘演练，既未发出邮件，也未统计端到端总工时。
 - 下一步计划选取五笔真实询盘做小范围试用，分开记录起草、复核与等货代的时间。
 “没有真的发邮件，也没记整个流程用了多少工时。” — 周宁 (P7 · 02:26)
 结论边界：五笔真实询盘试用截至录制时尚未启动，暂无实测数据。
-Source: https://www.youtube.com/watch?v=dEmO0000001&amp;t=130s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=130s" target="_blank" rel="noopener noreferrer">▶ P6–P8 · 02:10–02:54</a><span class="fp-pill">AI工作流</span><span class="fp-pill">工时评估</span><span class="fp-pill">小范围试点</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">两分钟出草稿说明省了多少人力？现在能全面推广吗？</h3><p class="fp-answer"><strong>核心回应：</strong>目前无法判断总节省工时，也不适合立刻推广。团队未记录全流程耗时，计划下一步先用五笔真实询盘拆分计时后再决定。</p><ul class="fp-points"><li>本次仅为旧询盘演练，既未发出邮件，也未统计端到端总工时。<span class="fp-claim-tag">(C5)</span></li><li>下一步计划选取五笔真实询盘做小范围试用，分开记录起草、复核与等货代的时间。<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“没有真的发邮件，也没记整个流程用了多少工时。”<cite class="fp-quote-cite">— 周宁 (<a href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=146s" target="_blank" rel="noopener noreferrer">P7 · 02:26</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>五笔真实询盘试用截至录制时尚未启动，暂无实测数据。</p></article><article class="fp-card" data-locale="en" data-copy-text="Q2 · Does a two-minute draft prove overall labor savings, and is the team ready to roll it out?
+Source: https://www.youtube.com/watch?v=dEmO0000001&amp;t=130s"><div class="fp-opening"><div class="fp-card-top"><span class="fp-number">Q02 · ZH</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=130s" target="_blank" rel="noopener noreferrer">▶ P6–P8 · 02:10–02:54</a><button class="fp-copy-btn" type="button" data-copy-card><span aria-live="polite">复制</span></button></div><h3 class="fp-card-title">两分钟出草稿说明省了多少人力？<span class="fp-followup">现在能全面推广吗？</span></h3></div><div class="fp-answer"><h4>核心回应</h4><p>目前无法判断总节省工时，也不适合立刻推广。团队未记录全流程耗时，计划下一步先用五笔真实询盘拆分计时后再决定。</p><div class="fp-keywords"><span>关键词</span><ul aria-label="关键词"><li>AI工作流</li><li>工时评估</li><li>小范围试点</li></ul></div></div><div class="fp-detail"><h4>讨论要点</h4><ul class="fp-points"><li>本次仅为旧询盘演练，既未发出邮件，也未统计端到端总工时。<span class="fp-claim-tag">(C5)</span></li><li>下一步计划选取五笔真实询盘做小范围试用，分开记录起草、复核与等货代的时间。<span class="fp-claim-tag">(C6)</span></li></ul><div class="fp-boundary"><h4>结论边界</h4><p>五笔真实询盘试用截至录制时尚未启动，暂无实测数据。</p></div><details class="fp-context"><summary>核对原话 · P7 · 02:26</summary><blockquote class="fp-quote">“没有真的发邮件，也没记整个流程用了多少工时。”<cite class="fp-quote-cite">— 周宁 (<a href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=146s" target="_blank" rel="noopener noreferrer">P7 · 02:26</a>)</cite></blockquote><span class="fp-potential">叙事潜力 · 中</span></details></div></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q2 · Does a two-minute draft prove overall labor savings, and is the team ready to roll it out?
 Core Answer：Not yet. The team did not track end-to-end labor time during the rehearsal and plans a five-inquiry trial with separated timing before deciding whether to expand.
 - This was strictly a rehearsal on an old inquiry; no email went to a buyer and total workflow time was unrecorded.
 - Next, the team plans a small trial on five real inquiries, logging drafting, review, and forwarder wait times separately.
 “没有真的发邮件，也没记整个流程用了多少工时。” — 周宁 (P7 · 02:26)
 Boundary：The five-inquiry trial was still a plan at recording time, with no measured results yet.
-Source: https://www.youtube.com/watch?v=dEmO0000001&amp;t=130s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=130s" target="_blank" rel="noopener noreferrer">▶ P6–P8 · 02:10–02:54</a><span class="fp-pill">ai-workflow</span><span class="fp-pill">time-measurement</span><span class="fp-pill">pilot-design</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Does a two-minute draft prove overall labor savings, and is the team ready to roll it out?</h3><p class="fp-answer"><strong>Core Answer：</strong>Not yet. The team did not track end-to-end labor time during the rehearsal and plans a five-inquiry trial with separated timing before deciding whether to expand.</p><ul class="fp-points"><li>This was strictly a rehearsal on an old inquiry; no email went to a buyer and total workflow time was unrecorded.<span class="fp-claim-tag">(C5)</span></li><li>Next, the team plans a small trial on five real inquiries, logging drafting, review, and forwarder wait times separately.<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“没有真的发邮件，也没记整个流程用了多少工时。”<p class="fp-quote-trans">We didn&#x27;t actually send the email, nor did we log how much labor time the whole process took.</p><cite class="fp-quote-cite">— 周宁 (<a href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=146s" target="_blank" rel="noopener noreferrer">P7 · 02:26</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The five-inquiry trial was still a plan at recording time, with no measured results yet.</p></article></div></section>
+Source: https://www.youtube.com/watch?v=dEmO0000001&amp;t=130s"><div class="fp-opening"><div class="fp-card-top"><span class="fp-number">Q02 · EN</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=130s" target="_blank" rel="noopener noreferrer">▶ P6–P8 · 02:10–02:54</a><button class="fp-copy-btn" type="button" data-copy-card><span aria-live="polite">Copy</span></button></div><h3 class="fp-card-title">Does a two-minute draft prove overall labor savings, and is the team ready to roll it out?</h3></div><div class="fp-answer"><h4>Core Answer</h4><p>Not yet. The team did not track end-to-end labor time during the rehearsal and plans a five-inquiry trial with separated timing before deciding whether to expand.</p><div class="fp-keywords"><span>Keywords</span><ul aria-label="Keywords"><li>ai-workflow</li><li>time-measurement</li><li>pilot-design</li></ul></div></div><div class="fp-detail"><h4>Key points</h4><ul class="fp-points"><li>This was strictly a rehearsal on an old inquiry; no email went to a buyer and total workflow time was unrecorded.<span class="fp-claim-tag">(C5)</span></li><li>Next, the team plans a small trial on five real inquiries, logging drafting, review, and forwarder wait times separately.<span class="fp-claim-tag">(C6)</span></li></ul><div class="fp-boundary"><h4>Boundary</h4><p>The five-inquiry trial was still a plan at recording time, with no measured results yet.</p></div><details class="fp-context"><summary>Check the quote · P7 · 02:26</summary><blockquote class="fp-quote">“没有真的发邮件，也没记整个流程用了多少工时。”<p class="fp-quote-trans">We didn&#x27;t actually send the email, nor did we log how much labor time the whole process took.</p><cite class="fp-quote-cite">— 周宁 (<a href="https://www.youtube.com/watch?v=dEmO0000001&amp;t=146s" target="_blank" rel="noopener noreferrer">P7 · 02:26</a>)</cite></blockquote><span class="fp-potential">Narrative potential · medium</span></details></div></article></div></section></div>
+    </div>
 
     <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
     <footer class="fp-footer">
@@ -752,6 +733,32 @@ Source: https://www.youtube.com/watch?v=dEmO0000001&amp;t=130s"><div class="fp-c
     (function () {
       const root = document.documentElement;
       const body = document.body;
+      // Include quotes, evidence and full stories in print without changing the saved reading state.
+      let closedSections = [];
+      window.addEventListener("beforeprint", () => {
+        for (const section of document.querySelectorAll(".fp-detail details:not([open])")) {
+          closedSections.push(section);
+          section.open = true;
+        }
+      });
+      window.addEventListener("afterprint", () => {
+        for (const section of closedSections) section.open = false;
+        closedSections = [];
+      });
+      const meta = document.querySelector(".fp-episode-meta");
+      if (meta && meta.textContent.length > 70) {
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "fp-meta-toggle";
+        toggle.setAttribute("aria-expanded", "false");
+        meta.id = "episode-info";
+        toggle.setAttribute("aria-controls", meta.id);
+        const date = meta.textContent.match(/\b\d{4}-\d{2}-\d{2}\b/);
+        toggle.textContent = (date ? date[0] + "　·　" : "") + "节目资料";
+        toggle.onclick = () => toggle.setAttribute("aria-expanded",
+          String(toggle.getAttribute("aria-expanded") !== "true"));
+        meta.before(toggle);
+      }
 
       function bindGroup(selector, attr) {
         const btns = document.querySelectorAll(selector);
@@ -759,7 +766,15 @@ Source: https://www.youtube.com/watch?v=dEmO0000001&amp;t=130s"><div class="fp-c
           btn.addEventListener("click", () => {
             const val = btn.getAttribute("data-value");
             if (!val) return;
+            // Keep the current question in view when changing columns mid-episode.
+            const keep = toolbar && toolbar.getBoundingClientRect().top <= 1 && active &&
+              (attr === "data-locale" || val === "all" ||
+                active.pair.closest("section").dataset.stageSection === val);
+            const target = keep && active.pair;
             body.setAttribute(attr, val);
+            if (target && target.getBoundingClientRect().height > 0) {
+              target.scrollIntoView({block: "start"});
+            }
             btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
           });
         });
@@ -767,6 +782,109 @@ Source: https://www.youtube.com/watch?v=dEmO0000001&amp;t=130s"><div class="fp-c
 
       bindGroup("[data-stage-btn]", "data-stage");
       bindGroup("[data-locale-btn]", "data-locale");
+
+      // Build the index only from visible titles. Without JS each article still reads in full.
+      const index = document.querySelector(".fp-index");
+      const list = index.querySelector("nav");
+      const wide = matchMedia("(min-width: 76rem)");
+      const toolbar = document.querySelector(".fp-toolbar");
+      const pairs = Array.from(document.querySelectorAll(".fp-pair"));
+      const headings = {a: ["问题卡", "Questions"], b: ["故事卡", "Stories"]};
+      let links = [], active, scheduled = false;
+      function locate() {
+        scheduled = false;
+        const edge = (toolbar ? Math.max(toolbar.getBoundingClientRect().bottom, 0) : 0) + 60;
+        let found = links[0];
+        for (const entry of links) {
+          if (entry.pair.getBoundingClientRect().top > edge) break;
+          found = entry;
+        }
+        if (found === active) return;
+        if (active) active.link.removeAttribute("aria-current");
+        active = found;
+        if (found) {
+          found.link.setAttribute("aria-current", "location");
+          if (wide.matches && index.open) {
+            const position = found.link.getBoundingClientRect();
+            const bounds = list.getBoundingClientRect();
+            if (position.top < bounds.top || position.bottom > bounds.bottom)
+              list.scrollTop += position.top - bounds.top - bounds.height / 3;
+          }
+        }
+      }
+      function schedule() {
+        if (!scheduled) requestAnimationFrame(locate);
+        scheduled = true;
+      }
+      function buildIndex() {
+        links = [];
+        list.replaceChildren();
+        const locale = body.dataset.locale;
+        const language = locale === "en" ? 1 : 0;
+        document.querySelectorAll("[data-stage-btn]").forEach(b => {
+          const label = headings[b.dataset.value] || ["全部", "All"];
+          b.textContent = label[language];
+        });
+        index.querySelector("summary span").textContent = locale === "en" ? "Contents" : "本期目录";
+        let last = "";
+        for (const pair of pairs) {
+          const stage = pair.closest("section").dataset.stageSection;
+          if (body.dataset.stage !== "all" && body.dataset.stage !== stage) continue;
+          const article = locale === "both" ? pair.querySelector("article") :
+            pair.querySelector('article[data-locale="' + locale + '"]');
+          if (!article) continue;
+          if (stage !== last) {
+            const heading = document.createElement("h3");
+            heading.textContent = headings[stage][locale === "en" ? 1 : 0];
+            list.append(heading);
+            last = stage;
+          }
+          const link = document.createElement("a");
+          const title = document.createElement("span");
+          const number = document.createElement("b");
+          title.textContent = article.querySelector("h3").textContent;
+          number.textContent = article.querySelector(".fp-number").textContent.split(" · ")[0];
+          link.title = title.textContent;
+          link.lang = article.lang;
+          link.href = "#" + pair.id;
+          link.append(number, title);
+          link.addEventListener("click", event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (!wide.matches) index.open = false;
+            pair.focus({preventScroll: true});
+          });
+          list.append(link);
+          links.push({pair, link});
+        }
+        index.hidden = links.length < 2;
+        schedule();
+      }
+      function resizeIndex() {
+        index.open = wide.matches;
+        schedule();
+      }
+      if (toolbar) {
+        toolbar.addEventListener("click", event => {
+          if (event.target.closest("[data-stage-btn],[data-locale-btn]")) buildIndex();
+        });
+        if (window.ResizeObserver) new ResizeObserver(() => {
+          const offset = getComputedStyle(toolbar).position === "sticky" ? toolbar.offsetHeight : 0;
+          root.style.setProperty("--toolbar-offset", offset + "px");
+          schedule();
+        }).observe(toolbar);
+      }
+      if (wide.addEventListener) wide.addEventListener("change", resizeIndex);
+      else wide.addListener(resizeIndex);
+      window.addEventListener("scroll", schedule, {passive: true});
+      window.addEventListener("resize", schedule);
+      index.addEventListener("keydown", event => {
+        if (event.key === "Escape" && index.open) {
+          index.open = false;
+          index.querySelector("summary").focus();
+        }
+      });
+      resizeIndex();
+      buildIndex();
 
       const themeBtn = document.querySelector("[data-theme-toggle]");
       if (themeBtn) {
@@ -801,15 +919,16 @@ Source: https://www.youtube.com/watch?v=dEmO0000001&amp;t=130s"><div class="fp-c
           const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
           try {
             await copyText(payload);
-            const orig = btn.textContent;
+            const label = btn.querySelector("span") || btn;
+            const english = card.lang === "en";
             btn.setAttribute("data-copied", "true");
-            btn.textContent = "✅ 已复制";
+            label.textContent = english ? "Copied" : "已复制";
             setTimeout(() => {
               btn.removeAttribute("data-copied");
-              btn.textContent = orig;
+              label.textContent = english ? "Copy" : "复制";
             }, 1600);
           } catch (_) {
-            btn.textContent = "复制失败";
+            (btn.querySelector("span") || btn).textContent = card.lang === "en" ? "Copy failed" : "复制失败";
           }
         });
       });

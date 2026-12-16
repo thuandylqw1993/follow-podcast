@@ -31,7 +31,11 @@
   <main class="fp-wrap">
     <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
     <header class="fp-header">
-      <div class="fp-brand">{{BRAND_LABEL}}</div>
+      <div class="fp-brand">
+        <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 9v4m5-8v12m6-15v18m6-14v10m5-7v4"/>
+        </svg>{{BRAND_LABEL}}
+      </div>
       <h1 class="fp-episode-title">
         <a href="{{EPISODE_URL}}" target="_blank" rel="noopener noreferrer">{{EPISODE_TITLE}}</a>
       </h1>
@@ -42,7 +46,13 @@
     {{TOOLBAR}}
 
     <!-- [插槽 C] 故事卡主体内容 -->
-    {{CONTENT}}
+    <div class="fp-layout">
+      <details class="fp-index" hidden>
+        <summary><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 4h2m2 0h12M1 9h2m2 0h12M1 14h2m2 0h12"/></svg><span>本期目录</span></summary>
+        <nav aria-label="本期目录 / Contents"></nav>
+      </details>
+      <div class="fp-columns">{{CONTENT}}</div>
+    </div>
 
     <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
     <footer class="fp-footer">
@@ -54,6 +64,32 @@
     (function () {
       const root = document.documentElement;
       const body = document.body;
+      // Include quotes, evidence and full stories in print without changing the saved reading state.
+      let closedSections = [];
+      window.addEventListener("beforeprint", () => {
+        for (const section of document.querySelectorAll(".fp-detail details:not([open])")) {
+          closedSections.push(section);
+          section.open = true;
+        }
+      });
+      window.addEventListener("afterprint", () => {
+        for (const section of closedSections) section.open = false;
+        closedSections = [];
+      });
+      const meta = document.querySelector(".fp-episode-meta");
+      if (meta && meta.textContent.length > 70) {
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "fp-meta-toggle";
+        toggle.setAttribute("aria-expanded", "false");
+        meta.id = "episode-info";
+        toggle.setAttribute("aria-controls", meta.id);
+        const date = meta.textContent.match(/\b\d{4}-\d{2}-\d{2}\b/);
+        toggle.textContent = (date ? date[0] + "　·　" : "") + "节目资料";
+        toggle.onclick = () => toggle.setAttribute("aria-expanded",
+          String(toggle.getAttribute("aria-expanded") !== "true"));
+        meta.before(toggle);
+      }
 
       function bindGroup(selector, attr) {
         const btns = document.querySelectorAll(selector);
@@ -61,7 +97,15 @@
           btn.addEventListener("click", () => {
             const val = btn.getAttribute("data-value");
             if (!val) return;
+            // Keep the current question in view when changing columns mid-episode.
+            const keep = toolbar && toolbar.getBoundingClientRect().top <= 1 && active &&
+              (attr === "data-locale" || val === "all" ||
+                active.pair.closest("section").dataset.stageSection === val);
+            const target = keep && active.pair;
             body.setAttribute(attr, val);
+            if (target && target.getBoundingClientRect().height > 0) {
+              target.scrollIntoView({block: "start"});
+            }
             btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
           });
         });
@@ -69,6 +113,109 @@
 
       bindGroup("[data-stage-btn]", "data-stage");
       bindGroup("[data-locale-btn]", "data-locale");
+
+      // Build the index only from visible titles. Without JS each article still reads in full.
+      const index = document.querySelector(".fp-index");
+      const list = index.querySelector("nav");
+      const wide = matchMedia("(min-width: 76rem)");
+      const toolbar = document.querySelector(".fp-toolbar");
+      const pairs = Array.from(document.querySelectorAll(".fp-pair"));
+      const headings = {a: ["问题卡", "Questions"], b: ["故事卡", "Stories"]};
+      let links = [], active, scheduled = false;
+      function locate() {
+        scheduled = false;
+        const edge = (toolbar ? Math.max(toolbar.getBoundingClientRect().bottom, 0) : 0) + 60;
+        let found = links[0];
+        for (const entry of links) {
+          if (entry.pair.getBoundingClientRect().top > edge) break;
+          found = entry;
+        }
+        if (found === active) return;
+        if (active) active.link.removeAttribute("aria-current");
+        active = found;
+        if (found) {
+          found.link.setAttribute("aria-current", "location");
+          if (wide.matches && index.open) {
+            const position = found.link.getBoundingClientRect();
+            const bounds = list.getBoundingClientRect();
+            if (position.top < bounds.top || position.bottom > bounds.bottom)
+              list.scrollTop += position.top - bounds.top - bounds.height / 3;
+          }
+        }
+      }
+      function schedule() {
+        if (!scheduled) requestAnimationFrame(locate);
+        scheduled = true;
+      }
+      function buildIndex() {
+        links = [];
+        list.replaceChildren();
+        const locale = body.dataset.locale;
+        const language = locale === "en" ? 1 : 0;
+        document.querySelectorAll("[data-stage-btn]").forEach(b => {
+          const label = headings[b.dataset.value] || ["全部", "All"];
+          b.textContent = label[language];
+        });
+        index.querySelector("summary span").textContent = locale === "en" ? "Contents" : "本期目录";
+        let last = "";
+        for (const pair of pairs) {
+          const stage = pair.closest("section").dataset.stageSection;
+          if (body.dataset.stage !== "all" && body.dataset.stage !== stage) continue;
+          const article = locale === "both" ? pair.querySelector("article") :
+            pair.querySelector('article[data-locale="' + locale + '"]');
+          if (!article) continue;
+          if (stage !== last) {
+            const heading = document.createElement("h3");
+            heading.textContent = headings[stage][locale === "en" ? 1 : 0];
+            list.append(heading);
+            last = stage;
+          }
+          const link = document.createElement("a");
+          const title = document.createElement("span");
+          const number = document.createElement("b");
+          title.textContent = article.querySelector("h3").textContent;
+          number.textContent = article.querySelector(".fp-number").textContent.split(" · ")[0];
+          link.title = title.textContent;
+          link.lang = article.lang;
+          link.href = "#" + pair.id;
+          link.append(number, title);
+          link.addEventListener("click", event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (!wide.matches) index.open = false;
+            pair.focus({preventScroll: true});
+          });
+          list.append(link);
+          links.push({pair, link});
+        }
+        index.hidden = links.length < 2;
+        schedule();
+      }
+      function resizeIndex() {
+        index.open = wide.matches;
+        schedule();
+      }
+      if (toolbar) {
+        toolbar.addEventListener("click", event => {
+          if (event.target.closest("[data-stage-btn],[data-locale-btn]")) buildIndex();
+        });
+        if (window.ResizeObserver) new ResizeObserver(() => {
+          const offset = getComputedStyle(toolbar).position === "sticky" ? toolbar.offsetHeight : 0;
+          root.style.setProperty("--toolbar-offset", offset + "px");
+          schedule();
+        }).observe(toolbar);
+      }
+      if (wide.addEventListener) wide.addEventListener("change", resizeIndex);
+      else wide.addListener(resizeIndex);
+      window.addEventListener("scroll", schedule, {passive: true});
+      window.addEventListener("resize", schedule);
+      index.addEventListener("keydown", event => {
+        if (event.key === "Escape" && index.open) {
+          index.open = false;
+          index.querySelector("summary").focus();
+        }
+      });
+      resizeIndex();
+      buildIndex();
 
       const themeBtn = document.querySelector("[data-theme-toggle]");
       if (themeBtn) {
@@ -103,15 +250,16 @@
           const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
           try {
             await copyText(payload);
-            const orig = btn.textContent;
+            const label = btn.querySelector("span") || btn;
+            const english = card.lang === "en";
             btn.setAttribute("data-copied", "true");
-            btn.textContent = "✅ 已复制";
+            label.textContent = english ? "Copied" : "已复制";
             setTimeout(() => {
               btn.removeAttribute("data-copied");
-              btn.textContent = orig;
+              label.textContent = english ? "Copy" : "复制";
             }, 1600);
           } catch (_) {
-            btn.textContent = "复制失败";
+            (btn.querySelector("span") || btn).textContent = card.lang === "en" ? "Copy failed" : "复制失败";
           }
         });
       });
