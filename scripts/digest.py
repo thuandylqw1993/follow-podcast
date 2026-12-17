@@ -571,6 +571,18 @@ def render_digest_html(doc: dict[str, Any], cfg: dict[str, Any], *, user_dir: Pa
         '</nav>'
     )
     meta_str = f"{hdr['date_range_label']} · {hdr['timezone']} · 成品 {hdr['published_count']} / 点播 {hdr['on_demand_count']} · 快照 {hdr['library_version']}"
+    digest_cover = (
+        '<div class="fp-cover-box" role="img" aria-label="每周播客周报文字封面">'
+        + POD._render_typographic_cover(
+            tag="Weekly Digest",
+            date_label=str(hdr.get("date_range_label") or ""),
+            headline=str(hdr.get("title") or "Follow Podcast 周报"),
+            subtitle=f"{hdr['timezone']} · 快照 {hdr['library_version']}",
+            foot_left=f"成品 {hdr['published_count']} · 点播 {hdr['on_demand_count']}",
+            foot_right="📄 周报速览",
+        )
+        + "</div>"
+    )
     repl = {
         "{{PAGE_TITLE}}": _esc(f"Follow Podcast 周报 · {hdr['title']}"),
         "{{THEME_CSS}}": css,
@@ -578,6 +590,7 @@ def render_digest_html(doc: dict[str, Any], cfg: dict[str, Any], *, user_dir: Pa
         "{{EPISODE_TITLE}}": _esc(hdr["title"]),
         "{{EPISODE_URL}}": "https://github.com/thuandylqw1993/follow-podcast",
         "{{EPISODE_META}}": _esc(meta_str),
+        "{{HEADER_COVER}}": digest_cover,
         "{{TOOLBAR}}": toolbar,
         "{{CONTENT}}": f'<section class="fp-section"><div class="fp-stages">{"".join(cards_parts)}</div></section>',
         "{{FOOTER}}": _esc(f"Execution: {doc['execution_key']} · Source: {hdr['source_used']}"),

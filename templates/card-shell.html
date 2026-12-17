@@ -14,6 +14,7 @@
        EPISODE_TITLE 原单集标题
        EPISODE_URL   原单集链接
        EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       HEADER_COVER  右置 16:9 封面（视频平台官方封面 + 断网/无图文字封面兜底）
        TOOLBAR       阶段、语言、五行点缀与深浅色切换按钮
        CONTENT       卡片主体（阶段 A + 阶段 B）
        FOOTER        页脚署名
@@ -29,13 +30,16 @@
 </head>
 <body data-stage="all" data-locale="both">
   <main class="fp-wrap">
-    <!-- [插槽 A] 顶部单集头图 / 品牌标识区 -->
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区（左文右图 16:9） -->
     <header class="fp-header">
-      <div class="fp-brand">{{BRAND_LABEL}}</div>
-      <h1 class="fp-episode-title">
-        <a href="{{EPISODE_URL}}" target="_blank" rel="noopener noreferrer">{{EPISODE_TITLE}}</a>
-      </h1>
-      <p class="fp-episode-meta">{{EPISODE_META}}</p>
+      <div class="fp-header-copy">
+        <div class="fp-brand">{{BRAND_LABEL}}</div>
+        <h1 class="fp-episode-title">
+          <a href="{{EPISODE_URL}}" target="_blank" rel="noopener noreferrer">{{EPISODE_TITLE}}</a>
+        </h1>
+        <p class="fp-episode-meta">{{EPISODE_META}}</p>
+      </div>
+      {{HEADER_COVER}}
     </header>
 
     <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 三组五行点缀 / 深浅色） -->
@@ -147,6 +151,43 @@
             btn.textContent = card.lang === "en" ? "Copy failed" : "复制失败";
           }
         });
+      });
+
+      // Platform cover progressive reveal: typographic cover stays visible until
+      // the official thumbnail verifies cleanly (avoiding broken icons or 120x90 stubs).
+      document.querySelectorAll(".fp-cover-link").forEach((box) => {
+        const img = box.querySelector(".fp-cover-img");
+        if (!img) return;
+        const minWidth = Number(img.getAttribute("data-min-width") || "121");
+        let triedFallback = false;
+
+        function tryFallback() {
+          const fb = img.getAttribute("data-fallback-src");
+          if (fb && !triedFallback) {
+            triedFallback = true;
+            img.setAttribute("data-min-width", "1");
+            img.src = fb;
+            return true;
+          }
+          box.setAttribute("data-loaded", "false");
+          return false;
+        }
+
+        function checkLoaded() {
+          const threshold = triedFallback ? 1 : minWidth;
+          if (img.naturalWidth >= threshold && img.naturalHeight > 0) {
+            box.setAttribute("data-loaded", "true");
+          } else {
+            tryFallback();
+          }
+        }
+
+        img.addEventListener("load", checkLoaded);
+        img.addEventListener("error", () => { tryFallback(); });
+        if (img.complete) {
+          if (img.naturalWidth > 0) checkLoaded();
+          else tryFallback();
+        }
       });
     })();
   </script>

@@ -55,7 +55,8 @@ python3 scripts/podcast.py render --source work/ep1/source.json --out runs/ep1-m
 | `source_id` | string | 是 | 单集唯一标识，如 `yt-GRoU1T4E9rQ` |
 | `original_title` | string | 是 | 原单集标题，保留原语言 |
 | `platform` | string | 是 | 平台与节目名，如 `YouTube · Show Name` |
-| `source_url` | URL | 是 | 必须指向**具体单集页面**，不能是频道主页 |
+| `source_url` | URL | 是 | 必须指向**具体单集页面**，不能是频道主页（本地文稿配合 `source_origin: "local_transcript"` 可为 `null`） |
+| `cover_url` | URL \| null | 否 | 可选官方平台封面图（如 Bilibili、小宇宙、RSS 封面）；YouTube 链接未填时自动引用官方 `i.ytimg.com` 封面，离线/加载失败自动回退文字封面 |
 | `transcript_url` | URL \| null | 否 | 若提供且同为 YouTube 链接，视频 ID 与 `source_url` 不一致会返回 `needs_input` |
 | `participants` | list[object] | 是 | 每项含 `name`（必填）、`transcript_label`（可 `null`）、`role`（可 `null`，未知不要猜） |
 | `source_published_at` | `YYYY-MM-DD` \| null | 否 | 发布日期，未知填 `null` |

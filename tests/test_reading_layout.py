@@ -104,3 +104,69 @@ class ReadingLayout(unittest.TestCase):
         self.assertNotIn("innerHTML", shell)
         self.assertNotIn("innerHTML", picker)
         self.assertIn("{{CONTENT}}", shell)
+        self.assertIn("{{HEADER_COVER}}", shell)
+
+    def test_platform_cover_and_typographic_fallback(self):
+        # 1) YouTube episode -> 16:9 official thumbnail + hqdefault fallback + embedded typographic cover
+        yt_src = {
+            "source_id": "yt-test",
+            "original_title": "Test YT Episode",
+            "platform": "YouTube · Demo Show",
+            "source_url": "https://www.youtube.com/watch?v=GRoU1T4E9rQ",
+            "participants": [{"name": "Alice"}],
+            "source_published_at": "2026-12-10",
+        }
+        yt_html = podcast._render_header_cover({"series": None}, yt_src, [], [], False)
+        self.assertIn('class="fp-cover-link"', yt_html)
+        self.assertIn("https://i.ytimg.com/vi/GRoU1T4E9rQ/maxresdefault.jpg", yt_html)
+        self.assertIn('data-fallback-src="https://i.ytimg.com/vi/GRoU1T4E9rQ/hqdefault.jpg"', yt_html)
+        self.assertIn("▶ 原视频", yt_html)
+        self.assertIn('class="fp-typo-cover"', yt_html)
+
+        # 2) Bilibili explicit cover_url -> official cover + B站 badge + typographic fallback
+        bili_src = {
+            "source_id": "bili-test",
+            "original_title": "B站访谈测试",
+            "platform": "Bilibili · 硅谷101",
+            "source_url": "https://www.bilibili.com/video/BV1xx411c7mD",
+            "cover_url": "https://i0.hdslb.com/bfs/archive/demo.jpg",
+            "participants": [{"name": "泓君"}],
+            "source_published_at": "2026-12-12",
+        }
+        bili_html = podcast._render_header_cover({"series": None}, bili_src, [], [], False)
+        self.assertIn('class="fp-cover-link"', bili_html)
+        self.assertIn("https://i0.hdslb.com/bfs/archive/demo.jpg", bili_html)
+        self.assertIn("▶ B站原视频", bili_html)
+        self.assertIn('class="fp-typo-cover"', bili_html)
+
+        # 3) Local transcript without video URL -> pure offline typographic cover (zero <img>)
+        local_src = {
+            "source_id": "local-test",
+            "original_title": "本地文稿测试",
+            "platform": "商业漫谈",
+            "source_url": None,
+            "source_origin": "local_transcript",
+            "participants": [{"name": "鞠少竹"}],
+            "source_published_at": "2026-12-10",
+        }
+        local_html = podcast._render_header_cover({"series": None}, local_src, [], [], False)
+        self.assertIn('class="fp-cover-box"', local_html)
+        self.assertIn('class="fp-typo-cover"', local_html)
+        self.assertIn("📄 文稿精读", local_html)
+        self.assertNotIn("<img", local_html)
+
+        # 4) Verify bundled 19 library episodes: 7 YouTube covers + 12 pure typographic covers
+        yt_count = 0
+        local_count = 0
+        for p in sorted((ROOT / "library/episodes").glob("*/cards.html")):
+            doc = p.read_text(encoding="utf-8")
+            self.assertIn('class="fp-typo-cover"', doc, p.parent.name)
+            if 'class="fp-cover-link"' in doc:
+                self.assertIn("https://i.ytimg.com/vi/", doc, p.parent.name)
+                yt_count += 1
+            else:
+                self.assertIn('class="fp-cover-box"', doc, p.parent.name)
+                self.assertNotIn("<img", doc, p.parent.name)
+                local_count += 1
+        self.assertEqual(yt_count, 7)
+        self.assertEqual(local_count, 12)

@@ -92,9 +92,10 @@ python3 -m unittest discover -s tests -v
 
 Pre-rendered sample deliverables: [cards.html](examples/runs/full-r1/cards.html) (interactive bilingual cards) · [units.md](examples/runs/full-r1/units.md) · [stories.md](examples/runs/full-r1/stories.md) · [review.md](examples/runs/full-r1/review.md).
 
-## Minimal Bilingual Cards & Three Five-Element Accent Sets (`v0.12.0`)
+## Minimal Bilingual Cards, 16:9 Covers & Three Five-Element Accent Sets (`v0.13.0`)
 
 Open [the offline demo](examples/runs/full-r1/cards.html) or any of the 19 ready episodes in a browser:
+- **Side-by-side 16:9 masthead cover + zero-broken-image offline fallback**: Episodes with YouTube URLs (or explicit `source.cover_url` for Bilibili/RSS/podcast platforms) progressively display the official 16:9 platform thumbnail (`maxresdefault` → `hqdefault` fallback) with a `▶ 原视频` link; local-transcript episodes and offline/blocked environments render a matching 16:9 editorial typographic cover synced to the active Five-Element accent bar.
 - **Warm-paper editorial skeleton**: Warm paper (`#f6f4ef`) + crisp white rounded cards + charcoal serif headings (`#1c1917`), zero sidebars or modal dialogs; side-by-side bilingual cards on desktop with 1-click `中文` / `EN` focus modes.
 - **Directly expanded 5-stage stories**: Stage A question cards display core answer, key points, direct quote, and boundary note upfront; Stage B story cards pair a 5-line preview box with directly expanded color-coded 5-stage bars and a collapsible `Trace evidence` drawer at the bottom.
 - **3 Five-Element accent sets × 5 mineral dots (default `A · Song Mineral · Metal`)**: Pick between **A Song Mineral (`song-*`)**, **B Tibetan Thangka (`tibet-*`)**, and **C Morandi Print (`editorial-*`)** plus `Metal / Wood / Water / Fire / Earth` dots inline in the top-right toolbar—completely offline, persisted locally in the browser.

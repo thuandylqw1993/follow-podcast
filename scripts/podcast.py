@@ -771,6 +771,9 @@ def prepare(
 
     for field in ("source_published_at", "clock_note", "caption_language"):
         check(source.get(field) is None or text(source[field]), f"Invalid source {field}")
+    for field in ("cover_url", "thumbnail_url"):
+        val = source.get(field)
+        check(val is None or web_url(val), f"Invalid source {field}")
     if "has_speaker_labels" in source and source["has_speaker_labels"] is not None:
         check(isinstance(source["has_speaker_labels"], bool), "Invalid has_speaker_labels")
 
@@ -1166,6 +1169,143 @@ def _copy_button(locale: str) -> str:
             '<span aria-live="polite">' + label + '</span></button>')
 
 
+def _detect_platform_badge(source: dict[str, Any]) -> str:
+    url = str(source.get("source_url") or "").lower()
+    plat = str(source.get("platform") or "").lower()
+    if "bilibili.com" in url or "b23.tv" in url or "bilibili" in plat or "b站" in plat:
+        return "▶ B站原视频"
+    if video_id(source.get("source_url")) or "youtube" in plat:
+        return "▶ 原视频"
+    return "▶ 原节目"
+
+
+def _resolve_platform_cover(source: dict[str, Any]) -> dict[str, Any] | None:
+    """Resolve official platform cover URL (explicit cover_url/thumbnail_url > YouTube thumbnail)."""
+    src_url = source.get("source_url")
+    link_url = src_url if web_url(src_url) else None
+    vid = video_id(src_url)
+    explicit = source.get("cover_url") or source.get("thumbnail_url")
+    if web_url(explicit):
+        fb = ""
+        min_w = 1
+        if vid and "i.ytimg.com" in explicit and "maxresdefault" in explicit:
+            fb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+            min_w = 121
+        return {
+            "primary_url": explicit,
+            "fallback_url": fb,
+            "min_width": min_w,
+            "badge": _detect_platform_badge(source),
+            "link_url": link_url,
+        }
+    if vid:
+        return {
+            "primary_url": f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg",
+            "fallback_url": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+            "min_width": 121,
+            "badge": "▶ 原视频",
+            "link_url": link_url,
+        }
+    return None
+
+
+def _render_typographic_cover(
+    tag: str,
+    date_label: str,
+    headline: str,
+    subtitle: str,
+    foot_left: str,
+    foot_right: str,
+) -> str:
+    return (
+        '<div class="fp-typo-cover">'
+        '<span class="fp-typo-bar" aria-hidden="true"></span>'
+        '<div class="fp-typo-top">'
+        f'<span class="fp-typo-tag">{_esc(tag)}</span>'
+        f'<span>{_esc(date_label)}</span>'
+        "</div>"
+        '<div class="fp-typo-main">'
+        f'<p class="fp-typo-channel">{_esc(headline)}</p>'
+        f'<p class="fp-typo-sub">{_esc(subtitle)}</p>'
+        "</div>"
+        '<div class="fp-typo-foot">'
+        f'<span>{_esc(foot_left)}</span>'
+        f'<span>{_esc(foot_right)}</span>'
+        "</div>"
+        "</div>"
+    )
+
+
+def _render_header_cover(
+    package: dict[str, Any],
+    source: dict[str, Any],
+    q_cards: list[dict[str, Any]],
+    n_cards: list[dict[str, Any]],
+    blocked: bool,
+) -> str:
+    raw_plat = str(source.get("platform") or "Follow Podcast").strip()
+    tag = re.sub(r"^(?:YouTube|Bilibili|B站)\s*[·|/\-]\s*", "", raw_plat, flags=re.IGNORECASE).strip() or raw_plat
+    date_label = str(source.get("source_published_at") or "").strip()
+    series = package.get("series") or {}
+    headline = str(series.get("series_title") or source.get("original_title") or source.get("source_id") or "").strip()
+    subtitle = " · ".join(p["name"] for p in (source.get("participants") or []) if p.get("name"))
+    if blocked:
+        foot_left = "待补材料 · Needs Input"
+    else:
+        uq = len({c["card_id"] for c in q_cards})
+        un = len({s["story_id"] for s in n_cards})
+        parts = []
+        if uq:
+            parts.append(f"{uq} 问题卡")
+        if un:
+            parts.append(f"{un} 故事卡")
+        foot_left = " · ".join(parts) or "双语故事卡"
+
+    cover = _resolve_platform_cover(source)
+    if cover:
+        typo_html = _render_typographic_cover(
+            tag=tag,
+            date_label=date_label,
+            headline=headline,
+            subtitle=subtitle,
+            foot_left=foot_left,
+            foot_right=f"{cover['badge']} · 离线封面",
+        )
+        fb_attr = f' data-fallback-src="{_safe_href(cover["fallback_url"])}"' if cover.get("fallback_url") else ""
+        img_html = (
+            f'<img class="fp-cover-img" src="{_safe_href(cover["primary_url"])}"{fb_attr} '
+            f'data-min-width="{int(cover["min_width"])}" '
+            f'alt="{_esc(source.get("original_title") or headline)}" '
+            'loading="lazy" referrerpolicy="no-referrer" />'
+            '<span class="fp-cover-scrim" aria-hidden="true"></span>'
+            f'<span class="fp-play-badge" aria-hidden="true">{_esc(cover["badge"])}</span>'
+        )
+        href = _safe_href(cover["link_url"]) if cover.get("link_url") else "#"
+        return (
+            f'<a class="fp-cover-link" href="{href}" target="_blank" rel="noopener noreferrer" '
+            f'title="{_esc(cover["badge"] + " · " + (source.get("original_title") or headline))}" '
+            'data-loaded="false">'
+            f"{img_html}{typo_html}</a>"
+        )
+
+    has_link = web_url(source.get("source_url"))
+    typo_html = _render_typographic_cover(
+        tag=tag,
+        date_label=date_label,
+        headline=headline,
+        subtitle=subtitle,
+        foot_left=foot_left,
+        foot_right="🔗 原节目" if has_link else "📄 文稿精读",
+    )
+    if has_link:
+        return (
+            f'<a class="fp-cover-box" href="{_safe_href(source.get("source_url"))}" '
+            'target="_blank" rel="noopener noreferrer" '
+            f'aria-label="{_esc(tag + " · " + headline)}">{typo_html}</a>'
+        )
+    return f'<div class="fp-cover-box" role="img" aria-label="{_esc(tag + " · " + headline)}">{typo_html}</div>'
+
+
 def render_cards_html(
     package: dict[str, Any],
     rows: dict[str, dict[str, Any]],
@@ -1420,6 +1560,7 @@ def render_cards_html(
                 "</section>"
             )
 
+    header_cover_html = _render_header_cover(package, source, q_cards, n_cards, blocked)
     footer_html = _esc(attr_text) if include_attr else ""
     replacements = {
         "{{PAGE_TITLE}}": _esc(f"{title_raw} · Story Cards"),
@@ -1428,6 +1569,7 @@ def render_cards_html(
         "{{EPISODE_TITLE}}": _esc(title_raw),
         "{{EPISODE_URL}}": _safe_href(source.get("source_url")),
         "{{EPISODE_META}}": _esc(ep_meta),
+        "{{HEADER_COVER}}": header_cover_html,
         "{{TOOLBAR}}": toolbar_html,
         "{{CONTENT}}": "\n".join(sections),
         "{{FOOTER}}": footer_html,
