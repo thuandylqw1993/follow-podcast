@@ -1,0 +1,2092 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "20vc-2026-startup-awards",
+      "original_title": "Best Founder, Best Investor, Biggest Comeback & Surprise of the Year | The 2026 Startup Awards",
+      "platform": "YouTube · 20VC with Harry Stebbings",
+      "source_url": "https://www.youtube.com/watch?v=utTTa5vPlrw",
+      "transcript_url": "https://www.youtube.com/watch?v=utTTa5vPlrw",
+      "participants": [
+        {
+          "name": "Harry Stebbings",
+          "transcript_label": null,
+          "role": "Host, 20VC"
+        },
+        {
+          "name": "Jason Lemkin",
+          "transcript_label": null,
+          "role": "Founder, SaaStr"
+        },
+        {
+          "name": "Rory O'Driscoll",
+          "transcript_label": null,
+          "role": "Partner, Scale Venture Partners"
+        }
+      ],
+      "source_published_at": "2026-12-22",
+      "kind": "auto_captions",
+      "caption_language": "en",
+      "has_speaker_labels": false,
+      "material_scope": "full_episode",
+      "clock_note": "时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization."
+    }
+  ],
+  "chapters": [],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        2
+      ],
+      "reason": "intro_banter",
+      "note": "节目开场预告与片头音乐"
+    }
+  ],
+  "series": {
+    "series_id": "20vc-2026-startup-awards",
+    "series_title": "20VC 2026 年度创业奥斯卡：赢家、逆袭者与 AI Agent 分水岭",
+    "source_id": "20vc-2026-startup-awards"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P5",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "they end the year growing almost 100%. In 2023, Q2 of 2023, growth was 13%.",
+      "claim": "Palantir 从 2023 年 Q2 仅 13% 的增速重新加速到 2026 年底接近 100% 增长，成为传统科技公司在 AI 时代“重新创业”的标杆。",
+      "condition": "Jason Lemkin 基于 Palantir 公开财报增速趋势提出的年度创始人提名理由。",
+      "time": "00:01:19.459–00:01:38.180",
+      "start_sec": 79,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=79s"
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P6",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Alex Karp refounded his effing company in 23",
+      "claim": "Alex Karp 早在 2023 年就动手为 AI 时代重塑 Palantir，而非像很多创始人一样拖到 2026 年底才喊口号。",
+      "condition": "嘉宾对多数董事会上高管“口头重塑”与 Palantir 早期执行的对比点评。",
+      "time": "00:01:36.800–00:02:04.992",
+      "start_sec": 96,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=96s"
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P12",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Now they're profitable, public, growing fastest, $2 trillion plus market cap. The other guys are on the back foot.",
+      "claim": "Rory 以客观执行结果提名 Dario Amodei：Anthropic 从年初落后追赶到实现盈利、上市、增速领先且市值突破 2 万亿美元。",
+      "condition": "Rory 与 Harry 对 Anthropic 2026 年市场表现的口头评述。",
+      "time": "00:03:24.672–00:03:50.792",
+      "start_sec": 204,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=204s"
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P17",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "people on Twitter saying these guys are abusing their power, you'd make a ton of money",
+      "claim": "Rory 认为社交平台上大量吐槽某家公司“滥用权力”往往是极具价值的投资信号，因为那意味着它真的掌握了市场支配力。",
+      "condition": "谈及 Anthropic 引发行业不满与《时代》年度人物时的反向投资观察。",
+      "time": "00:04:36.194–00:05:00.514",
+      "start_sec": 276,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=276s"
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P33",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "going back to Google and saying, we're not even allowed to use our own AI coding tools in our own company.",
+      "claim": "Jason 把 Sergey Brin 视为黑马年度创始人，认为他重返 Google 打破内部禁令与官僚阻力是 Google 2026 年复兴的关键推手之一。",
+      "condition": "嘉宾结合外部听闻与个人判断的观点，节目中强调“my sense is”。",
+      "time": "00:07:18.435–00:07:35.575",
+      "start_sec": 438,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=438s"
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P36",
+      "speaker": "Harry Stebbings",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Google Search revenue grew 12% uh in Q3. Um Google Cloud's growing over 100%. Core business is humming.",
+      "claim": "Harry 指出在外界高喊“Google 搜索已死”后，Google Q3 搜索收入仍增长 12%、云业务增速破百，且依托 Gmail 与 G Suite 在助手之战中占位极佳。",
+      "condition": "Harry 提名 Sundar Pichai 为年度逆袭候选时引用的季度业绩数据。",
+      "time": "00:07:54.295–00:08:25.857",
+      "start_sec": 474,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=474s"
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P38",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "he's gone from a 50 million valuation to definitely 10 and possibly 30.",
+      "claim": "Rory 提名 Instinct 创始人 Noah Shin 为年度突破创始人：12 个月内公司估值从 5,000 万美元飙升至 100 亿甚至可能达 300 亿美元，并跑通大众消费级 Agent 品类。",
+      "condition": "估值区间为嘉宾口头估算；Rory 强调按“从零到一”严格口径评选。",
+      "time": "00:08:35.417–00:09:03.997",
+      "start_sec": 515,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=515s"
+    },
+    {
+      "claim_id": "C8",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P40",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "I had Ali from Databricks. I mean, executing on all 14 cylinders in the age of AI from a pre-AI company.",
+      "claim": "Jason 认为 Databricks 的 Ali Ghodsi 作为 AI 前时代公司的掌门人，七位联合创始人至今携手共进，踩准了 Agent 时代对数据底座的核心需求。",
+      "condition": "Jason 区分“上市级执行”“创业者级突围”“VC 账面回报”三条标准时的第一项提名。",
+      "time": "00:09:15.957–00:09:42.497",
+      "start_sec": 555,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=555s"
+    },
+    {
+      "claim_id": "C9",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P41",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Mod taking 11 labs is something that probably when we started the show, folks would thought would be a commodity",
+      "claim": "ElevenLabs 原本被普遍看作会被大模型吞并的语音套壳，却成功跑在大模型厂商前面建立了独立壁垒。",
+      "condition": "ASR 将 ElevenLabs 创始人 Mati Staniszewski 误转写为 Mod / Moddy。",
+      "asr_correction_note": "ASR 将 Mati Staniszewski 识别为 'Mod'（P41）与 'Moddy'（P46），将 ElevenLabs 识别为 '11 labs'。",
+      "time": "00:09:41.217–00:09:55.297",
+      "start_sec": 581,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=581s"
+    },
+    {
+      "claim_id": "C10",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P45",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Bought the ashes of Windsurf uh for for nickels and dimes",
+      "claim": "Cognition 的 Scott Wu 在 Devin 曾被质疑之际低价收购 Windsurf 残余资产并凭借持续正向传播，把估值做到 600 亿美元（高于 Cursor）。",
+      "condition": "Jason 称其更偏“VC 账面回报（markup）游戏”赢家；ASR 将 Devin/Cursor 误识别为 Devon/Courser。",
+      "asr_correction_note": "ASR 将 Devin 识别为 'Devon'（P45），将 Cursor 识别为 'Courser'（P46）。",
+      "time": "00:10:21.698–00:10:49.618",
+      "start_sec": 621,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=621s"
+    },
+    {
+      "claim_id": "C11",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P49",
+      "speaker": "Harry Stebbings",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "The company is doing over a billion five in revenue. It's worth $15 billion.",
+      "claim": "Harry 认为视频生成公司 Higgsfield 仍被严重低估：年内估值从约 10 亿美元涨至 150 亿美元，营收已突破 15 亿美元。",
+      "condition": "营收与估值为 Harry 在节目中的口头披露，未经审计财报核实。",
+      "asr_correction_note": "ASR 将 Higgsfield 创始人 Alex Mashrabov 识别为 'Alex Masrobov'（P47）。",
+      "time": "00:11:16.298–00:11:31.058",
+      "start_sec": 676,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=676s"
+    },
+    {
+      "claim_id": "C12",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P52",
+      "speaker": "Harry Stebbings",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "They're over 5 billion in revenue now, over $40 billion price. I think it's been a phenomenal breakout year",
+      "claim": "Harry 认为预测市场竞争已分胜负：Kalshi 甩开 Polymarket，营收突破 50 亿美元、估值超过 400 亿美元。",
+      "condition": "营收与估值为 Harry 口头表述，嘉宾 Jason 表示赞同。",
+      "time": "00:11:43.278–00:12:03.478",
+      "start_sec": 703,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=703s"
+    },
+    {
+      "claim_id": "C13",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P59",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "add search and you get a better result. It was a wedge entry point. You know, within a year, all the big LLMs",
+      "claim": "Perplexity 最初的“大模型加搜索”切入点在一年内就被所有头部大模型迅速跟进，12 个月前外界普遍看衰其消费端前景。",
+      "condition": "Rory 回顾 Perplexity 一年前面临的竞争绝境。",
+      "time": "00:12:54.039–00:13:16.799",
+      "start_sec": 774,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=774s"
+    },
+    {
+      "claim_id": "C14",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P60",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "I was stunned to see they're at a billion and the vast majority of that is enterprise.",
+      "claim": "Perplexity 靠总能比对手更快推出稍好一步的产品并转向企业市场，最终做到 10 亿美元营收（绝大部分来自企业客户）并以 350 亿美元估值融资。",
+      "condition": "Rory 对 Perplexity 逆袭数据的口头引述；Harry 披露自己是 Perplexity 投资人（P58）。",
+      "time": "00:13:15.359–00:13:31.599",
+      "start_sec": 795,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=795s"
+    },
+    {
+      "claim_id": "C15",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P64",
+      "speaker": "Harry Stebbings",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "they had a vote which was company that's most likely to go bust or be a flameout and it was voted to be Perplexity.",
+      "claim": "就在 9 个月前，创业者社区 South Park Commons 投票评选“最可能倒闭或崩盘的公司”，Perplexity 曾高票“当选”。",
+      "condition": "Harry 补充的硅谷圈内逸事，突显 Perplexity 逆转速度之快。",
+      "time": "00:13:40.359–00:13:50.639",
+      "start_sec": 820,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=820s"
+    },
+    {
+      "claim_id": "C16",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P78",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "they're rocketing to 45% growth, right? At 8 billion in revenue. They started at 29 at the beginning of the year",
+      "claim": "一度被看作会被 Databricks 击败的 Snowflake 在 80 亿美元营收体量上把增速从年初 29% 拉回至 45%，且约三四成企业同时使用两家数据底座。",
+      "condition": "Jason 结合公开增速与“多数据湖”企业实践提出的年度逆袭提名。",
+      "time": "00:15:18.901–00:15:39.861",
+      "start_sec": 918,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=918s"
+    },
+    {
+      "claim_id": "C17",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P83",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "planning to go public apparently in Q1 at 15 billion and being one of the ways agents connect to financial services.",
+      "claim": "Plaid 历经 Visa 60 亿美元收购被否、130 亿估值融资承压后，因成为 AI Agent 连接金融服务的基础管道，计划于次年 Q1 以 150 亿美元估值上市。",
+      "condition": "Jason 说明尚未看到内部财报，但自己团队的 Agent 已在实际调用 Plaid。",
+      "time": "00:16:21.542–00:16:41.302",
+      "start_sec": 981,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=981s"
+    },
+    {
+      "claim_id": "C18",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P88",
+      "speaker": "Harry Stebbings",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "an incredible two-year journey with OpenRuder from",
+      "claim": "Harry 提名 OpenSea 创始人 Alex Atallah 凭借 OpenRouter 从 Web3 低谷逆袭并高价出售给 Stripe，收购后增长依旧爆发，赢得 Jason 与 Rory 一致公认。",
+      "condition": "ASR 将 OpenRouter 识别为 'OpenRuder'（P88），将 Alex Atallah 识别为 'Alex Atala'（P85）。",
+      "asr_correction_note": "ASR 将 OpenRouter 识别为 'OpenRuder'（P88），将 Alex Atallah 识别为 'Alex Atala'（P85）。",
+      "time": "00:17:06.001–00:17:20.482",
+      "start_sec": 1026,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1026s"
+    },
+    {
+      "claim_id": "C19",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P102",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "what did the Saaspocalypse of this year ended up being? Well, it ended up being a bifurcation.",
+      "claim": "虽然 Okta 借助 AI 安全浪潮达到 400 亿美元市值、35 亿美元营收，但 Jason 提醒 2026 年软件“末日论”实为赛道分化——安全赛道几乎全员借势起飞。",
+      "condition": "回应 Harry 提名 Okta（P95）时补充的赛道贝塔因素。",
+      "asr_correction_note": "ASR 将 Okta 识别为 'Octa'（P95–P96），将 Qualys 识别为 'Qualis'（P102）。",
+      "time": "00:18:33.703–00:18:51.983",
+      "start_sec": 1113,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1113s"
+    },
+    {
+      "claim_id": "C20",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P106",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "spent 100 $100 billion, which is kind of sweet.",
+      "claim": "Rory 提名 Alexandr Wang（Meta Muse）：不同于当年砸 1,000 亿美元做 VR 却毫无水花，他替扎克伯格又一轮千亿美元 AI 投入交出了真正有使用理由的产品。",
+      "condition": "P105 ASR 将 Alexandr Wang 识别为 'Alex Wang'；P106 含口语重复 '100 $100 billion'，摘要取核心数值 1,000 亿美元。",
+      "asr_correction_note": "ASR 在 P106 有重复词 '100 $100 billion'，上下文指 1,000 亿美元。",
+      "time": "00:19:40.603–00:20:02.443",
+      "start_sec": 1180,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1180s"
+    },
+    {
+      "claim_id": "C21",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P108",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "she keeps the rockets going up, 100 rockets every year, and they all come back down",
+      "claim": "SpaceX 总裁 Gwynne Shotwell 从 2002 年起稳住每年百发火箭回收与现金流运转，撑起 SpaceX 从航天、通信到 AI 数据中心的连续跨界，Jason 直呼她“怎么给薪水都低估了”。",
+      "condition": "Rory 与 Jason（P111–P112）共同高度评价；ASR 将 Gwynne 识别为 'Gwen'（P107）。",
+      "asr_correction_note": "ASR 在 P107 将 Gwynne Shotwell 识别为 'SpaceX Gwen'。",
+      "time": "00:20:22.203–00:20:42.225",
+      "start_sec": 1222,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1222s"
+    },
+    {
+      "claim_id": "C22",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P117",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Harley is out there as the frontman in many cases all the time, handling the public markets",
+      "claim": "Jason 连续三年提名 Shopify 总裁 Harley Finkelstein：在 Tobi Lütke 铁腕重组、裁员换血推进企业化之际，Harley 充当亲和的对外门面，给了创始人极大杠杆。",
+      "condition": "Jason 强调自己并非私人密友，是从创业者视角观察到的组织杠杆。",
+      "asr_correction_note": "ASR 将 Tobi Lütke 识别为 'Toby'（P115–P118）。",
+      "time": "00:22:08.425–00:22:33.306",
+      "start_sec": 1328,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1328s"
+    },
+    {
+      "claim_id": "C23",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P128",
+      "speaker": "Harry Stebbings",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Brian runs the Anduril business and makes sure the dollars come in and the buses go on time.",
+      "claim": "Harry 补充了两位极少曝光却至关重要的“二号位”：掌管 Ramp 核心工程与架构的联合创始人 Karim Atiyeh，以及在 Palmer Luckey 聚光灯背后执掌 Anduril 日常商业运转的 CEO Brian Schimpf。",
+      "condition": "ASR 将 Brian Schimpf 识别为 'Brian Shimp'（P126）。",
+      "asr_correction_note": "ASR 将 Anduril CEO Brian Schimpf 识别为 'Brian Shimp'（P126）。",
+      "time": "00:23:31.006–00:23:40.886",
+      "start_sec": 1411,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1411s"
+    },
+    {
+      "claim_id": "C24",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P136",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "lead a $400 million round and you got to write a $75 million check from a growth fund for a pre-revenue company",
+      "claim": "Rory 提名 Spark Capital 为年度投资人：在 2023 年市场低谷期，敢用成长期基金给尚未有营收的 Anthropic 领投 4 亿美元 C 轮并开出 7,500 万美元支票，且此前还布局了 Adept，体现了对范式转移的清晰主动判断。",
+      "condition": "Rory 强调真正能回答的不是“2026 年谁投得最好”，而是“哪笔过往押注在 2026 年被证明最好”；ASR 将 Spark 合伙人名误转写为 'Peggy Asman'（P133）。",
+      "asr_correction_note": "P133 中 ASR 将 Spark Capital 合伙人名误识别为 'Peggy Asman at Spark'，卡片中统一保留已核实的机构名 Spark Capital。",
+      "time": "00:25:11.647–00:25:29.207",
+      "start_sec": 1511,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1511s"
+    },
+    {
+      "claim_id": "C25",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P147",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "muscle your way into doing 35 million in the series B and Anthropic, okay?",
+      "claim": "Jason 从三类视角分别提名：VC 选 Ashton Kutcher（Sound Ventures 以 3,500 万美元挤进 Anthropic B 轮，6 家公司基金含 OpenAI/Anthropic/World Labs 已超 25 倍回报）、交易员选在 Leopold 基金爆仓时抄底的 Ken Griffin、战略投资人选低调重仓 Anthropic 12%–20% 权益的 AWS / Andy Jassy。",
+      "condition": "P144–P157；Rory 对比称 Ashton 靠长期善意与铺垫拿份额，而 Ken Griffin 与 Amazon 则是趁危机/算力紧缺出手狠辣的资本掠食者。",
+      "time": "00:27:37.729–00:27:53.089",
+      "start_sec": 1657,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1657s"
+    },
+    {
+      "claim_id": "C26",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P163",
+      "speaker": "Harry Stebbings",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "One investor put a billion dollars, a billion into Anthropic at 60 billion.",
+      "claim": "Harry 提名 Ali Partovi（投中 Cursor、Applied Compute、Kalshi）以及敢在 600 亿美元估值时单笔押注 Anthropic 10 亿美元、把 Lightspeed 建成巨型资管机器的 Ravi Mhatre。",
+      "condition": "P159–P171；ASR 将 Cursor 识别为 'Cursa'（P159）。",
+      "asr_correction_note": "ASR 将 Cursor 识别为 'Cursa'（P159）。",
+      "time": "00:30:27.410–00:30:40.452",
+      "start_sec": 1827,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1827s"
+    },
+    {
+      "claim_id": "C27",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P182",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Your edge turned out to be you're an outsider, right?",
+      "claim": "谈到早早个人投中 Anthropic、Black Forest、ElevenLabs、Mistral 与 OpenRouter 的 Anjney Midha 时，Rory 指出其真正优势正是“局外人视角”——当传统 VC 看不懂 Anthropic 种子轮时，他靠理解算力拉来 Jane Street 等纽约对冲基金入局。",
+      "condition": "P172–P184；ASR 将 Anjney Midha 误识别为 'Angeli Midha'（P172）与 'Andre'（P177）。",
+      "asr_correction_note": "ASR 将 Anjney Midha 误识别为 'Angeli Midha'（P172）和 'Andre'（P177）。",
+      "time": "00:32:46.393–00:33:07.713",
+      "start_sec": 1966,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1966s"
+    },
+    {
+      "claim_id": "C28",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P189",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "that relationship that he was able to genuinely build with young founders being a Thiel fellow himself.",
+      "claim": "Jason 提名 Browder Capital 的 Josh Browder 为年度新锐投资人：身为前 Thiel Fellow，他靠与年轻辍学创始人建立真诚而非敷衍派对式的友谊，拿到 Owner 等早期份额并获得基金超募。",
+      "condition": "Jason 自述曾在 Owner 种子轮与 Josh 共投并亲眼见证其人脉打法。",
+      "time": "00:34:19.472–00:34:32.712",
+      "start_sec": 2059,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2059s"
+    },
+    {
+      "claim_id": "C29",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P196",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "all the 25 year olds know which of them is the best.",
+      "claim": "Rory 拆解新一代社区型基金（如 Thiel Fellowship 生态、Ali Partovi、Nova Holdings 与 Factorial）的底层杠杆：五六十岁投资人很难亲自分辨两个 25 岁天才，但 25 岁的同龄人彼此最清楚谁是最强那个。",
+      "condition": "Rory 与 Harry（P194–P202）对新锐基金 Nova Holdings（投中 Instinct 与 Applied Compute）及 Factorial（重仓 Anthropic）的共性总结。",
+      "time": "00:36:07.614–00:36:21.054",
+      "start_sec": 2167,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2167s"
+    },
+    {
+      "claim_id": "C30",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P207",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Muse is the best software I used this year. It is everything that Openclaw envisioned made essentially free.",
+      "claim": "Jason 把 Meta Muse 列为年度产品之一，称它几乎免费兑现了 OpenClaw 的设想，自己整天都在用，并提醒投资人真正赚大钱的产品必须是用户每天高频沉浸而非偶尔打开的工具。",
+      "condition": "Jason 同时提名 Waymo（自己为此卖掉了所有私家车，P210–P213）与自研 AI 营收副总裁 10k。",
+      "time": "00:38:08.756–00:38:33.936",
+      "start_sec": 2288,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2288s"
+    },
+    {
+      "claim_id": "C31",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P215",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Closed a $75,000 sponsorship this morning mostly on its own.",
+      "claim": "Jason 团队用 1,600 小时自建并训练的内部 AI 营收副总裁 `10k` 已成为 3 人团队里的“第三号员工”，每天自主做外呼、写方案并几乎独立签下一笔 7.5 万美元赞助单，帮小团队撬动 2,000 万美元营收。",
+      "condition": "P205、P214–P220；Jason 坦言 1,600 小时主要花在训练迭代而非写代码，目前市面上多数 B2B AI 产品因“缺乏想象力”反而不如自建。",
+      "time": "00:39:53.397–00:39:57.617",
+      "start_sec": 2393,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2393s"
+    },
+    {
+      "claim_id": "C32",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P229",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "the 1,600 hour thing kind of which gets to the to the vibe coding lie.",
+      "claim": "Rory 用 Jason 的 1,600 小时账本戳穿“Vibe Coding 取代软件采购”的谎言：即便顶尖工程师按每小时 200 美元算也要花 32 万美元成本，普通公司根本不划算，反而证明能卖 15 万美元的成熟 Agent 厂商拥有巨大市场。",
+      "condition": "P229–P240；Jason 当场认同自己恰恰是“买而不是自己造（buy don't build）”的反面教材，只有市场上买不到才被迫自建。",
+      "time": "00:41:44.558–00:42:02.135",
+      "start_sec": 2504,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2504s"
+    },
+    {
+      "claim_id": "C33",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P243",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "It's the thing that may have decisively moved some of the action away from the chat interaction to the kind of agent interaction.",
+      "claim": "Rory 提名 OpenClaw 为年度产品（虽被 OpenAI 收编后淡出），因为它决定性地把消费级 AI 交互从过去四年的“聊天框”推向了常驻“Agent”范式；Harry 则调侃 Siri 倒退后把认真一票投给改变了自己 WhatsApp 习惯的 Instinct。",
+      "condition": "P242–P252；Jason 补刀称 Siri 没做好只是因为苹果“不需要被迫奋起也能过得不错”。",
+      "time": "00:43:39.120–00:44:05.220",
+      "start_sec": 2619,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2619s"
+    },
+    {
+      "claim_id": "C34",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P256",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Four have underperformed the S&P. Only three have outperformed the S&P, and by far and away the best performer at 23%",
+      "claim": "Rory 认为年度最大意外是美股七巨头表现与 AI 敞口近乎倒挂：在 AI 最狂热的一年，7 家中有 4 家跑输标普、英伟达跌约 50%，而 Siri 饱受诟病的苹果却靠稳健现金流与回购以年内涨 23% 夺冠。",
+      "condition": "P253–P257；Rory 指出靠“AI 叙事”押注 Mag 7 反而亏钱。",
+      "time": "00:46:13.681–00:46:47.281",
+      "start_sec": 2773,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2773s"
+    },
+    {
+      "claim_id": "C35",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P265",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "functional QA across multiple platforms, find the bugs, submit the bugs.",
+      "claim": "Jason 的第一个年度意外是自主 Agent 进化快得惊人：短短数月就从 OpenClaw 动辄删硬盘泄露机密，进化到他的 Muse 与 10k 两个 Agent 每天自动跨平台做 QA、提 Bug、互相握手协作，促使他决定 2027 年不再投资任何“以人为中心”的软件。",
+      "condition": "P263–P267；ASR 在 P263–P265 将 OpenClaw 误识别为 'open cloud' / 'open clock'。",
+      "asr_correction_note": "ASR 在 P263–P265 将 OpenClaw 识别为 'open cloud' / 'open clock'，P267 将 Instinct 识别为 'Instant'。",
+      "time": "00:48:26.822–00:48:52.782",
+      "start_sec": 2906,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2906s"
+    },
+    {
+      "claim_id": "C36",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P269",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "I think the majority of public and even private software companies are walking dead",
+      "claim": "Jason 的第二个年度意外是 SaaSpocalypse 的惨烈分化远超预期：尽管云软件指数整体从低点反弹 70%、全年涨 20%，但掩盖了多数传统软件公司沦为“行尸走肉”的现实——连 Adobe 创意核心业务明年增速指引都接近 0%，已难以自我重塑。",
+      "condition": "P262、P268–P273；Harry 补充称连 Adobe 的挑战者也在被 Higgsfield 这样冲向 20 亿美元的新锐吞噬。",
+      "time": "00:49:50.064–00:50:12.464",
+      "start_sec": 2990,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2990s"
+    },
+    {
+      "claim_id": "C37",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P290",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "his basic comment was AI is going to be way more political than any other prior technology.",
+      "claim": "在“欠你一个道歉”环节，Rory 认为尽管 Leopold Aschenbrenner 基金亏钱，但他两年前被群嘲的核心判断完全应验：不同于移动互联网，AI 从第一天起就是高度政治化的技术，芯片、英伟达与模型监管全面卷入国家政治。",
+      "condition": "P287–P292；Rory 强调自己未必同意“国有化”极端推论，但认可其“AI 高度政治化”的核心洞察。",
+      "time": "00:51:58.865–00:52:16.185",
+      "start_sec": 3118,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=3118s"
+    },
+    {
+      "claim_id": "C38",
+      "source_id": "20vc-2026-startup-awards",
+      "paragraph": "P293",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "the husk of scale for 14 or 28 billion depending on how you count",
+      "claim": "Jason 向 Alexandr Wang 与扎克伯格“致歉”：当初 Meta 豪掷 140–280 亿美元买下 Scale 并大肆挖来 Nat Friedman、Daniel Gross 等众多“大酋长”，看似走投无路且像湖人晚年凑老将注定内耗，结果却真的把 Muse 做了出来。",
+      "condition": "P293–P298；ASR 将 Nat Friedman 识别为 'Nat Freeman'（P296）。",
+      "asr_correction_note": "ASR 在 P296 将 Nat Friedman 识别为 'Nat Freeman'，P294 将 'stars' 识别为 'SARS'。",
+      "time": "00:52:38.225–00:53:01.225",
+      "start_sec": 3158,
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=3158s"
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "awards-q01",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 1,
+      "paragraph_range": [
+        3,
+        36
+      ],
+      "question": "2026 年度创始人该颁给谁？Palantir、Anthropic 与 Google 凭什么胜出？",
+      "topic_tags": [
+        "年度创始人",
+        "Palantir",
+        "Anthropic",
+        "Google"
+      ],
+      "core_answer": "Jason 押注率先完成 AI 重塑的 Alex Karp 与扎克伯格，Rory 与 Harry 则用客观战绩投给已盈利上市、市值破 2 万亿美元的 Dario Amodei，并补充 Sergey Brin 与 Sundar Pichai 推动 Google 复兴。",
+      "discussion_points": [
+        {
+          "point": "Palantir 早在 2023 年就动手面向大模型重塑产品，增速从 2023 Q2 的 13% 拉升至 2026 年底近 100%，打脸只会口头喊重塑的软件高管。",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "point": "Anthropic 在一年内实现盈利、上市与 2 万亿美元以上市值，Rory 称社交平台上满屏抱怨其“滥用权力”恰恰证明了真实市场支配力。",
+          "claim_ids": [
+            "C3",
+            "C4"
+          ]
+        },
+        {
+          "point": "Sergey Brin 回归打破 Google 内部禁用自家 AI 工具的僵局，Q3 搜索收入仍增 12%、云业务增速破百，依托 G Suite 在助手竞争中重回牌桌。",
+          "claim_ids": [
+            "C5",
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P12",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "Now they're profitable, public, growing fastest, $2 trillion plus market cap. The other guys are on the back foot.",
+        "translation": "现在他们已盈利、已上市、增速最快、市值超 2 万亿美元，竞争对手反而陷入被动。"
+      },
+      "boundary_note": "三位嘉宾均为口头年度颁奖评议；提及的估值、增速与 Google 内部情况基于嘉宾个人观察与公开市场印象，未附逐项财报核验。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "00:36–08:25",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=36s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q01",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 1,
+      "paragraph_range": [
+        3,
+        36
+      ],
+      "question": "Who deserves 2026 Founder of the Year—Palantir's Alex Karp, Anthropic's Dario Amodei, or Google's comeback leaders?",
+      "topic_tags": [
+        "Founder of the Year",
+        "Palantir",
+        "Anthropic",
+        "Google"
+      ],
+      "core_answer": "Jason backs Alex Karp and Mark Zuckerberg for refounding around AI early; Rory and Harry choose Dario Amodei on objective results (profitable, public, $2T+ cap), adding Sergey Brin and Sundar Pichai as Google's dark horses.",
+      "discussion_points": [
+        {
+          "point": "Palantir started refounding for foundation models in 2023—re-accelerating from 13% growth in Q2 2023 to nearly 100% by end of 2026.",
+          "claim_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "point": "Anthropic went profitable and public above a $2T market cap; Rory notes Twitter complaints about 'abusing power' are a reliable sign of real market power.",
+          "claim_ids": [
+            "C3",
+            "C4"
+          ]
+        },
+        {
+          "point": "Sergey Brin helped break internal bureaucracy while Google Search grew 12% in Q3 and Cloud exceeded 100%, positioning G Suite strongly in assistants.",
+          "claim_ids": [
+            "C5",
+            "C6"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P12",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "Now they're profitable, public, growing fastest, $2 trillion plus market cap. The other guys are on the back foot."
+      },
+      "boundary_note": "Informal year-end awards discussion; cited growth rates, valuations, and internal Google dynamics reflect speakers' recollections rather than audited filings.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "00:36–08:25",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=36s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q02",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 2,
+      "paragraph_range": [
+        37,
+        55
+      ],
+      "question": "2026 年度突破创始人有哪些黑马？不同评价标尺下谁拔头筹？",
+      "topic_tags": [
+        "年度突破",
+        "Instinct",
+        "ElevenLabs",
+        "Kalshi"
+      ],
+      "core_answer": "若按“从零到一”严格口径，Rory 提名估值一年从 5,000 万飙升至百亿级的 Instinct 创始人 Noah Shin；按不同游戏规则，Databricks、ElevenLabs、Cognition、Higgsfield 与 Kalshi 各领风骚。",
+      "discussion_points": [
+        {
+          "point": "Instinct 证明消费级通用 Agent 的可行性并引发巨头效仿，估值从 5,000 万跃升至 100 亿—300 亿美元区间。",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "Jason 拆出三把尺子：上市执行投 Databricks 的 Ali Ghodsi，硬核产品投跑赢大模型的 ElevenLabs，VC 账面回报投低价收 Windsurf 残部并冲到 600 亿美元估值的 Cognition（Scott Wu）。",
+          "claim_ids": [
+            "C8",
+            "C9",
+            "C10"
+          ]
+        },
+        {
+          "point": "Harry 补充两匹巨型黑马：视频平台 Higgsfield 营收破 15 亿美元（估值 150 亿），预测市场 Kalshi 营收超 50 亿美元（估值超 400 亿）甩开 Polymarket。",
+          "claim_ids": [
+            "C11",
+            "C12"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P38",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "he's gone from a 50 million valuation to definitely 10 and possibly 30.",
+        "translation": "他把公司估值从 5,000 万美元做到稳超 100 亿、甚至可能高达 300 亿美元。"
+      },
+      "boundary_note": "私营公司的营收与估值均为嘉宾口头估算；Jason 坦言 Scott Wu 的上榜带有一丝对“资本市场正向营销与账面估值游戏”的保留态度。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "08:22–12:27",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=502s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q02",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 2,
+      "paragraph_range": [
+        37,
+        55
+      ],
+      "question": "Who were the 2026 Breakout Founders—and how do 'zero-to-one', revenue, and VC markup lenses diverge?",
+      "topic_tags": [
+        "Breakout Founder",
+        "Instinct",
+        "ElevenLabs",
+        "Kalshi"
+      ],
+      "core_answer": "Strictly from zero-to-one, Rory picks Instinct's Noah Shin ($50M to $10B–$30B); across IPO execution, product grit, and VC markups, Databricks, ElevenLabs, Cognition, Higgsfield, and Kalshi stand out.",
+      "discussion_points": [
+        {
+          "point": "Instinct proved consumer agent demand—drawing giant copycats while jumping from a $50M valuation to $10B–$30B.",
+          "claim_ids": [
+            "C7"
+          ]
+        },
+        {
+          "point": "Jason splits three games: Databricks' Ali Ghodsi for public-ready execution, ElevenLabs for outrunning LLM commoditization, and Cognition's Scott Wu for turning Windsurf's ashes into a $60B VC markup.",
+          "claim_ids": [
+            "C8",
+            "C9",
+            "C10"
+          ]
+        },
+        {
+          "point": "Harry adds Higgsfield ($1.5B+ revenue, $15B valuation) and Kalshi ($5B+ revenue, $40B+ valuation) pulling decisively ahead of Polymarket.",
+          "claim_ids": [
+            "C11",
+            "C12"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P38",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "he's gone from a 50 million valuation to definitely 10 and possibly 30."
+      },
+      "boundary_note": "Private revenues and valuations are speakers' verbal estimates; Jason explicitly qualifies Scott Wu's nod as winning the 'VC markup game'.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "08:22–12:27",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=502s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q03",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 3,
+      "paragraph_range": [
+        56,
+        103
+      ],
+      "question": "谁拿下了 2026 年度逆袭奖？Perplexity、Snowflake、Plaid 与 OpenRouter 如何绝地翻身？",
+      "topic_tags": [
+        "年度逆袭",
+        "Perplexity",
+        "Snowflake",
+        "OpenRouter"
+      ],
+      "core_answer": "Perplexity 在 9 个月前还被创业社区票选为“最可能崩盘的公司”，却凭转向企业市场冲到 10 亿美元营收；此外 Snowflake、Plaid、从 Web3 转型卖给 Stripe 的 OpenRouter 以及借势安全浪潮的 Okta 均上演逆转。",
+      "discussion_points": [
+        {
+          "point": "消费搜索切入点迅速被大厂复制后，Perplexity 靠持续抢先迭代并切入企业端做到 10 亿美元营收、以 350 亿美元估值融资。",
+          "claim_ids": [
+            "C13",
+            "C14",
+            "C15"
+          ]
+        },
+        {
+          "point": "Snowflake 在 80 亿美元体量上增速从 29% 反弹至 45%，打破“被 Databricks 消灭”的叙事；Plaid 则借助成为 AI Agent 金融接口重启 150 亿美元 IPO 计划。",
+          "claim_ids": [
+            "C16",
+            "C17"
+          ]
+        },
+        {
+          "point": "OpenSea 创始人 Alex Atallah 用两年把 OpenRouter 从 Web3 残骸做成爆款并卖给 Stripe，获全场公认；Okta 虽涨至 400 亿美元市值，但 Jason 提醒安全赛道存在整体借风口成分。",
+          "claim_ids": [
+            "C18",
+            "C19"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P64",
+        "speaker": "Harry Stebbings",
+        "excerpt": "they had a vote which was company that's most likely to go bust or be a flameout and it was voted to be Perplexity.",
+        "translation": "他们投票选最可能倒闭或崩盘的公司，结果 Perplexity 当选了。"
+      },
+      "boundary_note": "Harry 明确披露自己为 Perplexity 投资人；Jason 声明自己尚未看过 Plaid 内部财报，判断基于自家 Agent 的实际调用经验。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "12:24–19:15",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=744s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q03",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 3,
+      "paragraph_range": [
+        56,
+        103
+      ],
+      "question": "Who pulled off the 2026 Comeback of the Year—Perplexity, Snowflake, Plaid, or OpenRouter?",
+      "topic_tags": [
+        "Comeback of the Year",
+        "Perplexity",
+        "Snowflake",
+        "OpenRouter"
+      ],
+      "core_answer": "Nine months after being voted most likely to flame out at South Park Commons, Perplexity pivoted to enterprise and hit $1B revenue; Snowflake, Plaid, OpenRouter (sold to Stripe), and Okta also staged major turnarounds.",
+      "discussion_points": [
+        {
+          "point": "After foundation models copied AI search, Perplexity kept shipping slightly ahead and pivoted to enterprise—reaching $1B revenue and raising at $35B just 9 months after a community 'flameout' vote.",
+          "claim_ids": [
+            "C13",
+            "C14",
+            "C15"
+          ]
+        },
+        {
+          "point": "Snowflake re-accelerated from 29% to 45% growth at $8B scale as enterprises adopted multi-data-lake stacks; Plaid revived a $15B IPO path by becoming financial rails for AI agents.",
+          "claim_ids": [
+            "C16",
+            "C17"
+          ]
+        },
+        {
+          "point": "OpenSea founder Alex Atallah's two-year pivot to OpenRouter and sale to Stripe won unanimous praise; Okta hit $40B cap, though Jason notes security broadly drafted an AI tailwind.",
+          "claim_ids": [
+            "C18",
+            "C19"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P64",
+        "speaker": "Harry Stebbings",
+        "excerpt": "they had a vote which was company that's most likely to go bust or be a flameout and it was voted to be Perplexity."
+      },
+      "boundary_note": "Harry discloses he is a Perplexity investor; Jason notes he has not seen Plaid's internal financials and judges from his own agents' usage.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "12:24–19:15",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=744s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q04",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 4,
+      "paragraph_range": [
+        104,
+        132
+      ],
+      "question": "为什么超级创始人都离不开“最佳配角（二号位）”？谁是 2026 最被低估的实干高管？",
+      "topic_tags": [
+        "二号位高管",
+        "Gwynne Shotwell",
+        "Harley Finkelstein",
+        "Alexandr Wang"
+      ],
+      "core_answer": "嘉宾一致认为顶级二号位能替强势创始人扛下运营、对外公关或关键产品落地，点名 Meta 的 Alexandr Wang、SpaceX 的 Gwynne Shotwell、Shopify 的 Harley Finkelstein、Ramp 的 Karim Atiyeh 与 Anduril 的 Brian Schimpf。",
+      "discussion_points": [
+        {
+          "point": "Alexandr Wang 靠 Muse 替扎克伯格又一轮千亿美元 AI 资本开支交出真实使用场景，区别于当年 VR 的血本无归。",
+          "claim_ids": [
+            "C20"
+          ]
+        },
+        {
+          "point": "Gwynne Shotwell 自 2002 年稳住 SpaceX 每年百发火箭回收与现金流，支撑马斯克横跨航天、星链与 AI 数据中心。",
+          "claim_ids": [
+            "C21"
+          ]
+        },
+        {
+          "point": "Shopify 的 Harley 替铁腕重组的 Tobi 充当亲和门面，Ramp 的 Karim 与 Anduril 的 Brian Schimpf 同样在幕后扛起核心技术与商业运转。",
+          "claim_ids": [
+            "C22",
+            "C23"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P108",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "she keeps the rockets going up, 100 rockets every year, and they all come back down",
+        "translation": "她让每年 100 枚火箭准时升空，又稳稳全部回收落地。"
+      },
+      "boundary_note": "嘉宾均强调是从外部观察者视角评述这些高管在公司内部承担的职责比例，并非内部一手管理记录。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "19:14–24:18",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1154s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q04",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 4,
+      "paragraph_range": [
+        104,
+        132
+      ],
+      "question": "Why do mega-founders rely on an elite 'Second Fiddle'—and who were 2026's Best Supporting Actors?",
+      "topic_tags": [
+        "Second Fiddle",
+        "Gwynne Shotwell",
+        "Harley Finkelstein",
+        "Alexandr Wang"
+      ],
+      "core_answer": "The trio argues elite No. 2s give mega-founders massive operational and public leverage, naming Meta's Alexandr Wang, SpaceX's Gwynne Shotwell, Shopify's Harley Finkelstein, Ramp's Karim Atiyeh, and Anduril's Brian Schimpf.",
+      "discussion_points": [
+        {
+          "point": "Alexandr Wang gave Meta a credible product reason (Muse) for spending another $100B on AI—unlike its earlier $100B VR outlay.",
+          "claim_ids": [
+            "C20"
+          ]
+        },
+        {
+          "point": "Gwynne Shotwell has kept SpaceX executing 100 rocket launches a year and generating cash since 2002 across space, telecom, and AI pivots.",
+          "claim_ids": [
+            "C21"
+          ]
+        },
+        {
+          "point": "Harley Finkelstein provides Shopify's friendly public face while Tobi Lütke restructures ruthlessly; Ramp's Karim Atiyeh and Anduril's Brian Schimpf similarly run core tech and ops out of the spotlight.",
+          "claim_ids": [
+            "C22",
+            "C23"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P108",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "she keeps the rockets going up, 100 rockets every year, and they all come back down"
+      },
+      "boundary_note": "Speakers explicitly note they are outside observers estimating internal division of labor rather than citing internal governance records.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "19:14–24:18",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1154s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q05",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 5,
+      "paragraph_range": [
+        133,
+        186
+      ],
+      "question": "谁是 2026 年度投资人？从“温柔拿份额”到“危机抄底”与“局外人优势”，哪种打法最致命？",
+      "topic_tags": [
+        "年度投资人",
+        "Anthropic",
+        "Spark Capital",
+        "局外人优势"
+      ],
+      "core_answer": "Rory 指出 2026 年被验证的最佳押注集中在 Anthropic 与 SpaceX 两家 2 万亿美元巨头，Spark Capital、Ashton Kutcher、AWS、Ken Griffin、Lightspeed 与 Anjney Midha 分别代表了提前重仓、长期铺垫、资本掠食与局外人洞察四种路径。",
+      "discussion_points": [
+        {
+          "point": "Spark Capital 在 2023 年低谷期就用成长期基金领投尚无营收的 Anthropic 4 亿美元 C 轮（单笔 7,500 万美元），展现出对范式转移的清晰主动判断。",
+          "claim_ids": [
+            "C24"
+          ]
+        },
+        {
+          "point": "Ashton Kutcher 靠长期积累以 3,500 万美元挤进 Anthropic B 轮实现 25 倍+ 基金回报；与之对照，AWS（拿到 12%–20% 权益）和趁 Leopold 爆仓抄底的 Ken Griffin 则是抓住稀缺时机出手的强硬资本。",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "point": "Lightspeed 敢在 600 亿美元估值下重注 10 亿美元；而 Anjney Midha 的核心壁垒在于“局外人视角”——当传统 VC 看不懂算力逻辑时，他拉来 Jane Street 等纽约对冲基金投进 Anthropic 种子轮。",
+          "claim_ids": [
+            "C26",
+            "C27"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P182",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "Your edge turned out to be you're an outsider, right?",
+        "translation": "事实证明，你的真正优势恰恰在于你是个局外人。"
+      },
+      "boundary_note": "Rory 强调只能回溯评价“在 2026 年被证明成功的过往押注”，而非预测 2026 年当年新出手交易的最终回报；提及的具体基金倍数与持股比例均为嘉宾口头估测。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "24:16–33:42",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1456s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q05",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 5,
+      "paragraph_range": [
+        133,
+        186
+      ],
+      "question": "Who wins 2026 Investor of the Year—and what separates intentional conviction, crisis opportunism, and outsider edge?",
+      "topic_tags": [
+        "Investor of the Year",
+        "Anthropic",
+        "Spark Capital",
+        "Outsider Edge"
+      ],
+      "core_answer": "With 2026's biggest proof points being $2T outcomes Anthropic and SpaceX, the trio highlights Spark Capital's pre-revenue Series C lead, Ashton Kutcher's relationship edge, AWS and Ken Griffin's tough capital plays, Lightspeed's $1B scale check, and Anjney Midha's outsider advantage.",
+      "discussion_points": [
+        {
+          "point": "Spark Capital wrote a bold $75M growth check leading Anthropic's $400M pre-revenue Series C in 2023 based on an explicit paradigm-shift thesis.",
+          "claim_ids": [
+            "C24"
+          ]
+        },
+        {
+          "point": "Ashton Kutcher won a $35M Anthropic Series B allocation through patient relationship building (25x+ fund), whereas AWS (12%–20% stake) and Ken Griffin (pouncing on Leopold's fund blowup) capitalized ruthlessly on leverage.",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "point": "Lightspeed's Ravi Mhatre wrote a $1B check at $60B; Anjney Midha's edge was being an outsider who pitched compute economics to New York hedge funds like Jane Street when traditional VCs missed Anthropic's seed.",
+          "claim_ids": [
+            "C26",
+            "C27"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P182",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "Your edge turned out to be you're an outsider, right?"
+      },
+      "boundary_note": "Rory stresses these awards judge past bets proven out in 2026 rather than new 2026 investments; cited fund multiples and equity stakes are speakers' estimates.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "24:16–33:42",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=1456s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q06",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 6,
+      "paragraph_range": [
+        187,
+        202
+      ],
+      "question": "年度新锐投资人凭什么突围？老牌 VC 如何识别 25 岁的顶级原始人才？",
+      "topic_tags": [
+        "新锐投资人",
+        "Thiel Fellowship",
+        "人才网络",
+        "早期 VC"
+      ],
+      "core_answer": "Jason 提名与年轻辍学创始人建立真诚友谊的 Josh Browder，Harry 补充投中 Instinct 与 Applied Compute 的 Nova Holdings；Rory 点破本质：五六十岁投资人很难亲自识别 25 岁天才，但 25 岁的同龄人彼此最清楚谁最强。",
+      "discussion_points": [
+        {
+          "point": "Josh Browder 身为 Thiel Fellow，靠真正与年轻创始人交朋友（而非功利跑派对）拿下 Owner 早期份额并赢得基金超募。",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "point": "在毕业生与辍学创业者主导的浪潮里，掌控高密度年轻同龄人社区（Thiel 生态、Ali Partovi、Nova Holdings 等）能提供巨大识人杠杆。",
+          "claim_ids": [
+            "C29"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P196",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "all the 25 year olds know which of them is the best.",
+        "translation": "所有 25 岁的年轻人都清楚彼此之中谁是最强的。"
+      },
+      "boundary_note": "这一识人杠杆主要针对极早期年轻/高校/辍学创业者群体，未必等同于成长期财务尽调或大企业 CEO 评估逻辑。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "33:40–37:26",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2020s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q06",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 6,
+      "paragraph_range": [
+        187,
+        202
+      ],
+      "question": "What gives emerging investors like Josh Browder and Nova Holdings an edge in spotting 25-year-old talent?",
+      "topic_tags": [
+        "Emerging Investors",
+        "Thiel Fellowship",
+        "Talent Networks",
+        "Early-Stage VC"
+      ],
+      "core_answer": "Jason picks Thiel Fellow Josh Browder for authentic friendships with young founders, while Harry adds Nova Holdings (Instinct, Applied Compute); Rory explains why community networks beat solo judgment—25-year-olds always know which peer is the best.",
+      "discussion_points": [
+        {
+          "point": "As a Thiel Fellow himself, Josh Browder builds genuine friendships with young dropout founders rather than transactional party networking, winning early deals like Owner.",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "point": "Rory notes 50–60+ VCs struggle to distinguish two 25-year-olds directly, so community networks (Thiel Fellowship, Nova Holdings, Factorial) yield superior peer-validated signal.",
+          "claim_ids": [
+            "C29"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P196",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "all the 25 year olds know which of them is the best."
+      },
+      "boundary_note": "This peer-signal advantage applies primarily to very early-stage young founders and does not replace late-stage diligence.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "33:40–37:26",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2020s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q07",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 7,
+      "paragraph_range": [
+        203,
+        252
+      ],
+      "question": "年度产品花落谁家？为什么 Jason 花 1,600 小时自建 AI 销售反倒揭穿了“Vibe Coding 谎言”？",
+      "topic_tags": [
+        "年度产品",
+        "Vibe Coding",
+        "AI Agent",
+        "Meta Muse"
+      ],
+      "core_answer": "Jason 选出 Meta Muse、Waymo 与自研 AI 营收副总裁 `10k`，Rory 选把消费 AI 从聊天推向 Agent 范式的 OpenClaw，Harry 选 Instinct；更重要的是，`10k` 耗费 1,600 小时（折合 32 万美元成本）证明企业绝不会大规模 Vibe Code 替代采购专业软件。",
+      "discussion_points": [
+        {
+          "point": "Meta Muse 几乎免费兑现了 OpenClaw 的设想并让 Jason 全天候使用；Waymo 则让他彻底卖掉所有私家车，改变生活质量不亚于 Agent。",
+          "claim_ids": [
+            "C30"
+          ]
+        },
+        {
+          "point": "Jason 团队自建的 AI 营收副总裁 `10k` 每天自主开发客户并几乎独立签下 7.5 万美元赞助单，帮 3 人团队撬动 2,000 万美元营收，但前后投入了 1,600 小时（主要是训练迭代）。",
+          "claim_ids": [
+            "C31"
+          ]
+        },
+        {
+          "point": "Rory 算账指出：顶尖开发者花 1,600 小时至少值 32 万美元，普通企业根本不划算自己 Vibe Code——若有厂商卖 15 万美元加 Token 抽成就是极佳的新一代软件生意。",
+          "claim_ids": [
+            "C32"
+          ]
+        },
+        {
+          "point": "OpenClaw 虽被 OpenAI 吸收后淡出，但完成了从“聊天框”到“常驻 Agent”的范式切换；Harry 调侃 Siri 倒退后，将认真一票投给了重塑 WhatsApp 体验的 Instinct。",
+          "claim_ids": [
+            "C33"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P229",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "the 1,600 hour thing kind of which gets to the to the vibe coding lie.",
+        "translation": "这 1,600 小时恰恰戳穿了所谓 Vibe Coding 的谎言。"
+      },
+      "boundary_note": "32 万美元估算基于“顶尖程序员 200 美元/小时 × 1,600 小时”的口头测算；Jason 同时承认目前市面上 B2B AI 产品普遍缺乏野心，短期内他才被迫自建。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "37:24–45:38",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2244s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q07",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 7,
+      "paragraph_range": [
+        203,
+        252
+      ],
+      "question": "What won 2026 Product of the Year—and why does Jason's 1,600-hour AI sales agent expose the 'Vibe Coding Lie'?",
+      "topic_tags": [
+        "Product of the Year",
+        "Vibe Coding",
+        "AI Agents",
+        "Meta Muse"
+      ],
+      "core_answer": "Jason picks Meta Muse, Waymo, and his in-house AI VP of Revenue (10k); Rory picks OpenClaw for shifting AI from chat to agents; Harry picks Instinct. Crucially, spending 1,600 hours ($320K) to train 10k debunks the 'vibe coding kills SaaS' narrative.",
+      "discussion_points": [
+        {
+          "point": "Meta Muse made OpenClaw's vision essentially free and became Jason's all-day app, while Waymo led him to sell all of his cars.",
+          "claim_ids": [
+            "C30"
+          ]
+        },
+        {
+          "point": "Jason's internal AI VP of Revenue (10k) prospects, builds decks, and closed a $75K sponsorship mostly autonomously—helping three humans drive $20M revenue, yet requiring 1,600 hours of training and iteration.",
+          "claim_ids": [
+            "C31"
+          ]
+        },
+        {
+          "point": "Rory calculates 1,600 hours of top-decile engineering costs ~$320K, exposing the 'vibe coding lie': normal companies won't DIY this if a vendor can sell it for $150K–$200K plus token margin.",
+          "claim_ids": [
+            "C32"
+          ]
+        },
+        {
+          "point": "Rory picks OpenClaw for decisively shifting consumers from chat to agents; Harry jokes about Siri regressing before choosing Instinct for transforming his WhatsApp workflow.",
+          "claim_ids": [
+            "C33"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P229",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "the 1,600 hour thing kind of which gets to the to the vibe coding lie."
+      },
+      "boundary_note": "The $320K cost estimate is Rory's back-of-the-envelope calculation ($200/hr × 1,600 hrs); Jason notes he only built in-house because current B2B AI vendors aren't ambitious enough yet.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "37:24–45:38",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2244s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q08",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 8,
+      "paragraph_range": [
+        253,
+        275
+      ],
+      "question": "2026 年度最大意外是什么？为什么苹果领跑七巨头，而大批传统软件成了“行尸走肉”？",
+      "topic_tags": [
+        "年度意外",
+        "美股七巨头",
+        "自主 Agent",
+        "SaaSpocalypse"
+      ],
+      "core_answer": "Rory 意外于 AI 狂热之年竟是苹果（+23%）领跑 Mag 7、英伟达腰斩；Jason 则震惊于自主 Agent 仅用数月就跨过“删硬盘”阶段实现多 Agent 协作，同时软件业分化惨烈到连 Adobe 核心创意业务都接近零增长。",
+      "discussion_points": [
+        {
+          "point": "美股七巨头中四家跑输标普，业绩表现几乎与 AI 敞口倒挂——Siri 表现不佳的苹果靠稳健现金流与回购以 23% 涨幅位居榜首。",
+          "claim_ids": [
+            "C34"
+          ]
+        },
+        {
+          "point": "自主 Agent 几个月内从 OpenClaw 删除硬盘、泄露机密的闹剧，进化到 Muse 每天自动跨平台做 QA、提 Bug 并与 10k 握手协作，令 Jason 决定 2027 年不再投资以人为中心的软件。",
+          "claim_ids": [
+            "C35"
+          ]
+        },
+        {
+          "point": "尽管云软件指数整体上涨掩盖了痛感，但多数上市与未上市传统软件已沦为“行尸走肉”，连 Adobe 明年创意业务增速指引都趋近 0%。",
+          "claim_ids": [
+            "C36"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P256",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "Four have underperformed the S&P. Only three have outperformed the S&P, and by far and away the best performer at 23%",
+        "translation": "美股七巨头里四家跑输标普，只有三家跑赢，遥遥领先的第一名涨了 23%（苹果）。"
+      },
+      "boundary_note": "关于英伟达、苹果涨幅与 Adobe 增长指引的数字均来自嘉宾录制当下的口头表述，并非正式市场数据报表。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "45:35–50:44",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2735s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q08",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 8,
+      "paragraph_range": [
+        253,
+        275
+      ],
+      "question": "What were 2026's biggest surprises—Apple leading Mag 7, fast-maturing autonomous agents, or the SaaSpocalypse?",
+      "topic_tags": [
+        "Biggest Surprise",
+        "Mag 7",
+        "Autonomous Agents",
+        "SaaSpocalypse"
+      ],
+      "core_answer": "Rory is stunned that Apple (+23% YTD) led Mag 7 while Nvidia fell ~50% in peak AI euphoria; Jason is floored by how fast autonomous agents matured beyond early disasters and how severely legacy SaaS bifurcated into 'walking dead'.",
+      "discussion_points": [
+        {
+          "point": "Four of Mag 7 trailed the S&P 500 in the year of peak AI hype; Nvidia fell ~50% while cash-printing Apple—Siri and all—led at +23% YTD.",
+          "claim_ids": [
+            "C34"
+          ]
+        },
+        {
+          "point": "Within months of OpenClaw deleting hard drives, Jason's Muse agent runs daily cross-platform QA, files bugs, and handshakes with 10k—leading him to swear off human-centric software investments in 2027.",
+          "claim_ids": [
+            "C35"
+          ]
+        },
+        {
+          "point": "Even though cloud indices rallied 20% overall, winners masked widespread decay: Jason sees most legacy software companies as 'walking dead', citing Adobe's near-0% Creative growth outlook.",
+          "claim_ids": [
+            "C36"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P256",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "Four have underperformed the S&P. Only three have outperformed the S&P, and by far and away the best performer at 23%"
+      },
+      "boundary_note": "Stock performance figures and Adobe's growth guidance reflect speakers' verbal citations as of recording in late December 2026.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "45:35–50:44",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=2735s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q09",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 9,
+      "paragraph_range": [
+        276,
+        298
+      ],
+      "question": "嘉宾们觉得 2026 年“欠谁一个道歉”？为什么 Leopold 的政治预言和扎克伯格买 Scale 都打脸了质疑者？",
+      "topic_tags": [
+        "年度道歉",
+        "AI 政治化",
+        "Meta Muse",
+        "Scale AI"
+      ],
+      "core_answer": "Rory 认可 Leopold Aschenbrenner 两年前“AI 将成为史上最高度政治化技术”的预言精准命中；Jason 则向 Alexandr Wang 与扎克伯格致歉，坦言当初看似“绝望拼凑湖人老将阵容”的天价 Scale 交易与挖人行动竟然真的跑出了 Muse。",
+      "discussion_points": [
+        {
+          "point": "不同于移动与早期互联网，AI 从第一天起就深度卷入芯片出口、英伟达博弈与国会监管，验证了 Leopold 当年被嘲笑的核心判断。",
+          "claim_ids": [
+            "C37"
+          ]
+        },
+        {
+          "point": "当初 Meta 砸 140–280 亿美元买下 Scale 并网罗 Nat Friedman、Daniel Gross 等大批“大酋长”，被 Jason 视作注定内耗的病急乱投医，结果却真的做出了一流产品 Muse。",
+          "claim_ids": [
+            "C38"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P290",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "his basic comment was AI is going to be way more political than any other prior technology.",
+        "translation": "他的核心观点是：AI 将比人类此前任何一项技术都更具政治性。"
+      },
+      "boundary_note": "Rory 明确区隔：认可 Leopold 关于“AI 高度政治化”的判断，并不等于认同其基金操作或“AI 国有化”的极端设想。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "50:43–53:56",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=3043s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    },
+    {
+      "card_id": "awards-q09",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 9,
+      "paragraph_range": [
+        276,
+        298
+      ],
+      "question": "Who do the hosts owe an apology to—and why did Leopold's AI-politics call and Meta's Scale bet prove skeptics wrong?",
+      "topic_tags": [
+        "Apology Award",
+        "AI Geopolitics",
+        "Meta Muse",
+        "Scale AI"
+      ],
+      "core_answer": "Rory credits Leopold Aschenbrenner for calling AI's extreme politicization two years early, while Jason apologizes to Alexandr Wang and Mark Zuckerberg after Meta's seemingly desperate $14B–$28B Scale deal and all-star hiring spree actually shipped Muse.",
+      "discussion_points": [
+        {
+          "point": "Unlike mobile or early internet waves, AI became intensely political from day one across chips, Nvidia, and regulation—vindicating Leopold's core warning despite his fund's losses.",
+          "claim_ids": [
+            "C37"
+          ]
+        },
+        {
+          "point": "Meta's $14B–$28B Scale acquisition and hiring of Nat Friedman, Daniel Gross, and dozens of stars looked like a 'too many chiefs' desperation play—like the late-era Kobe/Shaq Lakers—yet delivered Muse.",
+          "claim_ids": [
+            "C38"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P290",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "his basic comment was AI is going to be way more political than any other prior technology."
+      },
+      "boundary_note": "Rory explicitly distinguishes validating Leopold's core AI-politicization thesis from endorsing his fund losses or extreme nationalization predictions.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "time_range": "50:43–53:56",
+      "jump_url": "https://www.youtube.com/watch?v=utTTa5vPlrw&t=3043s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "awards-perplexity-comeback",
+      "locale": "zh",
+      "revision": 1,
+      "series_order": 1,
+      "source_question_ids": [
+        "awards-q03"
+      ],
+      "topic_tags": [
+        "Perplexity",
+        "年度逆袭",
+        "企业转型"
+      ],
+      "editorial_title": "9 个月前被硅谷票选“最可能倒闭”，Perplexity 如何靠企业转型杀回 10 亿美元营收？",
+      "core_question": "当“大模型+搜索”的先发优势在一年内被巨头抹平，被全行业唱衰的 Perplexity 凭什么逆风翻盘？",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "“大模型加搜索”最初只是直观切入点，很快就被巨头复制。",
+          "body": "Perplexity 起步时抓住了一个直观痛点——给大模型接上实时搜索就能显著提升结果质量。但在 2025 年底回看，Rory 坦言这只是一个极易被模仿的楔子切入点，几乎所有头部大模型厂商都在一年内补齐了联网搜索功能。",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "消费搜索遭围剿，9 个月前被创业社区票选“最可能倒闭”。",
+          "body": "更残酷的是市场情绪的彻底反转：12 个月前外界普遍认为消费端 AI 搜索毫无护城河，连播客圈内都曾略带调侃地看衰；就在 9 个月前，创业者社区 South Park Commons 甚至在内部投票中把 Perplexity 选为“最可能倒闭或崩盘的公司”。",
+          "claim_ids": [
+            "C13",
+            "C15"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "死守 C 端只有极小份额，没有底层模型终将被巨头碾碎。",
+          "body": "Jason 点出关键现实：若一直困在消费级 AI 搜索这口锅里，它至今也不过只占极小份额，既没有自家基础大模型底座，又面临 OpenAI、Google 正面夹击，按原有剧本走下去几乎注定出局。",
+          "claim_ids": [
+            "C13",
+            "C14"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "不恋战旧切口，抢先半步迭产品并果断转向企业市场。",
+          "body": "Perplexity 没有硬扛 C 端红海，而是靠极强敏捷度抢在所有人前面做出稍好一步的新产品形态，并迅速把商业化重心转向企业客户。这让它从一场必输的消费搜索消耗战，切换进了高付费意愿的企业级 AI 工作流赛道。",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "年营收破 10 亿美元且多来自企业端，以 350 亿估值融资。",
+          "body": "短短 9 个月后，Perplexity 交出让 Rory 震惊的成绩单：年营收冲破 10 亿美元且绝大部分来自企业客户，并以 350 亿美元估值完成新一轮融资（Harry 披露自己为投资人）。真正致命的从不是切入点被抄袭，而是切入点失效后不敢迅速换阵地。",
+          "claim_ids": [
+            "C14",
+            "C15"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "series_id": "20vc-2026-startup-awards",
+      "curated_tag": null,
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "awards-perplexity-comeback",
+      "locale": "en",
+      "revision": 1,
+      "series_order": 1,
+      "source_question_ids": [
+        "awards-q03"
+      ],
+      "topic_tags": [
+        "Perplexity",
+        "Comeback",
+        "Enterprise Pivot"
+      ],
+      "editorial_title": "Voted 'Most Likely to Flame Out' 9 Months Ago—How Perplexity Hit $1B by Pivoting to Enterprise",
+      "core_question": "After giant LLMs copied its search wedge within a year, how did a written-off Perplexity surge to $1B revenue?",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Adding search to LLMs was an obvious initial wedge that won fast traction.",
+          "body": "Perplexity broke out with a straightforward wedge: attach live search to an LLM and get better answers. Looking back, Rory O'Driscoll notes the problem was how obvious that wedge was—every major foundation-model lab copied it within a year.",
+          "claim_ids": [
+            "C13"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "As giants cloned AI search, insiders openly doubted its survival.",
+          "body": "Twelve months ago, Perplexity's consumer business looked cornered, drawing quiet snickering across Silicon Valley. Just nine months before this episode, founders at South Park Commons literally voted Perplexity the company most likely to go bust or flame out.",
+          "claim_ids": [
+            "C13",
+            "C15"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Staying trapped in consumer AI search meant getting crushed by frontier labs.",
+          "body": "Without owning a frontier LLM, sticking solely to consumer search left Perplexity fighting giants for a tiny slice of queries. Holding onto its original wedge would have validated every skeptic.",
+          "claim_ids": [
+            "C13",
+            "C14"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Instead of defending the old wedge, it shipped slightly ahead and pivoted enterprise.",
+          "body": "Rather than staying stuck in that pot, Perplexity stayed agile—repeatedly shipping the next product everyone else would build slightly earlier and slightly better, while steering monetization aggressively into enterprise.",
+          "claim_ids": [
+            "C14"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "It hit $1B revenue—mostly enterprise—and raised at a $35B valuation.",
+          "body": "Nine months after the flameout vote, Perplexity stunned observers by reaching $1B in revenue, the vast majority from enterprise, while raising at a $35B valuation (Harry discloses he is an investor). A copied wedge isn't fatal if a team pivots fast enough to build a real business.",
+          "claim_ids": [
+            "C14",
+            "C15"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "series_id": "20vc-2026-startup-awards",
+      "curated_tag": null,
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "awards-vibe-coding-1600h",
+      "locale": "zh",
+      "revision": 1,
+      "series_order": 2,
+      "source_question_ids": [
+        "awards-q07"
+      ],
+      "topic_tags": [
+        "Vibe Coding",
+        "AI Agent",
+        "B2B 软件"
+      ],
+      "editorial_title": "花 1,600 小时造出签下 7.5 万美元大单的 AI 销售，为什么反倒揭穿了“Vibe Coding 谎言”？",
+      "core_question": "既然连小团队都能自建顶级 AI 营收 Agent，为什么说“企业靠 Vibe Coding 自己写软件取代 SaaS”是个伪命题？",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "3 人团队自建 AI 营收 Agent，独立签下 7.5 万美元赞助。",
+          "body": "SaaStr 创始人 Jason Lemkin 把自己团队打造的内部 AI 营收副总裁 10k 评为年度产品：它每天自主做客户开发、外呼和写提案，当天早上几乎独立签下一笔 7.5 万美元赞助单，帮 3 名人类员工撑起 2,000 万美元营收。",
+          "claim_ids": [
+            "C31"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "市面上买不到够强的 B2B Agent，团队才被迫亲自动手。",
+          "body": "Jason 之所以自己动手，是因为环顾市面上几乎所有 B2B AI 软件，除了全天候在用的 Meta Muse 之外，没有一款比得上自建的 10k——他直指多数创业者不是没能力，而是缺乏像 Muse 与 Instinct 那样的产品野心。",
+          "claim_ids": [
+            "C30",
+            "C31"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "惊艳效果背后是 1,600 小时打磨，远非动动嘴的氛围编程。",
+          "body": "可 Jason 随口报出的工时瞬间打破幻想：从开发到海量训练迭代，10k 足足消耗了 1,600 个小时，而且绝大多数时间花在业务调教与持续交互，根本不是几行提示词就能生成的演示玩具。",
+          "claim_ids": [
+            "C31"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Rory 算账：1,600 小时值 32 万美元，普通企业买远比造划算。",
+          "body": "Rory 当场按市场价算账：排名前 10% 的聪明工程师清楚要做什么，干 1,600 小时按每小时 200 美元也要 32 万美元成本。如果有专业厂商能用 15 万—20 万美元交付同类成品再赚 Token 利润，普通企业根本犯不着自己从零造轮子。",
+          "claim_ids": [
+            "C32"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "5 个先锋被迫自建，恰恰验证背后 95 家企业的软件蓝海。",
+          "body": "Jason 坦言自己反倒成了“能买就不自己造”的最佳注脚。Rory 指出，每当 5 个最前沿的实干派因为买不到而咬牙自建工具时，背后往往站着 95 个想买单却没精力造的企业——这正是下一代 B2B Agent 爆发的清晰信号。",
+          "claim_ids": [
+            "C31",
+            "C32"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "series_id": "20vc-2026-startup-awards",
+      "curated_tag": null,
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "awards-vibe-coding-1600h",
+      "locale": "en",
+      "revision": 1,
+      "series_order": 2,
+      "source_question_ids": [
+        "awards-q07"
+      ],
+      "topic_tags": [
+        "Vibe Coding",
+        "AI Agents",
+        "B2B SaaS"
+      ],
+      "editorial_title": "1,600 Hours to Build an AI Sales Agent That Closed $75K—Why It Exposes the 'Vibe Coding Lie'",
+      "core_question": "If a three-person team built an autonomous AI VP of Revenue in-house, why doesn't vibe coding kill bought B2B software?",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "A three-person team's homegrown AI agent closed a $75K deal on its own.",
+          "body": "SaaStr founder Jason Lemkin named his internal AI VP of Revenue, 10k, a Product of the Year. Acting as the team's third member, it builds decks, runs outbound prospecting daily, and closed a $75,000 sponsorship mostly on its own—helping three humans drive $20M in revenue.",
+          "claim_ids": [
+            "C31"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Jason only built in-house because off-the-shelf B2B AI tools fell short.",
+          "body": "Outside of Meta Muse, which Jason uses all day, he couldn't buy any B2B AI tool that matched 10k. He blames current B2B founders less for lacking technical skill than for a 'failure of imagination' compared to Muse or Instinct.",
+          "claim_ids": [
+            "C30",
+            "C31"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Getting it production-ready took 1,600 grueling hours of training.",
+          "body": "Yet the hidden bill shattered the 'vibe code your own CRM' hype: building and—mostly—training and iterating 10k into reliability took 1,600 hours of focused work, far from a weekend prompt experiment.",
+          "claim_ids": [
+            "C31"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Rory ran the $320K math, showing why buying beats DIY every time.",
+          "body": "Rory O'Driscoll called it the 'vibe coding lie': even at $200/hour for a top-decile builder who already knows what to build, 1,600 hours costs $320K. If a vendor ships a great equivalent for $150K–$200K plus token margin, normal businesses will happily buy rather than DIY.",
+          "claim_ids": [
+            "C32"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Pioneers building what they can't buy signals a huge new software market.",
+          "body": "Jason agreed he is the poster child for 'buy, don't build.' As Rory puts it, whenever five advanced builders painstakingly craft an agent they can't purchase yet, 95 other companies want to buy it—marking the exact birth of a massive next-gen B2B agent category.",
+          "claim_ids": [
+            "C31",
+            "C32"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "series_id": "20vc-2026-startup-awards",
+      "curated_tag": null,
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "awards-second-fiddle-empire",
+      "locale": "zh",
+      "revision": 1,
+      "series_order": 3,
+      "source_question_ids": [
+        "awards-q04",
+        "awards-q09"
+      ],
+      "topic_tags": [
+        "二号位杠杆",
+        "SpaceX",
+        "Shopify",
+        "Meta Muse"
+      ],
+      "editorial_title": "从 SpaceX 的 Gwynne 到 Meta 的 Alex Wang：超级创始人背后最值钱的“二号位杠杆”",
+      "core_question": "为什么马斯克、Tobi 与扎克伯格这类极度强势的创始人，最终胜负往往取决于一位顶级二号位？",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "聚光灯总对准明星 CEO，却常忽略身后的关键“二号位”。",
+          "body": "在 20VC 年度颁奖的“最佳男配角”与“欠你一个道歉”环节，三位投资人把目光从明星创始人移向了聚光灯外的“二号位”：SpaceX 的 Gwynne Shotwell、Shopify 的 Harley Finkelstein、Anduril 的 Brian Schimpf 以及空降 Meta 的 Alexandr Wang。",
+          "claim_ids": [
+            "C20",
+            "C21",
+            "C22",
+            "C23"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "巨头连番跨界与千亿豪赌，单靠创始人自己根本扛不住。",
+          "body": "SpaceX 在短短几年里从航天跨到星链通信再进军 AI 数据中心；Shopify 经历多次战略重塑、铁腕裁员与管理层换血；Meta 则在 VR 砸掉 1,000 亿美元折戟后，又赌上千亿美元押注 AI，稍有闪失就会重蹈覆辙。",
+          "claim_ids": [
+            "C20",
+            "C21",
+            "C22"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "外界一度嘲讽 Meta 买 Scale 是“大酋长扎堆”的病急乱投医。",
+          "body": "当初扎克伯格花 140–280 亿美元买下 Scale 并网罗 Alexandr Wang、Nat Friedman、Daniel Gross 等大批顶级高管时，Jason 曾断定这像湖人晚年凑满老将巨星一样只会天天内耗，根本吐不出像样的大模型产品。",
+          "claim_ids": [
+            "C38"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "强执行二号位补齐短板，把宏大豪赌变成实打实的交付。",
+          "body": "现实却给了质疑者一记响亮耳光：Gwynne 稳住每年百发火箭回收与充沛现金流；Harley 用亲和力替铁腕的 Tobi 稳住资本市场与媒体；Alexandr Wang 则带队跑出了让用户每天沉浸使用的 Muse，替 Meta 的千亿投入交出了真实答卷。",
+          "claim_ids": [
+            "C20",
+            "C21",
+            "C22",
+            "C38"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Jason 公开致歉并感慨：顶级二号位给多少薪水都被低估。",
+          "body": "Jason 在结尾公开向 Alexandr Wang 与扎克伯格“致歉”，并直言如果 SpaceX 没有 Gwynne 替马斯克扛掉一半重担，整个帝国根本运转不起来。找到能补位且甘当二号位的顶级合伙人，是创始人最高杠杆的护城河。",
+          "claim_ids": [
+            "C21",
+            "C23",
+            "C38"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "series_id": "20vc-2026-startup-awards",
+      "curated_tag": null,
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "awards-second-fiddle-empire",
+      "locale": "en",
+      "revision": 1,
+      "series_order": 3,
+      "source_question_ids": [
+        "awards-q04",
+        "awards-q09"
+      ],
+      "topic_tags": [
+        "Second Fiddle",
+        "SpaceX",
+        "Shopify",
+        "Meta Muse"
+      ],
+      "editorial_title": "The 'Second Fiddle' Multiplier: How Gwynne Shotwell, Harley Finkelstein, and Alexandr Wang Unlock Mega-Founders",
+      "core_question": "Why do intense mega-founders like Elon Musk, Tobi Lütke, and Mark Zuckerberg depend so heavily on an elite No. 2?",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Spotlights chase celebrity CEOs, yet empires often hinge on the No. 2.",
+          "body": "During 20VC's Best Supporting Actor and Apology Awards, the hosts shifted attention to executives behind the headlines: SpaceX's Gwynne Shotwell, Shopify's Harley Finkelstein, Anduril's Brian Schimpf, and Meta's Alexandr Wang.",
+          "claim_ids": [
+            "C20",
+            "C21",
+            "C22",
+            "C23"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Relentless pivots and $100B bets overwhelm any solo founder.",
+          "body": "SpaceX morphed from rockets to telecom to AI data centers; Shopify went through brutal layoffs and leadership overhauls under Tobi Lütke; and Meta was committing another $100B to AI after getting almost nothing from its $100B VR bet.",
+          "claim_ids": [
+            "C20",
+            "C21",
+            "C22"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Skeptics mocked Meta's Scale deal as a 'too many chiefs' desperation play.",
+          "body": "When Mark Zuckerberg spent $14B–$28B on Scale and recruited Alexandr Wang alongside Nat Friedman, Daniel Gross, and dozens of stars, Jason dismissed it as a desperate superteam—like the late Kobe/Shaq Lakers—that would argue all day and ship nothing.",
+          "claim_ids": [
+            "C38"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Elite No. 2s absorb operational weight and turn wild bets into execution.",
+          "body": "Results flipped the narrative: Shotwell keeps 100 rockets launching and landing cleanly each year; Finkelstein serves as Shopify's warm public frontman while Lütke restructures; and Alexandr Wang shipped Muse, giving Meta's $100B AI spend a real product reason to exist.",
+          "claim_ids": [
+            "C20",
+            "C21",
+            "C22",
+            "C38"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Jason offered an apology—arguing great No. 2s are always underpaid.",
+          "body": "Jason apologized for doubting Meta's Scale bet and noted that whatever Shotwell earns, she is underpaid for taking half the load off Musk's empire. Finding a world-class operator willing to play second fiddle remains one of tech's highest-leverage advantages.",
+          "claim_ids": [
+            "C21",
+            "C23",
+            "C38"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "20vc-2026-startup-awards",
+      "status": "reviewed",
+      "series_id": "20vc-2026-startup-awards",
+      "curated_tag": null,
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:30:32+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "C1: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P5)",
+    "C2: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P6)",
+    "C3: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P12)",
+    "C4: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P17)",
+    "C5: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P33)",
+    "C6: speaker 'Harry Stebbings' is inferred from unlabeled transcript (P36)",
+    "C7: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P38)",
+    "C8: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P40)",
+    "C9: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P41)",
+    "C10: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P45)",
+    "C11: speaker 'Harry Stebbings' is inferred from unlabeled transcript (P49)",
+    "C12: speaker 'Harry Stebbings' is inferred from unlabeled transcript (P52)",
+    "C13: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P59)",
+    "C14: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P60)",
+    "C15: speaker 'Harry Stebbings' is inferred from unlabeled transcript (P64)",
+    "C16: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P78)",
+    "C17: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P83)",
+    "C18: speaker 'Harry Stebbings' is inferred from unlabeled transcript (P88)",
+    "C19: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P102)",
+    "C20: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P106)",
+    "C21: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P108)",
+    "C22: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P117)",
+    "C23: speaker 'Harry Stebbings' is inferred from unlabeled transcript (P128)",
+    "C24: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P136)",
+    "C25: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P147)",
+    "C26: speaker 'Harry Stebbings' is inferred from unlabeled transcript (P163)",
+    "C27: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P182)",
+    "C28: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P189)",
+    "C29: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P196)",
+    "C30: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P207)",
+    "C31: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P215)",
+    "C32: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P229)",
+    "C33: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P243)",
+    "C34: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P256)",
+    "C35: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P265)",
+    "C36: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P269)",
+    "C37: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P290)",
+    "C38: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P293)"
+  ],
+  "transcript_sha256": "f3c54b63a25e6c26c0cbac8d333cbed74596189951c1166b5271fe4c21b0d47e",
+  "library_meta": {
+    "episode_slug": "20vc-2026-startup-awards",
+    "added_at": "2026-12-26T04:32:45+00:00",
+    "week": "2026-W52",
+    "editor_note": "2026 年度创业奥斯卡：Perplexity 9 个月冲破 10 亿美元逆袭、1,600 小时 AI 销售揭穿 Vibe Coding 谎言与顶级二号位杠杆",
+    "review_status": "reviewed",
+    "reviewed_by": "thuandylqw1993",
+    "reviewed_at": "2026-12-26T04:32:45+00:00",
+    "source_run": "20vc-2026-startup-awards-full-r2"
+  }
+}

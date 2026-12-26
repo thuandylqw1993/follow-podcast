@@ -1,0 +1,1335 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       HEADER_COVER  右置 16:9 封面（视频平台官方封面 + 断网/无图文字封面兜底）
+       TOOLBAR       阶段、语言、五行点缀与深浅色切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meta Blocks Instinct: Who Wins the Agent Wars | Bitcoin Collapse &amp; Cyber Stocks Surge · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   默认采用极简暖纸白卡 + 暖炭黑衬线标题 + 右上角三组五行点缀色（A 宋瓷 / B 唐卡 / C 纸刊，默认 A·金）。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Editorial Palette ────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片纯白底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1c1917;     /* 暖炭黑主文字 & 标题 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片细边框 */
+
+  /* 默认点缀色：A 组 · 宋瓷矿石 · 金（鎏金青铜） */
+  --accent: #7D6333;           /* 激活按钮/圆点/引用竖线 */
+  --accent-text: #7D6333;      /* 标签文字/链接悬停色 */
+  --accent-soft: rgba(125, 99, 51, 0.10);
+  --accent-border: rgba(125, 99, 51, 0.22);
+  --accent-ink: #ffffff;       /* 激活胶囊内文字 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.24rem;       /* 故事卡标题字号 */
+  --body-size: 0.94rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Editorial Palette ───────────────────────── */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #141311;
+  --bg-card: #1d1b18;
+  --bg-subtle: #262420;
+  --bg-pill: #2e2b26;
+  --text-primary: #f5f2eb;
+  --text-secondary: #c2bcb2;
+  --text-muted: #938d83;
+  --border-color: #33302a;
+
+  /* 默认深色双 Token：A 组 · 宋瓷矿石 · 金（同色相保真，按钮深沉 + 标签清晰） */
+  --accent: #856A36;
+  --accent-text: #B89A60;
+  --accent-soft: rgba(133, 106, 54, 0.22);
+  --accent-border: rgba(133, 106, 54, 0.42);
+  --accent-ink: #f7f4ee;
+
+  /* 深色校准五段竖条与标签（WCAG AA >= 5.0:1 vs #1d1b18，低饱和矿石感） */
+  --stage-start: #3ca39a;
+  --stage-obstacle: #d49048;
+  --stage-conflict: #d6687e;
+  --stage-turn: #a382dc;
+  --stage-development: #6a9ce2;
+
+  --pot-high-bg: #14432a;
+  --pot-high-fg: #a7e4be;
+  --pot-medium-bg: #4c2d0d;
+  --pot-medium-fg: #f3cc84;
+  --pot-low-bg: #2e2b26;
+  --pot-low-fg: #d6d3cd;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.42), 0 8px 24px rgba(0, 0, 0, 0.34);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 22px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 22px;
+  align-items: center;
+}
+
+.fp-header:not(:has(.fp-cover-link, .fp-cover-box)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fp-header-copy {
+  min-width: 0;
+}
+
+.fp-cover-link,
+.fp-cover-box {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  text-decoration: none;
+  color: inherit;
+}
+
+.fp-cover-link:hover {
+  text-decoration: none;
+}
+
+.fp-cover-img,
+.fp-cover-scrim,
+.fp-play-badge {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.28s ease, background 0.15s ease;
+}
+
+.fp-cover-link[data-loaded="true"] .fp-cover-img,
+.fp-cover-link[data-loaded="true"] .fp-cover-scrim,
+.fp-cover-link[data-loaded="true"] .fp-play-badge {
+  opacity: 1;
+}
+
+.fp-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+}
+
+.fp-cover-link[data-loaded="true"]:hover .fp-cover-img {
+  transform: scale(1.025);
+}
+
+.fp-cover-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.fp-play-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(20, 19, 17, 0.82);
+  color: #f7f4ee;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.fp-cover-link[data-loaded="true"]:hover .fp-play-badge {
+  background: var(--accent);
+  border-color: transparent;
+}
+
+/* Typographic editorial cover (local transcripts & zero-broken-image offline fallback) */
+.fp-typo-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-subtle);
+  padding: 14px 16px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fp-typo-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--accent);
+  transition: background 0.2s ease;
+}
+
+.fp-typo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.fp-typo-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 68%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.68rem;
+}
+
+.fp-typo-main {
+  min-width: 0;
+}
+
+.fp-typo-channel {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fp-typo-sub {
+  margin: 4px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fp-typo-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.69rem;
+  color: var(--text-muted);
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.62rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.fp-episode-title a {
+  color: inherit;
+  transition: color 0.15s ease;
+}
+.fp-episode-title a:hover {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 90%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 6px 0;
+}
+
+.fp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 5px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.fp-btn[data-theme-toggle][aria-pressed="true"] {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.fp-btn[data-theme-toggle][aria-pressed="true"]:hover {
+  color: var(--text-primary);
+}
+
+.fp-section {
+  margin-bottom: 34px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+  align-items: start;
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"],
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.fp-card[lang="en"] {
+  line-height: 1.62;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+
+.fp-pill--jump {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+.fp-pill--jump:hover {
+  text-decoration: none;
+  border-color: var(--accent-text);
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-text);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.fp-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--title-size);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.fp-card-title a {
+  color: inherit;
+}
+.fp-card-title a:hover {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.fp-followup {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 5px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.93rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.87rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 2px 0 2px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-sources code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.fp-provenance:not(:empty) {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.78rem;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 780px) {
+  .fp-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .fp-cover-link,
+  .fp-cover-box {
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .fp-wrap { padding: 18px 14px 44px; }
+  .fp-toolbar { position: static; }
+  .fp-pair { grid-template-columns: minmax(0, 1fr); }
+  .fp-card { padding: 18px; }
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; color: #111111; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+html:root:not([data-palette-set]),html:root[data-palette-set="song"]{--dot-metal:#7D6333;--dot-wood:#2F5D46;--dot-water:#2C4E6E;--dot-fire:#9B3B2E;--dot-earth:#6E4B32;}
+html:root[data-theme="dark"]:not([data-palette-set]),html:root[data-theme="dark"][data-palette-set="song"]{--dot-metal:#856A36;--dot-wood:#3A7156;--dot-water:#3B6891;--dot-fire:#AD4234;--dot-earth:#8A5E3E;}
+html:root[data-palette-set="tibet"]{--dot-metal:#8A5A16;--dot-wood:#1F5E54;--dot-water:#34506B;--dot-fire:#7A2E46;--dot-earth:#7B4326;}
+html:root[data-theme="dark"][data-palette-set="tibet"]{--dot-metal:#96641C;--dot-wood:#277568;--dot-water:#466A8E;--dot-fire:#A13E5D;--dot-earth:#9B5531;}
+html:root[data-palette-set="editorial"]{--dot-metal:#565E68;--dot-wood:#3F6152;--dot-water:#3A5F78;--dot-fire:#8F4742;--dot-earth:#6F533E;}
+html:root[data-theme="dark"][data-palette-set="editorial"]{--dot-metal:#626B77;--dot-wood:#4C7563;--dot-water:#46718E;--dot-fire:#9E4F49;--dot-earth:#86644B;}
+html:root:not([data-reading]),html:root[data-reading="song-metal"]{--accent:#7D6333;--accent-text:#7D6333;--accent-soft:rgba(125, 99, 51, 0.10);--accent-border:rgba(125, 99, 51, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"]:not([data-reading]),html:root[data-theme="dark"][data-reading="song-metal"]{--accent:#856A36;--accent-text:#B89A60;--accent-soft:rgba(133, 106, 54, 0.22);--accent-border:rgba(133, 106, 54, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-wood"]{--accent:#2F5D46;--accent-text:#2F5D46;--accent-soft:rgba(47, 93, 70, 0.10);--accent-border:rgba(47, 93, 70, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-wood"]{--accent:#3A7156;--accent-text:#64A585;--accent-soft:rgba(58, 113, 86, 0.22);--accent-border:rgba(58, 113, 86, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-water"]{--accent:#2C4E6E;--accent-text:#2C4E6E;--accent-soft:rgba(44, 78, 110, 0.10);--accent-border:rgba(44, 78, 110, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-water"]{--accent:#3B6891;--accent-text:#6D99C1;--accent-soft:rgba(59, 104, 145, 0.22);--accent-border:rgba(59, 104, 145, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-fire"]{--accent:#9B3B2E;--accent-text:#9B3B2E;--accent-soft:rgba(155, 59, 46, 0.10);--accent-border:rgba(155, 59, 46, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-fire"]{--accent:#AD4234;--accent-text:#D07C70;--accent-soft:rgba(173, 66, 52, 0.22);--accent-border:rgba(173, 66, 52, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-earth"]{--accent:#6E4B32;--accent-text:#6E4B32;--accent-soft:rgba(110, 75, 50, 0.10);--accent-border:rgba(110, 75, 50, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-earth"]{--accent:#8A5E3E;--accent-text:#B68866;--accent-soft:rgba(138, 94, 62, 0.22);--accent-border:rgba(138, 94, 62, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-metal"]{--accent:#8A5A16;--accent-text:#8A5A16;--accent-soft:rgba(138, 90, 22, 0.10);--accent-border:rgba(138, 90, 22, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-metal"]{--accent:#96641C;--accent-text:#C29046;--accent-soft:rgba(150, 100, 28, 0.22);--accent-border:rgba(150, 100, 28, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-wood"]{--accent:#1F5E54;--accent-text:#1F5E54;--accent-soft:rgba(31, 94, 84, 0.10);--accent-border:rgba(31, 94, 84, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-wood"]{--accent:#277568;--accent-text:#4DA899;--accent-soft:rgba(39, 117, 104, 0.22);--accent-border:rgba(39, 117, 104, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-water"]{--accent:#34506B;--accent-text:#34506B;--accent-soft:rgba(52, 80, 107, 0.10);--accent-border:rgba(52, 80, 107, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-water"]{--accent:#466A8E;--accent-text:#7294B6;--accent-soft:rgba(70, 106, 142, 0.22);--accent-border:rgba(70, 106, 142, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-fire"]{--accent:#7A2E46;--accent-text:#7A2E46;--accent-soft:rgba(122, 46, 70, 0.10);--accent-border:rgba(122, 46, 70, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-fire"]{--accent:#A13E5D;--accent-text:#C57890;--accent-soft:rgba(161, 62, 93, 0.22);--accent-border:rgba(161, 62, 93, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-earth"]{--accent:#7B4326;--accent-text:#7B4326;--accent-soft:rgba(123, 67, 38, 0.10);--accent-border:rgba(123, 67, 38, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-earth"]{--accent:#9B5531;--accent-text:#C47F5B;--accent-soft:rgba(155, 85, 49, 0.22);--accent-border:rgba(155, 85, 49, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-metal"]{--accent:#565E68;--accent-text:#565E68;--accent-soft:rgba(86, 94, 104, 0.10);--accent-border:rgba(86, 94, 104, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-metal"]{--accent:#626B77;--accent-text:#8E98A4;--accent-soft:rgba(98, 107, 119, 0.22);--accent-border:rgba(98, 107, 119, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-wood"]{--accent:#3F6152;--accent-text:#3F6152;--accent-soft:rgba(63, 97, 82, 0.10);--accent-border:rgba(63, 97, 82, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-wood"]{--accent:#4C7563;--accent-text:#709D89;--accent-soft:rgba(76, 117, 99, 0.22);--accent-border:rgba(76, 117, 99, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-water"]{--accent:#3A5F78;--accent-text:#3A5F78;--accent-soft:rgba(58, 95, 120, 0.10);--accent-border:rgba(58, 95, 120, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-water"]{--accent:#46718E;--accent-text:#709BB7;--accent-soft:rgba(70, 113, 142, 0.22);--accent-border:rgba(70, 113, 142, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-fire"]{--accent:#8F4742;--accent-text:#8F4742;--accent-soft:rgba(143, 71, 66, 0.10);--accent-border:rgba(143, 71, 66, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-fire"]{--accent:#9E4F49;--accent-text:#C27E79;--accent-soft:rgba(158, 79, 73, 0.22);--accent-border:rgba(158, 79, 73, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-earth"]{--accent:#6F533E;--accent-text:#6F533E;--accent-soft:rgba(111, 83, 62, 0.10);--accent-border:rgba(111, 83, 62, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-earth"]{--accent:#86644B;--accent-text:#AF8C72;--accent-soft:rgba(134, 100, 75, 0.22);--accent-border:rgba(134, 100, 75, 0.42);--accent-ink:#f7f4ee;}
+/* Five-Element inline accent picker (A Song Mineral / B Tibetan Thangka / C Morandi Print) */
+.fp-reading {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fp-palette-group {
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+}
+
+.fp-set-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.fp-set-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 600 0.78rem/1.3 var(--font-sans);
+  padding: 4px 18px 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.fp-set-select:hover,
+.fp-set-select:focus-visible {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.fp-set-select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.fp-set-caret {
+  position: absolute;
+  right: 5px;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+.fp-pill-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border-color);
+  flex-shrink: 0;
+}
+
+.fp-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fp-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(128, 128, 128, 0.24);
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.fp-dot[data-element="metal"] { background: var(--dot-metal); }
+.fp-dot[data-element="wood"] { background: var(--dot-wood); }
+.fp-dot[data-element="water"] { background: var(--dot-water); }
+.fp-dot[data-element="fire"] { background: var(--dot-fire); }
+.fp-dot[data-element="earth"] { background: var(--dot-earth); }
+
+.fp-dot:hover {
+  transform: scale(1.16);
+}
+
+.fp-dot:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.fp-dot[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 3.7px var(--accent-text);
+  transform: scale(1.1);
+}
+
+@media (max-width: 640px) {
+  .fp-palette-group {
+    padding: 4px 8px 4px 4px;
+  }
+  .fp-dots {
+    gap: 5px;
+  }
+}
+
+@media print {
+  .fp-reading {
+    display: none !important;
+  }
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区（左文右图 16:9） -->
+    <header class="fp-header">
+      <div class="fp-header-copy">
+        <div class="fp-brand">Follow Podcast · Story Cards</div>
+        <h1 class="fp-episode-title">
+          <a href="https://www.youtube.com/watch?v=twwbpWMRvv8" target="_blank" rel="noopener noreferrer">Meta Blocks Instinct: Who Wins the Agent Wars | Bitcoin Collapse &amp; Cyber Stocks Surge</a>
+        </h1>
+        <p class="fp-episode-meta">YouTube · 20VC with Harry Stebbings · Harry Stebbings（Host, 20VC）、Jason Lemkin（Founder, SaaStr）、Rory O&#x27;Driscoll（Partner, Scale Venture Partners） · 2026-12-17 · 本次核对范围 / Reviewed range · P1–P411</p>
+      </div>
+      <a class="fp-cover-link" href="https://www.youtube.com/watch?v=twwbpWMRvv8" target="_blank" rel="noopener noreferrer" title="▶ 原视频 · Meta Blocks Instinct: Who Wins the Agent Wars | Bitcoin Collapse &amp; Cyber Stocks Surge" data-loaded="false"><img class="fp-cover-img" src="https://i.ytimg.com/vi/twwbpWMRvv8/maxresdefault.jpg" data-fallback-src="https://i.ytimg.com/vi/twwbpWMRvv8/hqdefault.jpg" data-min-width="121" alt="Meta Blocks Instinct: Who Wins the Agent Wars | Bitcoin Collapse &amp; Cyber Stocks Surge" loading="lazy" referrerpolicy="no-referrer" /><span class="fp-cover-scrim" aria-hidden="true"></span><span class="fp-play-badge" aria-hidden="true">▶ 原视频</span><div class="fp-typo-cover"><span class="fp-typo-bar" aria-hidden="true"></span><div class="fp-typo-top"><span class="fp-typo-tag">20VC with Harry Stebbings</span><span>2026-12-17</span></div><div class="fp-typo-main"><p class="fp-typo-channel">20VC Agent 平台战争：横向封杀、Agent 优先投资铁律与网安/Adobe 分化</p><p class="fp-typo-sub">Harry Stebbings · Jason Lemkin · Rory O&#x27;Driscoll</p></div><div class="fp-typo-foot"><span>9 问题卡 · 3 故事卡</span><span>▶ 原视频 · 离线封面</span></div></div></a>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 三组五行点缀 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div class="fp-filters"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true" aria-label="双语对照 / Bilingual">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-reading" data-initial="song-metal" data-auto="true">
+  <div class="fp-btn-group fp-palette-group" role="group" aria-label="五行点缀配色 / Five-element accent">
+    <label class="fp-set-wrap">
+      <select class="fp-set-select" data-set-select aria-label="选择五行色系 / Palette set">
+        <option value="song" selected>A · 宋瓷</option><option value="tibet">B · 唐卡</option><option value="editorial">C · 纸刊</option>
+      </select>
+      <svg class="fp-set-caret" aria-hidden="true" width="10" height="10" viewBox="0 0 12 12">
+        <path d="M2.5 4.2L6 7.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </label>
+    <span class="fp-pill-sep" aria-hidden="true"></span>
+    <div class="fp-dots" role="group" aria-label="五行圆点 / Five elements">
+      <button type="button" class="fp-dot" data-element="metal" data-label-song="A · 宋瓷 · 金 鎏金青铜" data-label-tibet="B · 唐卡 · 金 佛顶暗金" data-label-editorial="C · 纸刊 · 金 铂灰银锡" title="A · 宋瓷 · 金 鎏金青铜" aria-label="A · 宋瓷 · 金 鎏金青铜" aria-pressed="true"></button><button type="button" class="fp-dot" data-element="wood" data-label-song="A · 宋瓷 · 木 竹影青苔" data-label-tibet="B · 唐卡 · 木 藏青绿松" data-label-editorial="C · 纸刊 · 木 鼠尾草墨" title="A · 宋瓷 · 木 竹影青苔" aria-label="A · 宋瓷 · 木 竹影青苔" aria-pressed="false"></button><button type="button" class="fp-dot" data-element="water" data-label-song="A · 宋瓷 · 水 远山徽靛" data-label-tibet="B · 唐卡 · 水 拉萨暮青" data-label-editorial="C · 纸刊 · 水 雾海灰蓝" title="A · 宋瓷 · 水 远山徽靛" aria-label="A · 宋瓷 · 水 远山徽靛" aria-pressed="false"></button><button type="button" class="fp-dot" data-element="fire" data-label-song="A · 宋瓷 · 火 哑光朱砂" data-label-tibet="B · 唐卡 · 火 宫墙绛紫" data-label-editorial="C · 纸刊 · 火 枯玫瑰陶" title="A · 宋瓷 · 火 哑光朱砂" aria-label="A · 宋瓷 · 火 哑光朱砂" aria-pressed="false"></button><button type="button" class="fp-dot" data-element="earth" data-label-song="A · 宋瓷 · 土 赭石茶棕" data-label-tibet="B · 唐卡 · 土 庭院藤褐" data-label-editorial="C · 纸刊 · 土 焦糖胡桃" title="A · 宋瓷 · 土 赭石茶棕" aria-label="A · 宋瓷 · 土 赭石茶棕" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="fp-btn-group">
+    <button class="fp-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至深色主题" title="切换至深色主题">🌙 深色</button>
+  </div>
+</div>
+<script>
+(() => {
+  const box = document.currentScript.previousElementSibling;
+  const root = document.documentElement;
+  const select = box.querySelector("[data-set-select]");
+  const dots = Array.from(box.querySelectorAll("[data-element]"));
+  const storageKey = "follow-podcast.five.v1";
+  const validSets = Array.from(select.options).map(o => o.value);
+  const validEls = dots.map(d => d.dataset.element);
+
+  function parseKey(key) {
+    const parts = String(key || "").split("-");
+    const s = validSets.includes(parts[0]) ? parts[0] : validSets[0];
+    const e = validEls.includes(parts[1]) ? parts[1] : validEls[0];
+    return [s, e];
+  }
+
+  let [curSet, curEl] = parseKey(box.dataset.initial);
+
+  function apply(setKey, elKey, persist) {
+    curSet = validSets.includes(setKey) ? setKey : validSets[0];
+    curEl = validEls.includes(elKey) ? elKey : validEls[0];
+    const full = curSet + "-" + curEl;
+    root.setAttribute("data-palette-set", curSet);
+    root.setAttribute("data-reading", full);
+    select.value = curSet;
+    dots.forEach(btn => {
+      const el = btn.dataset.element;
+      const active = el === curEl;
+      btn.setAttribute("aria-pressed", String(active));
+      const tip = btn.getAttribute("data-label-" + curSet);
+      if (tip) {
+        btn.title = tip;
+        btn.setAttribute("aria-label", tip);
+      }
+    });
+    if (persist) {
+      try { localStorage.setItem(storageKey, full); } catch (_) {}
+    }
+  }
+
+  if (box.dataset.auto === "true") {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) [curSet, curEl] = parseKey(saved);
+    } catch (_) {}
+  }
+
+  apply(curSet, curEl, false);
+
+  select.addEventListener("change", () => apply(select.value, curEl, true));
+  dots.forEach(btn => {
+    btn.addEventListener("click", () => apply(curSet, btn.dataset.element, true));
+  });
+})();
+</script>
+</nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (9)</h2><div class="fp-pair" id="q-1"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q1 · Meta 封杀 Instinct、Google 限流 Gmail：独立 Agent 还能存活吗？传统 SaaS 会遭遇什么冲击？
+核心回应：2027 上半年将爆发横向常驻 Agent 大战：拥有原生入口的平台（Meta、Google）掌握分发杀手锏，独立 Agent 退守单独 App 极难突围；而在 B2B 侧，自称“记录系统”的传统软件将遭遇横向 Agent 带来的“隐形流失”，同时引爆百倍 CPU/专属电脑需求。
+- Meta 在 WhatsApp 屏蔽 Instinct、Amazon 屏蔽 Meta、Google 对 Muse 严卡 Gmail 限流并要求走自家 MCP，无自有平台的独立 Agent 在欧洲/南美离开 WhatsApp 几乎出局。
+- 横向 Agent 拥有单一对话与无限记忆，用户直接让 Muse 跨系统代办，不再登录 CRM 或审计软件，令传统“记录系统”即便没被退订也陷入隐形流失。
+- 每个常驻 Agent 都需要一台独立电脑运行，继 GPU 与 Token 之后，CPU 算机需求预计迎来百倍爆发。
+“The more my horizontal agent can do for me, the less I need my so-called system of record to do it.” — Jason Lemkin (P37 · 00:07:05.555–00:07:32.835)
+结论边界：关于 Google 2 月 1 日 30 天回溯限流与 Cloudflare 70 亿美元租算力为嘉宾口头援引，尚未在节目中核对官方公告全文。
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=68s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=68s" target="_blank" rel="noopener noreferrer">▶ P7–P54 · 01:08–11:38</a><span class="fp-pill">Agent 大战</span><span class="fp-pill">平台封锁</span><span class="fp-pill">WhatsApp</span><span class="fp-pill">隐形流失</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">Meta 封杀 Instinct、Google 限流 Gmail：独立 Agent 还能存活吗？<span class="fp-followup">传统 SaaS 会遭遇什么冲击？</span></h3><p class="fp-answer"><strong>核心回应：</strong>2027 上半年将爆发横向常驻 Agent 大战：拥有原生入口的平台（Meta、Google）掌握分发杀手锏，独立 Agent 退守单独 App 极难突围；而在 B2B 侧，自称“记录系统”的传统软件将遭遇横向 Agent 带来的“隐形流失”，同时引爆百倍 CPU/专属电脑需求。</p><ul class="fp-points"><li>Meta 在 WhatsApp 屏蔽 Instinct、Amazon 屏蔽 Meta、Google 对 Muse 严卡 Gmail 限流并要求走自家 MCP，无自有平台的独立 Agent 在欧洲/南美离开 WhatsApp 几乎出局。<span class="fp-claim-tag">(C1, C2, C5)</span></li><li>横向 Agent 拥有单一对话与无限记忆，用户直接让 Muse 跨系统代办，不再登录 CRM 或审计软件，令传统“记录系统”即便没被退订也陷入隐形流失。<span class="fp-claim-tag">(C3)</span></li><li>每个常驻 Agent 都需要一台独立电脑运行，继 GPU 与 Token 之后，CPU 算机需求预计迎来百倍爆发。<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“The more my horizontal agent can do for me, the less I need my so-called system of record to do it.”<p class="fp-quote-trans">我的横向 Agent 能替我干的事越多，我就越不需要所谓的“记录系统”来干活。</p><cite class="fp-quote-cite">— Jason Lemkin (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=425s" target="_blank" rel="noopener noreferrer">P37 · 00:07:05.555–00:07:32.835</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>关于 Google 2 月 1 日 30 天回溯限流与 Cloudflare 70 亿美元租算力为嘉宾口头援引，尚未在节目中核对官方公告全文。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q1 · Meta blocks Instinct on WhatsApp and Google throttles Gmail—can independent agents survive, and who loses in B2B?
+Core Answer：Horizontal always-on agents are H1 2027&#x27;s defining fight: platform owners (Meta, Google) wield brutal distribution leverage against standalone apps like Instinct, while B2B systems of record face &#x27;stealth churn&#x27; as agents bypass their UIs—triggering a massive CPU explosion.
+- Meta blocking Instinct on WhatsApp, Amazon blocking Meta, and Google enforcing Gmail rate limits/MCP rules show platform owners weaponizing distribution—turning Meta&#x27;s 10-year-old $16B WhatsApp buy into massive leverage.
+- As persistent horizontal agents handle workflows across apps directly, B2B systems of record suffer &#x27;stealth churn&#x27;—users stop logging into their UIs even before canceling.
+- Every always-on agent needs its own computer, sparking a projected 100x explosion in CPU/compute capacity alongside GPUs.
+“The more my horizontal agent can do for me, the less I need my so-called system of record to do it.” — Jason Lemkin (P37 · 00:07:05.555–00:07:32.835)
+Boundary：Details on Google&#x27;s Feb 1 Gmail MCP rules and Cloudflare&#x27;s compute lease are speakers&#x27; verbal citations during recording.
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=68s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=68s" target="_blank" rel="noopener noreferrer">▶ P7–P54 · 01:08–11:38</a><span class="fp-pill">Agent Wars</span><span class="fp-pill">Platform Lockout</span><span class="fp-pill">WhatsApp</span><span class="fp-pill">Stealth Churn</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Meta blocks Instinct on WhatsApp and Google throttles Gmail—can independent agents survive, and who loses in B2B?</h3><p class="fp-answer"><strong>Core Answer：</strong>Horizontal always-on agents are H1 2027&#x27;s defining fight: platform owners (Meta, Google) wield brutal distribution leverage against standalone apps like Instinct, while B2B systems of record face &#x27;stealth churn&#x27; as agents bypass their UIs—triggering a massive CPU explosion.</p><ul class="fp-points"><li>Meta blocking Instinct on WhatsApp, Amazon blocking Meta, and Google enforcing Gmail rate limits/MCP rules show platform owners weaponizing distribution—turning Meta&#x27;s 10-year-old $16B WhatsApp buy into massive leverage.<span class="fp-claim-tag">(C1, C2, C5)</span></li><li>As persistent horizontal agents handle workflows across apps directly, B2B systems of record suffer &#x27;stealth churn&#x27;—users stop logging into their UIs even before canceling.<span class="fp-claim-tag">(C3)</span></li><li>Every always-on agent needs its own computer, sparking a projected 100x explosion in CPU/compute capacity alongside GPUs.<span class="fp-claim-tag">(C4)</span></li></ul><blockquote class="fp-quote">“The more my horizontal agent can do for me, the less I need my so-called system of record to do it.”<cite class="fp-quote-cite">— Jason Lemkin (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=425s" target="_blank" rel="noopener noreferrer">P37 · 00:07:05.555–00:07:32.835</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Details on Google&#x27;s Feb 1 Gmail MCP rules and Cloudflare&#x27;s compute lease are speakers&#x27; verbal citations during recording.</p></article></div><div class="fp-pair" id="q-2"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q2 · OpenAI 推出语音控屏产品 SkyDive：为什么说“速度才是 UI”？Agent 算力成本真的解决了吗？
+核心回应：嘉宾认为行业只盯评测分却忽视了“速度才是真正的交互界面”，只有响应快过大脑才能实现环境式 AI；至于 Instinct 宣称“成本问题已解决”，两位投资人直言只在静态文本场景成立，一旦语音与多模态令算力需求暴涨百倍，成本曲线仍极难追上。
+- 传统编码与对话动辄等待几分钟或转圈，SkyDive 砸重算力把语音提速 10 倍，指向快过人类对话的“环境式 AI”，这也是其定价 100 美元的原因。
+- 尽管单 Token 成本年降 3–5 倍，但语音与持续代理将带来 10–50 倍信息量与 2027 下半年百倍算力消耗，静态假设下的“成本已解”论调过于乐观。
+“underdiscussed is speed. We see all these evals on the internet.” — Jason Lemkin (P57 · 00:11:59.118–00:12:24.219)
+结论边界：Rory 明确表示无法核实 Instinct 内部工程降本细节，但指出其仍在持续巨额融资，听众需结合现实自行判断。
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=697s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--medium">中潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=697s" target="_blank" rel="noopener noreferrer">▶ P55–P70 · 11:37–15:28</a><span class="fp-pill">OpenAI SkyDive</span><span class="fp-pill">响应速度</span><span class="fp-pill">推理成本</span><span class="fp-pill">算力曲线</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">OpenAI 推出语音控屏产品 SkyDive：为什么说“速度才是 UI”？<span class="fp-followup">Agent 算力成本真的解决了吗？</span></h3><p class="fp-answer"><strong>核心回应：</strong>嘉宾认为行业只盯评测分却忽视了“速度才是真正的交互界面”，只有响应快过大脑才能实现环境式 AI；至于 Instinct 宣称“成本问题已解决”，两位投资人直言只在静态文本场景成立，一旦语音与多模态令算力需求暴涨百倍，成本曲线仍极难追上。</p><ul class="fp-points"><li>传统编码与对话动辄等待几分钟或转圈，SkyDive 砸重算力把语音提速 10 倍，指向快过人类对话的“环境式 AI”，这也是其定价 100 美元的原因。<span class="fp-claim-tag">(C6)</span></li><li>尽管单 Token 成本年降 3–5 倍，但语音与持续代理将带来 10–50 倍信息量与 2027 下半年百倍算力消耗，静态假设下的“成本已解”论调过于乐观。<span class="fp-claim-tag">(C7)</span></li></ul><blockquote class="fp-quote">“underdiscussed is speed. We see all these evals on the internet.”<p class="fp-quote-trans">被严重低估的是速度——我们整天在网上只看各种评测榜单。</p><cite class="fp-quote-cite">— Jason Lemkin (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=719s" target="_blank" rel="noopener noreferrer">P57 · 00:11:59.118–00:12:24.219</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Rory 明确表示无法核实 Instinct 内部工程降本细节，但指出其仍在持续巨额融资，听众需结合现实自行判断。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q2 · OpenAI launches SkyDive—why is speed the real UI, and has the agent inference cost problem really been solved?
+Core Answer：Speed—not benchmark scores—is the real UI needed for ambient AI, justifying OpenAI&#x27;s $100 tier for SkyDive; both VCs doubt Instinct&#x27;s claim that inference costs are solved once voice and always-on workloads multiply compute demand 10x–100x.
+- Industry evals ignore latency, yet true ambient AI must run faster than human conversation—explaining why OpenAI spends heavily to make SkyDive 10x faster behind a $100 subscription.
+- While unit token costs drop 3x–5x annually, Jason and Rory warn Instinct&#x27;s &#x27;cost solved&#x27; claim only holds in a static text world before voice and agents drive 10x–100x compute expansion.
+“underdiscussed is speed. We see all these evals on the internet.” — Jason Lemkin (P57 · 00:11:59.118–00:12:24.219)
+Boundary：Rory explicitly notes he cannot verify Instinct&#x27;s internal engineering gains and points to its ongoing capital raises as context.
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=697s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=697s" target="_blank" rel="noopener noreferrer">▶ P55–P70 · 11:37–15:28</a><span class="fp-pill">OpenAI SkyDive</span><span class="fp-pill">Latency &amp; Speed</span><span class="fp-pill">Inference Cost</span><span class="fp-pill">Compute Curve</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">OpenAI launches SkyDive—why is speed the real UI, and has the agent inference cost problem really been solved?</h3><p class="fp-answer"><strong>Core Answer：</strong>Speed—not benchmark scores—is the real UI needed for ambient AI, justifying OpenAI&#x27;s $100 tier for SkyDive; both VCs doubt Instinct&#x27;s claim that inference costs are solved once voice and always-on workloads multiply compute demand 10x–100x.</p><ul class="fp-points"><li>Industry evals ignore latency, yet true ambient AI must run faster than human conversation—explaining why OpenAI spends heavily to make SkyDive 10x faster behind a $100 subscription.<span class="fp-claim-tag">(C6)</span></li><li>While unit token costs drop 3x–5x annually, Jason and Rory warn Instinct&#x27;s &#x27;cost solved&#x27; claim only holds in a static text world before voice and agents drive 10x–100x compute expansion.<span class="fp-claim-tag">(C7)</span></li></ul><blockquote class="fp-quote">“underdiscussed is speed. We see all these evals on the internet.”<cite class="fp-quote-cite">— Jason Lemkin (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=719s" target="_blank" rel="noopener noreferrer">P57 · 00:11:59.118–00:12:24.219</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Rory explicitly notes he cannot verify Instinct&#x27;s internal engineering gains and points to its ongoing capital raises as context.</p></article></div><div class="fp-pair" id="q-3"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q3 · AI 算力需求明明暴涨，为什么 CoreWeave 与 Nebius 等算力股却跌到低谷？
+核心回应：Rory 划出关键分界线：Neo-Cloud 当前承压不是“需求崩塌”，而是 300 亿美元级数据中心建设带来的“项目融资与工期风险”；只要终端用户仍愿为 AI 买单，风险就是可控的金融定价问题。
+- CoreWeave 无担保债券折价收益率高达 15%，但引入微软/Meta 等超大规模需求方担保后，再融资利率立刻降至 7%–8%，证明资本市场忌惮的是建设延期风险而非缺客户。
+- Oracle 业绩大涨 12%，且被微软小幅缩减的算力单在 10 分钟内就以 12% 溢价转租出去，侧面印证终端需求依然旺盛。
+“the unsecured CoreWeave bonds, in other words, the bonds that are only relying on CoreWeave are trading at a 15%” — Rory O&#x27;Driscoll (P79 · 00:17:12.302–00:17:36.002)
+结论边界：Rory 明确前提：这一“可控融资风险”判断高度依赖终端 AI 需求持续强劲；一旦终端需求证伪，局面将彻底恶化。
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=927s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--medium">中潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=927s" target="_blank" rel="noopener noreferrer">▶ P71–P84 · 15:27–19:07</a><span class="fp-pill">Neo-Cloud</span><span class="fp-pill">CoreWeave</span><span class="fp-pill">项目融资</span><span class="fp-pill">算力需求</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">AI 算力需求明明暴涨，为什么 CoreWeave 与 Nebius 等算力股却跌到低谷？</h3><p class="fp-answer"><strong>核心回应：</strong>Rory 划出关键分界线：Neo-Cloud 当前承压不是“需求崩塌”，而是 300 亿美元级数据中心建设带来的“项目融资与工期风险”；只要终端用户仍愿为 AI 买单，风险就是可控的金融定价问题。</p><ul class="fp-points"><li>CoreWeave 无担保债券折价收益率高达 15%，但引入微软/Meta 等超大规模需求方担保后，再融资利率立刻降至 7%–8%，证明资本市场忌惮的是建设延期风险而非缺客户。<span class="fp-claim-tag">(C8)</span></li><li>Oracle 业绩大涨 12%，且被微软小幅缩减的算力单在 10 分钟内就以 12% 溢价转租出去，侧面印证终端需求依然旺盛。<span class="fp-claim-tag">(C8)</span></li></ul><blockquote class="fp-quote">“the unsecured CoreWeave bonds, in other words, the bonds that are only relying on CoreWeave are trading at a 15%”<p class="fp-quote-trans">完全依赖 CoreWeave 自身信用的无担保债券，收益率高达 15%。</p><cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1032s" target="_blank" rel="noopener noreferrer">P79 · 00:17:12.302–00:17:36.002</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Rory 明确前提：这一“可控融资风险”判断高度依赖终端 AI 需求持续强劲；一旦终端需求证伪，局面将彻底恶化。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q3 · If AI compute demand is exploding, why are Neo-Cloud stocks like CoreWeave and Nebius in the dumps?
+Core Answer：Rory draws a sharp line: Neo-Cloud pressure reflects capital-supply and construction financing risk—not collapsing end-demand. Once a hyperscaler backs the lease, CoreWeave&#x27;s borrowing cost plunges from 15% to ~7%–8%.
+- Unsecured CoreWeave bonds trade at a ~15% yield due to $30B buildout/delay risk, but bringing in a hyperscaler guarantee drops debt cost to ~7%–8%.
+- Oracle&#x27;s 12% jump—and re-leasing a canceled Microsoft block 10 minutes later at a 12% premium—shows end-user demand hasn&#x27;t cracked yet.
+“the unsecured CoreWeave bonds, in other words, the bonds that are only relying on CoreWeave are trading at a 15%” — Rory O&#x27;Driscoll (P79 · 00:17:12.302–00:17:36.002)
+Boundary：Rory explicitly conditions this view on sustained end-user demand; if end demand cracks, the risk turns fundamental.
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=927s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=927s" target="_blank" rel="noopener noreferrer">▶ P71–P84 · 15:27–19:07</a><span class="fp-pill">Neo-Cloud</span><span class="fp-pill">CoreWeave</span><span class="fp-pill">Project Finance</span><span class="fp-pill">Compute Demand</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">If AI compute demand is exploding, why are Neo-Cloud stocks like CoreWeave and Nebius in the dumps?</h3><p class="fp-answer"><strong>Core Answer：</strong>Rory draws a sharp line: Neo-Cloud pressure reflects capital-supply and construction financing risk—not collapsing end-demand. Once a hyperscaler backs the lease, CoreWeave&#x27;s borrowing cost plunges from 15% to ~7%–8%.</p><ul class="fp-points"><li>Unsecured CoreWeave bonds trade at a ~15% yield due to $30B buildout/delay risk, but bringing in a hyperscaler guarantee drops debt cost to ~7%–8%.<span class="fp-claim-tag">(C8)</span></li><li>Oracle&#x27;s 12% jump—and re-leasing a canceled Microsoft block 10 minutes later at a 12% premium—shows end-user demand hasn&#x27;t cracked yet.<span class="fp-claim-tag">(C8)</span></li></ul><blockquote class="fp-quote">“the unsecured CoreWeave bonds, in other words, the bonds that are only relying on CoreWeave are trading at a 15%”<cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1032s" target="_blank" rel="noopener noreferrer">P79 · 00:17:12.302–00:17:36.002</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Rory explicitly conditions this view on sustained end-user demand; if end demand cracks, the risk turns fundamental.</p></article></div><div class="fp-pair" id="q-4"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q4 · 财务外泄且企业目标落后 42%：2027 年 OpenAI 会选择 IPO，还是被微软“豪赌式收购”？
+核心回应：OpenAI 已被盈利且上市的 Anthropic 拉开约 1.6 倍体量差距且仍在巨额烧钱，私募很难再接盘；Rory 认为只要愿意折价定价仍可 IPO，但与 Jason 一致认为微软用约 20% 市值“豪赌收购”OpenAI 反而能同时保住微软知识工作霸权并解 OpenAI 存续危机。
+- OpenAI 外泄财务显示企业产品落后 Q4 目标 42%、降价未换来增长；对比已上市且盈利的 Anthropic，OpenAI 估值隐含大幅折价，给融资与留人带来双重高压。
+- 价格能出清一切市场：凭 400 亿美元年营收与全民品牌，OpenAI 仍能登陆公开市场，只是定价未必如愿。
+- 微软缺乏自有顶尖模型且正被新一代协作入口逼宫 Office，豪赌收购 OpenAI 虽对稳健分红股东冲击巨大、概率偏低，却是最具战略意义的“保卫知识工作阵地”之战。
+“price clears all markets, right? And there is a price at which, you know, an OpenAI could get done” — Rory O&#x27;Driscoll (P102 · 00:21:27.265–00:21:53.965)
+结论边界：42% 缺口与 400 亿美元年营收源自节目引述的外泄财务报道与嘉宾口头估算；收购推演属于嘉宾战略假设而非已知谈判消息。
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1143s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1143s" target="_blank" rel="noopener noreferrer">▶ P85–P124 · 19:03–25:22</a><span class="fp-pill">OpenAI</span><span class="fp-pill">微软收购</span><span class="fp-pill">IPO</span><span class="fp-pill">Anthropic</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">财务外泄且企业目标落后 42%：2027 年 OpenAI 会选择 IPO，还是被微软“豪赌式收购”？</h3><p class="fp-answer"><strong>核心回应：</strong>OpenAI 已被盈利且上市的 Anthropic 拉开约 1.6 倍体量差距且仍在巨额烧钱，私募很难再接盘；Rory 认为只要愿意折价定价仍可 IPO，但与 Jason 一致认为微软用约 20% 市值“豪赌收购”OpenAI 反而能同时保住微软知识工作霸权并解 OpenAI 存续危机。</p><ul class="fp-points"><li>OpenAI 外泄财务显示企业产品落后 Q4 目标 42%、降价未换来增长；对比已上市且盈利的 Anthropic，OpenAI 估值隐含大幅折价，给融资与留人带来双重高压。<span class="fp-claim-tag">(C9)</span></li><li>价格能出清一切市场：凭 400 亿美元年营收与全民品牌，OpenAI 仍能登陆公开市场，只是定价未必如愿。<span class="fp-claim-tag">(C10)</span></li><li>微软缺乏自有顶尖模型且正被新一代协作入口逼宫 Office，豪赌收购 OpenAI 虽对稳健分红股东冲击巨大、概率偏低，却是最具战略意义的“保卫知识工作阵地”之战。<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“price clears all markets, right? And there is a price at which, you know, an OpenAI could get done”<p class="fp-quote-trans">价格能出清一切市场——只要定价合适，OpenAI 完全有办法完成上市。</p><cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1287s" target="_blank" rel="noopener noreferrer">P102 · 00:21:27.265–00:21:53.965</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>42% 缺口与 400 亿美元年营收源自节目引述的外泄财务报道与嘉宾口头估算；收购推演属于嘉宾战略假设而非已知谈判消息。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q4 · After leaked financials and a 42% enterprise miss, will OpenAI IPO in 2027 or get acquired by Microsoft?
+Core Answer：With profitable, public Anthropic ~1.6x larger and OpenAI still burning cash after a 42% Q4 enterprise miss, another private round looks unlikely. Rory says OpenAI can still IPO at a clearing price, yet both hosts think a massive Microsoft acquisition (~20% market cap) solves existential risks for both sides.
+- Leaked figures show OpenAI&#x27;s enterprise product 42% behind Q4 goals while price cuts failed to spark growth—leaving it trading at a steep mental discount to profitable, public Anthropic.
+- Rory argues &#x27;price clears all markets&#x27;: at $40B annual revenue and mass consumer reach, OpenAI can IPO if it accepts the market&#x27;s price.
+- Both hosts view a Microsoft takeover (~20% of market cap) as strategically compelling so Microsoft doesn&#x27;t lose knowledge work/Office, even though odds remain low.
+“price clears all markets, right? And there is a price at which, you know, an OpenAI could get done” — Rory O&#x27;Driscoll (P102 · 00:21:27.265–00:21:53.965)
+Boundary：The 42% miss and $40B revenue figures cite leaked reports and verbal estimates; Microsoft M&amp;A is hosts&#x27; strategic speculation.
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1143s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1143s" target="_blank" rel="noopener noreferrer">▶ P85–P124 · 19:03–25:22</a><span class="fp-pill">OpenAI</span><span class="fp-pill">Microsoft M&amp;A</span><span class="fp-pill">IPO</span><span class="fp-pill">Anthropic</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">After leaked financials and a 42% enterprise miss, will OpenAI IPO in 2027 or get acquired by Microsoft?</h3><p class="fp-answer"><strong>Core Answer：</strong>With profitable, public Anthropic ~1.6x larger and OpenAI still burning cash after a 42% Q4 enterprise miss, another private round looks unlikely. Rory says OpenAI can still IPO at a clearing price, yet both hosts think a massive Microsoft acquisition (~20% market cap) solves existential risks for both sides.</p><ul class="fp-points"><li>Leaked figures show OpenAI&#x27;s enterprise product 42% behind Q4 goals while price cuts failed to spark growth—leaving it trading at a steep mental discount to profitable, public Anthropic.<span class="fp-claim-tag">(C9)</span></li><li>Rory argues &#x27;price clears all markets&#x27;: at $40B annual revenue and mass consumer reach, OpenAI can IPO if it accepts the market&#x27;s price.<span class="fp-claim-tag">(C10)</span></li><li>Both hosts view a Microsoft takeover (~20% of market cap) as strategically compelling so Microsoft doesn&#x27;t lose knowledge work/Office, even though odds remain low.<span class="fp-claim-tag">(C11)</span></li></ul><blockquote class="fp-quote">“price clears all markets, right? And there is a price at which, you know, an OpenAI could get done”<cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1287s" target="_blank" rel="noopener noreferrer">P102 · 00:21:27.265–00:21:53.965</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The 42% miss and $40B revenue figures cite leaked reports and verbal estimates; Microsoft M&amp;A is hosts&#x27; strategic speculation.</p></article></div><div class="fp-pair" id="q-5"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q5 · 英伟达与比特币年内双双腰斩 50%：现在手握现金该买英伟达还是比特币？
+核心回应：Rory 毫不犹豫选英伟达：季度千亿营收、600 亿盈利且仅 10 倍市盈率的生息资产远胜 0% 收益的投机押注；Jason 同样看好一年后英伟达穿越不确定性涨回 120 美元上方，并认为币安被黑与量子/AI 破解隐忧将长期压制比特币。
+- 英伟达虽从高点腰斩至 120 美元（市值 2.9 万亿美元）且未来在华业务与生态兜底变弱，但 Jason 押注“确定性胜过不确定性”，明年股价高于 120 美元。
+- Rory 以生息资产对比投机品：英伟达隐含约 10% 盈利收益率，而比特币 15 年仍无刚需场景；加上币安被黑、SVB 心理阴影及 Cloudflare CEO 警告加密安全风险，持有大额加密货币令人不安。
+“Nvidia has a 10% yield. Bitcoin has a 0% yield. Bitcoin is a speculative bet.” — Rory O&#x27;Driscoll (P154 · 00:29:43.150–00:29:58.590)
+结论边界：Rory 坦言尚未深入验证内存与 GPU 长期需求是否会放缓；此处为两位投资人基于当下估值的个人看法，不构成投资建议。
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1521s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--medium">中潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1521s" target="_blank" rel="noopener noreferrer">▶ P125–P170 · 25:21–32:39</a><span class="fp-pill">英伟达</span><span class="fp-pill">比特币</span><span class="fp-pill">估值倍差</span><span class="fp-pill">安全隐忧</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">英伟达与比特币年内双双腰斩 50%：现在手握现金该买英伟达还是比特币？</h3><p class="fp-answer"><strong>核心回应：</strong>Rory 毫不犹豫选英伟达：季度千亿营收、600 亿盈利且仅 10 倍市盈率的生息资产远胜 0% 收益的投机押注；Jason 同样看好一年后英伟达穿越不确定性涨回 120 美元上方，并认为币安被黑与量子/AI 破解隐忧将长期压制比特币。</p><ul class="fp-points"><li>英伟达虽从高点腰斩至 120 美元（市值 2.9 万亿美元）且未来在华业务与生态兜底变弱，但 Jason 押注“确定性胜过不确定性”，明年股价高于 120 美元。<span class="fp-claim-tag">(C12)</span></li><li>Rory 以生息资产对比投机品：英伟达隐含约 10% 盈利收益率，而比特币 15 年仍无刚需场景；加上币安被黑、SVB 心理阴影及 Cloudflare CEO 警告加密安全风险，持有大额加密货币令人不安。<span class="fp-claim-tag">(C13)</span></li></ul><blockquote class="fp-quote">“Nvidia has a 10% yield. Bitcoin has a 0% yield. Bitcoin is a speculative bet.”<p class="fp-quote-trans">英伟达有 10% 的盈利收益率，比特币是 0% 收益率——比特币只是投机押注。</p><cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1783s" target="_blank" rel="noopener noreferrer">P154 · 00:29:43.150–00:29:58.590</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Rory 坦言尚未深入验证内存与 GPU 长期需求是否会放缓；此处为两位投资人基于当下估值的个人看法，不构成投资建议。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q5 · Both Nvidia ($120, ~10–12x forward PE) and Bitcoin are down 50%—which is the better bet today?
+Core Answer：Rory picks Nvidia hands down—an earning asset making $100B revenue and $60B profit a quarter at ~10x PE versus Bitcoin&#x27;s 0% yield—while Jason bets Nvidia clears $120 next year as uncertainty lifts and warns security fears create a lasting Bitcoin overhang.
+- Down 50% to $120 (~10–12x forward PE), Nvidia may emerge weaker in China and circular deal backstops, yet Jason bets greater predictability pushes it back above $120 next year.
+- Rory prefers Nvidia&#x27;s ~10% earnings yield ($100B/qtr revenue, $60B/qtr profit) over Bitcoin&#x27;s 0% yield, while Jason cites Binance hacks and Cloudflare&#x27;s quantum/AI security warnings as a persistent overhang.
+“Nvidia has a 10% yield. Bitcoin has a 0% yield. Bitcoin is a speculative bet.” — Rory O&#x27;Driscoll (P154 · 00:29:43.150–00:29:58.590)
+Boundary：Rory notes he hasn&#x27;t fully underwritten long-term compute demand attenuation; views are personal commentary, not investment advice.
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1521s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1521s" target="_blank" rel="noopener noreferrer">▶ P125–P170 · 25:21–32:39</a><span class="fp-pill">Nvidia</span><span class="fp-pill">Bitcoin</span><span class="fp-pill">Valuation</span><span class="fp-pill">Security Overhang</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Both Nvidia ($120, ~10–12x forward PE) and Bitcoin are down 50%—which is the better bet today?</h3><p class="fp-answer"><strong>Core Answer：</strong>Rory picks Nvidia hands down—an earning asset making $100B revenue and $60B profit a quarter at ~10x PE versus Bitcoin&#x27;s 0% yield—while Jason bets Nvidia clears $120 next year as uncertainty lifts and warns security fears create a lasting Bitcoin overhang.</p><ul class="fp-points"><li>Down 50% to $120 (~10–12x forward PE), Nvidia may emerge weaker in China and circular deal backstops, yet Jason bets greater predictability pushes it back above $120 next year.<span class="fp-claim-tag">(C12)</span></li><li>Rory prefers Nvidia&#x27;s ~10% earnings yield ($100B/qtr revenue, $60B/qtr profit) over Bitcoin&#x27;s 0% yield, while Jason cites Binance hacks and Cloudflare&#x27;s quantum/AI security warnings as a persistent overhang.<span class="fp-claim-tag">(C13)</span></li></ul><blockquote class="fp-quote">“Nvidia has a 10% yield. Bitcoin has a 0% yield. Bitcoin is a speculative bet.”<cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1783s" target="_blank" rel="noopener noreferrer">P154 · 00:29:43.150–00:29:58.590</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Rory notes he hasn&#x27;t fully underwritten long-term compute demand attenuation; views are personal commentary, not investment advice.</p></article></div><div class="fp-pair" id="q-6"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q6 · 20VC 投委会三选一：ClickHouse（250 亿）、Rogo（37.5 亿）与 Exa（70 亿）怎么排序？
+核心回应：Rory 与 Jason 最终均排出“Exa &gt; ClickHouse &gt; Rogo”：因为真正 10 倍暴涨的都是横向紧贴大模型与 Agent 支出的底层基础设施，而 Rogo 虽产品极佳却受制于全球投行从业者的有限人头与单席位付费上限。
+- Exa 以 1 亿美元 ARR 融到 70 亿美元估值，Jason 指出它不只是“搜索”，而是帮 Agent 毫秒级补齐大模型盲区的“知识缺口填补层”，市场远大于狭义搜索。
+- ClickHouse 稳居 OLAP 分析库龙头且天生适配 Agent，具备千亿美元潜力，但 Jason 担忧其在 250 亿美元估值下尚未像低端 Supabase 那样成为唯一既定赢家。
+- Rogo 作为华尔街版垂直 AI，关键瓶颈在于企业目前只把约 2% 助理预算投给 AI（而非 20% 替代人工）；一旦脱离彭博终端级实时数据，单人年费极难突破 6,000–10,000 美元。
+“we talk about it as search, but search was a very narrow it&#x27;s much it&#x27;s order of magnitude larger than search.” — Jason Lemkin (P203 · 00:41:35.918–00:41:54.998)
+结论边界：Jason 明确披露自己已是 Exa 早期投资人；三家公司估值与 ARR 均为主持人开场引述的当周融资报道数据。
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1957s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1957s" target="_blank" rel="noopener noreferrer">▶ P171–P218 · 32:37–46:36</a><span class="fp-pill">投委会</span><span class="fp-pill">Exa</span><span class="fp-pill">ClickHouse</span><span class="fp-pill">Rogo</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">20VC 投委会三选一：ClickHouse（250 亿）、Rogo（37.5 亿）与 Exa（70 亿）怎么排序？</h3><p class="fp-answer"><strong>核心回应：</strong>Rory 与 Jason 最终均排出“Exa &gt; ClickHouse &gt; Rogo”：因为真正 10 倍暴涨的都是横向紧贴大模型与 Agent 支出的底层基础设施，而 Rogo 虽产品极佳却受制于全球投行从业者的有限人头与单席位付费上限。</p><ul class="fp-points"><li>Exa 以 1 亿美元 ARR 融到 70 亿美元估值，Jason 指出它不只是“搜索”，而是帮 Agent 毫秒级补齐大模型盲区的“知识缺口填补层”，市场远大于狭义搜索。<span class="fp-claim-tag">(C14, C16)</span></li><li>ClickHouse 稳居 OLAP 分析库龙头且天生适配 Agent，具备千亿美元潜力，但 Jason 担忧其在 250 亿美元估值下尚未像低端 Supabase 那样成为唯一既定赢家。<span class="fp-claim-tag">(C15)</span></li><li>Rogo 作为华尔街版垂直 AI，关键瓶颈在于企业目前只把约 2% 助理预算投给 AI（而非 20% 替代人工）；一旦脱离彭博终端级实时数据，单人年费极难突破 6,000–10,000 美元。<span class="fp-claim-tag">(C14, C16)</span></li></ul><blockquote class="fp-quote">“we talk about it as search, but search was a very narrow it&#x27;s much it&#x27;s order of magnitude larger than search.”<p class="fp-quote-trans">我们嘴上管它叫搜索，但搜索太狭隘了——它实际指向的市场比搜索大一个数量级。</p><cite class="fp-quote-cite">— Jason Lemkin (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2495s" target="_blank" rel="noopener noreferrer">P203 · 00:41:35.918–00:41:54.998</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Jason 明确披露自己已是 Exa 早期投资人；三家公司估值与 ARR 均为主持人开场引述的当周融资报道数据。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q6 · Investment Committee: ClickHouse ($25B) vs. Rogo ($3.75B) vs. Exa ($7B)—how do the hosts rank them and why?
+Core Answer：Both Rory and Jason rank them Exa &gt; ClickHouse &gt; Rogo: horizontal infrastructure riding exponential LLM and agent spend offers far higher 10x compounding than vertical banker tools constrained by finite headcount and per-seat pricing.
+- At $7B ($100M ARR), Exa is more than agent search—Jason frames it as a millisecond &#x27;gap filler&#x27; for everything LLMs lack, tightly coupled to enterprise AI spend.
+- ClickHouse leads modern OLAP databases with $100B+ upside, though Jason worries it isn&#x27;t yet an &#x27;ordained&#x27; unassailable winner at $25B the way Supabase feels at the low end.
+- Rogo faces a vertical TAM cap: there are far more agents than investment bankers, and current AI budgets sit near ~2% of associate wages rather than 20% wholesale replacement.
+“we talk about it as search, but search was a very narrow it&#x27;s much it&#x27;s order of magnitude larger than search.” — Jason Lemkin (P203 · 00:41:35.918–00:41:54.998)
+Boundary：Jason discloses he is an existing Exa investor; round valuations and ARR figures reflect the week&#x27;s reported financings.
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1957s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=1957s" target="_blank" rel="noopener noreferrer">▶ P171–P218 · 32:37–46:36</a><span class="fp-pill">Investment Committee</span><span class="fp-pill">Exa</span><span class="fp-pill">ClickHouse</span><span class="fp-pill">Rogo</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Investment Committee: ClickHouse ($25B) vs. Rogo ($3.75B) vs. Exa ($7B)—how do the hosts rank them and why?</h3><p class="fp-answer"><strong>Core Answer：</strong>Both Rory and Jason rank them Exa &gt; ClickHouse &gt; Rogo: horizontal infrastructure riding exponential LLM and agent spend offers far higher 10x compounding than vertical banker tools constrained by finite headcount and per-seat pricing.</p><ul class="fp-points"><li>At $7B ($100M ARR), Exa is more than agent search—Jason frames it as a millisecond &#x27;gap filler&#x27; for everything LLMs lack, tightly coupled to enterprise AI spend.<span class="fp-claim-tag">(C14, C16)</span></li><li>ClickHouse leads modern OLAP databases with $100B+ upside, though Jason worries it isn&#x27;t yet an &#x27;ordained&#x27; unassailable winner at $25B the way Supabase feels at the low end.<span class="fp-claim-tag">(C15)</span></li><li>Rogo faces a vertical TAM cap: there are far more agents than investment bankers, and current AI budgets sit near ~2% of associate wages rather than 20% wholesale replacement.<span class="fp-claim-tag">(C14, C16)</span></li></ul><blockquote class="fp-quote">“we talk about it as search, but search was a very narrow it&#x27;s much it&#x27;s order of magnitude larger than search.”<cite class="fp-quote-cite">— Jason Lemkin (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2495s" target="_blank" rel="noopener noreferrer">P203 · 00:41:35.918–00:41:54.998</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Jason discloses he is an existing Exa investor; round valuations and ARR figures reflect the week&#x27;s reported financings.</p></article></div><div class="fp-pair" id="q-7"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q7 · 为什么 Jason 宣称 2027 年绝不再投“以人为中心”的软件？未来两年三大 AI 投资主题是什么？
+核心回应：Jason 放话“只要产品需要人类登录就不投”，因为赋能人类软件只是抢存量份额、无法把 TAM 扩大 10 倍；Rory 则提炼出未来两年自带“企业巨型买单吸力”的三大赛道：自动化软件研发、Agent 基础设施与网络安全。
+- SaaStr 团队如今是 21 个 Agent 配 3 名人类，Jason 发现把平庸销售变成“超级人类”并没有改变世界，真正能把 TAM 放大十倍的是只为 Agent 存在的数据库、支付、权限与搜索基建。
+- Rory 点出未来两年三大确定性买单浪潮：① 自动化软件开发全生命周期（SDLC 下游）；② Agent 编排/搜索/算力层；③ 网络安全——方向看对即便货币化估算略偏也能赚大钱。
+“I will not make an investment in 2027 that is humancentric. I just won&#x27;t do it.” — Jason Lemkin (P219 · 00:46:34.341–00:46:49.826)
+结论边界：Jason 同时坦言未来 9/10 的人为中心软件难扩 TAM，但承认可能会有 1/10 的例外（如希望 Rogo 能成例外），且 Exa 等基建仍存在用量大但客单价偏低的风险。
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2794s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2794s" target="_blank" rel="noopener noreferrer">▶ P219–P249 · 46:34–52:15</a><span class="fp-pill">Agent 优先</span><span class="fp-pill">投资主题</span><span class="fp-pill">SDLC</span><span class="fp-pill">网络安全</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么 Jason 宣称 2027 年绝不再投“以人为中心”的软件？<span class="fp-followup">未来两年三大 AI 投资主题是什么？</span></h3><p class="fp-answer"><strong>核心回应：</strong>Jason 放话“只要产品需要人类登录就不投”，因为赋能人类软件只是抢存量份额、无法把 TAM 扩大 10 倍；Rory 则提炼出未来两年自带“企业巨型买单吸力”的三大赛道：自动化软件研发、Agent 基础设施与网络安全。</p><ul class="fp-points"><li>SaaStr 团队如今是 21 个 Agent 配 3 名人类，Jason 发现把平庸销售变成“超级人类”并没有改变世界，真正能把 TAM 放大十倍的是只为 Agent 存在的数据库、支付、权限与搜索基建。<span class="fp-claim-tag">(C17)</span></li><li>Rory 点出未来两年三大确定性买单浪潮：① 自动化软件开发全生命周期（SDLC 下游）；② Agent 编排/搜索/算力层；③ 网络安全——方向看对即便货币化估算略偏也能赚大钱。<span class="fp-claim-tag">(C18)</span></li></ul><blockquote class="fp-quote">“I will not make an investment in 2027 that is humancentric. I just won&#x27;t do it.”<p class="fp-quote-trans">2027 年我绝不再投任何以人为中心的软件——我就是不投了。</p><cite class="fp-quote-cite">— Jason Lemkin (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2794s" target="_blank" rel="noopener noreferrer">P219 · 00:46:34.341–00:46:49.826</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Jason 同时坦言未来 9/10 的人为中心软件难扩 TAM，但承认可能会有 1/10 的例外（如希望 Rogo 能成例外），且 Exa 等基建仍存在用量大但客单价偏低的风险。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q7 · Why is Jason swearing off &#x27;human-centric&#x27; software in 2027—and what are the three biggest AI themes ahead?
+Core Answer：Jason vows never to back another &#x27;human-centric&#x27; app requiring human logins—arguing human-enabling tools steal share without expanding TAM 10x—while Rory names the three themes with a &#x27;giant buying sucking sound&#x27;: automated SDLC, agent infrastructure, and cybersecurity.
+- Running 21 agents with 3 humans at SaaStr, Jason concludes enabling human reps barely moves the needle; he will only fund agent-first infrastructure (databases, payments, permissions, search like Exa).
+- Rory identifies three waves with a &#x27;giant buying sucking sound&#x27;: automated software development (downstream of Cursor/Cognition), agent orchestration/search/compute, and cybersecurity—stressing direction beats precision.
+“I will not make an investment in 2027 that is humancentric. I just won&#x27;t do it.” — Jason Lemkin (P219 · 00:46:34.341–00:46:49.826)
+Boundary：Jason concedes ~1 in 10 human-centric apps (possibly Rogo) could still break out, and flags low unit monetization as a real risk in agent-infra bets.
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2794s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2794s" target="_blank" rel="noopener noreferrer">▶ P219–P249 · 46:34–52:15</a><span class="fp-pill">Agent-First</span><span class="fp-pill">AI Themes</span><span class="fp-pill">SDLC</span><span class="fp-pill">Cybersecurity</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why is Jason swearing off &#x27;human-centric&#x27; software in 2027—and what are the three biggest AI themes ahead?</h3><p class="fp-answer"><strong>Core Answer：</strong>Jason vows never to back another &#x27;human-centric&#x27; app requiring human logins—arguing human-enabling tools steal share without expanding TAM 10x—while Rory names the three themes with a &#x27;giant buying sucking sound&#x27;: automated SDLC, agent infrastructure, and cybersecurity.</p><ul class="fp-points"><li>Running 21 agents with 3 humans at SaaStr, Jason concludes enabling human reps barely moves the needle; he will only fund agent-first infrastructure (databases, payments, permissions, search like Exa).<span class="fp-claim-tag">(C17)</span></li><li>Rory identifies three waves with a &#x27;giant buying sucking sound&#x27;: automated software development (downstream of Cursor/Cognition), agent orchestration/search/compute, and cybersecurity—stressing direction beats precision.<span class="fp-claim-tag">(C18)</span></li></ul><blockquote class="fp-quote">“I will not make an investment in 2027 that is humancentric. I just won&#x27;t do it.”<cite class="fp-quote-cite">— Jason Lemkin (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2794s" target="_blank" rel="noopener noreferrer">P219 · 00:46:34.341–00:46:49.826</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Jason concedes ~1 in 10 human-centric apps (possibly Rogo) could still break out, and flags low unit monetization as a real risk in agent-infra bets.</p></article></div><div class="fp-pair" id="q-8"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q8 · 网安危机席卷大厂：网络安全支出会吞噬 AI 生产力红利、引爆 2027 大裁员吗？
+核心回应：从 HashiCorp 到管理数千万人 401k 的金融机构连续停摆超 10 天，连 CrowdStrike 都爆满到排不上预约；Rory 认为短期 1–2 年网安成本会让 CIO 感觉 AI 吃力不讨好，Jason 则预言企业将通过新一轮裁员同时凑齐 AI 与网安预算。
+- 系统停摆 5–20 天根本不是 IT 故障，而是企业赶不走黑客不敢重启；全球 98% 公司缺乏顶尖安全团队，花七八位数都约不到 CrowdStrike。
+- AI 降本与网安暴涨正面撞车：Jason 直言 2026 年微软、Meta、Cloudflare 已证明“裁员 20% 业绩照样飙升”，2027 年企业若需额外 2,000–5,000 万安全预算，最直接的办法就是裁掉一两千人。
+- 网安股大涨 50%（Okta 暴涨 147%）后，Rory 提醒警惕追高并关注现有架构能否防住 AI 攻击；Jason 则破天荒表示愿小买 10 万美元比特币，单赌行业拉响“红色警报”后最终会修补加密安全漏洞。
+“he said you can&#x27;t even get an appointment at CrowdStrike. We&#x27;re so overwhelmed with inbound demand.” — Jason Lemkin (P254 · 00:52:50.185–00:53:06.827)
+结论边界：8,300 万人 401k 停摆与雀巢 8,000 万勒索等案例均为嘉宾录制当下的口头援引；裁员预判属 Jason 个人尖锐观点。
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3132s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3132s" target="_blank" rel="noopener noreferrer">▶ P250–P317 · 52:12–01:08:10</a><span class="fp-pill">网络安全</span><span class="fp-pill">AI 安全税</span><span class="fp-pill">企业裁员</span><span class="fp-pill">CrowdStrike</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">网安危机席卷大厂：网络安全支出会吞噬 AI 生产力红利、引爆 2027 大裁员吗？</h3><p class="fp-answer"><strong>核心回应：</strong>从 HashiCorp 到管理数千万人 401k 的金融机构连续停摆超 10 天，连 CrowdStrike 都爆满到排不上预约；Rory 认为短期 1–2 年网安成本会让 CIO 感觉 AI 吃力不讨好，Jason 则预言企业将通过新一轮裁员同时凑齐 AI 与网安预算。</p><ul class="fp-points"><li>系统停摆 5–20 天根本不是 IT 故障，而是企业赶不走黑客不敢重启；全球 98% 公司缺乏顶尖安全团队，花七八位数都约不到 CrowdStrike。<span class="fp-claim-tag">(C19)</span></li><li>AI 降本与网安暴涨正面撞车：Jason 直言 2026 年微软、Meta、Cloudflare 已证明“裁员 20% 业绩照样飙升”，2027 年企业若需额外 2,000–5,000 万安全预算，最直接的办法就是裁掉一两千人。<span class="fp-claim-tag">(C20)</span></li><li>网安股大涨 50%（Okta 暴涨 147%）后，Rory 提醒警惕追高并关注现有架构能否防住 AI 攻击；Jason 则破天荒表示愿小买 10 万美元比特币，单赌行业拉响“红色警报”后最终会修补加密安全漏洞。<span class="fp-claim-tag">(C21)</span></li></ul><blockquote class="fp-quote">“he said you can&#x27;t even get an appointment at CrowdStrike. We&#x27;re so overwhelmed with inbound demand.”<p class="fp-quote-trans">他说现在连 CrowdStrike 的预约都排不上——蜂拥而至的客户需求已经把他们彻底淹没了。</p><cite class="fp-quote-cite">— Jason Lemkin (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3170s" target="_blank" rel="noopener noreferrer">P254 · 00:52:50.185–00:53:06.827</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>8,300 万人 401k 停摆与雀巢 8,000 万勒索等案例均为嘉宾录制当下的口头援引；裁员预判属 Jason 个人尖锐观点。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q8 · As cyberattacks overwhelm CrowdStrike and freeze 401(k)s, will security spending wipe out AI gains and trigger layoffs?
+Core Answer：With HashiCorp and major 401(k) platforms knocked offline for 10+ days and CrowdStrike booked solid, Rory sees cyber spend neutralizing short-term AI gains for CIOs while Jason predicts companies will fund both AI and security via accelerated 2027 headcount cuts.
+- Multi-week outages at HashiCorp and 401(k) providers aren&#x27;t IT glitches—firms are too terrified to turn systems back on while hackers remain inside, and CrowdStrike can&#x27;t even book new appointments.
+- Rory warns cyber spend may offset AI efficiency over the next 1–2 years; Jason predicts firms will pay for both via further layoffs after Microsoft, Meta, and Cloudflare cut staff without losing momentum.
+- With cyber stocks up ~50% (Okta +147%), Rory cautions against chasing and asks whether incumbent architectures fit AI threats; Jason says he&#x27;d buy $100K of Bitcoin purely betting security fixes arrive after Coinbase&#x27;s code red.
+“he said you can&#x27;t even get an appointment at CrowdStrike. We&#x27;re so overwhelmed with inbound demand.” — Jason Lemkin (P254 · 00:52:50.185–00:53:06.827)
+Boundary：Cited breach figures (Nestlé ransom, 401k outages) reflect speakers&#x27; live references; Jason frames his layoff forecast explicitly as a blunt personal prediction.
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3132s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3132s" target="_blank" rel="noopener noreferrer">▶ P250–P317 · 52:12–01:08:10</a><span class="fp-pill">Cybersecurity</span><span class="fp-pill">AI Security Tax</span><span class="fp-pill">Layoffs</span><span class="fp-pill">CrowdStrike</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">As cyberattacks overwhelm CrowdStrike and freeze 401(k)s, will security spending wipe out AI gains and trigger layoffs?</h3><p class="fp-answer"><strong>Core Answer：</strong>With HashiCorp and major 401(k) platforms knocked offline for 10+ days and CrowdStrike booked solid, Rory sees cyber spend neutralizing short-term AI gains for CIOs while Jason predicts companies will fund both AI and security via accelerated 2027 headcount cuts.</p><ul class="fp-points"><li>Multi-week outages at HashiCorp and 401(k) providers aren&#x27;t IT glitches—firms are too terrified to turn systems back on while hackers remain inside, and CrowdStrike can&#x27;t even book new appointments.<span class="fp-claim-tag">(C19)</span></li><li>Rory warns cyber spend may offset AI efficiency over the next 1–2 years; Jason predicts firms will pay for both via further layoffs after Microsoft, Meta, and Cloudflare cut staff without losing momentum.<span class="fp-claim-tag">(C20)</span></li><li>With cyber stocks up ~50% (Okta +147%), Rory cautions against chasing and asks whether incumbent architectures fit AI threats; Jason says he&#x27;d buy $100K of Bitcoin purely betting security fixes arrive after Coinbase&#x27;s code red.<span class="fp-claim-tag">(C21)</span></li></ul><blockquote class="fp-quote">“he said you can&#x27;t even get an appointment at CrowdStrike. We&#x27;re so overwhelmed with inbound demand.”<cite class="fp-quote-cite">— Jason Lemkin (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3170s" target="_blank" rel="noopener noreferrer">P254 · 00:52:50.185–00:53:06.827</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Cited breach figures (Nestlé ransom, 401k outages) reflect speakers&#x27; live references; Jason frames his layoff forecast explicitly as a blunt personal prediction.</p></article></div><div class="fp-pair" id="q-9"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q9 · Adobe 创意核心增速跌向 0%、AI 实验室洗牌与企业“去中国风险”：老软件巨头还有救吗？
+核心回应：前 Adobe 副总裁 Jason 判定 Adobe 陷入长期零增长几乎无解：即便收购视频新秀，AI Agent 根本不认 Adobe 红标导致传统交叉销售彻底失灵；同时全球五六十家独立模型实验室正迎来大洗牌（Poolside 及时退钱堪称最佳逃生），大型企业 2027 年也将普遍回避涉华风险。
+- Adobe 明年整体增速指引仅 3%、核心创意接近 0% 或负增长，正退化为只靠高利润率守存量的“Dropbox/黄页式”现金牛；而且 200 亿美元买 Higgsfield 已超过其 740–780 亿市值的四分之一。
+- Rory 认为创意市场正在向大众提示词创作十倍扩容，但 Jason 泼冷水：靠贴上大厂商标做交叉销售连人类都不买账，对自主选工具的 AI Agent 更是一点用都没有。
+- Magic 战略动摇折射出五六十家独立模型实验室无法全部存活（Poolside 认清算力现实及时向投资人返现堪称最佳逃生）；围绕 Mercor 的传闻虽被投资人 Harry 斥为同行抹黑，但 Jason 判定 2027 年大型企业都将极力规避涉华数据风险。
+“Just because you slap an Adobe red logo on it doesn&#x27;t make agents want to buy your product.” — Jason Lemkin (P367 · 01:16:54.302–01:17:14.782)
+结论边界：Harry 明确披露自己是 Poolside 与 Mercor 投资人，且指出 Google 并未发布放弃供应商的官方声明；Adobe 退化判断属 Jason 个人悲观推演，他本人也提到历史上 Adobe 曾两次走出负增长。
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=4087s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=4087s" target="_blank" rel="noopener noreferrer">▶ P318–P411 · 01:08:07–01:22:53</a><span class="fp-pill">Adobe</span><span class="fp-pill">交叉销售失灵</span><span class="fp-pill">AI 实验室洗牌</span><span class="fp-pill">地缘风险</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">Adobe 创意核心增速跌向 0%、AI 实验室洗牌与企业“去中国风险”：老软件巨头还有救吗？</h3><p class="fp-answer"><strong>核心回应：</strong>前 Adobe 副总裁 Jason 判定 Adobe 陷入长期零增长几乎无解：即便收购视频新秀，AI Agent 根本不认 Adobe 红标导致传统交叉销售彻底失灵；同时全球五六十家独立模型实验室正迎来大洗牌（Poolside 及时退钱堪称最佳逃生），大型企业 2027 年也将普遍回避涉华风险。</p><ul class="fp-points"><li>Adobe 明年整体增速指引仅 3%、核心创意接近 0% 或负增长，正退化为只靠高利润率守存量的“Dropbox/黄页式”现金牛；而且 200 亿美元买 Higgsfield 已超过其 740–780 亿市值的四分之一。<span class="fp-claim-tag">(C22, C23)</span></li><li>Rory 认为创意市场正在向大众提示词创作十倍扩容，但 Jason 泼冷水：靠贴上大厂商标做交叉销售连人类都不买账，对自主选工具的 AI Agent 更是一点用都没有。<span class="fp-claim-tag">(C23)</span></li><li>Magic 战略动摇折射出五六十家独立模型实验室无法全部存活（Poolside 认清算力现实及时向投资人返现堪称最佳逃生）；围绕 Mercor 的传闻虽被投资人 Harry 斥为同行抹黑，但 Jason 判定 2027 年大型企业都将极力规避涉华数据风险。<span class="fp-claim-tag">(C24, C25)</span></li></ul><blockquote class="fp-quote">“Just because you slap an Adobe red logo on it doesn&#x27;t make agents want to buy your product.”<p class="fp-quote-trans">绝不会因为你在产品上贴了 Adobe 的红色商标，AI Agent 就愿意买你的单。</p><cite class="fp-quote-cite">— Jason Lemkin (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=4614s" target="_blank" rel="noopener noreferrer">P367 · 01:16:54.302–01:17:14.782</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Harry 明确披露自己是 Poolside 与 Mercor 投资人，且指出 Google 并未发布放弃供应商的官方声明；Adobe 退化判断属 Jason 个人悲观推演，他本人也提到历史上 Adobe 曾两次走出负增长。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q9 · Adobe guides ~0% Creative growth, Magic stumbles, and China risk rises—can legacy software giants ever recover?
+Core Answer：Former Adobe VP Jason calls Adobe&#x27;s 0% Creative growth outlook practically unrecoverable—buying a rival won&#x27;t work because AI agents don&#x27;t care about an Adobe red logo. Meanwhile, 50–60 neo-labs face a brutal shakeout (with Poolside pulling off a &#x27;great save&#x27;), and enterprise buyers are shunning China exposure for 2027.
+- Adobe guiding 3% total and ~0% Creative growth mirrors a slide into a high-margin zero-growth cash cow like Dropbox or the Yellow Pages—and buying Higgsfield at ~$20B exceeds 25% of Adobe&#x27;s ~$74B–$78B cap.
+- While Rory asks if Adobe should build low-end prompt tools for 10x creator TAM expansion, Jason argues cross-selling fails completely in an agent world: agents don&#x27;t care 1% about an Adobe red logo.
+- Magic&#x27;s pivot signals most of 50–60 neo-labs won&#x27;t survive as standalone model makers (contrasted with Poolside&#x27;s smart exit/return); regarding Mercor rumors, investor Harry dismisses gossip while Jason sees enterprises avoiding any China-linked tech in 2027.
+“Just because you slap an Adobe red logo on it doesn&#x27;t make agents want to buy your product.” — Jason Lemkin (P367 · 01:16:54.302–01:17:14.782)
+Boundary：Harry discloses investments in Poolside and Mercor and notes no official Google press release exists; Jason acknowledges Adobe historically recovered from negative growth twice before.
+Source: https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=4087s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=4087s" target="_blank" rel="noopener noreferrer">▶ P318–P411 · 01:08:07–01:22:53</a><span class="fp-pill">Adobe</span><span class="fp-pill">Agent Procurement</span><span class="fp-pill">AI Lab Shakeout</span><span class="fp-pill">Geopolitical Risk</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Adobe guides ~0% Creative growth, Magic stumbles, and China risk rises—can legacy software giants ever recover?</h3><p class="fp-answer"><strong>Core Answer：</strong>Former Adobe VP Jason calls Adobe&#x27;s 0% Creative growth outlook practically unrecoverable—buying a rival won&#x27;t work because AI agents don&#x27;t care about an Adobe red logo. Meanwhile, 50–60 neo-labs face a brutal shakeout (with Poolside pulling off a &#x27;great save&#x27;), and enterprise buyers are shunning China exposure for 2027.</p><ul class="fp-points"><li>Adobe guiding 3% total and ~0% Creative growth mirrors a slide into a high-margin zero-growth cash cow like Dropbox or the Yellow Pages—and buying Higgsfield at ~$20B exceeds 25% of Adobe&#x27;s ~$74B–$78B cap.<span class="fp-claim-tag">(C22, C23)</span></li><li>While Rory asks if Adobe should build low-end prompt tools for 10x creator TAM expansion, Jason argues cross-selling fails completely in an agent world: agents don&#x27;t care 1% about an Adobe red logo.<span class="fp-claim-tag">(C23)</span></li><li>Magic&#x27;s pivot signals most of 50–60 neo-labs won&#x27;t survive as standalone model makers (contrasted with Poolside&#x27;s smart exit/return); regarding Mercor rumors, investor Harry dismisses gossip while Jason sees enterprises avoiding any China-linked tech in 2027.<span class="fp-claim-tag">(C24, C25)</span></li></ul><blockquote class="fp-quote">“Just because you slap an Adobe red logo on it doesn&#x27;t make agents want to buy your product.”<cite class="fp-quote-cite">— Jason Lemkin (<a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=4614s" target="_blank" rel="noopener noreferrer">P367 · 01:16:54.302–01:17:14.782</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Harry discloses investments in Poolside and Mercor and notes no official Google press release exists; Jason acknowledges Adobe historically recovered from negative growth twice before.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair" id="s-1"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Meta 在 WhatsApp 封杀 Instinct、Google 限流 Gmail：横向 Agent 的“平台绞杀战”打响
+当巨头陆续锁死自家通讯与邮箱接口，独立横向 Agent 还有活路吗？传统 B2B 软件又为何悄然失血？
+
+【起点】Jason 认为 2027 上半年最大的故事属于全天候在线的横向 Agent——它们拥有单一对话与无限记忆，能自动读邮件、筛项目、跨软件干活，威力远超过去要反复新建窗口的聊天机器人。
+【阻力】可横向 Agent 刚起势，超级平台就集体关门：Meta 在 WhatsApp 上封杀 Instinct，Amazon 屏蔽 Meta，Google 对 Muse 严卡 Gmail 速率限制并拟要求只能走自家 MCP 回溯 30 天记录。
+【冲突】软件世界永远是“阻力最低者胜”。Harry 直言在欧洲与南美，用户全天活在 WhatsApp 里，独立 Agent 被踢出原生入口后就算推出独立 App 也基本出局；连 Muse 死忠 Jason 都动念转向“最少被封锁”的 Gemini Agent。
+【转折】但放到企业软件战场，情况截然相反。Jason 指出，每当 Muse 替用户跑完一次邮件营销或跨系统操作，用户登录 CRM 或 ServiceTitan 的次数就少一次——传统“记录系统”就算学 Workday 封接口拖时间，也挡不住用户绕路。
+【发展】Rory 感慨 Meta 十年前 160 亿美元买下 WhatsApp 并在抽屉里养了十年，如今成了 Agent 战争的最强分发筹码；而在底层，每个常驻 Agent 都需要一台专属电脑，继 GPU 之后百倍级 CPU 算力爆发已拉开帷幕。
+
+Source: Meta Blocks Instinct: Who Wins the Agent Wars | Bitcoin Collapse &amp; Cyber Stocks Surge (https://www.youtube.com/watch?v=twwbpWMRvv8)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=111s" target="_blank" rel="noopener noreferrer">▶ S1 · 00:01:51.120–00:02:11.692</a><span class="fp-pill">横向 Agent</span><span class="fp-pill">平台封锁</span><span class="fp-pill">SaaS 隐形流失</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">Meta 在 WhatsApp 封杀 Instinct、Google 限流 Gmail：横向 Agent 的“平台绞杀战”打响</h3><p class="fp-core-q">当巨头陆续锁死自家通讯与邮箱接口，独立横向 Agent 还有活路吗？传统 B2B 软件又为何悄然失血？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 2027 上半年迎来横向常驻 Agent 爆发，工作流全面自动化。</p><p class="fp-preview-row"><strong>阻力</strong> 巨头立刻挥下封锁大棒：WhatsApp 禁 Instinct，Gmail 限 Muse。</p><p class="fp-preview-row"><strong>冲突</strong> 独立 Agent 退守单独 App 寸步难行，欧洲离开 WhatsApp 就出局。</p><p class="fp-preview-row"><strong>转折</strong> 在 B2B 侧却彻底反转：传统记录系统堵不住横向 Agent 绕路。</p><p class="fp-preview-row"><strong>发展</strong> 十年前的 WhatsApp 成 Meta 核武器，同时引爆百倍电脑算力需求。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C1, C3</span><p class="fp-stage-body">Jason 认为 2027 上半年最大的故事属于全天候在线的横向 Agent——它们拥有单一对话与无限记忆，能自动读邮件、筛项目、跨软件干活，威力远超过去要反复新建窗口的聊天机器人。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C1</span><p class="fp-stage-body">可横向 Agent 刚起势，超级平台就集体关门：Meta 在 WhatsApp 上封杀 Instinct，Amazon 屏蔽 Meta，Google 对 Muse 严卡 Gmail 速率限制并拟要求只能走自家 MCP 回溯 30 天记录。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C2, C5</span><p class="fp-stage-body">软件世界永远是“阻力最低者胜”。Harry 直言在欧洲与南美，用户全天活在 WhatsApp 里，独立 Agent 被踢出原生入口后就算推出独立 App 也基本出局；连 Muse 死忠 Jason 都动念转向“最少被封锁”的 Gemini Agent。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C3</span><p class="fp-stage-body">但放到企业软件战场，情况截然相反。Jason 指出，每当 Muse 替用户跑完一次邮件营销或跨系统操作，用户登录 CRM 或 ServiceTitan 的次数就少一次——传统“记录系统”就算学 Workday 封接口拖时间，也挡不住用户绕路。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C4, C5</span><p class="fp-stage-body">Rory 感慨 Meta 十年前 160 亿美元买下 WhatsApp 并在抽屉里养了十年，如今成了 Agent 战争的最强分发筹码；而在底层，每个常驻 Agent 都需要一台专属电脑，继 GPU 之后百倍级 CPU 算力爆发已拉开帷幕。</p></div></div><details class="fp-sources"><summary>查看原文溯源（5 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C1</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=111s" target="_blank" rel="noopener noreferrer">P12 · 00:01:51.120–00:02:11.692</a> · Jason Lemkin（推断） — “Google started aggressively enforcing its rate limits on Gmail for Muse.”</li><li><code>C3</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=425s" target="_blank" rel="noopener noreferrer">P37 · 00:07:05.555–00:07:32.835</a> · Jason Lemkin（推断） — “The more my horizontal agent can do for me, the less I need my so-called system of record to do it.”</li><li><code>C2</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=347s" target="_blank" rel="noopener noreferrer">P27 · 00:05:47.214–00:05:54.894</a> · Harry Stebbings（推断） — “If it doesn&#x27;t work on WhatsApp for Europeans more broadly and South America, it&#x27;s over.”</li><li><code>C5</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=670s" target="_blank" rel="noopener noreferrer">P53 · 00:11:10.338–00:11:30.358</a> · Rory O&#x27;Driscoll（推断） — “just when the agent wars become really crucial, you have that asset, you have that traction, and you can use that”</li><li><code>C4</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=523s" target="_blank" rel="noopener noreferrer">P41 · 00:08:43.177–00:08:54.617</a> · Jason Lemkin（推断） — “we&#x27;re going to have a massive explosion of computers next year. We&#x27;re going to need like a hundred times more computers”</li></ul><div class="fp-provenance">20VC Agent 平台战争：横向封杀、Agent 优先投资铁律与网安/Adobe 分化<br>← agentwars-q01</div></details></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Meta Blocks Instinct, Google Throttles Gmail: Inside the Platform Lockout Wars and Stealth SaaS Churn
+As platform giants lock down WhatsApp and Gmail, can standalone agents survive—and why do B2B systems of record bleed quietly?
+
+【Start】Jason sees persistent horizontal agents—with infinite memory and a single mono-chat—as 2027&#x27;s biggest shift, handling outbound, inbox triage, and cross-app workflows far beyond forgetful chat windows.
+【Obstacle】Almost overnight, platform lockouts erupted: Meta blocked Instinct on WhatsApp, Amazon blocked Meta, and Google enforced strict Gmail rate limits on Muse while preparing 30-day MCP-only access caps.
+【Conflict】Users always pick the lowest-friction surface. Harry warned that losing WhatsApp in Europe or South America is game over for Instinct, and even Muse superfan Jason considered switching to Google&#x27;s agent simply because it won&#x27;t block his Gmail.
+【Turn】Enterprise incumbents face the opposite bind: every task Jason&#x27;s horizontal agent completes directly means one fewer reason to open a CRM or ServiceTitan. Systems of record can try Workday-style lockouts to stall, yet users will steadily route around them.
+【Development】Rory marveled that Meta&#x27;s $16B WhatsApp acquisition sat in a drawer for a decade only to become supreme leverage in the agent wars. Beneath the surface, every persistent agent needs its own computer—triggering a projected 100x CPU compute boom.
+
+Source: Meta Blocks Instinct: Who Wins the Agent Wars | Bitcoin Collapse &amp; Cyber Stocks Surge (https://www.youtube.com/watch?v=twwbpWMRvv8)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=111s" target="_blank" rel="noopener noreferrer">▶ S1 · 00:01:51.120–00:02:11.692</a><span class="fp-pill">Horizontal Agents</span><span class="fp-pill">Platform Lockout</span><span class="fp-pill">Stealth Churn</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Meta Blocks Instinct, Google Throttles Gmail: Inside the Platform Lockout Wars and Stealth SaaS Churn</h3><p class="fp-core-q">As platform giants lock down WhatsApp and Gmail, can standalone agents survive—and why do B2B systems of record bleed quietly?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Always-on horizontal agents are emerging as H1 2027&#x27;s defining breakthrough.</p><p class="fp-preview-row"><strong>Obstacle</strong> Incumbent platforms instantly threw up walls across WhatsApp and Gmail.</p><p class="fp-preview-row"><strong>Conflict</strong> Standalone agent apps face fatal friction once kicked off native surfaces.</p><p class="fp-preview-row"><strong>Turn</strong> In B2B, however, systems of record suffer unstoppable &#x27;stealth churn.&#x27;</p><p class="fp-preview-row"><strong>Development</strong> Meta&#x27;s 10-year-old WhatsApp buy pays off as agent computers explode 100x.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C1, C3</span><p class="fp-stage-body">Jason sees persistent horizontal agents—with infinite memory and a single mono-chat—as 2027&#x27;s biggest shift, handling outbound, inbox triage, and cross-app workflows far beyond forgetful chat windows.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C1</span><p class="fp-stage-body">Almost overnight, platform lockouts erupted: Meta blocked Instinct on WhatsApp, Amazon blocked Meta, and Google enforced strict Gmail rate limits on Muse while preparing 30-day MCP-only access caps.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C2, C5</span><p class="fp-stage-body">Users always pick the lowest-friction surface. Harry warned that losing WhatsApp in Europe or South America is game over for Instinct, and even Muse superfan Jason considered switching to Google&#x27;s agent simply because it won&#x27;t block his Gmail.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C3</span><p class="fp-stage-body">Enterprise incumbents face the opposite bind: every task Jason&#x27;s horizontal agent completes directly means one fewer reason to open a CRM or ServiceTitan. Systems of record can try Workday-style lockouts to stall, yet users will steadily route around them.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C4, C5</span><p class="fp-stage-body">Rory marveled that Meta&#x27;s $16B WhatsApp acquisition sat in a drawer for a decade only to become supreme leverage in the agent wars. Beneath the surface, every persistent agent needs its own computer—triggering a projected 100x CPU compute boom.</p></div></div><details class="fp-sources"><summary>Trace evidence (5 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C1</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=111s" target="_blank" rel="noopener noreferrer">P12 · 00:01:51.120–00:02:11.692</a> · Jason Lemkin（推断） — “Google started aggressively enforcing its rate limits on Gmail for Muse.”</li><li><code>C3</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=425s" target="_blank" rel="noopener noreferrer">P37 · 00:07:05.555–00:07:32.835</a> · Jason Lemkin（推断） — “The more my horizontal agent can do for me, the less I need my so-called system of record to do it.”</li><li><code>C2</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=347s" target="_blank" rel="noopener noreferrer">P27 · 00:05:47.214–00:05:54.894</a> · Harry Stebbings（推断） — “If it doesn&#x27;t work on WhatsApp for Europeans more broadly and South America, it&#x27;s over.”</li><li><code>C5</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=670s" target="_blank" rel="noopener noreferrer">P53 · 00:11:10.338–00:11:30.358</a> · Rory O&#x27;Driscoll（推断） — “just when the agent wars become really crucial, you have that asset, you have that traction, and you can use that”</li><li><code>C4</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=523s" target="_blank" rel="noopener noreferrer">P41 · 00:08:43.177–00:08:54.617</a> · Jason Lemkin（推断） — “we&#x27;re going to have a massive explosion of computers next year. We&#x27;re going to need like a hundred times more computers”</li></ul><div class="fp-provenance">20VC Agent 平台战争：横向封杀、Agent 优先投资铁律与网安/Adobe 分化<br>← agentwars-q01</div></details></article></div><div class="fp-pair" id="s-2"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="“如果你的软件还需要人类登录，我不投”：Exa、ClickHouse 与 Rogo 投委会背后的新铁律
+面对 250 亿的 ClickHouse、70 亿的 Exa 与 37.5 亿的 Rogo，为什么两位老牌 VC 决定告别“以人为中心”的软件？
+
+【起点】本期 20VC 投委会摆出三份重磅融资：分析型数据库龙头 ClickHouse 估值 250 亿美元、华尔街垂直 AI Rogo 估值 37.5 亿美元、AI Agent 搜索引擎 Exa 营收破 1 亿美元且估值 70 亿美元。
+【阻力】两位投资人都很欣赏 Rogo，但 Rory 算了一笔冷静的账：全球投行分析师总人数有限，目前机构只愿拿出约 2%（而非 20%）的助理人工预算买 AI；若只能按工具收每人每年几千美元，很难撑起 500 亿美元级回报。
+【冲突】Jason 一语道破痛点：2026 年初大家都迷信把平庸销售变成“超级人类”，结果发现根本没把市场蛋糕放大 10 倍。SaaStr 自己如今已用 21 个 Agent 配 3 个人，继续为那 3 个人做软件根本没有足够大的 TAM。
+【转折】Jason 当场立下 2027 铁律：“只要你的应用需要人类登录，我不投。”两人一致把第一名投给 Exa——它本质上是紧贴大模型支出的毫秒级“知识缺口填补层”，而 ClickHouse 则承接 Agent 指数级爆发的数据吞吐。
+【发展】Rory 将底层逻辑压缩为一句话：投那些企业天然排着队买单的方向——自动化软件研发、Agent 基础设施与网络安全。方向看对了，哪怕客单价估算偏一点也能赚大钱；方向押错在旧人类流程上，则是致命失误。
+
+Source: Meta Blocks Instinct: Who Wins the Agent Wars | Bitcoin Collapse &amp; Cyber Stocks Surge (https://www.youtube.com/watch?v=twwbpWMRvv8)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2027s" target="_blank" rel="noopener noreferrer">▶ S2 · 00:33:47.113–00:34:16.452</a><span class="fp-pill">Agent 优先</span><span class="fp-pill">Exa</span><span class="fp-pill">ClickHouse</span><span class="fp-pill">Rogo</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">“如果你的软件还需要人类登录，我不投”：Exa、ClickHouse 与 Rogo 投委会背后的新铁律</h3><p class="fp-core-q">面对 250 亿的 ClickHouse、70 亿的 Exa 与 37.5 亿的 Rogo，为什么两位老牌 VC 决定告别“以人为中心”的软件？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 投委会把三家当红独角兽摆上牌桌：ClickHouse、Exa 与 Rogo。</p><p class="fp-preview-row"><strong>阻力</strong> Rogo 产品口碑极佳，却撞上“人类席位有限”的天花板。</p><p class="fp-preview-row"><strong>冲突</strong> 赋能人类成“超级员工”只是抢存量，2027 下半年恐迎泡沫破裂。</p><p class="fp-preview-row"><strong>转折</strong> 转向“Agent 优先”基建：Exa 卖的不是搜索，而是毫秒级知识补丁。</p><p class="fp-preview-row"><strong>发展</strong> 锁定自带买单吸力的三大方向：研发自动化、Agent 基建与网安。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C14, C15</span><p class="fp-stage-body">本期 20VC 投委会摆出三份重磅融资：分析型数据库龙头 ClickHouse 估值 250 亿美元、华尔街垂直 AI Rogo 估值 37.5 亿美元、AI Agent 搜索引擎 Exa 营收破 1 亿美元且估值 70 亿美元。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C14, C16</span><p class="fp-stage-body">两位投资人都很欣赏 Rogo，但 Rory 算了一笔冷静的账：全球投行分析师总人数有限，目前机构只愿拿出约 2%（而非 20%）的助理人工预算买 AI；若只能按工具收每人每年几千美元，很难撑起 500 亿美元级回报。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">Jason 一语道破痛点：2026 年初大家都迷信把平庸销售变成“超级人类”，结果发现根本没把市场蛋糕放大 10 倍。SaaStr 自己如今已用 21 个 Agent 配 3 个人，继续为那 3 个人做软件根本没有足够大的 TAM。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C14, C16, C17</span><p class="fp-stage-body">Jason 当场立下 2027 铁律：“只要你的应用需要人类登录，我不投。”两人一致把第一名投给 Exa——它本质上是紧贴大模型支出的毫秒级“知识缺口填补层”，而 ClickHouse 则承接 Agent 指数级爆发的数据吞吐。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">Rory 将底层逻辑压缩为一句话：投那些企业天然排着队买单的方向——自动化软件研发、Agent 基础设施与网络安全。方向看对了，哪怕客单价估算偏一点也能赚大钱；方向押错在旧人类流程上，则是致命失误。</p></div></div><details class="fp-sources"><summary>查看原文溯源（5 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C14</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2027s" target="_blank" rel="noopener noreferrer">P174 · 00:33:47.113–00:34:16.452</a> · Rory O&#x27;Driscoll（推断） — “I would probably go Exa, ClickHouse, Rogo.”</li><li><code>C15</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2122s" target="_blank" rel="noopener noreferrer">P179 · 00:35:22.394–00:35:31.514</a> · Rory O&#x27;Driscoll（推断） — “when you&#x27;re a winner database, you know, you can see a $100 billion outcome”</li><li><code>C16</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2495s" target="_blank" rel="noopener noreferrer">P203 · 00:41:35.918–00:41:54.998</a> · Jason Lemkin（推断） — “we talk about it as search, but search was a very narrow it&#x27;s much it&#x27;s order of magnitude larger than search.”</li><li><code>C17</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2794s" target="_blank" rel="noopener noreferrer">P219 · 00:46:34.341–00:46:49.826</a> · Jason Lemkin（推断） — “I will not make an investment in 2027 that is humancentric. I just won&#x27;t do it.”</li><li><code>C18</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3025s" target="_blank" rel="noopener noreferrer">P240 · 00:50:25.364–00:50:42.084</a> · Rory O&#x27;Driscoll（推断） — “invest in things where there&#x27;s just this giant buying sucking sound”</li></ul><div class="fp-provenance">20VC Agent 平台战争：横向封杀、Agent 优先投资铁律与网安/Adobe 分化<br>← agentwars-q06<br>← agentwars-q07</div></details></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="&#x27;If a Human Has to Log In, I&#x27;m Out&#x27;: Inside the Exa vs. ClickHouse vs. Rogo Debate
+Forced to rank ClickHouse ($25B), Exa ($7B), and Rogo ($3.75B), why are veteran VCs abandoning human-centric software?
+
+【Start】Harry pitched three red-hot growth rounds: OLAP leader ClickHouse at $25B, Wall Street AI specialist Rogo at $3.75B, and agent search engine Exa at $7B after crossing $100M ARR.
+【Obstacle】Both hosts admired Rogo, but Rory ran the TAM math: there are far fewer investment bankers than agents. Unless banks shift ~20% of associate wages to AI—rather than today&#x27;s ~2% tool budgets—per-seat pricing limits a $50B exit.
+【Conflict】Jason diagnosed 2027&#x27;s coming venture hangover: human-enabling AI tools look exciting yet rarely grow the pie 10x. Running 21 agents with just 3 humans at SaaStr, he sees no reason left to invest for those 3 seats.
+【Turn】Jason drew a bright line for 2027: &#x27;If your app requires a human to log in, I&#x27;m out.&#x27; Both hosts ranked Exa #1—calling it a millisecond &#x27;gap filler&#x27; for everything LLMs miss—ahead of ClickHouse&#x27;s agent-friendly database boom and Rogo.
+【Development】Rory distilled the next two years into three waves corporations can&#x27;t avoid buying: automated software development, agent infrastructure, and cybersecurity. Being right on direction survives pricing misses; betting on human-centric legacy workflows is fatal.
+
+Source: Meta Blocks Instinct: Who Wins the Agent Wars | Bitcoin Collapse &amp; Cyber Stocks Surge (https://www.youtube.com/watch?v=twwbpWMRvv8)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2027s" target="_blank" rel="noopener noreferrer">▶ S2 · 00:33:47.113–00:34:16.452</a><span class="fp-pill">Agent-First</span><span class="fp-pill">Exa</span><span class="fp-pill">ClickHouse</span><span class="fp-pill">Rogo</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">&#x27;If a Human Has to Log In, I&#x27;m Out&#x27;: Inside the Exa vs. ClickHouse vs. Rogo Debate</h3><p class="fp-core-q">Forced to rank ClickHouse ($25B), Exa ($7B), and Rogo ($3.75B), why are veteran VCs abandoning human-centric software?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> The investment committee put ClickHouse, Exa, and Rogo head to head.</p><p class="fp-preview-row"><strong>Obstacle</strong> Rogo wins raves, yet hits the finite ceiling of human headcount.</p><p class="fp-preview-row"><strong>Conflict</strong> Turning reps into &#x27;superhumans&#x27; steals share without expanding TAM 10x.</p><p class="fp-preview-row"><strong>Turn</strong> Both ranked Exa first as horizontal &#x27;gap-filler&#x27; infrastructure for agents.</p><p class="fp-preview-row"><strong>Development</strong> Follow the &#x27;giant buying sucking sound&#x27;: SDLC, agent infra, and cyber.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C14, C15</span><p class="fp-stage-body">Harry pitched three red-hot growth rounds: OLAP leader ClickHouse at $25B, Wall Street AI specialist Rogo at $3.75B, and agent search engine Exa at $7B after crossing $100M ARR.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C14, C16</span><p class="fp-stage-body">Both hosts admired Rogo, but Rory ran the TAM math: there are far fewer investment bankers than agents. Unless banks shift ~20% of associate wages to AI—rather than today&#x27;s ~2% tool budgets—per-seat pricing limits a $50B exit.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C17</span><p class="fp-stage-body">Jason diagnosed 2027&#x27;s coming venture hangover: human-enabling AI tools look exciting yet rarely grow the pie 10x. Running 21 agents with just 3 humans at SaaStr, he sees no reason left to invest for those 3 seats.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C14, C16, C17</span><p class="fp-stage-body">Jason drew a bright line for 2027: &#x27;If your app requires a human to log in, I&#x27;m out.&#x27; Both hosts ranked Exa #1—calling it a millisecond &#x27;gap filler&#x27; for everything LLMs miss—ahead of ClickHouse&#x27;s agent-friendly database boom and Rogo.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C18</span><p class="fp-stage-body">Rory distilled the next two years into three waves corporations can&#x27;t avoid buying: automated software development, agent infrastructure, and cybersecurity. Being right on direction survives pricing misses; betting on human-centric legacy workflows is fatal.</p></div></div><details class="fp-sources"><summary>Trace evidence (5 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C14</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2027s" target="_blank" rel="noopener noreferrer">P174 · 00:33:47.113–00:34:16.452</a> · Rory O&#x27;Driscoll（推断） — “I would probably go Exa, ClickHouse, Rogo.”</li><li><code>C15</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2122s" target="_blank" rel="noopener noreferrer">P179 · 00:35:22.394–00:35:31.514</a> · Rory O&#x27;Driscoll（推断） — “when you&#x27;re a winner database, you know, you can see a $100 billion outcome”</li><li><code>C16</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2495s" target="_blank" rel="noopener noreferrer">P203 · 00:41:35.918–00:41:54.998</a> · Jason Lemkin（推断） — “we talk about it as search, but search was a very narrow it&#x27;s much it&#x27;s order of magnitude larger than search.”</li><li><code>C17</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=2794s" target="_blank" rel="noopener noreferrer">P219 · 00:46:34.341–00:46:49.826</a> · Jason Lemkin（推断） — “I will not make an investment in 2027 that is humancentric. I just won&#x27;t do it.”</li><li><code>C18</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3025s" target="_blank" rel="noopener noreferrer">P240 · 00:50:25.364–00:50:42.084</a> · Rory O&#x27;Driscoll（推断） — “invest in things where there&#x27;s just this giant buying sucking sound”</li></ul><div class="fp-provenance">20VC Agent 平台战争：横向封杀、Agent 优先投资铁律与网安/Adobe 分化<br>← agentwars-q06<br>← agentwars-q07</div></details></article></div><div class="fp-pair" id="s-3"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="“我们刚举盾牌，黑客发明了机枪”：网安危机税与 Adobe 0% 增长背后的“Agent 不认红标”
+为什么网安危机正在倒逼企业裁员腾预算，而连 Adobe 这样的软件帝国也难以靠收购和品牌翻身？
+
+【起点】节目后半程揭开了 AI 时代最冷峻的另一面：一边是 HashiCorp 与大型 401k 养老金平台遭勒索停摆超 10 天；另一边是软件霸主 Adobe 明年核心创意业务增速指引跌向 0% 甚至负增长。
+【阻力】停摆两位数天数并非 IT 故障，而是企业赶不走黑客不敢开机。CrowdStrike 需求爆满到七八位数支票都约不上专家，Rory 形容企业“刚举起盾牌，对方已发明机枪”，CIO 短期内可能眼看网安支出吃光 AI 效率红利。
+【冲突】面对 Adobe 困境，Harry 提议收购估值 150 亿的 Higgsfield，却发现 200 亿美元已超 Adobe 市值四分之一；前 Adobe 副总裁 Jason 更泼出一盆冷水：就算买下视频新秀，AI Agent 根本不在乎你贴没贴 Adobe 红色商标，老套交叉销售彻底失灵。
+【转折】Jason 尖锐预言：大厂在 2026 年已验证“裁员 20% 业绩丝毫不掉”，2027 年若需额外 2,000–5,000 万美元网安预算，最现实的钱袋就是裁掉一两千人；安全巨头如 Okta 暴涨 147%，而动作太慢的老软件则滑向零增长现金牛。
+【发展】从 Adobe 难回增长到五六十家独立模型实验室大洗牌（Poolside 及时退钱堪称最佳逃生），旧世界的品牌光环正在迅速褪色：企业预算正无情流向防攻击的刚性网安与被 Agent 主动调用的新基础设施。
+
+Source: Meta Blocks Instinct: Who Wins the Agent Wars | Bitcoin Collapse &amp; Cyber Stocks Surge (https://www.youtube.com/watch?v=twwbpWMRvv8)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3170s" target="_blank" rel="noopener noreferrer">▶ S3 · 00:52:50.185–00:53:06.827</a><span class="fp-pill">网安危机</span><span class="fp-pill">Adobe</span><span class="fp-pill">AI 裁员</span><span class="fp-pill">品牌失效</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">“我们刚举盾牌，黑客发明了机枪”：网安危机税与 Adobe 0% 增长背后的“Agent 不认红标”</h3><p class="fp-core-q">为什么网安危机正在倒逼企业裁员腾预算，而连 Adobe 这样的软件帝国也难以靠收购和品牌翻身？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> AI 浪潮正反面同时降临：黑客攻瘫大厂，Adobe 创意跌向零增长。</p><p class="fp-preview-row"><strong>阻力</strong> CrowdStrike 连预约都排不上，CIO 被 AI 与网安两头挤爆预算。</p><p class="fp-preview-row"><strong>冲突</strong> 想靠收购自救？Adobe 买不起新王，传统交叉销售也对 Agent 失效。</p><p class="fp-preview-row"><strong>转折</strong> 企业用新一轮裁员给 AI 和网安买单，软件巨头分化成两极。</p><p class="fp-preview-row"><strong>发展</strong> AI 时代不认老商标，只有扛住安全刚需与 Agent 入口才能活。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C19, C22</span><p class="fp-stage-body">节目后半程揭开了 AI 时代最冷峻的另一面：一边是 HashiCorp 与大型 401k 养老金平台遭勒索停摆超 10 天；另一边是软件霸主 Adobe 明年核心创意业务增速指引跌向 0% 甚至负增长。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C19, C20</span><p class="fp-stage-body">停摆两位数天数并非 IT 故障，而是企业赶不走黑客不敢开机。CrowdStrike 需求爆满到七八位数支票都约不上专家，Rory 形容企业“刚举起盾牌，对方已发明机枪”，CIO 短期内可能眼看网安支出吃光 AI 效率红利。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C22, C23</span><p class="fp-stage-body">面对 Adobe 困境，Harry 提议收购估值 150 亿的 Higgsfield，却发现 200 亿美元已超 Adobe 市值四分之一；前 Adobe 副总裁 Jason 更泼出一盆冷水：就算买下视频新秀，AI Agent 根本不在乎你贴没贴 Adobe 红色商标，老套交叉销售彻底失灵。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C20, C21, C22</span><p class="fp-stage-body">Jason 尖锐预言：大厂在 2026 年已验证“裁员 20% 业绩丝毫不掉”，2027 年若需额外 2,000–5,000 万美元网安预算，最现实的钱袋就是裁掉一两千人；安全巨头如 Okta 暴涨 147%，而动作太慢的老软件则滑向零增长现金牛。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C23, C24</span><p class="fp-stage-body">从 Adobe 难回增长到五六十家独立模型实验室大洗牌（Poolside 及时退钱堪称最佳逃生），旧世界的品牌光环正在迅速褪色：企业预算正无情流向防攻击的刚性网安与被 Agent 主动调用的新基础设施。</p></div></div><details class="fp-sources"><summary>查看原文溯源（6 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C19</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3170s" target="_blank" rel="noopener noreferrer">P254 · 00:52:50.185–00:53:06.827</a> · Jason Lemkin（推断） — “he said you can&#x27;t even get an appointment at CrowdStrike. We&#x27;re so overwhelmed with inbound demand.”</li><li><code>C22</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=4103s" target="_blank" rel="noopener noreferrer">P320 · 01:08:23.636–01:08:50.476</a> · Jason Lemkin（推断） — “even worse, Creative, which is their core, right? Guiding to zero or negative growth”</li><li><code>C20</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3639s" target="_blank" rel="noopener noreferrer">P287 · 01:00:39.351–01:00:52.871</a> · Jason Lemkin（推断） — “I know this is toxic to say, we&#x27;ll just get rid of one or 2,000 people.”</li><li><code>C23</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=4614s" target="_blank" rel="noopener noreferrer">P367 · 01:16:54.302–01:17:14.782</a> · Jason Lemkin（推断） — “Just because you slap an Adobe red logo on it doesn&#x27;t make agents want to buy your product.”</li><li><code>C21</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3746s" target="_blank" rel="noopener noreferrer">P292 · 01:02:26.232–01:02:42.412</a> · Jason Lemkin（推断） — “dying moldy oldie uh sort of pre-agentic security company for login going into this year. This year, it&#x27;s up 147%.”</li><li><code>C24</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=4788s" target="_blank" rel="noopener noreferrer">P388 · 01:19:48.704–01:20:14.944</a> · Rory O&#x27;Driscoll（推断） — “there&#x27;s 50, 60 neolabs that probably all not going to find their original mission is viable”</li></ul><div class="fp-provenance">20VC Agent 平台战争：横向封杀、Agent 优先投资铁律与网安/Adobe 分化<br>← agentwars-q08<br>← agentwars-q09</div></details></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="&#x27;Shields vs. Machine Guns&#x27;: Why AI Cyber Costs Trigger Layoffs—and Why Agents Ignore Adobe&#x27;s Logo
+How is the AI cybersecurity surge forcing 2027 layoffs—and why can&#x27;t even Adobe buy or cross-sell its way out of 0% growth?
+
+【Start】The show&#x27;s second half exposed AI&#x27;s brutal flip side: HashiCorp and major 401(k) platforms were knocked offline for 10+ days by ransomware, while software titan Adobe guided its core Creative business to roughly 0% or negative growth.
+【Obstacle】Double-digit outage days mean firms can&#x27;t keep hackers out long enough to reboot. CrowdStrike is too backlogged even for seven-figure checks; as Rory put it, enterprises hold shields while attackers invented machine guns—threatening to erase near-term AI productivity gains.
+【Conflict】When Harry asked if Adobe should buy Higgsfield, Rory noted a $20B price exceeds 25% of Adobe&#x27;s market cap. Worse, ex-Adobe VP Jason warned that even buying a #2 rival fails today: slapping an Adobe red logo on a tool means nothing to autonomous agents picking software.
+【Turn】Jason bluntly predicted enterprises will finance $20M–$50M security hikes by cutting another 1,000–2,000 workers—citing Microsoft, Meta, and Cloudflare cutting staff without losing speed. Security stocks like Okta surged 147%, while slow incumbents drift into zero-growth cash cows.
+【Development】Paired with a shakeout across 50–60 standalone AI neo-labs (where Poolside pulled off a timely exit), the takeaway is stark: legacy logos no longer protect renewals. Budgets are flowing ruthlessly toward mission-critical cyber defense and tools agents choose themselves.
+
+Source: Meta Blocks Instinct: Who Wins the Agent Wars | Bitcoin Collapse &amp; Cyber Stocks Surge (https://www.youtube.com/watch?v=twwbpWMRvv8)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3170s" target="_blank" rel="noopener noreferrer">▶ S3 · 00:52:50.185–00:53:06.827</a><span class="fp-pill">Cybersecurity</span><span class="fp-pill">Adobe</span><span class="fp-pill">Layoffs</span><span class="fp-pill">Agent Buying</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">&#x27;Shields vs. Machine Guns&#x27;: Why AI Cyber Costs Trigger Layoffs—and Why Agents Ignore Adobe&#x27;s Logo</h3><p class="fp-core-q">How is the AI cybersecurity surge forcing 2027 layoffs—and why can&#x27;t even Adobe buy or cross-sell its way out of 0% growth?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Two harsh realities hit together: mega-breaches and Adobe&#x27;s 0% guide.</p><p class="fp-preview-row"><strong>Obstacle</strong> CrowdStrike can&#x27;t even book appointments as cyber costs crush CIO budgets.</p><p class="fp-preview-row"><strong>Conflict</strong> Buying a hot AI rival won&#x27;t save Adobe because agents ignore brand logos.</p><p class="fp-preview-row"><strong>Turn</strong> Firms fund AI and security through layoffs while legacy logos fade.</p><p class="fp-preview-row"><strong>Development</strong> Brand halos vanish as budgets consolidate into security and agent-native tools.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C19, C22</span><p class="fp-stage-body">The show&#x27;s second half exposed AI&#x27;s brutal flip side: HashiCorp and major 401(k) platforms were knocked offline for 10+ days by ransomware, while software titan Adobe guided its core Creative business to roughly 0% or negative growth.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C19, C20</span><p class="fp-stage-body">Double-digit outage days mean firms can&#x27;t keep hackers out long enough to reboot. CrowdStrike is too backlogged even for seven-figure checks; as Rory put it, enterprises hold shields while attackers invented machine guns—threatening to erase near-term AI productivity gains.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C22, C23</span><p class="fp-stage-body">When Harry asked if Adobe should buy Higgsfield, Rory noted a $20B price exceeds 25% of Adobe&#x27;s market cap. Worse, ex-Adobe VP Jason warned that even buying a #2 rival fails today: slapping an Adobe red logo on a tool means nothing to autonomous agents picking software.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C20, C21, C22</span><p class="fp-stage-body">Jason bluntly predicted enterprises will finance $20M–$50M security hikes by cutting another 1,000–2,000 workers—citing Microsoft, Meta, and Cloudflare cutting staff without losing speed. Security stocks like Okta surged 147%, while slow incumbents drift into zero-growth cash cows.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C23, C24</span><p class="fp-stage-body">Paired with a shakeout across 50–60 standalone AI neo-labs (where Poolside pulled off a timely exit), the takeaway is stark: legacy logos no longer protect renewals. Budgets are flowing ruthlessly toward mission-critical cyber defense and tools agents choose themselves.</p></div></div><details class="fp-sources"><summary>Trace evidence (6 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C19</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3170s" target="_blank" rel="noopener noreferrer">P254 · 00:52:50.185–00:53:06.827</a> · Jason Lemkin（推断） — “he said you can&#x27;t even get an appointment at CrowdStrike. We&#x27;re so overwhelmed with inbound demand.”</li><li><code>C22</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=4103s" target="_blank" rel="noopener noreferrer">P320 · 01:08:23.636–01:08:50.476</a> · Jason Lemkin（推断） — “even worse, Creative, which is their core, right? Guiding to zero or negative growth”</li><li><code>C20</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3639s" target="_blank" rel="noopener noreferrer">P287 · 01:00:39.351–01:00:52.871</a> · Jason Lemkin（推断） — “I know this is toxic to say, we&#x27;ll just get rid of one or 2,000 people.”</li><li><code>C23</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=4614s" target="_blank" rel="noopener noreferrer">P367 · 01:16:54.302–01:17:14.782</a> · Jason Lemkin（推断） — “Just because you slap an Adobe red logo on it doesn&#x27;t make agents want to buy your product.”</li><li><code>C21</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=3746s" target="_blank" rel="noopener noreferrer">P292 · 01:02:26.232–01:02:42.412</a> · Jason Lemkin（推断） — “dying moldy oldie uh sort of pre-agentic security company for login going into this year. This year, it&#x27;s up 147%.”</li><li><code>C24</code> · <a href="https://www.youtube.com/watch?v=twwbpWMRvv8&amp;t=4788s" target="_blank" rel="noopener noreferrer">P388 · 01:19:48.704–01:20:14.944</a> · Rory O&#x27;Driscoll（推断） — “there&#x27;s 50, 60 neolabs that probably all not going to find their original mission is viable”</li></ul><div class="fp-provenance">20VC Agent 平台战争：横向封杀、Agent 优先投资铁律与网安/Adobe 分化<br>← agentwars-q08<br>← agentwars-q09</div></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const modeKey = "follow-podcast.mode.v1";
+
+      // Expand evidence drawers when printing without changing the on-screen state.
+      let closedDrawers = [];
+      window.addEventListener("beforeprint", () => {
+        for (const el of document.querySelectorAll(".fp-sources:not([open])")) {
+          closedDrawers.push(el);
+          el.open = true;
+        }
+      });
+      window.addEventListener("afterprint", () => {
+        for (const el of closedDrawers) el.open = false;
+        closedDrawers = [];
+      });
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      // Symmetric Light/Dark toggle: Light shows "🌙 深色", Dark shows "☀️ 浅色".
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      function syncThemeBtn(mode) {
+        if (!themeBtn) return;
+        const dark = mode === "dark";
+        themeBtn.textContent = dark ? "☀️ 浅色" : "🌙 深色";
+        themeBtn.setAttribute("aria-pressed", String(dark));
+        themeBtn.setAttribute("aria-label", dark ? "切换至浅色主题" : "切换至深色主题");
+        themeBtn.title = dark ? "切换至浅色主题" : "切换至深色主题";
+      }
+
+      if (themeBtn) {
+        let initialMode = root.getAttribute("data-theme") || "light";
+        try {
+          const saved = localStorage.getItem(modeKey);
+          if (saved === "dark" || saved === "light") initialMode = saved;
+        } catch (_) {}
+        if (initialMode === "dark") root.setAttribute("data-theme", "dark");
+        else root.removeAttribute("data-theme");
+        syncThemeBtn(initialMode);
+
+        themeBtn.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          if (next === "dark") root.setAttribute("data-theme", "dark");
+          else root.removeAttribute("data-theme");
+          syncThemeBtn(next);
+          try { localStorage.setItem(modeKey, next); } catch (_) {}
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = card.lang === "en" ? "✅ Copied" : "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = card.lang === "en" ? "Copy failed" : "复制失败";
+          }
+        });
+      });
+
+      // Platform cover progressive reveal: typographic cover stays visible until
+      // the official thumbnail verifies cleanly (avoiding broken icons or 120x90 stubs).
+      document.querySelectorAll(".fp-cover-link").forEach((box) => {
+        const img = box.querySelector(".fp-cover-img");
+        if (!img) return;
+        const minWidth = Number(img.getAttribute("data-min-width") || "121");
+        let triedFallback = false;
+
+        function tryFallback() {
+          const fb = img.getAttribute("data-fallback-src");
+          if (fb && !triedFallback) {
+            triedFallback = true;
+            img.setAttribute("data-min-width", "1");
+            img.src = fb;
+            return true;
+          }
+          box.setAttribute("data-loaded", "false");
+          return false;
+        }
+
+        function checkLoaded() {
+          const threshold = triedFallback ? 1 : minWidth;
+          if (img.naturalWidth >= threshold && img.naturalHeight > 0) {
+            box.setAttribute("data-loaded", "true");
+          } else {
+            tryFallback();
+          }
+        }
+
+        img.addEventListener("load", checkLoaded);
+        img.addEventListener("error", () => { tryFallback(); });
+        if (img.complete) {
+          if (img.naturalWidth > 0) checkLoaded();
+          else tryFallback();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

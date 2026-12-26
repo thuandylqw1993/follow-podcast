@@ -1,4 +1,6 @@
 ﻿date,channel,title,url,note,status,cards
+2026-12-22,20VC with Harry Stebbings,"Best Founder, Best Investor, Biggest Comeback & Surprise of the Year | The 2026 Startup Awards",https://www.youtube.com/watch?v=utTTa5vPlrw,"2026 年度创业奥斯卡：Perplexity 9 个月冲破 10 亿美元逆袭、1,600 小时 AI 销售揭穿 Vibe Coding 谎言与顶级二号位杠杆",published,episodes/20vc-2026-startup-awards/stories.md
+2026-12-17,20VC with Harry Stebbings,Meta Blocks Instinct: Who Wins the Agent Wars | Bitcoin Collapse & Cyber Stocks Surge,https://www.youtube.com/watch?v=twwbpWMRvv8,横向 AI Agent 平台封杀战、Exa/ClickHouse/Rogo 投委会“Agent 优先”铁律与网安危机税/Adobe 零增长警示,published,episodes/20vc-meta-agent-wars/stories.md
 2026-11-14,AI Engineer,"All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI",https://www.youtube.com/watch?v=O_zcc6Xl12g,"SpaceXSI/Grokbot 工程师 Lauren Tan 分享单月 11,000 PR、0.5% 回滚率秘诀：代码园艺、封禁 99% 注释与 70% Token 投入验证",published,episodes/ai-engineer-lauren-tan-all-code-is-slop/stories.md
 2026-12-10,什么电台,《什么电台》网飞收购华纳与华纳兄弟百年编年史：从卖马放电影、有声革命到孤勇反纳粹,,《什么电台》深扒网飞收购华纳与华纳兄弟百年史：卖马放电影、有声革命与孤勇反纳粹,published,episodes/shenme-radio-warner-bros-history/stories.md
 2026-12-10,沙拉看世界 Salad,《沙拉看世界》Ep06：AI 能像我们一样看见和理解这个世界吗？Physical AI、空间智能与 LVMM 视觉记忆,,Physical AI 与空间智能深度漫谈：拆解世界模型 3D 记忆、LVMM 视觉记事本与《苦涩的教训》,published,episodes/salad-ep06-physical-ai-lvmm/stories.md
@@ -18,6 +20,7 @@
 2026-10-20,Silicon Valley Girl,"Claude Engineering Lead: ""Stop Using Claude Like It’s 2024""",https://www.youtube.com/watch?v=D-SVFneJ_Nk,Claude 工程负责人 Felix Rieseberg：别再用 2024 角色人设当 AI 传送带、红队对抗+裁判模型防幻觉、3 步提炼老板品味破审核瓶颈。,published,episodes/svg-claude-eng-lead/stories.md
 2026-10-01,Silicon Valley Girl,Brian Chesky: People Who Know What to Build With AI Will Pull Ahead,https://www.youtube.com/watch?v=iJlyNupMOzA,Airbnb CEO Brian Chesky：为何押注 Agent 否定 Chatbot、废掉 Token 排行榜与年写 30 万字烂笔记配 AI 筛点子、屏幕尺寸专注定律。,published,episodes/svg-brian-chesky/stories.md
 2025-09-24,Uncapped with Jack Altman,Helping Founders Go Direct in a New Era of PR & Comms with Lulu Cheng Meservey | Ep. 25,https://www.youtube.com/watch?v=GRoU1T4E9rQ,创始人亲自下场做 PR 与传播：AI 家教开场白三圆减法、爆红短片的信任代价与如何把“破独木舟”销售叙事反过来讲。,published,episodes/uncapped-25-lulu/stories.md
+2026-12-19,20VC with Harry Stebbings,Why Pre-Seed Funds Don't Make Sense and Are BS | Missing Etched and Hugging Face | Ed Lando,https://www.youtube.com/watch?v=JEXN5KyWSNk,Ed Lando：为什么 Pre-Seed 基金逻辑不成立，以及错过 Etched 与 Hugging Face 的复盘,on_demand,
 2026-12-09,Tim Pool Show and 3 more,The Singularity is Here with Elon Musk,https://www.youtube.com/watch?v=JtqP8AufO64,马斯克谈AI奇点、普遍史诗收入与人类劳动的终结,on_demand,
 2026-12-01,Silicon Valley Girl,LinkedIn CEO: Founders Are Up 70%. AI Now Does the Boring Part,https://www.youtube.com/watch?v=iIHrpyXol0s,,on_demand,
 2026-11-26,0xSero,Are Local Models Finally Good Enough? Full Talk with AJ (@techfren),https://www.youtube.com/watch?v=q-UerBrO_2k,本地模型终于够用了吗？,on_demand,
@@ -171,3 +174,15 @@
 2025-02-04,Silicon Valley Girl,Former Financial Advisor: “Do Not Buy A House!” Do THIS Instead! @humphrey,https://www.youtube.com/watch?v=pUITF0uGa6U,,on_demand,
 2025-01-23,Silicon Valley Girl,34-year-old millionaire explains: 13 habits keeping you poor,https://www.youtube.com/watch?v=qrzRg0JUBj0,,on_demand,
 2025-01-09,Silicon Valley Girl,How I built a $34M business at 34 on Youtube,https://www.youtube.com/watch?v=t6UbvaOGIEI,,on_demand,
+,20VC with Harry Stebbings,"Will Jensen Return to NVIDIA | Kalshi, Mercor, Fractile: Mega-Rounds Continue",https://www.youtube.com/watch?v=RZ4BBkSZ3io,Kalshi、Mercor、Fractile 巨额融资与英伟达动向,on_demand,
+,20VC with Harry Stebbings,Why an AI Crash Could Be the Best Thing for VC | Why the Mega Platforms Have Won | David Clark,https://www.youtube.com/watch?v=iwFT7xz97f0,David Clark：为什么 AI 泡沫出清反而是 VC 的好消息,on_demand,
+,20VC with Harry Stebbings,Why No Good Engineer Wants to Work at Meta | The Elon Musk No One Gets to See | Steve Jurvetson,https://www.youtube.com/watch?v=PJl4T1vZ-nI,Steve Jurvetson：工程师为何离开 Meta 与鲜为人知的马斯克,on_demand,
+,20VC with Harry Stebbings,"Tripling Revenue Is No Longer Enough | Tranched Rounds are Ponzi Schemes | Creandum GP, Peter Specht",https://www.youtube.com/watch?v=6j05Rs-XxrA,Creandum GP Peter Specht：营收翻三倍已不够看，分期交割轮次的风险,on_demand,
+,20VC with Harry Stebbings,The US Sold Too Many Chips To China | Why the Inference Layer is Uninvestable | Anj Midha,https://www.youtube.com/watch?v=mg4yo5HUMuQ,Anj Midha：芯片出口、推理层为何难投,on_demand,
+,20VC with Harry Stebbings,The State of Compute: What Everyone Needs to Know | Why Neo-Clouds are Great Businesses,https://www.youtube.com/watch?v=3ZkDiDrxDeY,算力现状全景解析与 Neo-Cloud 商业模式,on_demand,
+,20VC with Harry Stebbings,Message-Market vs Product-Market Fit | Founders Should Launch Broken Products | Juicebox Co-founder,https://www.youtube.com/watch?v=DJ6TPvs9NWw,Juicebox 联创：信息-市场匹配 vs 产品-市场匹配,on_demand,
+,20VC with Harry Stebbings,Leopold's $1 TRILLION AI Revenue Prediction & a16z Targets $20BN New Fund,https://www.youtube.com/watch?v=fhVLtBTbe9A,Leopold 万亿美元 AI 营收预测与 a16z 筹募 200 亿美元新基金,on_demand,
+,20VC with Harry Stebbings,Jensen Huang Grilled By Senate | Cognition Raises $3BN at $78BN | Tesla–SpaceX Merger Off,https://www.youtube.com/watch?v=Ygv9N0p7CL8,黄仁勋参议院听证、Cognition 780 亿美元融资与特斯拉/SpaceX 合并告吹,on_demand,
+,20VC with Harry Stebbings,How I lost BILLIONS missing out on Cursor & why new chip companies are UNINVESTABLE | Recursive CEO,https://www.youtube.com/watch?v=YjTriVKrMnI,Recursive CEO：错失 Cursor 几十亿美元教训与新芯片公司为何难投,on_demand,
+,20VC with Harry Stebbings,Factory CRO: How to Close $10M+ Deals in Months & Why AI Sales Salaries Are Insane,https://www.youtube.com/watch?v=YpNnUfXKhHI,Factory CRO：数月拿下千万美元企业大单与 AI 销售薪酬狂潮,on_demand,
+,20VC with Harry Stebbings,"Anthropic's IPO: How It Changes Venture | Applied Compute, Bill.com & Mailchimp Acquisitions",https://www.youtube.com/watch?v=UGSSg8vv8vg,Anthropic IPO 如何改写 VC 格局与并购浪潮,on_demand,

@@ -49,7 +49,7 @@ class ReadingLayout(unittest.TestCase):
 
     def test_public_and_sample_views(self):
         paths = list(ROOT.glob("library/episodes/*/cards.html")) + list(ROOT.glob("examples/runs/*/cards.html"))
-        self.assertEqual(len(paths), 22)
+        self.assertEqual(len(paths), 24)
         for path in paths:
             with self.subTest(view=path.parent.name):
                 with tempfile.TemporaryDirectory() as clean:
@@ -155,7 +155,7 @@ class ReadingLayout(unittest.TestCase):
         self.assertIn("📄 文稿精读", local_html)
         self.assertNotIn("<img", local_html)
 
-        # 4) Verify bundled 19 library episodes: 7 YouTube covers + 12 pure typographic covers
+        # 4) Verify bundled 21 library episodes: 9 YouTube covers + 12 pure typographic covers
         yt_count = 0
         local_count = 0
         for p in sorted((ROOT / "library/episodes").glob("*/cards.html")):
@@ -168,5 +168,5 @@ class ReadingLayout(unittest.TestCase):
                 self.assertIn('class="fp-cover-box"', doc, p.parent.name)
                 self.assertNotIn("<img", doc, p.parent.name)
                 local_count += 1
-        self.assertEqual(yt_count, 7)
+        self.assertEqual(yt_count, 9)
         self.assertEqual(local_count, 12)

@@ -207,9 +207,12 @@ def normalize_ytdlp_chapters(raw_chapters: Any) -> list[dict[str, Any]]:
 
 def extract_channel_id_from_html(page_html: str) -> str | None:
     patterns = (
-        r'"channelId":"(UC[A-Za-z0-9_-]{20,})"',
+        r'<link\s+rel="canonical"\s+href="https?://(?:www\.)?youtube\.com/channel/(UC[A-Za-z0-9_-]{20,})"',
+        r'https?://(?:www\.)?youtube\.com/feeds/videos\.xml\?channel_id=(UC[A-Za-z0-9_-]{20,})',
         r'<meta\s+itemprop="(?:identifier|channelId)"\s+content="(UC[A-Za-z0-9_-]{20,})"',
         r'"externalId":"(UC[A-Za-z0-9_-]{20,})"',
+        r'"channelMetadataRenderer":\{[^}]{0,600}?"externalId":"(UC[A-Za-z0-9_-]{20,})"',
+        r'"channelId":"(UC[A-Za-z0-9_-]{20,})"',
     )
     for pat in patterns:
         m = re.search(pat, page_html)

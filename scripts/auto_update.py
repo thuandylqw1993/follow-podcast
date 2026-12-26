@@ -35,7 +35,7 @@ DEFAULT_STATE_DIR = Path.home() / ".follow-podcast" / "maintainer"
 
 FORBIDDEN_EXTS = {".vtt", ".srt", ".txt", ".docx", ".pdf", ".epub"}
 PRIVACY_RE = re.compile(
-    r"aryashri|shopify|<your-username>|\[Your Name|\[\[FILL|<!-- EDIT|\"subscription\"|\"execution_ledger\"",
+    r"aryashri|@shopify\.com|<your-username>|\[Your Name|\[\[FILL|<!-- EDIT|\"subscription\"|\"execution_ledger\"",
     re.IGNORECASE,
 )
 

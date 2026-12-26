@@ -1,0 +1,1341 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       HEADER_COVER  右置 16:9 封面（视频平台官方封面 + 断网/无图文字封面兜底）
+       TOOLBAR       阶段、语言、五行点缀与深浅色切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Best Founder, Best Investor, Biggest Comeback &amp; Surprise of the Year | The 2026 Startup Awards · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   默认采用极简暖纸白卡 + 暖炭黑衬线标题 + 右上角三组五行点缀色（A 宋瓷 / B 唐卡 / C 纸刊，默认 A·金）。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Editorial Palette ────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片纯白底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1c1917;     /* 暖炭黑主文字 & 标题 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片细边框 */
+
+  /* 默认点缀色：A 组 · 宋瓷矿石 · 金（鎏金青铜） */
+  --accent: #7D6333;           /* 激活按钮/圆点/引用竖线 */
+  --accent-text: #7D6333;      /* 标签文字/链接悬停色 */
+  --accent-soft: rgba(125, 99, 51, 0.10);
+  --accent-border: rgba(125, 99, 51, 0.22);
+  --accent-ink: #ffffff;       /* 激活胶囊内文字 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.24rem;       /* 故事卡标题字号 */
+  --body-size: 0.94rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Editorial Palette ───────────────────────── */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #141311;
+  --bg-card: #1d1b18;
+  --bg-subtle: #262420;
+  --bg-pill: #2e2b26;
+  --text-primary: #f5f2eb;
+  --text-secondary: #c2bcb2;
+  --text-muted: #938d83;
+  --border-color: #33302a;
+
+  /* 默认深色双 Token：A 组 · 宋瓷矿石 · 金（同色相保真，按钮深沉 + 标签清晰） */
+  --accent: #856A36;
+  --accent-text: #B89A60;
+  --accent-soft: rgba(133, 106, 54, 0.22);
+  --accent-border: rgba(133, 106, 54, 0.42);
+  --accent-ink: #f7f4ee;
+
+  /* 深色校准五段竖条与标签（WCAG AA >= 5.0:1 vs #1d1b18，低饱和矿石感） */
+  --stage-start: #3ca39a;
+  --stage-obstacle: #d49048;
+  --stage-conflict: #d6687e;
+  --stage-turn: #a382dc;
+  --stage-development: #6a9ce2;
+
+  --pot-high-bg: #14432a;
+  --pot-high-fg: #a7e4be;
+  --pot-medium-bg: #4c2d0d;
+  --pot-medium-fg: #f3cc84;
+  --pot-low-bg: #2e2b26;
+  --pot-low-fg: #d6d3cd;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.42), 0 8px 24px rgba(0, 0, 0, 0.34);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 22px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 22px;
+  align-items: center;
+}
+
+.fp-header:not(:has(.fp-cover-link, .fp-cover-box)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fp-header-copy {
+  min-width: 0;
+}
+
+.fp-cover-link,
+.fp-cover-box {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  text-decoration: none;
+  color: inherit;
+}
+
+.fp-cover-link:hover {
+  text-decoration: none;
+}
+
+.fp-cover-img,
+.fp-cover-scrim,
+.fp-play-badge {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.28s ease, background 0.15s ease;
+}
+
+.fp-cover-link[data-loaded="true"] .fp-cover-img,
+.fp-cover-link[data-loaded="true"] .fp-cover-scrim,
+.fp-cover-link[data-loaded="true"] .fp-play-badge {
+  opacity: 1;
+}
+
+.fp-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+}
+
+.fp-cover-link[data-loaded="true"]:hover .fp-cover-img {
+  transform: scale(1.025);
+}
+
+.fp-cover-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.fp-play-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(20, 19, 17, 0.82);
+  color: #f7f4ee;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.fp-cover-link[data-loaded="true"]:hover .fp-play-badge {
+  background: var(--accent);
+  border-color: transparent;
+}
+
+/* Typographic editorial cover (local transcripts & zero-broken-image offline fallback) */
+.fp-typo-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-subtle);
+  padding: 14px 16px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fp-typo-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--accent);
+  transition: background 0.2s ease;
+}
+
+.fp-typo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.fp-typo-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 68%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.68rem;
+}
+
+.fp-typo-main {
+  min-width: 0;
+}
+
+.fp-typo-channel {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fp-typo-sub {
+  margin: 4px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fp-typo-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.69rem;
+  color: var(--text-muted);
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.62rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.fp-episode-title a {
+  color: inherit;
+  transition: color 0.15s ease;
+}
+.fp-episode-title a:hover {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 90%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 6px 0;
+}
+
+.fp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 5px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.fp-btn[data-theme-toggle][aria-pressed="true"] {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.fp-btn[data-theme-toggle][aria-pressed="true"]:hover {
+  color: var(--text-primary);
+}
+
+.fp-section {
+  margin-bottom: 34px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+  align-items: start;
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"],
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.fp-card[lang="en"] {
+  line-height: 1.62;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+
+.fp-pill--jump {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+.fp-pill--jump:hover {
+  text-decoration: none;
+  border-color: var(--accent-text);
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-text);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.fp-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--title-size);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.fp-card-title a {
+  color: inherit;
+}
+.fp-card-title a:hover {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.fp-followup {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 5px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.93rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.87rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 2px 0 2px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-sources code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.fp-provenance:not(:empty) {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.78rem;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 780px) {
+  .fp-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .fp-cover-link,
+  .fp-cover-box {
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .fp-wrap { padding: 18px 14px 44px; }
+  .fp-toolbar { position: static; }
+  .fp-pair { grid-template-columns: minmax(0, 1fr); }
+  .fp-card { padding: 18px; }
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; color: #111111; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+html:root:not([data-palette-set]),html:root[data-palette-set="song"]{--dot-metal:#7D6333;--dot-wood:#2F5D46;--dot-water:#2C4E6E;--dot-fire:#9B3B2E;--dot-earth:#6E4B32;}
+html:root[data-theme="dark"]:not([data-palette-set]),html:root[data-theme="dark"][data-palette-set="song"]{--dot-metal:#856A36;--dot-wood:#3A7156;--dot-water:#3B6891;--dot-fire:#AD4234;--dot-earth:#8A5E3E;}
+html:root[data-palette-set="tibet"]{--dot-metal:#8A5A16;--dot-wood:#1F5E54;--dot-water:#34506B;--dot-fire:#7A2E46;--dot-earth:#7B4326;}
+html:root[data-theme="dark"][data-palette-set="tibet"]{--dot-metal:#96641C;--dot-wood:#277568;--dot-water:#466A8E;--dot-fire:#A13E5D;--dot-earth:#9B5531;}
+html:root[data-palette-set="editorial"]{--dot-metal:#565E68;--dot-wood:#3F6152;--dot-water:#3A5F78;--dot-fire:#8F4742;--dot-earth:#6F533E;}
+html:root[data-theme="dark"][data-palette-set="editorial"]{--dot-metal:#626B77;--dot-wood:#4C7563;--dot-water:#46718E;--dot-fire:#9E4F49;--dot-earth:#86644B;}
+html:root:not([data-reading]),html:root[data-reading="song-metal"]{--accent:#7D6333;--accent-text:#7D6333;--accent-soft:rgba(125, 99, 51, 0.10);--accent-border:rgba(125, 99, 51, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"]:not([data-reading]),html:root[data-theme="dark"][data-reading="song-metal"]{--accent:#856A36;--accent-text:#B89A60;--accent-soft:rgba(133, 106, 54, 0.22);--accent-border:rgba(133, 106, 54, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-wood"]{--accent:#2F5D46;--accent-text:#2F5D46;--accent-soft:rgba(47, 93, 70, 0.10);--accent-border:rgba(47, 93, 70, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-wood"]{--accent:#3A7156;--accent-text:#64A585;--accent-soft:rgba(58, 113, 86, 0.22);--accent-border:rgba(58, 113, 86, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-water"]{--accent:#2C4E6E;--accent-text:#2C4E6E;--accent-soft:rgba(44, 78, 110, 0.10);--accent-border:rgba(44, 78, 110, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-water"]{--accent:#3B6891;--accent-text:#6D99C1;--accent-soft:rgba(59, 104, 145, 0.22);--accent-border:rgba(59, 104, 145, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-fire"]{--accent:#9B3B2E;--accent-text:#9B3B2E;--accent-soft:rgba(155, 59, 46, 0.10);--accent-border:rgba(155, 59, 46, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-fire"]{--accent:#AD4234;--accent-text:#D07C70;--accent-soft:rgba(173, 66, 52, 0.22);--accent-border:rgba(173, 66, 52, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-earth"]{--accent:#6E4B32;--accent-text:#6E4B32;--accent-soft:rgba(110, 75, 50, 0.10);--accent-border:rgba(110, 75, 50, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-earth"]{--accent:#8A5E3E;--accent-text:#B68866;--accent-soft:rgba(138, 94, 62, 0.22);--accent-border:rgba(138, 94, 62, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-metal"]{--accent:#8A5A16;--accent-text:#8A5A16;--accent-soft:rgba(138, 90, 22, 0.10);--accent-border:rgba(138, 90, 22, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-metal"]{--accent:#96641C;--accent-text:#C29046;--accent-soft:rgba(150, 100, 28, 0.22);--accent-border:rgba(150, 100, 28, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-wood"]{--accent:#1F5E54;--accent-text:#1F5E54;--accent-soft:rgba(31, 94, 84, 0.10);--accent-border:rgba(31, 94, 84, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-wood"]{--accent:#277568;--accent-text:#4DA899;--accent-soft:rgba(39, 117, 104, 0.22);--accent-border:rgba(39, 117, 104, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-water"]{--accent:#34506B;--accent-text:#34506B;--accent-soft:rgba(52, 80, 107, 0.10);--accent-border:rgba(52, 80, 107, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-water"]{--accent:#466A8E;--accent-text:#7294B6;--accent-soft:rgba(70, 106, 142, 0.22);--accent-border:rgba(70, 106, 142, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-fire"]{--accent:#7A2E46;--accent-text:#7A2E46;--accent-soft:rgba(122, 46, 70, 0.10);--accent-border:rgba(122, 46, 70, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-fire"]{--accent:#A13E5D;--accent-text:#C57890;--accent-soft:rgba(161, 62, 93, 0.22);--accent-border:rgba(161, 62, 93, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-earth"]{--accent:#7B4326;--accent-text:#7B4326;--accent-soft:rgba(123, 67, 38, 0.10);--accent-border:rgba(123, 67, 38, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-earth"]{--accent:#9B5531;--accent-text:#C47F5B;--accent-soft:rgba(155, 85, 49, 0.22);--accent-border:rgba(155, 85, 49, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-metal"]{--accent:#565E68;--accent-text:#565E68;--accent-soft:rgba(86, 94, 104, 0.10);--accent-border:rgba(86, 94, 104, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-metal"]{--accent:#626B77;--accent-text:#8E98A4;--accent-soft:rgba(98, 107, 119, 0.22);--accent-border:rgba(98, 107, 119, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-wood"]{--accent:#3F6152;--accent-text:#3F6152;--accent-soft:rgba(63, 97, 82, 0.10);--accent-border:rgba(63, 97, 82, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-wood"]{--accent:#4C7563;--accent-text:#709D89;--accent-soft:rgba(76, 117, 99, 0.22);--accent-border:rgba(76, 117, 99, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-water"]{--accent:#3A5F78;--accent-text:#3A5F78;--accent-soft:rgba(58, 95, 120, 0.10);--accent-border:rgba(58, 95, 120, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-water"]{--accent:#46718E;--accent-text:#709BB7;--accent-soft:rgba(70, 113, 142, 0.22);--accent-border:rgba(70, 113, 142, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-fire"]{--accent:#8F4742;--accent-text:#8F4742;--accent-soft:rgba(143, 71, 66, 0.10);--accent-border:rgba(143, 71, 66, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-fire"]{--accent:#9E4F49;--accent-text:#C27E79;--accent-soft:rgba(158, 79, 73, 0.22);--accent-border:rgba(158, 79, 73, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-earth"]{--accent:#6F533E;--accent-text:#6F533E;--accent-soft:rgba(111, 83, 62, 0.10);--accent-border:rgba(111, 83, 62, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-earth"]{--accent:#86644B;--accent-text:#AF8C72;--accent-soft:rgba(134, 100, 75, 0.22);--accent-border:rgba(134, 100, 75, 0.42);--accent-ink:#f7f4ee;}
+/* Five-Element inline accent picker (A Song Mineral / B Tibetan Thangka / C Morandi Print) */
+.fp-reading {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fp-palette-group {
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+}
+
+.fp-set-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.fp-set-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 600 0.78rem/1.3 var(--font-sans);
+  padding: 4px 18px 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.fp-set-select:hover,
+.fp-set-select:focus-visible {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.fp-set-select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.fp-set-caret {
+  position: absolute;
+  right: 5px;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+.fp-pill-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border-color);
+  flex-shrink: 0;
+}
+
+.fp-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fp-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(128, 128, 128, 0.24);
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.fp-dot[data-element="metal"] { background: var(--dot-metal); }
+.fp-dot[data-element="wood"] { background: var(--dot-wood); }
+.fp-dot[data-element="water"] { background: var(--dot-water); }
+.fp-dot[data-element="fire"] { background: var(--dot-fire); }
+.fp-dot[data-element="earth"] { background: var(--dot-earth); }
+
+.fp-dot:hover {
+  transform: scale(1.16);
+}
+
+.fp-dot:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.fp-dot[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 3.7px var(--accent-text);
+  transform: scale(1.1);
+}
+
+@media (max-width: 640px) {
+  .fp-palette-group {
+    padding: 4px 8px 4px 4px;
+  }
+  .fp-dots {
+    gap: 5px;
+  }
+}
+
+@media print {
+  .fp-reading {
+    display: none !important;
+  }
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区（左文右图 16:9） -->
+    <header class="fp-header">
+      <div class="fp-header-copy">
+        <div class="fp-brand">Follow Podcast · Story Cards</div>
+        <h1 class="fp-episode-title">
+          <a href="https://www.youtube.com/watch?v=utTTa5vPlrw" target="_blank" rel="noopener noreferrer">Best Founder, Best Investor, Biggest Comeback &amp; Surprise of the Year | The 2026 Startup Awards</a>
+        </h1>
+        <p class="fp-episode-meta">YouTube · 20VC with Harry Stebbings · Harry Stebbings（Host, 20VC）、Jason Lemkin（Founder, SaaStr）、Rory O&#x27;Driscoll（Partner, Scale Venture Partners） · 2026-12-22 · 本次核对范围 / Reviewed range · P1–P298</p>
+      </div>
+      <a class="fp-cover-link" href="https://www.youtube.com/watch?v=utTTa5vPlrw" target="_blank" rel="noopener noreferrer" title="▶ 原视频 · Best Founder, Best Investor, Biggest Comeback &amp; Surprise of the Year | The 2026 Startup Awards" data-loaded="false"><img class="fp-cover-img" src="https://i.ytimg.com/vi/utTTa5vPlrw/maxresdefault.jpg" data-fallback-src="https://i.ytimg.com/vi/utTTa5vPlrw/hqdefault.jpg" data-min-width="121" alt="Best Founder, Best Investor, Biggest Comeback &amp; Surprise of the Year | The 2026 Startup Awards" loading="lazy" referrerpolicy="no-referrer" /><span class="fp-cover-scrim" aria-hidden="true"></span><span class="fp-play-badge" aria-hidden="true">▶ 原视频</span><div class="fp-typo-cover"><span class="fp-typo-bar" aria-hidden="true"></span><div class="fp-typo-top"><span class="fp-typo-tag">20VC with Harry Stebbings</span><span>2026-12-22</span></div><div class="fp-typo-main"><p class="fp-typo-channel">20VC 2026 年度创业奥斯卡：赢家、逆袭者与 AI Agent 分水岭</p><p class="fp-typo-sub">Harry Stebbings · Jason Lemkin · Rory O&#x27;Driscoll</p></div><div class="fp-typo-foot"><span>9 问题卡 · 3 故事卡</span><span>▶ 原视频 · 离线封面</span></div></div></a>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 三组五行点缀 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div class="fp-filters"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true" aria-label="双语对照 / Bilingual">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-reading" data-initial="song-metal" data-auto="true">
+  <div class="fp-btn-group fp-palette-group" role="group" aria-label="五行点缀配色 / Five-element accent">
+    <label class="fp-set-wrap">
+      <select class="fp-set-select" data-set-select aria-label="选择五行色系 / Palette set">
+        <option value="song" selected>A · 宋瓷</option><option value="tibet">B · 唐卡</option><option value="editorial">C · 纸刊</option>
+      </select>
+      <svg class="fp-set-caret" aria-hidden="true" width="10" height="10" viewBox="0 0 12 12">
+        <path d="M2.5 4.2L6 7.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </label>
+    <span class="fp-pill-sep" aria-hidden="true"></span>
+    <div class="fp-dots" role="group" aria-label="五行圆点 / Five elements">
+      <button type="button" class="fp-dot" data-element="metal" data-label-song="A · 宋瓷 · 金 鎏金青铜" data-label-tibet="B · 唐卡 · 金 佛顶暗金" data-label-editorial="C · 纸刊 · 金 铂灰银锡" title="A · 宋瓷 · 金 鎏金青铜" aria-label="A · 宋瓷 · 金 鎏金青铜" aria-pressed="true"></button><button type="button" class="fp-dot" data-element="wood" data-label-song="A · 宋瓷 · 木 竹影青苔" data-label-tibet="B · 唐卡 · 木 藏青绿松" data-label-editorial="C · 纸刊 · 木 鼠尾草墨" title="A · 宋瓷 · 木 竹影青苔" aria-label="A · 宋瓷 · 木 竹影青苔" aria-pressed="false"></button><button type="button" class="fp-dot" data-element="water" data-label-song="A · 宋瓷 · 水 远山徽靛" data-label-tibet="B · 唐卡 · 水 拉萨暮青" data-label-editorial="C · 纸刊 · 水 雾海灰蓝" title="A · 宋瓷 · 水 远山徽靛" aria-label="A · 宋瓷 · 水 远山徽靛" aria-pressed="false"></button><button type="button" class="fp-dot" data-element="fire" data-label-song="A · 宋瓷 · 火 哑光朱砂" data-label-tibet="B · 唐卡 · 火 宫墙绛紫" data-label-editorial="C · 纸刊 · 火 枯玫瑰陶" title="A · 宋瓷 · 火 哑光朱砂" aria-label="A · 宋瓷 · 火 哑光朱砂" aria-pressed="false"></button><button type="button" class="fp-dot" data-element="earth" data-label-song="A · 宋瓷 · 土 赭石茶棕" data-label-tibet="B · 唐卡 · 土 庭院藤褐" data-label-editorial="C · 纸刊 · 土 焦糖胡桃" title="A · 宋瓷 · 土 赭石茶棕" aria-label="A · 宋瓷 · 土 赭石茶棕" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="fp-btn-group">
+    <button class="fp-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至深色主题" title="切换至深色主题">🌙 深色</button>
+  </div>
+</div>
+<script>
+(() => {
+  const box = document.currentScript.previousElementSibling;
+  const root = document.documentElement;
+  const select = box.querySelector("[data-set-select]");
+  const dots = Array.from(box.querySelectorAll("[data-element]"));
+  const storageKey = "follow-podcast.five.v1";
+  const validSets = Array.from(select.options).map(o => o.value);
+  const validEls = dots.map(d => d.dataset.element);
+
+  function parseKey(key) {
+    const parts = String(key || "").split("-");
+    const s = validSets.includes(parts[0]) ? parts[0] : validSets[0];
+    const e = validEls.includes(parts[1]) ? parts[1] : validEls[0];
+    return [s, e];
+  }
+
+  let [curSet, curEl] = parseKey(box.dataset.initial);
+
+  function apply(setKey, elKey, persist) {
+    curSet = validSets.includes(setKey) ? setKey : validSets[0];
+    curEl = validEls.includes(elKey) ? elKey : validEls[0];
+    const full = curSet + "-" + curEl;
+    root.setAttribute("data-palette-set", curSet);
+    root.setAttribute("data-reading", full);
+    select.value = curSet;
+    dots.forEach(btn => {
+      const el = btn.dataset.element;
+      const active = el === curEl;
+      btn.setAttribute("aria-pressed", String(active));
+      const tip = btn.getAttribute("data-label-" + curSet);
+      if (tip) {
+        btn.title = tip;
+        btn.setAttribute("aria-label", tip);
+      }
+    });
+    if (persist) {
+      try { localStorage.setItem(storageKey, full); } catch (_) {}
+    }
+  }
+
+  if (box.dataset.auto === "true") {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) [curSet, curEl] = parseKey(saved);
+    } catch (_) {}
+  }
+
+  apply(curSet, curEl, false);
+
+  select.addEventListener("change", () => apply(select.value, curEl, true));
+  dots.forEach(btn => {
+    btn.addEventListener("click", () => apply(curSet, btn.dataset.element, true));
+  });
+})();
+</script>
+</nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (9)</h2><div class="fp-pair" id="q-1"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q1 · 2026 年度创始人该颁给谁？Palantir、Anthropic 与 Google 凭什么胜出？
+核心回应：Jason 押注率先完成 AI 重塑的 Alex Karp 与扎克伯格，Rory 与 Harry 则用客观战绩投给已盈利上市、市值破 2 万亿美元的 Dario Amodei，并补充 Sergey Brin 与 Sundar Pichai 推动 Google 复兴。
+- Palantir 早在 2023 年就动手面向大模型重塑产品，增速从 2023 Q2 的 13% 拉升至 2026 年底近 100%，打脸只会口头喊重塑的软件高管。
+- Anthropic 在一年内实现盈利、上市与 2 万亿美元以上市值，Rory 称社交平台上满屏抱怨其“滥用权力”恰恰证明了真实市场支配力。
+- Sergey Brin 回归打破 Google 内部禁用自家 AI 工具的僵局，Q3 搜索收入仍增 12%、云业务增速破百，依托 G Suite 在助手竞争中重回牌桌。
+“Now they&#x27;re profitable, public, growing fastest, $2 trillion plus market cap. The other guys are on the back foot.” — Rory O&#x27;Driscoll (P12 · 00:03:24.672–00:03:50.792)
+结论边界：三位嘉宾均为口头年度颁奖评议；提及的估值、增速与 Google 内部情况基于嘉宾个人观察与公开市场印象，未附逐项财报核验。
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=36s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=36s" target="_blank" rel="noopener noreferrer">▶ P3–P36 · 00:36–08:25</a><span class="fp-pill">年度创始人</span><span class="fp-pill">Palantir</span><span class="fp-pill">Anthropic</span><span class="fp-pill">Google</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">2026 年度创始人该颁给谁？<span class="fp-followup">Palantir、Anthropic 与 Google 凭什么胜出？</span></h3><p class="fp-answer"><strong>核心回应：</strong>Jason 押注率先完成 AI 重塑的 Alex Karp 与扎克伯格，Rory 与 Harry 则用客观战绩投给已盈利上市、市值破 2 万亿美元的 Dario Amodei，并补充 Sergey Brin 与 Sundar Pichai 推动 Google 复兴。</p><ul class="fp-points"><li>Palantir 早在 2023 年就动手面向大模型重塑产品，增速从 2023 Q2 的 13% 拉升至 2026 年底近 100%，打脸只会口头喊重塑的软件高管。<span class="fp-claim-tag">(C1, C2)</span></li><li>Anthropic 在一年内实现盈利、上市与 2 万亿美元以上市值，Rory 称社交平台上满屏抱怨其“滥用权力”恰恰证明了真实市场支配力。<span class="fp-claim-tag">(C3, C4)</span></li><li>Sergey Brin 回归打破 Google 内部禁用自家 AI 工具的僵局，Q3 搜索收入仍增 12%、云业务增速破百，依托 G Suite 在助手竞争中重回牌桌。<span class="fp-claim-tag">(C5, C6)</span></li></ul><blockquote class="fp-quote">“Now they&#x27;re profitable, public, growing fastest, $2 trillion plus market cap. The other guys are on the back foot.”<p class="fp-quote-trans">现在他们已盈利、已上市、增速最快、市值超 2 万亿美元，竞争对手反而陷入被动。</p><cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=204s" target="_blank" rel="noopener noreferrer">P12 · 00:03:24.672–00:03:50.792</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>三位嘉宾均为口头年度颁奖评议；提及的估值、增速与 Google 内部情况基于嘉宾个人观察与公开市场印象，未附逐项财报核验。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q1 · Who deserves 2026 Founder of the Year—Palantir&#x27;s Alex Karp, Anthropic&#x27;s Dario Amodei, or Google&#x27;s comeback leaders?
+Core Answer：Jason backs Alex Karp and Mark Zuckerberg for refounding around AI early; Rory and Harry choose Dario Amodei on objective results (profitable, public, $2T+ cap), adding Sergey Brin and Sundar Pichai as Google&#x27;s dark horses.
+- Palantir started refounding for foundation models in 2023—re-accelerating from 13% growth in Q2 2023 to nearly 100% by end of 2026.
+- Anthropic went profitable and public above a $2T market cap; Rory notes Twitter complaints about &#x27;abusing power&#x27; are a reliable sign of real market power.
+- Sergey Brin helped break internal bureaucracy while Google Search grew 12% in Q3 and Cloud exceeded 100%, positioning G Suite strongly in assistants.
+“Now they&#x27;re profitable, public, growing fastest, $2 trillion plus market cap. The other guys are on the back foot.” — Rory O&#x27;Driscoll (P12 · 00:03:24.672–00:03:50.792)
+Boundary：Informal year-end awards discussion; cited growth rates, valuations, and internal Google dynamics reflect speakers&#x27; recollections rather than audited filings.
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=36s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=36s" target="_blank" rel="noopener noreferrer">▶ P3–P36 · 00:36–08:25</a><span class="fp-pill">Founder of the Year</span><span class="fp-pill">Palantir</span><span class="fp-pill">Anthropic</span><span class="fp-pill">Google</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Who deserves 2026 Founder of the Year—Palantir&#x27;s Alex Karp, Anthropic&#x27;s Dario Amodei, or Google&#x27;s comeback leaders?</h3><p class="fp-answer"><strong>Core Answer：</strong>Jason backs Alex Karp and Mark Zuckerberg for refounding around AI early; Rory and Harry choose Dario Amodei on objective results (profitable, public, $2T+ cap), adding Sergey Brin and Sundar Pichai as Google&#x27;s dark horses.</p><ul class="fp-points"><li>Palantir started refounding for foundation models in 2023—re-accelerating from 13% growth in Q2 2023 to nearly 100% by end of 2026.<span class="fp-claim-tag">(C1, C2)</span></li><li>Anthropic went profitable and public above a $2T market cap; Rory notes Twitter complaints about &#x27;abusing power&#x27; are a reliable sign of real market power.<span class="fp-claim-tag">(C3, C4)</span></li><li>Sergey Brin helped break internal bureaucracy while Google Search grew 12% in Q3 and Cloud exceeded 100%, positioning G Suite strongly in assistants.<span class="fp-claim-tag">(C5, C6)</span></li></ul><blockquote class="fp-quote">“Now they&#x27;re profitable, public, growing fastest, $2 trillion plus market cap. The other guys are on the back foot.”<cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=204s" target="_blank" rel="noopener noreferrer">P12 · 00:03:24.672–00:03:50.792</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Informal year-end awards discussion; cited growth rates, valuations, and internal Google dynamics reflect speakers&#x27; recollections rather than audited filings.</p></article></div><div class="fp-pair" id="q-2"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q2 · 2026 年度突破创始人有哪些黑马？不同评价标尺下谁拔头筹？
+核心回应：若按“从零到一”严格口径，Rory 提名估值一年从 5,000 万飙升至百亿级的 Instinct 创始人 Noah Shin；按不同游戏规则，Databricks、ElevenLabs、Cognition、Higgsfield 与 Kalshi 各领风骚。
+- Instinct 证明消费级通用 Agent 的可行性并引发巨头效仿，估值从 5,000 万跃升至 100 亿—300 亿美元区间。
+- Jason 拆出三把尺子：上市执行投 Databricks 的 Ali Ghodsi，硬核产品投跑赢大模型的 ElevenLabs，VC 账面回报投低价收 Windsurf 残部并冲到 600 亿美元估值的 Cognition（Scott Wu）。
+- Harry 补充两匹巨型黑马：视频平台 Higgsfield 营收破 15 亿美元（估值 150 亿），预测市场 Kalshi 营收超 50 亿美元（估值超 400 亿）甩开 Polymarket。
+“he&#x27;s gone from a 50 million valuation to definitely 10 and possibly 30.” — Rory O&#x27;Driscoll (P38 · 00:08:35.417–00:09:03.997)
+结论边界：私营公司的营收与估值均为嘉宾口头估算；Jason 坦言 Scott Wu 的上榜带有一丝对“资本市场正向营销与账面估值游戏”的保留态度。
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=502s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--medium">中潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=502s" target="_blank" rel="noopener noreferrer">▶ P37–P55 · 08:22–12:27</a><span class="fp-pill">年度突破</span><span class="fp-pill">Instinct</span><span class="fp-pill">ElevenLabs</span><span class="fp-pill">Kalshi</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">2026 年度突破创始人有哪些黑马？<span class="fp-followup">不同评价标尺下谁拔头筹？</span></h3><p class="fp-answer"><strong>核心回应：</strong>若按“从零到一”严格口径，Rory 提名估值一年从 5,000 万飙升至百亿级的 Instinct 创始人 Noah Shin；按不同游戏规则，Databricks、ElevenLabs、Cognition、Higgsfield 与 Kalshi 各领风骚。</p><ul class="fp-points"><li>Instinct 证明消费级通用 Agent 的可行性并引发巨头效仿，估值从 5,000 万跃升至 100 亿—300 亿美元区间。<span class="fp-claim-tag">(C7)</span></li><li>Jason 拆出三把尺子：上市执行投 Databricks 的 Ali Ghodsi，硬核产品投跑赢大模型的 ElevenLabs，VC 账面回报投低价收 Windsurf 残部并冲到 600 亿美元估值的 Cognition（Scott Wu）。<span class="fp-claim-tag">(C8, C9, C10)</span></li><li>Harry 补充两匹巨型黑马：视频平台 Higgsfield 营收破 15 亿美元（估值 150 亿），预测市场 Kalshi 营收超 50 亿美元（估值超 400 亿）甩开 Polymarket。<span class="fp-claim-tag">(C11, C12)</span></li></ul><blockquote class="fp-quote">“he&#x27;s gone from a 50 million valuation to definitely 10 and possibly 30.”<p class="fp-quote-trans">他把公司估值从 5,000 万美元做到稳超 100 亿、甚至可能高达 300 亿美元。</p><cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=515s" target="_blank" rel="noopener noreferrer">P38 · 00:08:35.417–00:09:03.997</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>私营公司的营收与估值均为嘉宾口头估算；Jason 坦言 Scott Wu 的上榜带有一丝对“资本市场正向营销与账面估值游戏”的保留态度。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q2 · Who were the 2026 Breakout Founders—and how do &#x27;zero-to-one&#x27;, revenue, and VC markup lenses diverge?
+Core Answer：Strictly from zero-to-one, Rory picks Instinct&#x27;s Noah Shin ($50M to $10B–$30B); across IPO execution, product grit, and VC markups, Databricks, ElevenLabs, Cognition, Higgsfield, and Kalshi stand out.
+- Instinct proved consumer agent demand—drawing giant copycats while jumping from a $50M valuation to $10B–$30B.
+- Jason splits three games: Databricks&#x27; Ali Ghodsi for public-ready execution, ElevenLabs for outrunning LLM commoditization, and Cognition&#x27;s Scott Wu for turning Windsurf&#x27;s ashes into a $60B VC markup.
+- Harry adds Higgsfield ($1.5B+ revenue, $15B valuation) and Kalshi ($5B+ revenue, $40B+ valuation) pulling decisively ahead of Polymarket.
+“he&#x27;s gone from a 50 million valuation to definitely 10 and possibly 30.” — Rory O&#x27;Driscoll (P38 · 00:08:35.417–00:09:03.997)
+Boundary：Private revenues and valuations are speakers&#x27; verbal estimates; Jason explicitly qualifies Scott Wu&#x27;s nod as winning the &#x27;VC markup game&#x27;.
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=502s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=502s" target="_blank" rel="noopener noreferrer">▶ P37–P55 · 08:22–12:27</a><span class="fp-pill">Breakout Founder</span><span class="fp-pill">Instinct</span><span class="fp-pill">ElevenLabs</span><span class="fp-pill">Kalshi</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Who were the 2026 Breakout Founders—and how do &#x27;zero-to-one&#x27;, revenue, and VC markup lenses diverge?</h3><p class="fp-answer"><strong>Core Answer：</strong>Strictly from zero-to-one, Rory picks Instinct&#x27;s Noah Shin ($50M to $10B–$30B); across IPO execution, product grit, and VC markups, Databricks, ElevenLabs, Cognition, Higgsfield, and Kalshi stand out.</p><ul class="fp-points"><li>Instinct proved consumer agent demand—drawing giant copycats while jumping from a $50M valuation to $10B–$30B.<span class="fp-claim-tag">(C7)</span></li><li>Jason splits three games: Databricks&#x27; Ali Ghodsi for public-ready execution, ElevenLabs for outrunning LLM commoditization, and Cognition&#x27;s Scott Wu for turning Windsurf&#x27;s ashes into a $60B VC markup.<span class="fp-claim-tag">(C8, C9, C10)</span></li><li>Harry adds Higgsfield ($1.5B+ revenue, $15B valuation) and Kalshi ($5B+ revenue, $40B+ valuation) pulling decisively ahead of Polymarket.<span class="fp-claim-tag">(C11, C12)</span></li></ul><blockquote class="fp-quote">“he&#x27;s gone from a 50 million valuation to definitely 10 and possibly 30.”<cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=515s" target="_blank" rel="noopener noreferrer">P38 · 00:08:35.417–00:09:03.997</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Private revenues and valuations are speakers&#x27; verbal estimates; Jason explicitly qualifies Scott Wu&#x27;s nod as winning the &#x27;VC markup game&#x27;.</p></article></div><div class="fp-pair" id="q-3"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q3 · 谁拿下了 2026 年度逆袭奖？Perplexity、Snowflake、Plaid 与 OpenRouter 如何绝地翻身？
+核心回应：Perplexity 在 9 个月前还被创业社区票选为“最可能崩盘的公司”，却凭转向企业市场冲到 10 亿美元营收；此外 Snowflake、Plaid、从 Web3 转型卖给 Stripe 的 OpenRouter 以及借势安全浪潮的 Okta 均上演逆转。
+- 消费搜索切入点迅速被大厂复制后，Perplexity 靠持续抢先迭代并切入企业端做到 10 亿美元营收、以 350 亿美元估值融资。
+- Snowflake 在 80 亿美元体量上增速从 29% 反弹至 45%，打破“被 Databricks 消灭”的叙事；Plaid 则借助成为 AI Agent 金融接口重启 150 亿美元 IPO 计划。
+- OpenSea 创始人 Alex Atallah 用两年把 OpenRouter 从 Web3 残骸做成爆款并卖给 Stripe，获全场公认；Okta 虽涨至 400 亿美元市值，但 Jason 提醒安全赛道存在整体借风口成分。
+“they had a vote which was company that&#x27;s most likely to go bust or be a flameout and it was voted to be Perplexity.” — Harry Stebbings (P64 · 00:13:40.359–00:13:50.639)
+结论边界：Harry 明确披露自己为 Perplexity 投资人；Jason 声明自己尚未看过 Plaid 内部财报，判断基于自家 Agent 的实际调用经验。
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=744s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=744s" target="_blank" rel="noopener noreferrer">▶ P56–P103 · 12:24–19:15</a><span class="fp-pill">年度逆袭</span><span class="fp-pill">Perplexity</span><span class="fp-pill">Snowflake</span><span class="fp-pill">OpenRouter</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">谁拿下了 2026 年度逆袭奖？<span class="fp-followup">Perplexity、Snowflake、Plaid 与 OpenRouter 如何绝地翻身？</span></h3><p class="fp-answer"><strong>核心回应：</strong>Perplexity 在 9 个月前还被创业社区票选为“最可能崩盘的公司”，却凭转向企业市场冲到 10 亿美元营收；此外 Snowflake、Plaid、从 Web3 转型卖给 Stripe 的 OpenRouter 以及借势安全浪潮的 Okta 均上演逆转。</p><ul class="fp-points"><li>消费搜索切入点迅速被大厂复制后，Perplexity 靠持续抢先迭代并切入企业端做到 10 亿美元营收、以 350 亿美元估值融资。<span class="fp-claim-tag">(C13, C14, C15)</span></li><li>Snowflake 在 80 亿美元体量上增速从 29% 反弹至 45%，打破“被 Databricks 消灭”的叙事；Plaid 则借助成为 AI Agent 金融接口重启 150 亿美元 IPO 计划。<span class="fp-claim-tag">(C16, C17)</span></li><li>OpenSea 创始人 Alex Atallah 用两年把 OpenRouter 从 Web3 残骸做成爆款并卖给 Stripe，获全场公认；Okta 虽涨至 400 亿美元市值，但 Jason 提醒安全赛道存在整体借风口成分。<span class="fp-claim-tag">(C18, C19)</span></li></ul><blockquote class="fp-quote">“they had a vote which was company that&#x27;s most likely to go bust or be a flameout and it was voted to be Perplexity.”<p class="fp-quote-trans">他们投票选最可能倒闭或崩盘的公司，结果 Perplexity 当选了。</p><cite class="fp-quote-cite">— Harry Stebbings (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=820s" target="_blank" rel="noopener noreferrer">P64 · 00:13:40.359–00:13:50.639</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Harry 明确披露自己为 Perplexity 投资人；Jason 声明自己尚未看过 Plaid 内部财报，判断基于自家 Agent 的实际调用经验。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q3 · Who pulled off the 2026 Comeback of the Year—Perplexity, Snowflake, Plaid, or OpenRouter?
+Core Answer：Nine months after being voted most likely to flame out at South Park Commons, Perplexity pivoted to enterprise and hit $1B revenue; Snowflake, Plaid, OpenRouter (sold to Stripe), and Okta also staged major turnarounds.
+- After foundation models copied AI search, Perplexity kept shipping slightly ahead and pivoted to enterprise—reaching $1B revenue and raising at $35B just 9 months after a community &#x27;flameout&#x27; vote.
+- Snowflake re-accelerated from 29% to 45% growth at $8B scale as enterprises adopted multi-data-lake stacks; Plaid revived a $15B IPO path by becoming financial rails for AI agents.
+- OpenSea founder Alex Atallah&#x27;s two-year pivot to OpenRouter and sale to Stripe won unanimous praise; Okta hit $40B cap, though Jason notes security broadly drafted an AI tailwind.
+“they had a vote which was company that&#x27;s most likely to go bust or be a flameout and it was voted to be Perplexity.” — Harry Stebbings (P64 · 00:13:40.359–00:13:50.639)
+Boundary：Harry discloses he is a Perplexity investor; Jason notes he has not seen Plaid&#x27;s internal financials and judges from his own agents&#x27; usage.
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=744s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=744s" target="_blank" rel="noopener noreferrer">▶ P56–P103 · 12:24–19:15</a><span class="fp-pill">Comeback of the Year</span><span class="fp-pill">Perplexity</span><span class="fp-pill">Snowflake</span><span class="fp-pill">OpenRouter</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Who pulled off the 2026 Comeback of the Year—Perplexity, Snowflake, Plaid, or OpenRouter?</h3><p class="fp-answer"><strong>Core Answer：</strong>Nine months after being voted most likely to flame out at South Park Commons, Perplexity pivoted to enterprise and hit $1B revenue; Snowflake, Plaid, OpenRouter (sold to Stripe), and Okta also staged major turnarounds.</p><ul class="fp-points"><li>After foundation models copied AI search, Perplexity kept shipping slightly ahead and pivoted to enterprise—reaching $1B revenue and raising at $35B just 9 months after a community &#x27;flameout&#x27; vote.<span class="fp-claim-tag">(C13, C14, C15)</span></li><li>Snowflake re-accelerated from 29% to 45% growth at $8B scale as enterprises adopted multi-data-lake stacks; Plaid revived a $15B IPO path by becoming financial rails for AI agents.<span class="fp-claim-tag">(C16, C17)</span></li><li>OpenSea founder Alex Atallah&#x27;s two-year pivot to OpenRouter and sale to Stripe won unanimous praise; Okta hit $40B cap, though Jason notes security broadly drafted an AI tailwind.<span class="fp-claim-tag">(C18, C19)</span></li></ul><blockquote class="fp-quote">“they had a vote which was company that&#x27;s most likely to go bust or be a flameout and it was voted to be Perplexity.”<cite class="fp-quote-cite">— Harry Stebbings (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=820s" target="_blank" rel="noopener noreferrer">P64 · 00:13:40.359–00:13:50.639</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Harry discloses he is a Perplexity investor; Jason notes he has not seen Plaid&#x27;s internal financials and judges from his own agents&#x27; usage.</p></article></div><div class="fp-pair" id="q-4"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q4 · 为什么超级创始人都离不开“最佳配角（二号位）”？谁是 2026 最被低估的实干高管？
+核心回应：嘉宾一致认为顶级二号位能替强势创始人扛下运营、对外公关或关键产品落地，点名 Meta 的 Alexandr Wang、SpaceX 的 Gwynne Shotwell、Shopify 的 Harley Finkelstein、Ramp 的 Karim Atiyeh 与 Anduril 的 Brian Schimpf。
+- Alexandr Wang 靠 Muse 替扎克伯格又一轮千亿美元 AI 资本开支交出真实使用场景，区别于当年 VR 的血本无归。
+- Gwynne Shotwell 自 2002 年稳住 SpaceX 每年百发火箭回收与现金流，支撑马斯克横跨航天、星链与 AI 数据中心。
+- Shopify 的 Harley 替铁腕重组的 Tobi 充当亲和门面，Ramp 的 Karim 与 Anduril 的 Brian Schimpf 同样在幕后扛起核心技术与商业运转。
+“she keeps the rockets going up, 100 rockets every year, and they all come back down” — Rory O&#x27;Driscoll (P108 · 00:20:22.203–00:20:42.225)
+结论边界：嘉宾均强调是从外部观察者视角评述这些高管在公司内部承担的职责比例，并非内部一手管理记录。
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1154s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1154s" target="_blank" rel="noopener noreferrer">▶ P104–P132 · 19:14–24:18</a><span class="fp-pill">二号位高管</span><span class="fp-pill">Gwynne Shotwell</span><span class="fp-pill">Harley Finkelstein</span><span class="fp-pill">Alexandr Wang</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么超级创始人都离不开“最佳配角（二号位）”？<span class="fp-followup">谁是 2026 最被低估的实干高管？</span></h3><p class="fp-answer"><strong>核心回应：</strong>嘉宾一致认为顶级二号位能替强势创始人扛下运营、对外公关或关键产品落地，点名 Meta 的 Alexandr Wang、SpaceX 的 Gwynne Shotwell、Shopify 的 Harley Finkelstein、Ramp 的 Karim Atiyeh 与 Anduril 的 Brian Schimpf。</p><ul class="fp-points"><li>Alexandr Wang 靠 Muse 替扎克伯格又一轮千亿美元 AI 资本开支交出真实使用场景，区别于当年 VR 的血本无归。<span class="fp-claim-tag">(C20)</span></li><li>Gwynne Shotwell 自 2002 年稳住 SpaceX 每年百发火箭回收与现金流，支撑马斯克横跨航天、星链与 AI 数据中心。<span class="fp-claim-tag">(C21)</span></li><li>Shopify 的 Harley 替铁腕重组的 Tobi 充当亲和门面，Ramp 的 Karim 与 Anduril 的 Brian Schimpf 同样在幕后扛起核心技术与商业运转。<span class="fp-claim-tag">(C22, C23)</span></li></ul><blockquote class="fp-quote">“she keeps the rockets going up, 100 rockets every year, and they all come back down”<p class="fp-quote-trans">她让每年 100 枚火箭准时升空，又稳稳全部回收落地。</p><cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1222s" target="_blank" rel="noopener noreferrer">P108 · 00:20:22.203–00:20:42.225</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>嘉宾均强调是从外部观察者视角评述这些高管在公司内部承担的职责比例，并非内部一手管理记录。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q4 · Why do mega-founders rely on an elite &#x27;Second Fiddle&#x27;—and who were 2026&#x27;s Best Supporting Actors?
+Core Answer：The trio argues elite No. 2s give mega-founders massive operational and public leverage, naming Meta&#x27;s Alexandr Wang, SpaceX&#x27;s Gwynne Shotwell, Shopify&#x27;s Harley Finkelstein, Ramp&#x27;s Karim Atiyeh, and Anduril&#x27;s Brian Schimpf.
+- Alexandr Wang gave Meta a credible product reason (Muse) for spending another $100B on AI—unlike its earlier $100B VR outlay.
+- Gwynne Shotwell has kept SpaceX executing 100 rocket launches a year and generating cash since 2002 across space, telecom, and AI pivots.
+- Harley Finkelstein provides Shopify&#x27;s friendly public face while Tobi Lütke restructures ruthlessly; Ramp&#x27;s Karim Atiyeh and Anduril&#x27;s Brian Schimpf similarly run core tech and ops out of the spotlight.
+“she keeps the rockets going up, 100 rockets every year, and they all come back down” — Rory O&#x27;Driscoll (P108 · 00:20:22.203–00:20:42.225)
+Boundary：Speakers explicitly note they are outside observers estimating internal division of labor rather than citing internal governance records.
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1154s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1154s" target="_blank" rel="noopener noreferrer">▶ P104–P132 · 19:14–24:18</a><span class="fp-pill">Second Fiddle</span><span class="fp-pill">Gwynne Shotwell</span><span class="fp-pill">Harley Finkelstein</span><span class="fp-pill">Alexandr Wang</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why do mega-founders rely on an elite &#x27;Second Fiddle&#x27;—and who were 2026&#x27;s Best Supporting Actors?</h3><p class="fp-answer"><strong>Core Answer：</strong>The trio argues elite No. 2s give mega-founders massive operational and public leverage, naming Meta&#x27;s Alexandr Wang, SpaceX&#x27;s Gwynne Shotwell, Shopify&#x27;s Harley Finkelstein, Ramp&#x27;s Karim Atiyeh, and Anduril&#x27;s Brian Schimpf.</p><ul class="fp-points"><li>Alexandr Wang gave Meta a credible product reason (Muse) for spending another $100B on AI—unlike its earlier $100B VR outlay.<span class="fp-claim-tag">(C20)</span></li><li>Gwynne Shotwell has kept SpaceX executing 100 rocket launches a year and generating cash since 2002 across space, telecom, and AI pivots.<span class="fp-claim-tag">(C21)</span></li><li>Harley Finkelstein provides Shopify&#x27;s friendly public face while Tobi Lütke restructures ruthlessly; Ramp&#x27;s Karim Atiyeh and Anduril&#x27;s Brian Schimpf similarly run core tech and ops out of the spotlight.<span class="fp-claim-tag">(C22, C23)</span></li></ul><blockquote class="fp-quote">“she keeps the rockets going up, 100 rockets every year, and they all come back down”<cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1222s" target="_blank" rel="noopener noreferrer">P108 · 00:20:22.203–00:20:42.225</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Speakers explicitly note they are outside observers estimating internal division of labor rather than citing internal governance records.</p></article></div><div class="fp-pair" id="q-5"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q5 · 谁是 2026 年度投资人？从“温柔拿份额”到“危机抄底”与“局外人优势”，哪种打法最致命？
+核心回应：Rory 指出 2026 年被验证的最佳押注集中在 Anthropic 与 SpaceX 两家 2 万亿美元巨头，Spark Capital、Ashton Kutcher、AWS、Ken Griffin、Lightspeed 与 Anjney Midha 分别代表了提前重仓、长期铺垫、资本掠食与局外人洞察四种路径。
+- Spark Capital 在 2023 年低谷期就用成长期基金领投尚无营收的 Anthropic 4 亿美元 C 轮（单笔 7,500 万美元），展现出对范式转移的清晰主动判断。
+- Ashton Kutcher 靠长期积累以 3,500 万美元挤进 Anthropic B 轮实现 25 倍+ 基金回报；与之对照，AWS（拿到 12%–20% 权益）和趁 Leopold 爆仓抄底的 Ken Griffin 则是抓住稀缺时机出手的强硬资本。
+- Lightspeed 敢在 600 亿美元估值下重注 10 亿美元；而 Anjney Midha 的核心壁垒在于“局外人视角”——当传统 VC 看不懂算力逻辑时，他拉来 Jane Street 等纽约对冲基金投进 Anthropic 种子轮。
+“Your edge turned out to be you&#x27;re an outsider, right?” — Rory O&#x27;Driscoll (P182 · 00:32:46.393–00:33:07.713)
+结论边界：Rory 强调只能回溯评价“在 2026 年被证明成功的过往押注”，而非预测 2026 年当年新出手交易的最终回报；提及的具体基金倍数与持股比例均为嘉宾口头估测。
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1456s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--medium">中潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1456s" target="_blank" rel="noopener noreferrer">▶ P133–P186 · 24:16–33:42</a><span class="fp-pill">年度投资人</span><span class="fp-pill">Anthropic</span><span class="fp-pill">Spark Capital</span><span class="fp-pill">局外人优势</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">谁是 2026 年度投资人？<span class="fp-followup">从“温柔拿份额”到“危机抄底”与“局外人优势”，哪种打法最致命？</span></h3><p class="fp-answer"><strong>核心回应：</strong>Rory 指出 2026 年被验证的最佳押注集中在 Anthropic 与 SpaceX 两家 2 万亿美元巨头，Spark Capital、Ashton Kutcher、AWS、Ken Griffin、Lightspeed 与 Anjney Midha 分别代表了提前重仓、长期铺垫、资本掠食与局外人洞察四种路径。</p><ul class="fp-points"><li>Spark Capital 在 2023 年低谷期就用成长期基金领投尚无营收的 Anthropic 4 亿美元 C 轮（单笔 7,500 万美元），展现出对范式转移的清晰主动判断。<span class="fp-claim-tag">(C24)</span></li><li>Ashton Kutcher 靠长期积累以 3,500 万美元挤进 Anthropic B 轮实现 25 倍+ 基金回报；与之对照，AWS（拿到 12%–20% 权益）和趁 Leopold 爆仓抄底的 Ken Griffin 则是抓住稀缺时机出手的强硬资本。<span class="fp-claim-tag">(C25)</span></li><li>Lightspeed 敢在 600 亿美元估值下重注 10 亿美元；而 Anjney Midha 的核心壁垒在于“局外人视角”——当传统 VC 看不懂算力逻辑时，他拉来 Jane Street 等纽约对冲基金投进 Anthropic 种子轮。<span class="fp-claim-tag">(C26, C27)</span></li></ul><blockquote class="fp-quote">“Your edge turned out to be you&#x27;re an outsider, right?”<p class="fp-quote-trans">事实证明，你的真正优势恰恰在于你是个局外人。</p><cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1966s" target="_blank" rel="noopener noreferrer">P182 · 00:32:46.393–00:33:07.713</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Rory 强调只能回溯评价“在 2026 年被证明成功的过往押注”，而非预测 2026 年当年新出手交易的最终回报；提及的具体基金倍数与持股比例均为嘉宾口头估测。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q5 · Who wins 2026 Investor of the Year—and what separates intentional conviction, crisis opportunism, and outsider edge?
+Core Answer：With 2026&#x27;s biggest proof points being $2T outcomes Anthropic and SpaceX, the trio highlights Spark Capital&#x27;s pre-revenue Series C lead, Ashton Kutcher&#x27;s relationship edge, AWS and Ken Griffin&#x27;s tough capital plays, Lightspeed&#x27;s $1B scale check, and Anjney Midha&#x27;s outsider advantage.
+- Spark Capital wrote a bold $75M growth check leading Anthropic&#x27;s $400M pre-revenue Series C in 2023 based on an explicit paradigm-shift thesis.
+- Ashton Kutcher won a $35M Anthropic Series B allocation through patient relationship building (25x+ fund), whereas AWS (12%–20% stake) and Ken Griffin (pouncing on Leopold&#x27;s fund blowup) capitalized ruthlessly on leverage.
+- Lightspeed&#x27;s Ravi Mhatre wrote a $1B check at $60B; Anjney Midha&#x27;s edge was being an outsider who pitched compute economics to New York hedge funds like Jane Street when traditional VCs missed Anthropic&#x27;s seed.
+“Your edge turned out to be you&#x27;re an outsider, right?” — Rory O&#x27;Driscoll (P182 · 00:32:46.393–00:33:07.713)
+Boundary：Rory stresses these awards judge past bets proven out in 2026 rather than new 2026 investments; cited fund multiples and equity stakes are speakers&#x27; estimates.
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1456s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1456s" target="_blank" rel="noopener noreferrer">▶ P133–P186 · 24:16–33:42</a><span class="fp-pill">Investor of the Year</span><span class="fp-pill">Anthropic</span><span class="fp-pill">Spark Capital</span><span class="fp-pill">Outsider Edge</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Who wins 2026 Investor of the Year—and what separates intentional conviction, crisis opportunism, and outsider edge?</h3><p class="fp-answer"><strong>Core Answer：</strong>With 2026&#x27;s biggest proof points being $2T outcomes Anthropic and SpaceX, the trio highlights Spark Capital&#x27;s pre-revenue Series C lead, Ashton Kutcher&#x27;s relationship edge, AWS and Ken Griffin&#x27;s tough capital plays, Lightspeed&#x27;s $1B scale check, and Anjney Midha&#x27;s outsider advantage.</p><ul class="fp-points"><li>Spark Capital wrote a bold $75M growth check leading Anthropic&#x27;s $400M pre-revenue Series C in 2023 based on an explicit paradigm-shift thesis.<span class="fp-claim-tag">(C24)</span></li><li>Ashton Kutcher won a $35M Anthropic Series B allocation through patient relationship building (25x+ fund), whereas AWS (12%–20% stake) and Ken Griffin (pouncing on Leopold&#x27;s fund blowup) capitalized ruthlessly on leverage.<span class="fp-claim-tag">(C25)</span></li><li>Lightspeed&#x27;s Ravi Mhatre wrote a $1B check at $60B; Anjney Midha&#x27;s edge was being an outsider who pitched compute economics to New York hedge funds like Jane Street when traditional VCs missed Anthropic&#x27;s seed.<span class="fp-claim-tag">(C26, C27)</span></li></ul><blockquote class="fp-quote">“Your edge turned out to be you&#x27;re an outsider, right?”<cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1966s" target="_blank" rel="noopener noreferrer">P182 · 00:32:46.393–00:33:07.713</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Rory stresses these awards judge past bets proven out in 2026 rather than new 2026 investments; cited fund multiples and equity stakes are speakers&#x27; estimates.</p></article></div><div class="fp-pair" id="q-6"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q6 · 年度新锐投资人凭什么突围？老牌 VC 如何识别 25 岁的顶级原始人才？
+核心回应：Jason 提名与年轻辍学创始人建立真诚友谊的 Josh Browder，Harry 补充投中 Instinct 与 Applied Compute 的 Nova Holdings；Rory 点破本质：五六十岁投资人很难亲自识别 25 岁天才，但 25 岁的同龄人彼此最清楚谁最强。
+- Josh Browder 身为 Thiel Fellow，靠真正与年轻创始人交朋友（而非功利跑派对）拿下 Owner 早期份额并赢得基金超募。
+- 在毕业生与辍学创业者主导的浪潮里，掌控高密度年轻同龄人社区（Thiel 生态、Ali Partovi、Nova Holdings 等）能提供巨大识人杠杆。
+“all the 25 year olds know which of them is the best.” — Rory O&#x27;Driscoll (P196 · 00:36:07.614–00:36:21.054)
+结论边界：这一识人杠杆主要针对极早期年轻/高校/辍学创业者群体，未必等同于成长期财务尽调或大企业 CEO 评估逻辑。
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2020s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--medium">中潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2020s" target="_blank" rel="noopener noreferrer">▶ P187–P202 · 33:40–37:26</a><span class="fp-pill">新锐投资人</span><span class="fp-pill">Thiel Fellowship</span><span class="fp-pill">人才网络</span><span class="fp-pill">早期 VC</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">年度新锐投资人凭什么突围？<span class="fp-followup">老牌 VC 如何识别 25 岁的顶级原始人才？</span></h3><p class="fp-answer"><strong>核心回应：</strong>Jason 提名与年轻辍学创始人建立真诚友谊的 Josh Browder，Harry 补充投中 Instinct 与 Applied Compute 的 Nova Holdings；Rory 点破本质：五六十岁投资人很难亲自识别 25 岁天才，但 25 岁的同龄人彼此最清楚谁最强。</p><ul class="fp-points"><li>Josh Browder 身为 Thiel Fellow，靠真正与年轻创始人交朋友（而非功利跑派对）拿下 Owner 早期份额并赢得基金超募。<span class="fp-claim-tag">(C28)</span></li><li>在毕业生与辍学创业者主导的浪潮里，掌控高密度年轻同龄人社区（Thiel 生态、Ali Partovi、Nova Holdings 等）能提供巨大识人杠杆。<span class="fp-claim-tag">(C29)</span></li></ul><blockquote class="fp-quote">“all the 25 year olds know which of them is the best.”<p class="fp-quote-trans">所有 25 岁的年轻人都清楚彼此之中谁是最强的。</p><cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2167s" target="_blank" rel="noopener noreferrer">P196 · 00:36:07.614–00:36:21.054</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>这一识人杠杆主要针对极早期年轻/高校/辍学创业者群体，未必等同于成长期财务尽调或大企业 CEO 评估逻辑。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q6 · What gives emerging investors like Josh Browder and Nova Holdings an edge in spotting 25-year-old talent?
+Core Answer：Jason picks Thiel Fellow Josh Browder for authentic friendships with young founders, while Harry adds Nova Holdings (Instinct, Applied Compute); Rory explains why community networks beat solo judgment—25-year-olds always know which peer is the best.
+- As a Thiel Fellow himself, Josh Browder builds genuine friendships with young dropout founders rather than transactional party networking, winning early deals like Owner.
+- Rory notes 50–60+ VCs struggle to distinguish two 25-year-olds directly, so community networks (Thiel Fellowship, Nova Holdings, Factorial) yield superior peer-validated signal.
+“all the 25 year olds know which of them is the best.” — Rory O&#x27;Driscoll (P196 · 00:36:07.614–00:36:21.054)
+Boundary：This peer-signal advantage applies primarily to very early-stage young founders and does not replace late-stage diligence.
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2020s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2020s" target="_blank" rel="noopener noreferrer">▶ P187–P202 · 33:40–37:26</a><span class="fp-pill">Emerging Investors</span><span class="fp-pill">Thiel Fellowship</span><span class="fp-pill">Talent Networks</span><span class="fp-pill">Early-Stage VC</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What gives emerging investors like Josh Browder and Nova Holdings an edge in spotting 25-year-old talent?</h3><p class="fp-answer"><strong>Core Answer：</strong>Jason picks Thiel Fellow Josh Browder for authentic friendships with young founders, while Harry adds Nova Holdings (Instinct, Applied Compute); Rory explains why community networks beat solo judgment—25-year-olds always know which peer is the best.</p><ul class="fp-points"><li>As a Thiel Fellow himself, Josh Browder builds genuine friendships with young dropout founders rather than transactional party networking, winning early deals like Owner.<span class="fp-claim-tag">(C28)</span></li><li>Rory notes 50–60+ VCs struggle to distinguish two 25-year-olds directly, so community networks (Thiel Fellowship, Nova Holdings, Factorial) yield superior peer-validated signal.<span class="fp-claim-tag">(C29)</span></li></ul><blockquote class="fp-quote">“all the 25 year olds know which of them is the best.”<cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2167s" target="_blank" rel="noopener noreferrer">P196 · 00:36:07.614–00:36:21.054</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>This peer-signal advantage applies primarily to very early-stage young founders and does not replace late-stage diligence.</p></article></div><div class="fp-pair" id="q-7"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q7 · 年度产品花落谁家？为什么 Jason 花 1,600 小时自建 AI 销售反倒揭穿了“Vibe Coding 谎言”？
+核心回应：Jason 选出 Meta Muse、Waymo 与自研 AI 营收副总裁 `10k`，Rory 选把消费 AI 从聊天推向 Agent 范式的 OpenClaw，Harry 选 Instinct；更重要的是，`10k` 耗费 1,600 小时（折合 32 万美元成本）证明企业绝不会大规模 Vibe Code 替代采购专业软件。
+- Meta Muse 几乎免费兑现了 OpenClaw 的设想并让 Jason 全天候使用；Waymo 则让他彻底卖掉所有私家车，改变生活质量不亚于 Agent。
+- Jason 团队自建的 AI 营收副总裁 `10k` 每天自主开发客户并几乎独立签下 7.5 万美元赞助单，帮 3 人团队撬动 2,000 万美元营收，但前后投入了 1,600 小时（主要是训练迭代）。
+- Rory 算账指出：顶尖开发者花 1,600 小时至少值 32 万美元，普通企业根本不划算自己 Vibe Code——若有厂商卖 15 万美元加 Token 抽成就是极佳的新一代软件生意。
+- OpenClaw 虽被 OpenAI 吸收后淡出，但完成了从“聊天框”到“常驻 Agent”的范式切换；Harry 调侃 Siri 倒退后，将认真一票投给了重塑 WhatsApp 体验的 Instinct。
+“the 1,600 hour thing kind of which gets to the to the vibe coding lie.” — Rory O&#x27;Driscoll (P229 · 00:41:44.558–00:42:02.135)
+结论边界：32 万美元估算基于“顶尖程序员 200 美元/小时 × 1,600 小时”的口头测算；Jason 同时承认目前市面上 B2B AI 产品普遍缺乏野心，短期内他才被迫自建。
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2244s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2244s" target="_blank" rel="noopener noreferrer">▶ P203–P252 · 37:24–45:38</a><span class="fp-pill">年度产品</span><span class="fp-pill">Vibe Coding</span><span class="fp-pill">AI Agent</span><span class="fp-pill">Meta Muse</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">年度产品花落谁家？<span class="fp-followup">为什么 Jason 花 1,600 小时自建 AI 销售反倒揭穿了“Vibe Coding 谎言”？</span></h3><p class="fp-answer"><strong>核心回应：</strong>Jason 选出 Meta Muse、Waymo 与自研 AI 营收副总裁 `10k`，Rory 选把消费 AI 从聊天推向 Agent 范式的 OpenClaw，Harry 选 Instinct；更重要的是，`10k` 耗费 1,600 小时（折合 32 万美元成本）证明企业绝不会大规模 Vibe Code 替代采购专业软件。</p><ul class="fp-points"><li>Meta Muse 几乎免费兑现了 OpenClaw 的设想并让 Jason 全天候使用；Waymo 则让他彻底卖掉所有私家车，改变生活质量不亚于 Agent。<span class="fp-claim-tag">(C30)</span></li><li>Jason 团队自建的 AI 营收副总裁 `10k` 每天自主开发客户并几乎独立签下 7.5 万美元赞助单，帮 3 人团队撬动 2,000 万美元营收，但前后投入了 1,600 小时（主要是训练迭代）。<span class="fp-claim-tag">(C31)</span></li><li>Rory 算账指出：顶尖开发者花 1,600 小时至少值 32 万美元，普通企业根本不划算自己 Vibe Code——若有厂商卖 15 万美元加 Token 抽成就是极佳的新一代软件生意。<span class="fp-claim-tag">(C32)</span></li><li>OpenClaw 虽被 OpenAI 吸收后淡出，但完成了从“聊天框”到“常驻 Agent”的范式切换；Harry 调侃 Siri 倒退后，将认真一票投给了重塑 WhatsApp 体验的 Instinct。<span class="fp-claim-tag">(C33)</span></li></ul><blockquote class="fp-quote">“the 1,600 hour thing kind of which gets to the to the vibe coding lie.”<p class="fp-quote-trans">这 1,600 小时恰恰戳穿了所谓 Vibe Coding 的谎言。</p><cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2504s" target="_blank" rel="noopener noreferrer">P229 · 00:41:44.558–00:42:02.135</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>32 万美元估算基于“顶尖程序员 200 美元/小时 × 1,600 小时”的口头测算；Jason 同时承认目前市面上 B2B AI 产品普遍缺乏野心，短期内他才被迫自建。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q7 · What won 2026 Product of the Year—and why does Jason&#x27;s 1,600-hour AI sales agent expose the &#x27;Vibe Coding Lie&#x27;?
+Core Answer：Jason picks Meta Muse, Waymo, and his in-house AI VP of Revenue (10k); Rory picks OpenClaw for shifting AI from chat to agents; Harry picks Instinct. Crucially, spending 1,600 hours ($320K) to train 10k debunks the &#x27;vibe coding kills SaaS&#x27; narrative.
+- Meta Muse made OpenClaw&#x27;s vision essentially free and became Jason&#x27;s all-day app, while Waymo led him to sell all of his cars.
+- Jason&#x27;s internal AI VP of Revenue (10k) prospects, builds decks, and closed a $75K sponsorship mostly autonomously—helping three humans drive $20M revenue, yet requiring 1,600 hours of training and iteration.
+- Rory calculates 1,600 hours of top-decile engineering costs ~$320K, exposing the &#x27;vibe coding lie&#x27;: normal companies won&#x27;t DIY this if a vendor can sell it for $150K–$200K plus token margin.
+- Rory picks OpenClaw for decisively shifting consumers from chat to agents; Harry jokes about Siri regressing before choosing Instinct for transforming his WhatsApp workflow.
+“the 1,600 hour thing kind of which gets to the to the vibe coding lie.” — Rory O&#x27;Driscoll (P229 · 00:41:44.558–00:42:02.135)
+Boundary：The $320K cost estimate is Rory&#x27;s back-of-the-envelope calculation ($200/hr × 1,600 hrs); Jason notes he only built in-house because current B2B AI vendors aren&#x27;t ambitious enough yet.
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2244s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2244s" target="_blank" rel="noopener noreferrer">▶ P203–P252 · 37:24–45:38</a><span class="fp-pill">Product of the Year</span><span class="fp-pill">Vibe Coding</span><span class="fp-pill">AI Agents</span><span class="fp-pill">Meta Muse</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What won 2026 Product of the Year—and why does Jason&#x27;s 1,600-hour AI sales agent expose the &#x27;Vibe Coding Lie&#x27;?</h3><p class="fp-answer"><strong>Core Answer：</strong>Jason picks Meta Muse, Waymo, and his in-house AI VP of Revenue (10k); Rory picks OpenClaw for shifting AI from chat to agents; Harry picks Instinct. Crucially, spending 1,600 hours ($320K) to train 10k debunks the &#x27;vibe coding kills SaaS&#x27; narrative.</p><ul class="fp-points"><li>Meta Muse made OpenClaw&#x27;s vision essentially free and became Jason&#x27;s all-day app, while Waymo led him to sell all of his cars.<span class="fp-claim-tag">(C30)</span></li><li>Jason&#x27;s internal AI VP of Revenue (10k) prospects, builds decks, and closed a $75K sponsorship mostly autonomously—helping three humans drive $20M revenue, yet requiring 1,600 hours of training and iteration.<span class="fp-claim-tag">(C31)</span></li><li>Rory calculates 1,600 hours of top-decile engineering costs ~$320K, exposing the &#x27;vibe coding lie&#x27;: normal companies won&#x27;t DIY this if a vendor can sell it for $150K–$200K plus token margin.<span class="fp-claim-tag">(C32)</span></li><li>Rory picks OpenClaw for decisively shifting consumers from chat to agents; Harry jokes about Siri regressing before choosing Instinct for transforming his WhatsApp workflow.<span class="fp-claim-tag">(C33)</span></li></ul><blockquote class="fp-quote">“the 1,600 hour thing kind of which gets to the to the vibe coding lie.”<cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2504s" target="_blank" rel="noopener noreferrer">P229 · 00:41:44.558–00:42:02.135</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>The $320K cost estimate is Rory&#x27;s back-of-the-envelope calculation ($200/hr × 1,600 hrs); Jason notes he only built in-house because current B2B AI vendors aren&#x27;t ambitious enough yet.</p></article></div><div class="fp-pair" id="q-8"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q8 · 2026 年度最大意外是什么？为什么苹果领跑七巨头，而大批传统软件成了“行尸走肉”？
+核心回应：Rory 意外于 AI 狂热之年竟是苹果（+23%）领跑 Mag 7、英伟达腰斩；Jason 则震惊于自主 Agent 仅用数月就跨过“删硬盘”阶段实现多 Agent 协作，同时软件业分化惨烈到连 Adobe 核心创意业务都接近零增长。
+- 美股七巨头中四家跑输标普，业绩表现几乎与 AI 敞口倒挂——Siri 表现不佳的苹果靠稳健现金流与回购以 23% 涨幅位居榜首。
+- 自主 Agent 几个月内从 OpenClaw 删除硬盘、泄露机密的闹剧，进化到 Muse 每天自动跨平台做 QA、提 Bug 并与 10k 握手协作，令 Jason 决定 2027 年不再投资以人为中心的软件。
+- 尽管云软件指数整体上涨掩盖了痛感，但多数上市与未上市传统软件已沦为“行尸走肉”，连 Adobe 明年创意业务增速指引都趋近 0%。
+“Four have underperformed the S&amp;P. Only three have outperformed the S&amp;P, and by far and away the best performer at 23%” — Rory O&#x27;Driscoll (P256 · 00:46:13.681–00:46:47.281)
+结论边界：关于英伟达、苹果涨幅与 Adobe 增长指引的数字均来自嘉宾录制当下的口头表述，并非正式市场数据报表。
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2735s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2735s" target="_blank" rel="noopener noreferrer">▶ P253–P275 · 45:35–50:44</a><span class="fp-pill">年度意外</span><span class="fp-pill">美股七巨头</span><span class="fp-pill">自主 Agent</span><span class="fp-pill">SaaSpocalypse</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">2026 年度最大意外是什么？<span class="fp-followup">为什么苹果领跑七巨头，而大批传统软件成了“行尸走肉”？</span></h3><p class="fp-answer"><strong>核心回应：</strong>Rory 意外于 AI 狂热之年竟是苹果（+23%）领跑 Mag 7、英伟达腰斩；Jason 则震惊于自主 Agent 仅用数月就跨过“删硬盘”阶段实现多 Agent 协作，同时软件业分化惨烈到连 Adobe 核心创意业务都接近零增长。</p><ul class="fp-points"><li>美股七巨头中四家跑输标普，业绩表现几乎与 AI 敞口倒挂——Siri 表现不佳的苹果靠稳健现金流与回购以 23% 涨幅位居榜首。<span class="fp-claim-tag">(C34)</span></li><li>自主 Agent 几个月内从 OpenClaw 删除硬盘、泄露机密的闹剧，进化到 Muse 每天自动跨平台做 QA、提 Bug 并与 10k 握手协作，令 Jason 决定 2027 年不再投资以人为中心的软件。<span class="fp-claim-tag">(C35)</span></li><li>尽管云软件指数整体上涨掩盖了痛感，但多数上市与未上市传统软件已沦为“行尸走肉”，连 Adobe 明年创意业务增速指引都趋近 0%。<span class="fp-claim-tag">(C36)</span></li></ul><blockquote class="fp-quote">“Four have underperformed the S&amp;P. Only three have outperformed the S&amp;P, and by far and away the best performer at 23%”<p class="fp-quote-trans">美股七巨头里四家跑输标普，只有三家跑赢，遥遥领先的第一名涨了 23%（苹果）。</p><cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2773s" target="_blank" rel="noopener noreferrer">P256 · 00:46:13.681–00:46:47.281</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>关于英伟达、苹果涨幅与 Adobe 增长指引的数字均来自嘉宾录制当下的口头表述，并非正式市场数据报表。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q8 · What were 2026&#x27;s biggest surprises—Apple leading Mag 7, fast-maturing autonomous agents, or the SaaSpocalypse?
+Core Answer：Rory is stunned that Apple (+23% YTD) led Mag 7 while Nvidia fell ~50% in peak AI euphoria; Jason is floored by how fast autonomous agents matured beyond early disasters and how severely legacy SaaS bifurcated into &#x27;walking dead&#x27;.
+- Four of Mag 7 trailed the S&amp;P 500 in the year of peak AI hype; Nvidia fell ~50% while cash-printing Apple—Siri and all—led at +23% YTD.
+- Within months of OpenClaw deleting hard drives, Jason&#x27;s Muse agent runs daily cross-platform QA, files bugs, and handshakes with 10k—leading him to swear off human-centric software investments in 2027.
+- Even though cloud indices rallied 20% overall, winners masked widespread decay: Jason sees most legacy software companies as &#x27;walking dead&#x27;, citing Adobe&#x27;s near-0% Creative growth outlook.
+“Four have underperformed the S&amp;P. Only three have outperformed the S&amp;P, and by far and away the best performer at 23%” — Rory O&#x27;Driscoll (P256 · 00:46:13.681–00:46:47.281)
+Boundary：Stock performance figures and Adobe&#x27;s growth guidance reflect speakers&#x27; verbal citations as of recording in late December 2026.
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2735s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2735s" target="_blank" rel="noopener noreferrer">▶ P253–P275 · 45:35–50:44</a><span class="fp-pill">Biggest Surprise</span><span class="fp-pill">Mag 7</span><span class="fp-pill">Autonomous Agents</span><span class="fp-pill">SaaSpocalypse</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">What were 2026&#x27;s biggest surprises—Apple leading Mag 7, fast-maturing autonomous agents, or the SaaSpocalypse?</h3><p class="fp-answer"><strong>Core Answer：</strong>Rory is stunned that Apple (+23% YTD) led Mag 7 while Nvidia fell ~50% in peak AI euphoria; Jason is floored by how fast autonomous agents matured beyond early disasters and how severely legacy SaaS bifurcated into &#x27;walking dead&#x27;.</p><ul class="fp-points"><li>Four of Mag 7 trailed the S&amp;P 500 in the year of peak AI hype; Nvidia fell ~50% while cash-printing Apple—Siri and all—led at +23% YTD.<span class="fp-claim-tag">(C34)</span></li><li>Within months of OpenClaw deleting hard drives, Jason&#x27;s Muse agent runs daily cross-platform QA, files bugs, and handshakes with 10k—leading him to swear off human-centric software investments in 2027.<span class="fp-claim-tag">(C35)</span></li><li>Even though cloud indices rallied 20% overall, winners masked widespread decay: Jason sees most legacy software companies as &#x27;walking dead&#x27;, citing Adobe&#x27;s near-0% Creative growth outlook.<span class="fp-claim-tag">(C36)</span></li></ul><blockquote class="fp-quote">“Four have underperformed the S&amp;P. Only three have outperformed the S&amp;P, and by far and away the best performer at 23%”<cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2773s" target="_blank" rel="noopener noreferrer">P256 · 00:46:13.681–00:46:47.281</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Stock performance figures and Adobe&#x27;s growth guidance reflect speakers&#x27; verbal citations as of recording in late December 2026.</p></article></div><div class="fp-pair" id="q-9"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q9 · 嘉宾们觉得 2026 年“欠谁一个道歉”？为什么 Leopold 的政治预言和扎克伯格买 Scale 都打脸了质疑者？
+核心回应：Rory 认可 Leopold Aschenbrenner 两年前“AI 将成为史上最高度政治化技术”的预言精准命中；Jason 则向 Alexandr Wang 与扎克伯格致歉，坦言当初看似“绝望拼凑湖人老将阵容”的天价 Scale 交易与挖人行动竟然真的跑出了 Muse。
+- 不同于移动与早期互联网，AI 从第一天起就深度卷入芯片出口、英伟达博弈与国会监管，验证了 Leopold 当年被嘲笑的核心判断。
+- 当初 Meta 砸 140–280 亿美元买下 Scale 并网罗 Nat Friedman、Daniel Gross 等大批“大酋长”，被 Jason 视作注定内耗的病急乱投医，结果却真的做出了一流产品 Muse。
+“his basic comment was AI is going to be way more political than any other prior technology.” — Rory O&#x27;Driscoll (P290 · 00:51:58.865–00:52:16.185)
+结论边界：Rory 明确区隔：认可 Leopold 关于“AI 高度政治化”的判断，并不等于认同其基金操作或“AI 国有化”的极端设想。
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=3043s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=3043s" target="_blank" rel="noopener noreferrer">▶ P276–P298 · 50:43–53:56</a><span class="fp-pill">年度道歉</span><span class="fp-pill">AI 政治化</span><span class="fp-pill">Meta Muse</span><span class="fp-pill">Scale AI</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">嘉宾们觉得 2026 年“欠谁一个道歉”？<span class="fp-followup">为什么 Leopold 的政治预言和扎克伯格买 Scale 都打脸了质疑者？</span></h3><p class="fp-answer"><strong>核心回应：</strong>Rory 认可 Leopold Aschenbrenner 两年前“AI 将成为史上最高度政治化技术”的预言精准命中；Jason 则向 Alexandr Wang 与扎克伯格致歉，坦言当初看似“绝望拼凑湖人老将阵容”的天价 Scale 交易与挖人行动竟然真的跑出了 Muse。</p><ul class="fp-points"><li>不同于移动与早期互联网，AI 从第一天起就深度卷入芯片出口、英伟达博弈与国会监管，验证了 Leopold 当年被嘲笑的核心判断。<span class="fp-claim-tag">(C37)</span></li><li>当初 Meta 砸 140–280 亿美元买下 Scale 并网罗 Nat Friedman、Daniel Gross 等大批“大酋长”，被 Jason 视作注定内耗的病急乱投医，结果却真的做出了一流产品 Muse。<span class="fp-claim-tag">(C38)</span></li></ul><blockquote class="fp-quote">“his basic comment was AI is going to be way more political than any other prior technology.”<p class="fp-quote-trans">他的核心观点是：AI 将比人类此前任何一项技术都更具政治性。</p><cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=3118s" target="_blank" rel="noopener noreferrer">P290 · 00:51:58.865–00:52:16.185</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Rory 明确区隔：认可 Leopold 关于“AI 高度政治化”的判断，并不等于认同其基金操作或“AI 国有化”的极端设想。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q9 · Who do the hosts owe an apology to—and why did Leopold&#x27;s AI-politics call and Meta&#x27;s Scale bet prove skeptics wrong?
+Core Answer：Rory credits Leopold Aschenbrenner for calling AI&#x27;s extreme politicization two years early, while Jason apologizes to Alexandr Wang and Mark Zuckerberg after Meta&#x27;s seemingly desperate $14B–$28B Scale deal and all-star hiring spree actually shipped Muse.
+- Unlike mobile or early internet waves, AI became intensely political from day one across chips, Nvidia, and regulation—vindicating Leopold&#x27;s core warning despite his fund&#x27;s losses.
+- Meta&#x27;s $14B–$28B Scale acquisition and hiring of Nat Friedman, Daniel Gross, and dozens of stars looked like a &#x27;too many chiefs&#x27; desperation play—like the late-era Kobe/Shaq Lakers—yet delivered Muse.
+“his basic comment was AI is going to be way more political than any other prior technology.” — Rory O&#x27;Driscoll (P290 · 00:51:58.865–00:52:16.185)
+Boundary：Rory explicitly distinguishes validating Leopold&#x27;s core AI-politicization thesis from endorsing his fund losses or extreme nationalization predictions.
+Source: https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=3043s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=3043s" target="_blank" rel="noopener noreferrer">▶ P276–P298 · 50:43–53:56</a><span class="fp-pill">Apology Award</span><span class="fp-pill">AI Geopolitics</span><span class="fp-pill">Meta Muse</span><span class="fp-pill">Scale AI</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Who do the hosts owe an apology to—and why did Leopold&#x27;s AI-politics call and Meta&#x27;s Scale bet prove skeptics wrong?</h3><p class="fp-answer"><strong>Core Answer：</strong>Rory credits Leopold Aschenbrenner for calling AI&#x27;s extreme politicization two years early, while Jason apologizes to Alexandr Wang and Mark Zuckerberg after Meta&#x27;s seemingly desperate $14B–$28B Scale deal and all-star hiring spree actually shipped Muse.</p><ul class="fp-points"><li>Unlike mobile or early internet waves, AI became intensely political from day one across chips, Nvidia, and regulation—vindicating Leopold&#x27;s core warning despite his fund&#x27;s losses.<span class="fp-claim-tag">(C37)</span></li><li>Meta&#x27;s $14B–$28B Scale acquisition and hiring of Nat Friedman, Daniel Gross, and dozens of stars looked like a &#x27;too many chiefs&#x27; desperation play—like the late-era Kobe/Shaq Lakers—yet delivered Muse.<span class="fp-claim-tag">(C38)</span></li></ul><blockquote class="fp-quote">“his basic comment was AI is going to be way more political than any other prior technology.”<cite class="fp-quote-cite">— Rory O&#x27;Driscoll (<a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=3118s" target="_blank" rel="noopener noreferrer">P290 · 00:51:58.865–00:52:16.185</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Rory explicitly distinguishes validating Leopold&#x27;s core AI-politicization thesis from endorsing his fund losses or extreme nationalization predictions.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair" id="s-1"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="9 个月前被硅谷票选“最可能倒闭”，Perplexity 如何靠企业转型杀回 10 亿美元营收？
+当“大模型+搜索”的先发优势在一年内被巨头抹平，被全行业唱衰的 Perplexity 凭什么逆风翻盘？
+
+【起点】Perplexity 起步时抓住了一个直观痛点——给大模型接上实时搜索就能显著提升结果质量。但在 2025 年底回看，Rory 坦言这只是一个极易被模仿的楔子切入点，几乎所有头部大模型厂商都在一年内补齐了联网搜索功能。
+【阻力】更残酷的是市场情绪的彻底反转：12 个月前外界普遍认为消费端 AI 搜索毫无护城河，连播客圈内都曾略带调侃地看衰；就在 9 个月前，创业者社区 South Park Commons 甚至在内部投票中把 Perplexity 选为“最可能倒闭或崩盘的公司”。
+【冲突】Jason 点出关键现实：若一直困在消费级 AI 搜索这口锅里，它至今也不过只占极小份额，既没有自家基础大模型底座，又面临 OpenAI、Google 正面夹击，按原有剧本走下去几乎注定出局。
+【转折】Perplexity 没有硬扛 C 端红海，而是靠极强敏捷度抢在所有人前面做出稍好一步的新产品形态，并迅速把商业化重心转向企业客户。这让它从一场必输的消费搜索消耗战，切换进了高付费意愿的企业级 AI 工作流赛道。
+【发展】短短 9 个月后，Perplexity 交出让 Rory 震惊的成绩单：年营收冲破 10 亿美元且绝大部分来自企业客户，并以 350 亿美元估值完成新一轮融资（Harry 披露自己为投资人）。真正致命的从不是切入点被抄袭，而是切入点失效后不敢迅速换阵地。
+
+Source: Best Founder, Best Investor, Biggest Comeback &amp; Surprise of the Year | The 2026 Startup Awards (https://www.youtube.com/watch?v=utTTa5vPlrw)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=774s" target="_blank" rel="noopener noreferrer">▶ S1 · 00:12:54.039–00:13:16.799</a><span class="fp-pill">Perplexity</span><span class="fp-pill">年度逆袭</span><span class="fp-pill">企业转型</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">9 个月前被硅谷票选“最可能倒闭”，Perplexity 如何靠企业转型杀回 10 亿美元营收？</h3><p class="fp-core-q">当“大模型+搜索”的先发优势在一年内被巨头抹平，被全行业唱衰的 Perplexity 凭什么逆风翻盘？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> “大模型加搜索”最初只是直观切入点，很快就被巨头复制。</p><p class="fp-preview-row"><strong>阻力</strong> 消费搜索遭围剿，9 个月前被创业社区票选“最可能倒闭”。</p><p class="fp-preview-row"><strong>冲突</strong> 死守 C 端只有极小份额，没有底层模型终将被巨头碾碎。</p><p class="fp-preview-row"><strong>转折</strong> 不恋战旧切口，抢先半步迭产品并果断转向企业市场。</p><p class="fp-preview-row"><strong>发展</strong> 年营收破 10 亿美元且多来自企业端，以 350 亿估值融资。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C13</span><p class="fp-stage-body">Perplexity 起步时抓住了一个直观痛点——给大模型接上实时搜索就能显著提升结果质量。但在 2025 年底回看，Rory 坦言这只是一个极易被模仿的楔子切入点，几乎所有头部大模型厂商都在一年内补齐了联网搜索功能。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C13, C15</span><p class="fp-stage-body">更残酷的是市场情绪的彻底反转：12 个月前外界普遍认为消费端 AI 搜索毫无护城河，连播客圈内都曾略带调侃地看衰；就在 9 个月前，创业者社区 South Park Commons 甚至在内部投票中把 Perplexity 选为“最可能倒闭或崩盘的公司”。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C13, C14</span><p class="fp-stage-body">Jason 点出关键现实：若一直困在消费级 AI 搜索这口锅里，它至今也不过只占极小份额，既没有自家基础大模型底座，又面临 OpenAI、Google 正面夹击，按原有剧本走下去几乎注定出局。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C14</span><p class="fp-stage-body">Perplexity 没有硬扛 C 端红海，而是靠极强敏捷度抢在所有人前面做出稍好一步的新产品形态，并迅速把商业化重心转向企业客户。这让它从一场必输的消费搜索消耗战，切换进了高付费意愿的企业级 AI 工作流赛道。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C14, C15</span><p class="fp-stage-body">短短 9 个月后，Perplexity 交出让 Rory 震惊的成绩单：年营收冲破 10 亿美元且绝大部分来自企业客户，并以 350 亿美元估值完成新一轮融资（Harry 披露自己为投资人）。真正致命的从不是切入点被抄袭，而是切入点失效后不敢迅速换阵地。</p></div></div><details class="fp-sources"><summary>查看原文溯源（3 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C13</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=774s" target="_blank" rel="noopener noreferrer">P59 · 00:12:54.039–00:13:16.799</a> · Rory O&#x27;Driscoll（推断） — “add search and you get a better result. It was a wedge entry point. You know, within a year, all the big LLMs”</li><li><code>C15</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=820s" target="_blank" rel="noopener noreferrer">P64 · 00:13:40.359–00:13:50.639</a> · Harry Stebbings（推断） — “they had a vote which was company that&#x27;s most likely to go bust or be a flameout and it was voted to be Perplexity.”</li><li><code>C14</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=795s" target="_blank" rel="noopener noreferrer">P60 · 00:13:15.359–00:13:31.599</a> · Rory O&#x27;Driscoll（推断） — “I was stunned to see they&#x27;re at a billion and the vast majority of that is enterprise.”</li></ul><div class="fp-provenance">20VC 2026 年度创业奥斯卡：赢家、逆袭者与 AI Agent 分水岭<br>← awards-q03</div></details></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Voted &#x27;Most Likely to Flame Out&#x27; 9 Months Ago—How Perplexity Hit $1B by Pivoting to Enterprise
+After giant LLMs copied its search wedge within a year, how did a written-off Perplexity surge to $1B revenue?
+
+【Start】Perplexity broke out with a straightforward wedge: attach live search to an LLM and get better answers. Looking back, Rory O&#x27;Driscoll notes the problem was how obvious that wedge was—every major foundation-model lab copied it within a year.
+【Obstacle】Twelve months ago, Perplexity&#x27;s consumer business looked cornered, drawing quiet snickering across Silicon Valley. Just nine months before this episode, founders at South Park Commons literally voted Perplexity the company most likely to go bust or flame out.
+【Conflict】Without owning a frontier LLM, sticking solely to consumer search left Perplexity fighting giants for a tiny slice of queries. Holding onto its original wedge would have validated every skeptic.
+【Turn】Rather than staying stuck in that pot, Perplexity stayed agile—repeatedly shipping the next product everyone else would build slightly earlier and slightly better, while steering monetization aggressively into enterprise.
+【Development】Nine months after the flameout vote, Perplexity stunned observers by reaching $1B in revenue, the vast majority from enterprise, while raising at a $35B valuation (Harry discloses he is an investor). A copied wedge isn&#x27;t fatal if a team pivots fast enough to build a real business.
+
+Source: Best Founder, Best Investor, Biggest Comeback &amp; Surprise of the Year | The 2026 Startup Awards (https://www.youtube.com/watch?v=utTTa5vPlrw)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=774s" target="_blank" rel="noopener noreferrer">▶ S1 · 00:12:54.039–00:13:16.799</a><span class="fp-pill">Perplexity</span><span class="fp-pill">Comeback</span><span class="fp-pill">Enterprise Pivot</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Voted &#x27;Most Likely to Flame Out&#x27; 9 Months Ago—How Perplexity Hit $1B by Pivoting to Enterprise</h3><p class="fp-core-q">After giant LLMs copied its search wedge within a year, how did a written-off Perplexity surge to $1B revenue?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Adding search to LLMs was an obvious initial wedge that won fast traction.</p><p class="fp-preview-row"><strong>Obstacle</strong> As giants cloned AI search, insiders openly doubted its survival.</p><p class="fp-preview-row"><strong>Conflict</strong> Staying trapped in consumer AI search meant getting crushed by frontier labs.</p><p class="fp-preview-row"><strong>Turn</strong> Instead of defending the old wedge, it shipped slightly ahead and pivoted enterprise.</p><p class="fp-preview-row"><strong>Development</strong> It hit $1B revenue—mostly enterprise—and raised at a $35B valuation.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C13</span><p class="fp-stage-body">Perplexity broke out with a straightforward wedge: attach live search to an LLM and get better answers. Looking back, Rory O&#x27;Driscoll notes the problem was how obvious that wedge was—every major foundation-model lab copied it within a year.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C13, C15</span><p class="fp-stage-body">Twelve months ago, Perplexity&#x27;s consumer business looked cornered, drawing quiet snickering across Silicon Valley. Just nine months before this episode, founders at South Park Commons literally voted Perplexity the company most likely to go bust or flame out.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C13, C14</span><p class="fp-stage-body">Without owning a frontier LLM, sticking solely to consumer search left Perplexity fighting giants for a tiny slice of queries. Holding onto its original wedge would have validated every skeptic.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C14</span><p class="fp-stage-body">Rather than staying stuck in that pot, Perplexity stayed agile—repeatedly shipping the next product everyone else would build slightly earlier and slightly better, while steering monetization aggressively into enterprise.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C14, C15</span><p class="fp-stage-body">Nine months after the flameout vote, Perplexity stunned observers by reaching $1B in revenue, the vast majority from enterprise, while raising at a $35B valuation (Harry discloses he is an investor). A copied wedge isn&#x27;t fatal if a team pivots fast enough to build a real business.</p></div></div><details class="fp-sources"><summary>Trace evidence (3 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C13</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=774s" target="_blank" rel="noopener noreferrer">P59 · 00:12:54.039–00:13:16.799</a> · Rory O&#x27;Driscoll（推断） — “add search and you get a better result. It was a wedge entry point. You know, within a year, all the big LLMs”</li><li><code>C15</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=820s" target="_blank" rel="noopener noreferrer">P64 · 00:13:40.359–00:13:50.639</a> · Harry Stebbings（推断） — “they had a vote which was company that&#x27;s most likely to go bust or be a flameout and it was voted to be Perplexity.”</li><li><code>C14</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=795s" target="_blank" rel="noopener noreferrer">P60 · 00:13:15.359–00:13:31.599</a> · Rory O&#x27;Driscoll（推断） — “I was stunned to see they&#x27;re at a billion and the vast majority of that is enterprise.”</li></ul><div class="fp-provenance">20VC 2026 年度创业奥斯卡：赢家、逆袭者与 AI Agent 分水岭<br>← awards-q03</div></details></article></div><div class="fp-pair" id="s-2"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="花 1,600 小时造出签下 7.5 万美元大单的 AI 销售，为什么反倒揭穿了“Vibe Coding 谎言”？
+既然连小团队都能自建顶级 AI 营收 Agent，为什么说“企业靠 Vibe Coding 自己写软件取代 SaaS”是个伪命题？
+
+【起点】SaaStr 创始人 Jason Lemkin 把自己团队打造的内部 AI 营收副总裁 10k 评为年度产品：它每天自主做客户开发、外呼和写提案，当天早上几乎独立签下一笔 7.5 万美元赞助单，帮 3 名人类员工撑起 2,000 万美元营收。
+【阻力】Jason 之所以自己动手，是因为环顾市面上几乎所有 B2B AI 软件，除了全天候在用的 Meta Muse 之外，没有一款比得上自建的 10k——他直指多数创业者不是没能力，而是缺乏像 Muse 与 Instinct 那样的产品野心。
+【冲突】可 Jason 随口报出的工时瞬间打破幻想：从开发到海量训练迭代，10k 足足消耗了 1,600 个小时，而且绝大多数时间花在业务调教与持续交互，根本不是几行提示词就能生成的演示玩具。
+【转折】Rory 当场按市场价算账：排名前 10% 的聪明工程师清楚要做什么，干 1,600 小时按每小时 200 美元也要 32 万美元成本。如果有专业厂商能用 15 万—20 万美元交付同类成品再赚 Token 利润，普通企业根本犯不着自己从零造轮子。
+【发展】Jason 坦言自己反倒成了“能买就不自己造”的最佳注脚。Rory 指出，每当 5 个最前沿的实干派因为买不到而咬牙自建工具时，背后往往站着 95 个想买单却没精力造的企业——这正是下一代 B2B Agent 爆发的清晰信号。
+
+Source: Best Founder, Best Investor, Biggest Comeback &amp; Surprise of the Year | The 2026 Startup Awards (https://www.youtube.com/watch?v=utTTa5vPlrw)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2393s" target="_blank" rel="noopener noreferrer">▶ S2 · 00:39:53.397–00:39:57.617</a><span class="fp-pill">Vibe Coding</span><span class="fp-pill">AI Agent</span><span class="fp-pill">B2B 软件</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">花 1,600 小时造出签下 7.5 万美元大单的 AI 销售，为什么反倒揭穿了“Vibe Coding 谎言”？</h3><p class="fp-core-q">既然连小团队都能自建顶级 AI 营收 Agent，为什么说“企业靠 Vibe Coding 自己写软件取代 SaaS”是个伪命题？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 3 人团队自建 AI 营收 Agent，独立签下 7.5 万美元赞助。</p><p class="fp-preview-row"><strong>阻力</strong> 市面上买不到够强的 B2B Agent，团队才被迫亲自动手。</p><p class="fp-preview-row"><strong>冲突</strong> 惊艳效果背后是 1,600 小时打磨，远非动动嘴的氛围编程。</p><p class="fp-preview-row"><strong>转折</strong> Rory 算账：1,600 小时值 32 万美元，普通企业买远比造划算。</p><p class="fp-preview-row"><strong>发展</strong> 5 个先锋被迫自建，恰恰验证背后 95 家企业的软件蓝海。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C31</span><p class="fp-stage-body">SaaStr 创始人 Jason Lemkin 把自己团队打造的内部 AI 营收副总裁 10k 评为年度产品：它每天自主做客户开发、外呼和写提案，当天早上几乎独立签下一笔 7.5 万美元赞助单，帮 3 名人类员工撑起 2,000 万美元营收。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C30, C31</span><p class="fp-stage-body">Jason 之所以自己动手，是因为环顾市面上几乎所有 B2B AI 软件，除了全天候在用的 Meta Muse 之外，没有一款比得上自建的 10k——他直指多数创业者不是没能力，而是缺乏像 Muse 与 Instinct 那样的产品野心。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C31</span><p class="fp-stage-body">可 Jason 随口报出的工时瞬间打破幻想：从开发到海量训练迭代，10k 足足消耗了 1,600 个小时，而且绝大多数时间花在业务调教与持续交互，根本不是几行提示词就能生成的演示玩具。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C32</span><p class="fp-stage-body">Rory 当场按市场价算账：排名前 10% 的聪明工程师清楚要做什么，干 1,600 小时按每小时 200 美元也要 32 万美元成本。如果有专业厂商能用 15 万—20 万美元交付同类成品再赚 Token 利润，普通企业根本犯不着自己从零造轮子。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C31, C32</span><p class="fp-stage-body">Jason 坦言自己反倒成了“能买就不自己造”的最佳注脚。Rory 指出，每当 5 个最前沿的实干派因为买不到而咬牙自建工具时，背后往往站着 95 个想买单却没精力造的企业——这正是下一代 B2B Agent 爆发的清晰信号。</p></div></div><details class="fp-sources"><summary>查看原文溯源（3 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C31</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2393s" target="_blank" rel="noopener noreferrer">P215 · 00:39:53.397–00:39:57.617</a> · Jason Lemkin（推断） — “Closed a $75,000 sponsorship this morning mostly on its own.”</li><li><code>C30</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2288s" target="_blank" rel="noopener noreferrer">P207 · 00:38:08.756–00:38:33.936</a> · Jason Lemkin（推断） — “Muse is the best software I used this year. It is everything that Openclaw envisioned made essentially free.”</li><li><code>C32</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2504s" target="_blank" rel="noopener noreferrer">P229 · 00:41:44.558–00:42:02.135</a> · Rory O&#x27;Driscoll（推断） — “the 1,600 hour thing kind of which gets to the to the vibe coding lie.”</li></ul><div class="fp-provenance">20VC 2026 年度创业奥斯卡：赢家、逆袭者与 AI Agent 分水岭<br>← awards-q07</div></details></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="1,600 Hours to Build an AI Sales Agent That Closed $75K—Why It Exposes the &#x27;Vibe Coding Lie&#x27;
+If a three-person team built an autonomous AI VP of Revenue in-house, why doesn&#x27;t vibe coding kill bought B2B software?
+
+【Start】SaaStr founder Jason Lemkin named his internal AI VP of Revenue, 10k, a Product of the Year. Acting as the team&#x27;s third member, it builds decks, runs outbound prospecting daily, and closed a $75,000 sponsorship mostly on its own—helping three humans drive $20M in revenue.
+【Obstacle】Outside of Meta Muse, which Jason uses all day, he couldn&#x27;t buy any B2B AI tool that matched 10k. He blames current B2B founders less for lacking technical skill than for a &#x27;failure of imagination&#x27; compared to Muse or Instinct.
+【Conflict】Yet the hidden bill shattered the &#x27;vibe code your own CRM&#x27; hype: building and—mostly—training and iterating 10k into reliability took 1,600 hours of focused work, far from a weekend prompt experiment.
+【Turn】Rory O&#x27;Driscoll called it the &#x27;vibe coding lie&#x27;: even at $200/hour for a top-decile builder who already knows what to build, 1,600 hours costs $320K. If a vendor ships a great equivalent for $150K–$200K plus token margin, normal businesses will happily buy rather than DIY.
+【Development】Jason agreed he is the poster child for &#x27;buy, don&#x27;t build.&#x27; As Rory puts it, whenever five advanced builders painstakingly craft an agent they can&#x27;t purchase yet, 95 other companies want to buy it—marking the exact birth of a massive next-gen B2B agent category.
+
+Source: Best Founder, Best Investor, Biggest Comeback &amp; Surprise of the Year | The 2026 Startup Awards (https://www.youtube.com/watch?v=utTTa5vPlrw)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2393s" target="_blank" rel="noopener noreferrer">▶ S2 · 00:39:53.397–00:39:57.617</a><span class="fp-pill">Vibe Coding</span><span class="fp-pill">AI Agents</span><span class="fp-pill">B2B SaaS</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">1,600 Hours to Build an AI Sales Agent That Closed $75K—Why It Exposes the &#x27;Vibe Coding Lie&#x27;</h3><p class="fp-core-q">If a three-person team built an autonomous AI VP of Revenue in-house, why doesn&#x27;t vibe coding kill bought B2B software?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> A three-person team&#x27;s homegrown AI agent closed a $75K deal on its own.</p><p class="fp-preview-row"><strong>Obstacle</strong> Jason only built in-house because off-the-shelf B2B AI tools fell short.</p><p class="fp-preview-row"><strong>Conflict</strong> Getting it production-ready took 1,600 grueling hours of training.</p><p class="fp-preview-row"><strong>Turn</strong> Rory ran the $320K math, showing why buying beats DIY every time.</p><p class="fp-preview-row"><strong>Development</strong> Pioneers building what they can&#x27;t buy signals a huge new software market.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C31</span><p class="fp-stage-body">SaaStr founder Jason Lemkin named his internal AI VP of Revenue, 10k, a Product of the Year. Acting as the team&#x27;s third member, it builds decks, runs outbound prospecting daily, and closed a $75,000 sponsorship mostly on its own—helping three humans drive $20M in revenue.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C30, C31</span><p class="fp-stage-body">Outside of Meta Muse, which Jason uses all day, he couldn&#x27;t buy any B2B AI tool that matched 10k. He blames current B2B founders less for lacking technical skill than for a &#x27;failure of imagination&#x27; compared to Muse or Instinct.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C31</span><p class="fp-stage-body">Yet the hidden bill shattered the &#x27;vibe code your own CRM&#x27; hype: building and—mostly—training and iterating 10k into reliability took 1,600 hours of focused work, far from a weekend prompt experiment.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C32</span><p class="fp-stage-body">Rory O&#x27;Driscoll called it the &#x27;vibe coding lie&#x27;: even at $200/hour for a top-decile builder who already knows what to build, 1,600 hours costs $320K. If a vendor ships a great equivalent for $150K–$200K plus token margin, normal businesses will happily buy rather than DIY.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C31, C32</span><p class="fp-stage-body">Jason agreed he is the poster child for &#x27;buy, don&#x27;t build.&#x27; As Rory puts it, whenever five advanced builders painstakingly craft an agent they can&#x27;t purchase yet, 95 other companies want to buy it—marking the exact birth of a massive next-gen B2B agent category.</p></div></div><details class="fp-sources"><summary>Trace evidence (3 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C31</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2393s" target="_blank" rel="noopener noreferrer">P215 · 00:39:53.397–00:39:57.617</a> · Jason Lemkin（推断） — “Closed a $75,000 sponsorship this morning mostly on its own.”</li><li><code>C30</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2288s" target="_blank" rel="noopener noreferrer">P207 · 00:38:08.756–00:38:33.936</a> · Jason Lemkin（推断） — “Muse is the best software I used this year. It is everything that Openclaw envisioned made essentially free.”</li><li><code>C32</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=2504s" target="_blank" rel="noopener noreferrer">P229 · 00:41:44.558–00:42:02.135</a> · Rory O&#x27;Driscoll（推断） — “the 1,600 hour thing kind of which gets to the to the vibe coding lie.”</li></ul><div class="fp-provenance">20VC 2026 年度创业奥斯卡：赢家、逆袭者与 AI Agent 分水岭<br>← awards-q07</div></details></article></div><div class="fp-pair" id="s-3"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="从 SpaceX 的 Gwynne 到 Meta 的 Alex Wang：超级创始人背后最值钱的“二号位杠杆”
+为什么马斯克、Tobi 与扎克伯格这类极度强势的创始人，最终胜负往往取决于一位顶级二号位？
+
+【起点】在 20VC 年度颁奖的“最佳男配角”与“欠你一个道歉”环节，三位投资人把目光从明星创始人移向了聚光灯外的“二号位”：SpaceX 的 Gwynne Shotwell、Shopify 的 Harley Finkelstein、Anduril 的 Brian Schimpf 以及空降 Meta 的 Alexandr Wang。
+【阻力】SpaceX 在短短几年里从航天跨到星链通信再进军 AI 数据中心；Shopify 经历多次战略重塑、铁腕裁员与管理层换血；Meta 则在 VR 砸掉 1,000 亿美元折戟后，又赌上千亿美元押注 AI，稍有闪失就会重蹈覆辙。
+【冲突】当初扎克伯格花 140–280 亿美元买下 Scale 并网罗 Alexandr Wang、Nat Friedman、Daniel Gross 等大批顶级高管时，Jason 曾断定这像湖人晚年凑满老将巨星一样只会天天内耗，根本吐不出像样的大模型产品。
+【转折】现实却给了质疑者一记响亮耳光：Gwynne 稳住每年百发火箭回收与充沛现金流；Harley 用亲和力替铁腕的 Tobi 稳住资本市场与媒体；Alexandr Wang 则带队跑出了让用户每天沉浸使用的 Muse，替 Meta 的千亿投入交出了真实答卷。
+【发展】Jason 在结尾公开向 Alexandr Wang 与扎克伯格“致歉”，并直言如果 SpaceX 没有 Gwynne 替马斯克扛掉一半重担，整个帝国根本运转不起来。找到能补位且甘当二号位的顶级合伙人，是创始人最高杠杆的护城河。
+
+Source: Best Founder, Best Investor, Biggest Comeback &amp; Surprise of the Year | The 2026 Startup Awards (https://www.youtube.com/watch?v=utTTa5vPlrw)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1180s" target="_blank" rel="noopener noreferrer">▶ S3 · 00:19:40.603–00:20:02.443</a><span class="fp-pill">二号位杠杆</span><span class="fp-pill">SpaceX</span><span class="fp-pill">Shopify</span><span class="fp-pill">Meta Muse</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">从 SpaceX 的 Gwynne 到 Meta 的 Alex Wang：超级创始人背后最值钱的“二号位杠杆”</h3><p class="fp-core-q">为什么马斯克、Tobi 与扎克伯格这类极度强势的创始人，最终胜负往往取决于一位顶级二号位？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 聚光灯总对准明星 CEO，却常忽略身后的关键“二号位”。</p><p class="fp-preview-row"><strong>阻力</strong> 巨头连番跨界与千亿豪赌，单靠创始人自己根本扛不住。</p><p class="fp-preview-row"><strong>冲突</strong> 外界一度嘲讽 Meta 买 Scale 是“大酋长扎堆”的病急乱投医。</p><p class="fp-preview-row"><strong>转折</strong> 强执行二号位补齐短板，把宏大豪赌变成实打实的交付。</p><p class="fp-preview-row"><strong>发展</strong> Jason 公开致歉并感慨：顶级二号位给多少薪水都被低估。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C20, C21, C22, C23</span><p class="fp-stage-body">在 20VC 年度颁奖的“最佳男配角”与“欠你一个道歉”环节，三位投资人把目光从明星创始人移向了聚光灯外的“二号位”：SpaceX 的 Gwynne Shotwell、Shopify 的 Harley Finkelstein、Anduril 的 Brian Schimpf 以及空降 Meta 的 Alexandr Wang。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C20, C21, C22</span><p class="fp-stage-body">SpaceX 在短短几年里从航天跨到星链通信再进军 AI 数据中心；Shopify 经历多次战略重塑、铁腕裁员与管理层换血；Meta 则在 VR 砸掉 1,000 亿美元折戟后，又赌上千亿美元押注 AI，稍有闪失就会重蹈覆辙。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C38</span><p class="fp-stage-body">当初扎克伯格花 140–280 亿美元买下 Scale 并网罗 Alexandr Wang、Nat Friedman、Daniel Gross 等大批顶级高管时，Jason 曾断定这像湖人晚年凑满老将巨星一样只会天天内耗，根本吐不出像样的大模型产品。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C20, C21, C22, C38</span><p class="fp-stage-body">现实却给了质疑者一记响亮耳光：Gwynne 稳住每年百发火箭回收与充沛现金流；Harley 用亲和力替铁腕的 Tobi 稳住资本市场与媒体；Alexandr Wang 则带队跑出了让用户每天沉浸使用的 Muse，替 Meta 的千亿投入交出了真实答卷。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C21, C23, C38</span><p class="fp-stage-body">Jason 在结尾公开向 Alexandr Wang 与扎克伯格“致歉”，并直言如果 SpaceX 没有 Gwynne 替马斯克扛掉一半重担，整个帝国根本运转不起来。找到能补位且甘当二号位的顶级合伙人，是创始人最高杠杆的护城河。</p></div></div><details class="fp-sources"><summary>查看原文溯源（5 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C20</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1180s" target="_blank" rel="noopener noreferrer">P106 · 00:19:40.603–00:20:02.443</a> · Rory O&#x27;Driscoll（推断） — “spent 100 $100 billion, which is kind of sweet.”</li><li><code>C21</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1222s" target="_blank" rel="noopener noreferrer">P108 · 00:20:22.203–00:20:42.225</a> · Rory O&#x27;Driscoll（推断） — “she keeps the rockets going up, 100 rockets every year, and they all come back down”</li><li><code>C22</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1328s" target="_blank" rel="noopener noreferrer">P117 · 00:22:08.425–00:22:33.306</a> · Jason Lemkin（推断） — “Harley is out there as the frontman in many cases all the time, handling the public markets”</li><li><code>C23</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1411s" target="_blank" rel="noopener noreferrer">P128 · 00:23:31.006–00:23:40.886</a> · Harry Stebbings（推断） — “Brian runs the Anduril business and makes sure the dollars come in and the buses go on time.”</li><li><code>C38</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=3158s" target="_blank" rel="noopener noreferrer">P293 · 00:52:38.225–00:53:01.225</a> · Jason Lemkin（推断） — “the husk of scale for 14 or 28 billion depending on how you count”</li></ul><div class="fp-provenance">20VC 2026 年度创业奥斯卡：赢家、逆袭者与 AI Agent 分水岭<br>← awards-q04<br>← awards-q09</div></details></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="The &#x27;Second Fiddle&#x27; Multiplier: How Gwynne Shotwell, Harley Finkelstein, and Alexandr Wang Unlock Mega-Founders
+Why do intense mega-founders like Elon Musk, Tobi Lütke, and Mark Zuckerberg depend so heavily on an elite No. 2?
+
+【Start】During 20VC&#x27;s Best Supporting Actor and Apology Awards, the hosts shifted attention to executives behind the headlines: SpaceX&#x27;s Gwynne Shotwell, Shopify&#x27;s Harley Finkelstein, Anduril&#x27;s Brian Schimpf, and Meta&#x27;s Alexandr Wang.
+【Obstacle】SpaceX morphed from rockets to telecom to AI data centers; Shopify went through brutal layoffs and leadership overhauls under Tobi Lütke; and Meta was committing another $100B to AI after getting almost nothing from its $100B VR bet.
+【Conflict】When Mark Zuckerberg spent $14B–$28B on Scale and recruited Alexandr Wang alongside Nat Friedman, Daniel Gross, and dozens of stars, Jason dismissed it as a desperate superteam—like the late Kobe/Shaq Lakers—that would argue all day and ship nothing.
+【Turn】Results flipped the narrative: Shotwell keeps 100 rockets launching and landing cleanly each year; Finkelstein serves as Shopify&#x27;s warm public frontman while Lütke restructures; and Alexandr Wang shipped Muse, giving Meta&#x27;s $100B AI spend a real product reason to exist.
+【Development】Jason apologized for doubting Meta&#x27;s Scale bet and noted that whatever Shotwell earns, she is underpaid for taking half the load off Musk&#x27;s empire. Finding a world-class operator willing to play second fiddle remains one of tech&#x27;s highest-leverage advantages.
+
+Source: Best Founder, Best Investor, Biggest Comeback &amp; Surprise of the Year | The 2026 Startup Awards (https://www.youtube.com/watch?v=utTTa5vPlrw)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1180s" target="_blank" rel="noopener noreferrer">▶ S3 · 00:19:40.603–00:20:02.443</a><span class="fp-pill">Second Fiddle</span><span class="fp-pill">SpaceX</span><span class="fp-pill">Shopify</span><span class="fp-pill">Meta Muse</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">The &#x27;Second Fiddle&#x27; Multiplier: How Gwynne Shotwell, Harley Finkelstein, and Alexandr Wang Unlock Mega-Founders</h3><p class="fp-core-q">Why do intense mega-founders like Elon Musk, Tobi Lütke, and Mark Zuckerberg depend so heavily on an elite No. 2?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Spotlights chase celebrity CEOs, yet empires often hinge on the No. 2.</p><p class="fp-preview-row"><strong>Obstacle</strong> Relentless pivots and $100B bets overwhelm any solo founder.</p><p class="fp-preview-row"><strong>Conflict</strong> Skeptics mocked Meta&#x27;s Scale deal as a &#x27;too many chiefs&#x27; desperation play.</p><p class="fp-preview-row"><strong>Turn</strong> Elite No. 2s absorb operational weight and turn wild bets into execution.</p><p class="fp-preview-row"><strong>Development</strong> Jason offered an apology—arguing great No. 2s are always underpaid.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C20, C21, C22, C23</span><p class="fp-stage-body">During 20VC&#x27;s Best Supporting Actor and Apology Awards, the hosts shifted attention to executives behind the headlines: SpaceX&#x27;s Gwynne Shotwell, Shopify&#x27;s Harley Finkelstein, Anduril&#x27;s Brian Schimpf, and Meta&#x27;s Alexandr Wang.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C20, C21, C22</span><p class="fp-stage-body">SpaceX morphed from rockets to telecom to AI data centers; Shopify went through brutal layoffs and leadership overhauls under Tobi Lütke; and Meta was committing another $100B to AI after getting almost nothing from its $100B VR bet.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C38</span><p class="fp-stage-body">When Mark Zuckerberg spent $14B–$28B on Scale and recruited Alexandr Wang alongside Nat Friedman, Daniel Gross, and dozens of stars, Jason dismissed it as a desperate superteam—like the late Kobe/Shaq Lakers—that would argue all day and ship nothing.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C20, C21, C22, C38</span><p class="fp-stage-body">Results flipped the narrative: Shotwell keeps 100 rockets launching and landing cleanly each year; Finkelstein serves as Shopify&#x27;s warm public frontman while Lütke restructures; and Alexandr Wang shipped Muse, giving Meta&#x27;s $100B AI spend a real product reason to exist.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C21, C23, C38</span><p class="fp-stage-body">Jason apologized for doubting Meta&#x27;s Scale bet and noted that whatever Shotwell earns, she is underpaid for taking half the load off Musk&#x27;s empire. Finding a world-class operator willing to play second fiddle remains one of tech&#x27;s highest-leverage advantages.</p></div></div><details class="fp-sources"><summary>Trace evidence (5 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C20</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1180s" target="_blank" rel="noopener noreferrer">P106 · 00:19:40.603–00:20:02.443</a> · Rory O&#x27;Driscoll（推断） — “spent 100 $100 billion, which is kind of sweet.”</li><li><code>C21</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1222s" target="_blank" rel="noopener noreferrer">P108 · 00:20:22.203–00:20:42.225</a> · Rory O&#x27;Driscoll（推断） — “she keeps the rockets going up, 100 rockets every year, and they all come back down”</li><li><code>C22</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1328s" target="_blank" rel="noopener noreferrer">P117 · 00:22:08.425–00:22:33.306</a> · Jason Lemkin（推断） — “Harley is out there as the frontman in many cases all the time, handling the public markets”</li><li><code>C23</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=1411s" target="_blank" rel="noopener noreferrer">P128 · 00:23:31.006–00:23:40.886</a> · Harry Stebbings（推断） — “Brian runs the Anduril business and makes sure the dollars come in and the buses go on time.”</li><li><code>C38</code> · <a href="https://www.youtube.com/watch?v=utTTa5vPlrw&amp;t=3158s" target="_blank" rel="noopener noreferrer">P293 · 00:52:38.225–00:53:01.225</a> · Jason Lemkin（推断） — “the husk of scale for 14 or 28 billion depending on how you count”</li></ul><div class="fp-provenance">20VC 2026 年度创业奥斯卡：赢家、逆袭者与 AI Agent 分水岭<br>← awards-q04<br>← awards-q09</div></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const modeKey = "follow-podcast.mode.v1";
+
+      // Expand evidence drawers when printing without changing the on-screen state.
+      let closedDrawers = [];
+      window.addEventListener("beforeprint", () => {
+        for (const el of document.querySelectorAll(".fp-sources:not([open])")) {
+          closedDrawers.push(el);
+          el.open = true;
+        }
+      });
+      window.addEventListener("afterprint", () => {
+        for (const el of closedDrawers) el.open = false;
+        closedDrawers = [];
+      });
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      // Symmetric Light/Dark toggle: Light shows "🌙 深色", Dark shows "☀️ 浅色".
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      function syncThemeBtn(mode) {
+        if (!themeBtn) return;
+        const dark = mode === "dark";
+        themeBtn.textContent = dark ? "☀️ 浅色" : "🌙 深色";
+        themeBtn.setAttribute("aria-pressed", String(dark));
+        themeBtn.setAttribute("aria-label", dark ? "切换至浅色主题" : "切换至深色主题");
+        themeBtn.title = dark ? "切换至浅色主题" : "切换至深色主题";
+      }
+
+      if (themeBtn) {
+        let initialMode = root.getAttribute("data-theme") || "light";
+        try {
+          const saved = localStorage.getItem(modeKey);
+          if (saved === "dark" || saved === "light") initialMode = saved;
+        } catch (_) {}
+        if (initialMode === "dark") root.setAttribute("data-theme", "dark");
+        else root.removeAttribute("data-theme");
+        syncThemeBtn(initialMode);
+
+        themeBtn.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          if (next === "dark") root.setAttribute("data-theme", "dark");
+          else root.removeAttribute("data-theme");
+          syncThemeBtn(next);
+          try { localStorage.setItem(modeKey, next); } catch (_) {}
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = card.lang === "en" ? "✅ Copied" : "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = card.lang === "en" ? "Copy failed" : "复制失败";
+          }
+        });
+      });
+
+      // Platform cover progressive reveal: typographic cover stays visible until
+      // the official thumbnail verifies cleanly (avoiding broken icons or 120x90 stubs).
+      document.querySelectorAll(".fp-cover-link").forEach((box) => {
+        const img = box.querySelector(".fp-cover-img");
+        if (!img) return;
+        const minWidth = Number(img.getAttribute("data-min-width") || "121");
+        let triedFallback = false;
+
+        function tryFallback() {
+          const fb = img.getAttribute("data-fallback-src");
+          if (fb && !triedFallback) {
+            triedFallback = true;
+            img.setAttribute("data-min-width", "1");
+            img.src = fb;
+            return true;
+          }
+          box.setAttribute("data-loaded", "false");
+          return false;
+        }
+
+        function checkLoaded() {
+          const threshold = triedFallback ? 1 : minWidth;
+          if (img.naturalWidth >= threshold && img.naturalHeight > 0) {
+            box.setAttribute("data-loaded", "true");
+          } else {
+            tryFallback();
+          }
+        }
+
+        img.addEventListener("load", checkLoaded);
+        img.addEventListener("error", () => { tryFallback(); });
+        if (img.complete) {
+          if (img.naturalWidth > 0) checkLoaded();
+          else tryFallback();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

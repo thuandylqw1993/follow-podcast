@@ -1,8 +1,15 @@
 # Follow Podcast · 公共精选播客总表 / Curated Podcast Catalog
 
-> 更新时间：`2026-12-16T14:37:18+00:00` · 现货双语故事卡 **19** 期（**154** 组问题卡 · **52** 组五段叙事卡） · 可点播生成池 **153** 期
+> 更新时间：`2026-12-26T04:32:45+00:00` · 现货双语故事卡 **21** 期（**172** 组问题卡 · **58** 组五段叙事卡） · 可点播生成池 **166** 期
 >
 > 同步表格：[catalog.csv](catalog.csv)（7 列标准结构：`date, channel, title, url, note, status, cards`，与下表字段 1:1 对应；由脚本自动生成，请勿手工修改）。公共库仅保留核验故事卡与公开片单索引，不含第三方完整逐字稿。
+
+## 2026-W52 · 已出双语故事卡 / Published Story Cards
+
+| 发布日期 | 频道 | 标题与原链接 | 看点 / 中文标题 | 状态 | 故事卡 |
+|---|---|---|---|---|---|
+| 2026-12-22 | 20VC with Harry Stebbings | [Best Founder, Best Investor, Biggest Comeback & Surprise of the Year ｜ The 2026 Startup Awards](https://www.youtube.com/watch?v=utTTa5vPlrw) | 2026 年度创业奥斯卡：Perplexity 9 个月冲破 10 亿美元逆袭、1,600 小时 AI 销售揭穿 Vibe Coding 谎言与顶级二号位杠杆 | ✅ 已出故事卡 | [五段卡(3)](episodes/20vc-2026-startup-awards/stories.md) · [问题卡(9)](episodes/20vc-2026-startup-awards/units.md) · [HTML](episodes/20vc-2026-startup-awards/cards.html) |
+| 2026-12-17 | 20VC with Harry Stebbings | [Meta Blocks Instinct: Who Wins the Agent Wars ｜ Bitcoin Collapse & Cyber Stocks Surge](https://www.youtube.com/watch?v=twwbpWMRvv8) | 横向 AI Agent 平台封杀战、Exa/ClickHouse/Rogo 投委会“Agent 优先”铁律与网安危机税/Adobe 零增长警示 | ✅ 已出故事卡 | [五段卡(3)](episodes/20vc-meta-agent-wars/stories.md) · [问题卡(9)](episodes/20vc-meta-agent-wars/units.md) · [HTML](episodes/20vc-meta-agent-wars/cards.html) |
 
 ## 2026-W51 · 已出双语故事卡 / Published Story Cards
 
@@ -33,12 +40,13 @@
 | 2026-10-01 | Silicon Valley Girl | [Brian Chesky: People Who Know What to Build With AI Will Pull Ahead](https://www.youtube.com/watch?v=iJlyNupMOzA) | Airbnb CEO Brian Chesky：为何押注 Agent 否定 Chatbot、废掉 Token 排行榜与年写 30 万字烂笔记配 AI 筛点子、屏幕尺寸专注定律。 | ✅ 已出故事卡 | [五段卡(3)](episodes/svg-brian-chesky/stories.md) · [问题卡(8)](episodes/svg-brian-chesky/units.md) · [HTML](episodes/svg-brian-chesky/cards.html) |
 | 2025-09-24 | Uncapped with Jack Altman | [Helping Founders Go Direct in a New Era of PR & Comms with Lulu Cheng Meservey ｜ Ep. 25](https://www.youtube.com/watch?v=GRoU1T4E9rQ) | 创始人亲自下场做 PR 与传播：AI 家教开场白三圆减法、爆红短片的信任代价与如何把“破独木舟”销售叙事反过来讲。 | ✅ 已出故事卡 | [五段卡(3)](episodes/uncapped-25-lulu/stories.md) · [问题卡(11)](episodes/uncapped-25-lulu/units.md) · [HTML](episodes/uncapped-25-lulu/cards.html) |
 
-## 可点播生成池 / On-Demand Story-Card Pool (153)
+## 可点播生成池 / On-Demand Story-Card Pool (166)
 
 > 供用户推荐与关键词搜索触发生成故事卡的精选原版播客池（仅含公开元信息；用户在对话中搜到或选中任意一期后，Agent 自动拉取原字幕现场生成双语故事卡；策展人正式入库后自动移入上方「✅ 已出故事卡」并同步 `catalog.csv`）。
 
 | 发布日期 | 频道 | 标题与原链接 | 看点 / 中文标题 | 状态 | 故事卡 |
 |---|---|---|---|---|---|
+| 2026-12-19 | 20VC with Harry Stebbings | [Why Pre-Seed Funds Don't Make Sense and Are BS ｜ Missing Etched and Hugging Face ｜ Ed Lando](https://www.youtube.com/watch?v=JEXN5KyWSNk) | Ed Lando：为什么 Pre-Seed 基金逻辑不成立，以及错过 Etched 与 Hugging Face 的复盘 | ⚡ 可点播生成 | — |
 | 2026-12-09 | Tim Pool Show and 3 more | [The Singularity is Here with Elon Musk](https://www.youtube.com/watch?v=JtqP8AufO64) | [马斯克谈AI奇点、普遍史诗收入与人类劳动的终结](https://www.bilibili.com/video/BV1ErCezsE9X) | ⚡ 可点播生成 | — |
 | 2026-12-01 | Silicon Valley Girl | [LinkedIn CEO: Founders Are Up 70%. AI Now Does the Boring Part](https://www.youtube.com/watch?v=iIHrpyXol0s) | — | ⚡ 可点播生成 | — |
 | 2026-11-26 | 0xSero | [Are Local Models Finally Good Enough? Full Talk with AJ (@techfren)](https://www.youtube.com/watch?v=q-UerBrO_2k) | [本地模型终于够用了吗？](https://www.bilibili.com/video/BV1c8ymzPEy2) | ⚡ 可点播生成 | — |
@@ -192,8 +200,20 @@
 | 2025-02-04 | Silicon Valley Girl | [Former Financial Advisor: “Do Not Buy A House!” Do THIS Instead! @humphrey](https://www.youtube.com/watch?v=pUITF0uGa6U) | — | ⚡ 可点播生成 | — |
 | 2025-01-23 | Silicon Valley Girl | [34-year-old millionaire explains: 13 habits keeping you poor](https://www.youtube.com/watch?v=qrzRg0JUBj0) | — | ⚡ 可点播生成 | — |
 | 2025-01-09 | Silicon Valley Girl | [How I built a $34M business at 34 on Youtube](https://www.youtube.com/watch?v=t6UbvaOGIEI) | — | ⚡ 可点播生成 | — |
+| — | 20VC with Harry Stebbings | [Will Jensen Return to NVIDIA ｜ Kalshi, Mercor, Fractile: Mega-Rounds Continue](https://www.youtube.com/watch?v=RZ4BBkSZ3io) | Kalshi、Mercor、Fractile 巨额融资与英伟达动向 | ⚡ 可点播生成 | — |
+| — | 20VC with Harry Stebbings | [Why an AI Crash Could Be the Best Thing for VC ｜ Why the Mega Platforms Have Won ｜ David Clark](https://www.youtube.com/watch?v=iwFT7xz97f0) | David Clark：为什么 AI 泡沫出清反而是 VC 的好消息 | ⚡ 可点播生成 | — |
+| — | 20VC with Harry Stebbings | [Why No Good Engineer Wants to Work at Meta ｜ The Elon Musk No One Gets to See ｜ Steve Jurvetson](https://www.youtube.com/watch?v=PJl4T1vZ-nI) | Steve Jurvetson：工程师为何离开 Meta 与鲜为人知的马斯克 | ⚡ 可点播生成 | — |
+| — | 20VC with Harry Stebbings | [Tripling Revenue Is No Longer Enough ｜ Tranched Rounds are Ponzi Schemes ｜ Creandum GP, Peter Specht](https://www.youtube.com/watch?v=6j05Rs-XxrA) | Creandum GP Peter Specht：营收翻三倍已不够看，分期交割轮次的风险 | ⚡ 可点播生成 | — |
+| — | 20VC with Harry Stebbings | [The US Sold Too Many Chips To China ｜ Why the Inference Layer is Uninvestable ｜ Anj Midha](https://www.youtube.com/watch?v=mg4yo5HUMuQ) | Anj Midha：芯片出口、推理层为何难投 | ⚡ 可点播生成 | — |
+| — | 20VC with Harry Stebbings | [The State of Compute: What Everyone Needs to Know ｜ Why Neo-Clouds are Great Businesses](https://www.youtube.com/watch?v=3ZkDiDrxDeY) | 算力现状全景解析与 Neo-Cloud 商业模式 | ⚡ 可点播生成 | — |
+| — | 20VC with Harry Stebbings | [Message-Market vs Product-Market Fit ｜ Founders Should Launch Broken Products ｜ Juicebox Co-founder](https://www.youtube.com/watch?v=DJ6TPvs9NWw) | Juicebox 联创：信息-市场匹配 vs 产品-市场匹配 | ⚡ 可点播生成 | — |
+| — | 20VC with Harry Stebbings | [Leopold's $1 TRILLION AI Revenue Prediction & a16z Targets $20BN New Fund](https://www.youtube.com/watch?v=fhVLtBTbe9A) | Leopold 万亿美元 AI 营收预测与 a16z 筹募 200 亿美元新基金 | ⚡ 可点播生成 | — |
+| — | 20VC with Harry Stebbings | [Jensen Huang Grilled By Senate ｜ Cognition Raises $3BN at $78BN ｜ Tesla–SpaceX Merger Off](https://www.youtube.com/watch?v=Ygv9N0p7CL8) | 黄仁勋参议院听证、Cognition 780 亿美元融资与特斯拉/SpaceX 合并告吹 | ⚡ 可点播生成 | — |
+| — | 20VC with Harry Stebbings | [How I lost BILLIONS missing out on Cursor & why new chip companies are UNINVESTABLE ｜ Recursive CEO](https://www.youtube.com/watch?v=YjTriVKrMnI) | Recursive CEO：错失 Cursor 几十亿美元教训与新芯片公司为何难投 | ⚡ 可点播生成 | — |
+| — | 20VC with Harry Stebbings | [Factory CRO: How to Close $10M+ Deals in Months & Why AI Sales Salaries Are Insane](https://www.youtube.com/watch?v=YpNnUfXKhHI) | Factory CRO：数月拿下千万美元企业大单与 AI 销售薪酬狂潮 | ⚡ 可点播生成 | — |
+| — | 20VC with Harry Stebbings | [Anthropic's IPO: How It Changes Venture ｜ Applied Compute, Bill.com & Mailchimp Acquisitions](https://www.youtube.com/watch?v=UGSSg8vv8vg) | Anthropic IPO 如何改写 VC 格局与并购浪潮 | ⚡ 可点播生成 | — |
 
 ## 全库热门关键词 / Top Tags
 
-`AI工程`, `网飞收购华纳`, `PhysicalAI`, `中美AI格局`, `李飞飞`, `精力管理`, `具身大脑`, `Acquired`, `Anthropic招股书`, `哈佛商学院`, `AI出海`, `投资纪律`, `本体论`, `Vibe Coding`, `模型PM`, `产品起源`, `Claude用法`, `Agent vs Chatbot`, `创始人传播`, `软件工厂`, `HBO`, `具身智能`, `NewLab`, `以人为本AI`, `第六个愿望`, `人形机器人`, `播客选题`, `企业级AI`, `沟通科学`, `卖Token`, `2015股灾`, `业务买单`
+`年度创始人`, `Agent 大战`, `AI工程`, `网飞收购华纳`, `PhysicalAI`, `中美AI格局`, `李飞飞`, `精力管理`, `具身大脑`, `Acquired`, `Anthropic招股书`, `哈佛商学院`, `AI出海`, `投资纪律`, `本体论`, `Vibe Coding`, `模型PM`, `产品起源`, `Claude用法`, `Agent vs Chatbot`, `创始人传播`, `Palantir`, `平台封锁`, `软件工厂`, `HBO`, `具身智能`, `NewLab`, `以人为本AI`, `第六个愿望`, `人形机器人`, `播客选题`, `企业级AI`
 

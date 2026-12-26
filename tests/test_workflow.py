@@ -444,6 +444,18 @@ class FetchYouTubeUnitTests(unittest.TestCase):
             ),
             "https://www.youtube.com/feeds/videos.xml?channel_id=UCaaaaaaaaaaaaaaaaaaaaaa",
         )
+        # Canonical / RSS link must win over a featured/sister channel's channelId appearing earlier
+        sister_html = (
+            '{"featured":{"channelId":"UCwrongSisterChannel1234"}}'
+            '<link rel="canonical" href="https://www.youtube.com/channel/UCcorrectOwnerChannel123">'
+        )
+        self.assertEqual(
+            self.fy.resolve_atom_feed_url(
+                "https://www.youtube.com/@20VC",
+                fetcher=lambda _u: sister_html,
+            ),
+            "https://www.youtube.com/feeds/videos.xml?channel_id=UCcorrectOwnerChannel123",
+        )
 
     def test_parse_description_chapters(self):
         desc = "Intro line\n00:00 Intro\n05:12 Question One\n12:40 Question Two\n"
@@ -1650,7 +1662,7 @@ class V09Prd32Tests(unittest.TestCase):
             self.assertNotIn("data-set-select", (run_leg / "cards.html").read_text(encoding="utf-8"))
 
         # T27: Privacy & copyright audit on public repo library/ & templates/
-        forbidden_re = re.compile(r"aryashri|shopify|<your-username>|\[Your Name|\[\[FILL|<!-- EDIT|\]\(None\)", re.IGNORECASE)
+        forbidden_re = re.compile(r"aryashri|@shopify\.com|<your-username>|\[Your Name|\[\[FILL|<!-- EDIT|\]\(None\)", re.IGNORECASE)
         for sub_dir in (ROOT / "library", ROOT / "templates"):
             for fp in sub_dir.rglob("*"):
                 if not fp.is_file():

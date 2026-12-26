@@ -2,6 +2,18 @@
 
 记录 prompt、数据契约与脚本的每次变更，方便使用者评估对输出的影响。
 
+## [0.14.0] - 2026-12-26
+
+### `@20VC` 频道长播客首批入库（现货 19 → 21 期 + 13 期长播客点播池）& 频道抓取修复
+- **现货双语故事卡扩充（`2026-W52`，19 → 21 期）**，原生配备 `v0.13.0` 左文右图 16:9 YouTube 官方封面 + 三组五行点缀色工具栏：
+  - **第 20 期 `20vc-2026-startup-awards`**（*20VC with Harry Stebbings* · Harry Stebbings / Jason Lemkin / Rory O'Driscoll，`utTTa5vPlrw`，`2026-12-22`）：9 组双语问题卡 + 3 组五段故事卡（2026 年度创业奥斯卡：Perplexity 9 个月冲破 10 亿美元逆袭、SaaSpocalypse 下 1,600 小时 AI 销售拆穿 Vibe Coding 谎言、与顶级二号位杠杆）。
+  - **第 21 期 `20vc-meta-agent-wars`**（*20VC with Harry Stebbings* · Harry Stebbings / Jason Lemkin / Rory O'Driscoll，`twwbpWMRvv8`，`2026-12-17`）：9 组双语问题卡 + 3 组五段故事卡（Meta 封杀 Instinct 与横向 Agent 平台绞杀战、Exa/ClickHouse/Rogo 投委会“Agent 优先”新铁律、与网安危机税/Adobe 0% 增长警示）。
+- **新增 13 期 `@20VC` 长播客（54–91 分钟，零 Shorts）进入⚡可点播生成池**：
+  - 公共库总计 **21 期现货双语故事卡**（172 组问题卡 · 58 组五段叙事卡）+ **166 期⚡可点播生成池**（总表 187 期零重复）。
+- **修复 `scripts/fetch_youtube.py` 频道主页解析缺陷**（`extract_channel_id_from_html`）：
+  - 优先匹配 `<link rel="canonical">`、Atom RSS `channel_id=`、`<meta itemprop>` 与 `"externalId"`，修复 YouTube 频道主页将推荐/关联子频道（如 `Business of Sport`）误识别为主频道 ID 的问题，并补充回归单元测试（`tests/test_workflow.py`）。
+- **收紧隐私扫描规则避免误拦商业播客公司名**（`scripts/auto_update.py`、`tests/test_workflow.py`）：将泛匹配 `shopify` 精确为 `@shopify\.com`，避免将商业播客正常讨论上市公司（如 Shopify 总裁 Harley Finkelstein）误判为个人隐私泄露。
+
 ## [0.13.0] - 2026-12-17
 
 ### 左文右图 16:9 平台官方封面 + 离线/本地文稿文字封面自动兜底

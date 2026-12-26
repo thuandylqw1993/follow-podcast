@@ -1,0 +1,2052 @@
+{
+  "schema_version": "2.0",
+  "status": "draft",
+  "stage_mode": "full",
+  "sources": [
+    {
+      "source_id": "20vc-meta-agent-wars",
+      "original_title": "Meta Blocks Instinct: Who Wins the Agent Wars | Bitcoin Collapse & Cyber Stocks Surge",
+      "platform": "YouTube · 20VC with Harry Stebbings",
+      "source_url": "https://www.youtube.com/watch?v=twwbpWMRvv8",
+      "transcript_url": "https://www.youtube.com/watch?v=twwbpWMRvv8",
+      "participants": [
+        {
+          "name": "Harry Stebbings",
+          "transcript_label": null,
+          "role": "Host, 20VC"
+        },
+        {
+          "name": "Jason Lemkin",
+          "transcript_label": null,
+          "role": "Founder, SaaStr"
+        },
+        {
+          "name": "Rory O'Driscoll",
+          "transcript_label": null,
+          "role": "Partner, Scale Venture Partners"
+        }
+      ],
+      "source_published_at": "2026-12-17",
+      "kind": "auto_captions",
+      "caption_language": "en",
+      "has_speaker_labels": false,
+      "material_scope": "full_episode",
+      "clock_note": "时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization."
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Intro",
+      "start_time": "00:00",
+      "start_sec": 0,
+      "end_sec": 68,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Why 2027 Will Be the Year of Horizontal AI Agents",
+      "start_time": "01:08",
+      "start_sec": 68,
+      "end_sec": 202,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Can Independent Agents Survive Platform Lockouts?",
+      "start_time": "03:22",
+      "start_sec": 202,
+      "end_sec": 406,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Which Software Companies Lose in the Agent Era?",
+      "start_time": "06:46",
+      "start_sec": 406,
+      "end_sec": 697,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "OpenAI Skydive: Why Speed Is the New AI Interface",
+      "start_time": "11:37",
+      "start_sec": 697,
+      "end_sec": 812,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Has the Cost Problem for AI Agents Actually Been Solved?",
+      "start_time": "13:32",
+      "start_sec": 812,
+      "end_sec": 926,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Why Compute Stocks Are Falling Even as AI Demand Explodes",
+      "start_time": "15:26",
+      "start_sec": 926,
+      "end_sec": 1143,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Is OpenAI Entering Its Hardest Period Yet?",
+      "start_time": "19:03",
+      "start_sec": 1143,
+      "end_sec": 1271,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Will OpenAI IPO or Get Acquired by Microsoft?",
+      "start_time": "21:11",
+      "start_sec": 1271,
+      "end_sec": 1512,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Has Nvidia’s Comeback Already Failed?",
+      "start_time": "25:12",
+      "start_sec": 1512,
+      "end_sec": 1623,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Will Nvidia Be Higher or Lower a Year From Now?",
+      "start_time": "27:03",
+      "start_sec": 1623,
+      "end_sec": 1743,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Bitcoin vs Nvidia: Which Is the Better Bet?",
+      "start_time": "29:03",
+      "start_sec": 1743,
+      "end_sec": 1956,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Investment Committee: ClickHouse vs Rogo vs Exa",
+      "start_time": "32:36",
+      "start_sec": 1956,
+      "end_sec": 2026,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Why Exa Could Be One of the Biggest Agent Infrastructure Winners",
+      "start_time": "33:46",
+      "start_sec": 2026,
+      "end_sec": 2173,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Why ClickHouse Could Become a $100BN Company",
+      "start_time": "36:13",
+      "start_sec": 2173,
+      "end_sec": 2313,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Can Rogo Really Replace Investment Bankers?",
+      "start_time": "38:33",
+      "start_sec": 2313,
+      "end_sec": 2722,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Why Horizontal AI Companies Have the Biggest Upside",
+      "start_time": "45:22",
+      "start_sec": 2722,
+      "end_sec": 2794,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Why Jason Won’t Invest in Human-Centric Software in 2027",
+      "start_time": "46:34",
+      "start_sec": 2794,
+      "end_sec": 2972,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "The Three Biggest AI Investment Themes for the Next Two Years",
+      "start_time": "49:32",
+      "start_sec": 2972,
+      "end_sec": 3132,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Why Cybersecurity Is Becoming the Biggest AI Tax",
+      "start_time": "52:12",
+      "start_sec": 3132,
+      "end_sec": 3295,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "What Companies Should Do as Cyberattacks Explode",
+      "start_time": "54:55",
+      "start_sec": 3295,
+      "end_sec": 3504,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Could Cyber Spend Wipe Out AI Productivity Gains?",
+      "start_time": "58:24",
+      "start_sec": 3504,
+      "end_sec": 3572,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Why AI Could Drive Another Wave of Headcount Cuts",
+      "start_time": "59:32",
+      "start_sec": 3572,
+      "end_sec": 3671,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Are Cybersecurity Stocks Already Priced to Perfection?",
+      "start_time": "01:01:11",
+      "start_sec": 3671,
+      "end_sec": 3877,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Why Jason Would Buy Bitcoin for the First Time",
+      "start_time": "01:04:37",
+      "start_sec": 3877,
+      "end_sec": 4093,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Is Adobe Entering Permanent Decline?",
+      "start_time": "01:08:13",
+      "start_sec": 4093,
+      "end_sec": 4310,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "What Would It Take to Save Adobe?",
+      "start_time": "01:11:50",
+      "start_sec": 4310,
+      "end_sec": 4744,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Is Magic the First Major AI Lab Casualty?",
+      "start_time": "01:19:04",
+      "start_sec": 4744,
+      "end_sec": 4820,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Did Poolside Make the Great Save of 2026?",
+      "start_time": "01:20:20",
+      "start_sec": 4820,
+      "end_sec": 4863,
+      "source": "youtube_chapters"
+    },
+    {
+      "title": "Is China Exposure Becoming Toxic for Enterprise Tech?",
+      "start_time": "01:21:03",
+      "start_sec": 4863,
+      "end_sec": 4982,
+      "source": "youtube_chapters"
+    }
+  ],
+  "skipped_segments": [
+    {
+      "range": [
+        1,
+        6
+      ],
+      "reason": "intro_banter",
+      "note": "节目片头高光预告与片头音乐"
+    }
+  ],
+  "series": {
+    "series_id": "20vc-meta-agent-wars",
+    "series_title": "20VC Agent 平台战争：横向封杀、Agent 优先投资铁律与网安/Adobe 分化",
+    "source_id": "20vc-meta-agent-wars"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P12",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Google started aggressively enforcing its rate limits on Gmail for Muse.",
+      "claim": "2027 年将是横向常驻 Agent 爆发年，但各大平台正迅速筑墙封锁：Meta 在 WhatsApp 屏蔽 Instinct，Amazon 屏蔽 Meta，Google 不仅严卡 Muse 的 Gmail 速率限制，还拟从 2 月 1 日起限制仅能通过自家 MCP 回溯 30 天邮件文档。",
+      "condition": "P7–P16；ASR 在 P1、P7 将 Instinct 误识别为 'Instacart'。",
+      "asr_correction_note": "ASR 在 P1、P7 将标题中的 'Instinct' 误识别为 'Instacart'（P15、P18 等处正确识别为 Instinct）。",
+      "time": "00:01:51.120–00:02:11.692",
+      "start_sec": 111,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=111s"
+    },
+    {
+      "claim_id": "C2",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P27",
+      "speaker": "Harry Stebbings",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "If it doesn't work on WhatsApp for Europeans more broadly and South America, it's over.",
+      "claim": "对缺乏自有平台的独立 Agent（如 Instinct）而言，被迫退守独立 App 是致命摩擦——用户只用阻力最低的原生入口，在欧洲与南美离开 WhatsApp 基本等于出局。",
+      "condition": "P19–P28；Jason 同时提到若重头开始自己会选“最少被封锁”的 Google Gemini Agent 以保全 Gmail 工作流。",
+      "time": "00:05:47.214–00:05:54.894",
+      "start_sec": 347,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=347s"
+    },
+    {
+      "claim_id": "C3",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P37",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "The more my horizontal agent can do for me, the less I need my so-called system of record to do it.",
+      "claim": "横向 Agent 最大的 B2B 输家是自称“记录系统（System of Record）”的传统软件：用户未必马上退订 CRM 或 ServiceTitan，但越来越多任务直接交给 Muse 等 Agent 代办，导致原系统遭遇“隐形流失（stealth churn）”。",
+      "condition": "P35–P49；Jason 指出即使传统 B2B 厂商学 Workday 封锁接口拖延时间，用户与横向 Agent 仍会绕路走。",
+      "time": "00:07:05.555–00:07:32.835",
+      "start_sec": 425,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=425s"
+    },
+    {
+      "claim_id": "C4",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P41",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "we're going to have a massive explosion of computers next year. We're going to need like a hundred times more computers",
+      "claim": "常驻 Agent 时代正在引爆继 GPU 与 Token 之后的“CPU/独立电脑爆炸”——每个 Agent 都需要一台专属电脑运行，Cloudflare 已宣布租出 70 亿美元算力，未来算机需求可能暴涨百倍。",
+      "condition": "P40–P41；Jason 结合 Cloudflare 动态提出的投资观察。",
+      "time": "00:08:43.177–00:08:54.617",
+      "start_sec": 523,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=523s"
+    },
+    {
+      "claim_id": "C5",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P53",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "just when the agent wars become really crucial, you have that asset, you have that traction, and you can use that",
+      "claim": "Rory 感慨 Meta 十年前花 160 亿美元买下毫无营收的 WhatsApp 并雪藏养大十年，如今在 Agent 入口大战爆发时成了最具杀伤力的分发筹码。",
+      "condition": "P52–P54；关于 Meta 并购 WhatsApp 长期战略回报的点评。",
+      "time": "00:11:10.338–00:11:30.358",
+      "start_sec": 670,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=670s"
+    },
+    {
+      "claim_id": "C6",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P57",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "underdiscussed is speed. We see all these evals on the internet.",
+      "claim": "评价 OpenAI 语音操控桌面产品 SkyDive 时，Jason 与 Rory 一致指出行业过度沉迷评测榜却严重低估了“速度才是真正的 UI”——只有快过人类思维与对话，环境式（ambient）AI 才会成立。",
+      "condition": "P55–P62；Rory 认为这也是 SkyDive 被限定在 100 美元高价订阅档的原因。",
+      "time": "00:11:59.118–00:12:24.219",
+      "start_sec": 719,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=719s"
+    },
+    {
+      "claim_id": "C7",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P69",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "the world in the second half of 27 is going to need a hundred times more compute",
+      "claim": "针对 Instinct CEO Noah Shin 宣称“推理成本问题已基本解决”，Rory 认为单 Token 成本年降 3–5 倍但三个月解决存疑；Jason 直言这只在“静态世界”成立——一旦语音与实时工作流使信息量暴增 10–50 倍，2027 下半年百倍算力需求仍会压垮成本曲线。",
+      "condition": "P64–P70；两位投资人对单价下降与总用量暴增的拉锯判断。",
+      "time": "00:14:58.181–00:15:22.501",
+      "start_sec": 898,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=898s"
+    },
+    {
+      "claim_id": "C8",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P79",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "the unsecured CoreWeave bonds, in other words, the bonds that are only relying on CoreWeave are trading at a 15%",
+      "claim": "算力需求明明火爆但 CoreWeave、Nebius 股价承压，Rory 拆解核心并非“需求消失”，而是“项目融资与工期风险”：CoreWeave 无担保债券收益率高达 15%，但一旦引入超大规模云厂担保，融资成本立刻降至 7%–8%。",
+      "condition": "P75–P84；Rory 援引 Oracle 业绩大涨 12% 及微软退单后 10 分钟内加价 12% 转租的例子证明终端需求依然强劲。",
+      "time": "00:17:12.302–00:17:36.002",
+      "start_sec": 1032,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=1032s"
+    },
+    {
+      "claim_id": "C9",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P85",
+      "speaker": "Harry Stebbings",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "they missed uh on business product 42% behind its Q4 goal. Um they cut prices on some of their models",
+      "claim": "OpenAI 遭遇多事之秋：外泄财务显示其企业产品落后 Q4 目标 42%、部分模型降价未能换来增长；Rory 指出 Anthropic 体量已达 OpenAI 的约 1.6 倍、增速更快且已盈利，令 OpenAI 隐含估值面临约五折压力。",
+      "condition": "P85–P98；关于 OpenAI 外泄财务数据与估值折价比率的口头分析。",
+      "time": "00:19:03.903–00:19:23.583",
+      "start_sec": 1143,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=1143s"
+    },
+    {
+      "claim_id": "C10",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P102",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "price clears all markets, right? And there is a price at which, you know, an OpenAI could get done",
+      "claim": "面对 2027 年“上市还是卖给微软”的二选一，Rory 指出私募已很难再接下一轮巨额亏损融资，但凭借 400 亿美元年营收与大众品牌，OpenAI 只要愿意接受合理定价仍能 IPO。",
+      "condition": "P99–P104；Harry 担忧高额烧钱将考验二级市场承受极限。",
+      "time": "00:21:27.265–00:21:53.965",
+      "start_sec": 1287,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=1287s"
+    },
+    {
+      "claim_id": "C11",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P114",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "if they don't want to lose that franchise as well over time and cease to be the place where knowledge work is done",
+      "claim": "Jason 与 Rory 均认为微软“豪赌式收购”OpenAI（相当于市值约 20% 的准合并）对双方都是极佳解局：微软既缺自研顶尖模型又缺新一代知识工作入口，若不阻止 Anthropic 吞掉 Office 场景将面临根基动摇。",
+      "condition": "P105–P116；嘉宾同时承认交易体量过大、对稳健分红股东冲击剧烈，实现概率偏低。",
+      "time": "00:23:22.106–00:23:36.706",
+      "start_sec": 1402,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=1402s"
+    },
+    {
+      "claim_id": "C12",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P131",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "the largest market cap company as of a year ago is down 50% from its peak.",
+      "claim": "英伟达股价从高点腰斩至约 120 美元（市值约 2.9 万亿美元、远期 PE 仅 10–12 倍），但 Jason 赌一年后股价会高于 120 美元——因为尽管中国业务与生态兜底能力变弱，一旦穿越不确定性迷雾，可预测的高增长会吸引市场回归。",
+      "condition": "P126–P143；Rory 提示 10–12 倍 PE 的前提是季度千亿美元营收预期不被证伪。",
+      "time": "00:26:29.447–00:26:45.309",
+      "start_sec": 1589,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=1589s"
+    },
+    {
+      "claim_id": "C13",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P154",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Nvidia has a 10% yield. Bitcoin has a 0% yield. Bitcoin is a speculative bet.",
+      "claim": "对比同样年内腰斩 50% 的英伟达与比特币，Rory 毫不犹豫选英伟达：它是季度千亿营收、600 亿盈利且 10 倍市盈率的生息资产，而比特币 15 年仍无刚性场景、零现金流回报。",
+      "condition": "P144–P158；Rory 与 Jason（P162–P167）进一步指出币安被黑及 Cloudflare CEO 警告比特币加密安全风险将长期压制其估值。",
+      "time": "00:29:43.150–00:29:58.590",
+      "start_sec": 1783,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=1783s"
+    },
+    {
+      "claim_id": "C14",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P174",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "I would probably go Exa, ClickHouse, Rogo.",
+      "claim": "在 20VC 投委会三选一（ClickHouse 250 亿、Rogo 37.5 亿、Exa 70 亿）中，Rory 与 Jason 最终均排出“Exa > ClickHouse > Rogo”：因为横向附着在 Agent 与大模型支出上的基础设施，远比受限于投行从业者人数的垂直应用更具 10 倍扩张空间。",
+      "condition": "P171–P218；Jason 披露自己已是 Exa 现有股东（P184）。",
+      "time": "00:33:47.113–00:34:16.452",
+      "start_sec": 2027,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=2027s"
+    },
+    {
+      "claim_id": "C15",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P179",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "when you're a winner database, you know, you can see a $100 billion outcome",
+      "claim": "ClickHouse 稳居新一代分析型（OLAP）数据库龙头且天生适配 Agent，具备千亿美元天花板，但 Jason 担忧其在 250 亿美元高估值下尚未像低端市场的 Supabase 那样成为“不可替代的既定赢家”。",
+      "condition": "P175–P190；ASR 将 Supabase 识别为 'Superbase'（P186–P188）。",
+      "asr_correction_note": "ASR 将 Supabase 识别为 'Superbase'（P186–P188），将 Nikesh Arora 识别为 'Nickash Aurora'（P171）。",
+      "time": "00:35:22.394–00:35:31.514",
+      "start_sec": 2122,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=2122s"
+    },
+    {
+      "claim_id": "C16",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P203",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "we talk about it as search, but search was a very narrow it's much it's order of magnitude larger than search.",
+      "claim": "Jason 与 Rory 拆解 Exa 在 70 亿美元估值（1 亿 ARR）的胜负手：若只占企业 1,800 亿美元大模型支出的 1% 规模有限，但 Exa 实质是毫秒级“知识缺口填补层（gap filler）”，远大于传统搜索；而 Rogo 面临的核心拷问在于能否从每名分析师 2–3 千美元工具费跃升为替代 20% 人工预算。",
+      "condition": "P192–P211；ASR 在 P203–P204 将 Exa 误识别为 'exit'，P213–P216 曾口误/ASR 误转为 'Adept'。",
+      "asr_correction_note": "ASR 在 P203–P204 将 Exa 识别为 'exit'，P242–P245 将 Exa 识别为 'X'。",
+      "time": "00:41:35.918–00:41:54.998",
+      "start_sec": 2495,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=2495s"
+    },
+    {
+      "claim_id": "C17",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P219",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "I will not make an investment in 2027 that is humancentric. I just won't do it.",
+      "claim": "Jason 宣布 2027 年硬规则：绝不再投任何“需要人类登录”的软件——SaaStr 团队如今有 21 个 Agent 配 3 个人，赋能平庸销售变成“超级人类”并没有真正扩大 TAM，真正值得投的是专门赋能 Agent 的基础设施。",
+      "condition": "P219–P233；ASR 将 SaaStr 识别为 'Saster'（P223）。",
+      "asr_correction_note": "ASR 将 SaaStr 识别为 'Saster'（P223）。",
+      "time": "00:46:34.341–00:46:49.826",
+      "start_sec": 2794,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=2794s"
+    },
+    {
+      "claim_id": "C18",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P240",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "invest in things where there's just this giant buying sucking sound",
+      "claim": "Rory 总结未来两年自带“巨型企业买单吸力”的三大投资主题：① 自动化软件开发全生命周期（SDLC 下游）；② Agent 基础设施（编排、搜索、支付、权限、算力）；③ 网络安全——只要方向对了，就算对货币化幅度看偏一点也能赚钱，但方向错了必死。",
+      "condition": "P237–P249；Rory 强调“方向正确比精准估算倍数更重要”。",
+      "time": "00:50:25.364–00:50:42.084",
+      "start_sec": 3025,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=3025s"
+    },
+    {
+      "claim_id": "C19",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P254",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "he said you can't even get an appointment at CrowdStrike. We're so overwhelmed with inbound demand.",
+      "claim": "网安灾难席卷 PostHog、HashiCorp、雀巢与管理美国大量 401k 的 Principal Financial（停摆超 10 天）后，CrowdStrike CEO 称需求爆满到连七八位数支票都排不上预约——停摆两位数天数并非软件故障，而是企业根本赶不走黑客不敢开机。",
+      "condition": "P250–P261；Rory 形象比喻为“企业刚举起盾牌，攻击者已发明机枪”。",
+      "time": "00:52:50.185–00:53:06.827",
+      "start_sec": 3170,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=3170s"
+    },
+    {
+      "claim_id": "C20",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P287",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "I know this is toxic to say, we'll just get rid of one or 2,000 people.",
+      "claim": "面对“网安狂飙支出会否吃光 AI 生产力红利”，Rory 认为短期 1–2 年 CIO 确实痛感强烈；Jason 则直白预言 2027 年企业将靠加速裁员来同时腾出 AI 与网安两笔刚性预算——毕竟微软、Meta 与 Cloudflare 裁员后业务丝毫未受损。",
+      "condition": "P278–P288；Jason 坦言说法刺耳，但认为 2026 年“裁员有效且不掉业绩”已成为大厂共识。",
+      "time": "01:00:39.351–01:00:52.871",
+      "start_sec": 3639,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=3639s"
+    },
+    {
+      "claim_id": "C21",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P292",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "dying moldy oldie uh sort of pre-agentic security company for login going into this year. This year, it's up 147%.",
+      "claim": "网安股整体涨 50%、远期营收倍数达 20 倍上下，Rory 提醒警惕追高且关键在于现有巨头能否抵御 AI 新威胁；Jason 则以年内暴涨 147% 的 Okta 为例看好龙头超预期，同时破天荒表示愿意小仓位买 10 万美元比特币，纯赌行业“红色警报”最终能修补加密安全漏洞。",
+      "condition": "P289–P317；Rory 明确表示对比特币无额外观点，并提示“见报的交易往往已经走完”。",
+      "time": "01:02:26.232–01:02:42.412",
+      "start_sec": 3746,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=3746s"
+    },
+    {
+      "claim_id": "C22",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P320",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "even worse, Creative, which is their core, right? Guiding to zero or negative growth",
+      "claim": "曾任 Adobe 副总裁的 Jason 发出最后警报：Adobe 明年总增速指引仅 3%、核心创意业务更是跌向 0% 或负增长，市值缩至约 740–780 亿美元（仅 2.7 倍营收），他直言已为时太晚，即便被邀出任 CEO 也不愿接这个烂摊子。",
+      "condition": "P319–P346；Jason 认为 Adobe 会退化成像 Dropbox 或黄页那样靠 50% 利润率硬撑留存的零增长现金牛。",
+      "time": "01:08:23.636–01:08:50.476",
+      "start_sec": 4103,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=4103s"
+    },
+    {
+      "claim_id": "C23",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P367",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "Just because you slap an Adobe red logo on it doesn't make agents want to buy your product.",
+      "claim": "为何连高价收购 AI 视频挑战者也救不了 Adobe？Rory 指出 200 亿美元买 Higgsfield 已超其市值四分之一；Jason 则戳破更深层的现实——交叉销售原本就难，而在 Agent 时代，AI Agent 根本不在乎你贴没贴 Adobe 红色商标。",
+      "condition": "P324–P371；ASR 将 Higgsfield 识别为 'Higxfield' / 'Higgsville'。",
+      "asr_correction_note": "ASR 将 Higgsfield 识别为 'Higxfield'（P324–P329）与 'Higgsville'（P362–P365）。",
+      "time": "01:16:54.302–01:17:14.782",
+      "start_sec": 4614,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=4614s"
+    },
+    {
+      "claim_id": "C24",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P388",
+      "speaker": "Rory O'Driscoll",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "there's 50, 60 neolabs that probably all not going to find their original mission is viable",
+      "claim": "随着 Magic 动摇转向，Rory 判断全球五六十家独立模型新实验室不可能都有活路——真正能正向现金流存活的底层模型席位屈指可数；相比之下，看清算力成本吞噬自己并及时把钱退给投资人的 Poolside 堪称 2026“最佳逃生”。",
+      "condition": "P386–P395；Harry 披露自己为 Poolside 投资人并表示感激。",
+      "time": "01:19:48.704–01:20:14.944",
+      "start_sec": 4788,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=4788s"
+    },
+    {
+      "claim_id": "C25",
+      "source_id": "20vc-meta-agent-wars",
+      "paragraph": "P408",
+      "speaker": "Jason Lemkin",
+      "speaker_inferred": true,
+      "attribution": "speaker_statement",
+      "excerpt": "I just don't think anyone's going to use any China-based products in 2027",
+      "claim": "谈及 Mercor 与 Google 传闻，身为投资人的 Harry 称未见官方声明且 Mercor 业绩强劲、多为同行抹黑八卦；但 Jason 认为无论传闻真假，大型企业 2027 年普遍回避涉华数据与产品风险已是不可逆趋势。",
+      "condition": "P396–P409；ASR 将 Mercor 误识别为 'Merkur'（P396）、'McCorne'（P398）与 'McColl'（P403）。",
+      "asr_correction_note": "ASR 将 Mercor 识别为 'Merkur'（P396）、'McCorne'（P398）和 'McColl'（P403）。",
+      "time": "01:22:30.505–01:22:48.345",
+      "start_sec": 4950,
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=4950s"
+    }
+  ],
+  "question_cards": [
+    {
+      "card_id": "agentwars-q01",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 1,
+      "paragraph_range": [
+        7,
+        54
+      ],
+      "question": "Meta 封杀 Instinct、Google 限流 Gmail：独立 Agent 还能存活吗？传统 SaaS 会遭遇什么冲击？",
+      "topic_tags": [
+        "Agent 大战",
+        "平台封锁",
+        "WhatsApp",
+        "隐形流失"
+      ],
+      "core_answer": "2027 上半年将爆发横向常驻 Agent 大战：拥有原生入口的平台（Meta、Google）掌握分发杀手锏，独立 Agent 退守单独 App 极难突围；而在 B2B 侧，自称“记录系统”的传统软件将遭遇横向 Agent 带来的“隐形流失”，同时引爆百倍 CPU/专属电脑需求。",
+      "discussion_points": [
+        {
+          "point": "Meta 在 WhatsApp 屏蔽 Instinct、Amazon 屏蔽 Meta、Google 对 Muse 严卡 Gmail 限流并要求走自家 MCP，无自有平台的独立 Agent 在欧洲/南美离开 WhatsApp 几乎出局。",
+          "claim_ids": [
+            "C1",
+            "C2",
+            "C5"
+          ]
+        },
+        {
+          "point": "横向 Agent 拥有单一对话与无限记忆，用户直接让 Muse 跨系统代办，不再登录 CRM 或审计软件，令传统“记录系统”即便没被退订也陷入隐形流失。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "每个常驻 Agent 都需要一台独立电脑运行，继 GPU 与 Token 之后，CPU 算机需求预计迎来百倍爆发。",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P37",
+        "speaker": "Jason Lemkin",
+        "excerpt": "The more my horizontal agent can do for me, the less I need my so-called system of record to do it.",
+        "translation": "我的横向 Agent 能替我干的事越多，我就越不需要所谓的“记录系统”来干活。"
+      },
+      "boundary_note": "关于 Google 2 月 1 日 30 天回溯限流与 Cloudflare 70 亿美元租算力为嘉宾口头援引，尚未在节目中核对官方公告全文。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "01:08–11:38",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=68s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q01",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 1,
+      "paragraph_range": [
+        7,
+        54
+      ],
+      "question": "Meta blocks Instinct on WhatsApp and Google throttles Gmail—can independent agents survive, and who loses in B2B?",
+      "topic_tags": [
+        "Agent Wars",
+        "Platform Lockout",
+        "WhatsApp",
+        "Stealth Churn"
+      ],
+      "core_answer": "Horizontal always-on agents are H1 2027's defining fight: platform owners (Meta, Google) wield brutal distribution leverage against standalone apps like Instinct, while B2B systems of record face 'stealth churn' as agents bypass their UIs—triggering a massive CPU explosion.",
+      "discussion_points": [
+        {
+          "point": "Meta blocking Instinct on WhatsApp, Amazon blocking Meta, and Google enforcing Gmail rate limits/MCP rules show platform owners weaponizing distribution—turning Meta's 10-year-old $16B WhatsApp buy into massive leverage.",
+          "claim_ids": [
+            "C1",
+            "C2",
+            "C5"
+          ]
+        },
+        {
+          "point": "As persistent horizontal agents handle workflows across apps directly, B2B systems of record suffer 'stealth churn'—users stop logging into their UIs even before canceling.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "point": "Every always-on agent needs its own computer, sparking a projected 100x explosion in CPU/compute capacity alongside GPUs.",
+          "claim_ids": [
+            "C4"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P37",
+        "speaker": "Jason Lemkin",
+        "excerpt": "The more my horizontal agent can do for me, the less I need my so-called system of record to do it."
+      },
+      "boundary_note": "Details on Google's Feb 1 Gmail MCP rules and Cloudflare's compute lease are speakers' verbal citations during recording.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "01:08–11:38",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=68s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q02",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 2,
+      "paragraph_range": [
+        55,
+        70
+      ],
+      "question": "OpenAI 推出语音控屏产品 SkyDive：为什么说“速度才是 UI”？Agent 算力成本真的解决了吗？",
+      "topic_tags": [
+        "OpenAI SkyDive",
+        "响应速度",
+        "推理成本",
+        "算力曲线"
+      ],
+      "core_answer": "嘉宾认为行业只盯评测分却忽视了“速度才是真正的交互界面”，只有响应快过大脑才能实现环境式 AI；至于 Instinct 宣称“成本问题已解决”，两位投资人直言只在静态文本场景成立，一旦语音与多模态令算力需求暴涨百倍，成本曲线仍极难追上。",
+      "discussion_points": [
+        {
+          "point": "传统编码与对话动辄等待几分钟或转圈，SkyDive 砸重算力把语音提速 10 倍，指向快过人类对话的“环境式 AI”，这也是其定价 100 美元的原因。",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "point": "尽管单 Token 成本年降 3–5 倍，但语音与持续代理将带来 10–50 倍信息量与 2027 下半年百倍算力消耗，静态假设下的“成本已解”论调过于乐观。",
+          "claim_ids": [
+            "C7"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P57",
+        "speaker": "Jason Lemkin",
+        "excerpt": "underdiscussed is speed. We see all these evals on the internet.",
+        "translation": "被严重低估的是速度——我们整天在网上只看各种评测榜单。"
+      },
+      "boundary_note": "Rory 明确表示无法核实 Instinct 内部工程降本细节，但指出其仍在持续巨额融资，听众需结合现实自行判断。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "11:37–15:28",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=697s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q02",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 2,
+      "paragraph_range": [
+        55,
+        70
+      ],
+      "question": "OpenAI launches SkyDive—why is speed the real UI, and has the agent inference cost problem really been solved?",
+      "topic_tags": [
+        "OpenAI SkyDive",
+        "Latency & Speed",
+        "Inference Cost",
+        "Compute Curve"
+      ],
+      "core_answer": "Speed—not benchmark scores—is the real UI needed for ambient AI, justifying OpenAI's $100 tier for SkyDive; both VCs doubt Instinct's claim that inference costs are solved once voice and always-on workloads multiply compute demand 10x–100x.",
+      "discussion_points": [
+        {
+          "point": "Industry evals ignore latency, yet true ambient AI must run faster than human conversation—explaining why OpenAI spends heavily to make SkyDive 10x faster behind a $100 subscription.",
+          "claim_ids": [
+            "C6"
+          ]
+        },
+        {
+          "point": "While unit token costs drop 3x–5x annually, Jason and Rory warn Instinct's 'cost solved' claim only holds in a static text world before voice and agents drive 10x–100x compute expansion.",
+          "claim_ids": [
+            "C7"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P57",
+        "speaker": "Jason Lemkin",
+        "excerpt": "underdiscussed is speed. We see all these evals on the internet."
+      },
+      "boundary_note": "Rory explicitly notes he cannot verify Instinct's internal engineering gains and points to its ongoing capital raises as context.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "11:37–15:28",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=697s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q03",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 3,
+      "paragraph_range": [
+        71,
+        84
+      ],
+      "question": "AI 算力需求明明暴涨，为什么 CoreWeave 与 Nebius 等算力股却跌到低谷？",
+      "topic_tags": [
+        "Neo-Cloud",
+        "CoreWeave",
+        "项目融资",
+        "算力需求"
+      ],
+      "core_answer": "Rory 划出关键分界线：Neo-Cloud 当前承压不是“需求崩塌”，而是 300 亿美元级数据中心建设带来的“项目融资与工期风险”；只要终端用户仍愿为 AI 买单，风险就是可控的金融定价问题。",
+      "discussion_points": [
+        {
+          "point": "CoreWeave 无担保债券折价收益率高达 15%，但引入微软/Meta 等超大规模需求方担保后，再融资利率立刻降至 7%–8%，证明资本市场忌惮的是建设延期风险而非缺客户。",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "point": "Oracle 业绩大涨 12%，且被微软小幅缩减的算力单在 10 分钟内就以 12% 溢价转租出去，侧面印证终端需求依然旺盛。",
+          "claim_ids": [
+            "C8"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P79",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "the unsecured CoreWeave bonds, in other words, the bonds that are only relying on CoreWeave are trading at a 15%",
+        "translation": "完全依赖 CoreWeave 自身信用的无担保债券，收益率高达 15%。"
+      },
+      "boundary_note": "Rory 明确前提：这一“可控融资风险”判断高度依赖终端 AI 需求持续强劲；一旦终端需求证伪，局面将彻底恶化。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "15:27–19:07",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=927s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q03",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 3,
+      "paragraph_range": [
+        71,
+        84
+      ],
+      "question": "If AI compute demand is exploding, why are Neo-Cloud stocks like CoreWeave and Nebius in the dumps?",
+      "topic_tags": [
+        "Neo-Cloud",
+        "CoreWeave",
+        "Project Finance",
+        "Compute Demand"
+      ],
+      "core_answer": "Rory draws a sharp line: Neo-Cloud pressure reflects capital-supply and construction financing risk—not collapsing end-demand. Once a hyperscaler backs the lease, CoreWeave's borrowing cost plunges from 15% to ~7%–8%.",
+      "discussion_points": [
+        {
+          "point": "Unsecured CoreWeave bonds trade at a ~15% yield due to $30B buildout/delay risk, but bringing in a hyperscaler guarantee drops debt cost to ~7%–8%.",
+          "claim_ids": [
+            "C8"
+          ]
+        },
+        {
+          "point": "Oracle's 12% jump—and re-leasing a canceled Microsoft block 10 minutes later at a 12% premium—shows end-user demand hasn't cracked yet.",
+          "claim_ids": [
+            "C8"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P79",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "the unsecured CoreWeave bonds, in other words, the bonds that are only relying on CoreWeave are trading at a 15%"
+      },
+      "boundary_note": "Rory explicitly conditions this view on sustained end-user demand; if end demand cracks, the risk turns fundamental.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "15:27–19:07",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=927s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q04",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 4,
+      "paragraph_range": [
+        85,
+        124
+      ],
+      "question": "财务外泄且企业目标落后 42%：2027 年 OpenAI 会选择 IPO，还是被微软“豪赌式收购”？",
+      "topic_tags": [
+        "OpenAI",
+        "微软收购",
+        "IPO",
+        "Anthropic"
+      ],
+      "core_answer": "OpenAI 已被盈利且上市的 Anthropic 拉开约 1.6 倍体量差距且仍在巨额烧钱，私募很难再接盘；Rory 认为只要愿意折价定价仍可 IPO，但与 Jason 一致认为微软用约 20% 市值“豪赌收购”OpenAI 反而能同时保住微软知识工作霸权并解 OpenAI 存续危机。",
+      "discussion_points": [
+        {
+          "point": "OpenAI 外泄财务显示企业产品落后 Q4 目标 42%、降价未换来增长；对比已上市且盈利的 Anthropic，OpenAI 估值隐含大幅折价，给融资与留人带来双重高压。",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "point": "价格能出清一切市场：凭 400 亿美元年营收与全民品牌，OpenAI 仍能登陆公开市场，只是定价未必如愿。",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "point": "微软缺乏自有顶尖模型且正被新一代协作入口逼宫 Office，豪赌收购 OpenAI 虽对稳健分红股东冲击巨大、概率偏低，却是最具战略意义的“保卫知识工作阵地”之战。",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P102",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "price clears all markets, right? And there is a price at which, you know, an OpenAI could get done",
+        "translation": "价格能出清一切市场——只要定价合适，OpenAI 完全有办法完成上市。"
+      },
+      "boundary_note": "42% 缺口与 400 亿美元年营收源自节目引述的外泄财务报道与嘉宾口头估算；收购推演属于嘉宾战略假设而非已知谈判消息。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "19:03–25:22",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=1143s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q04",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 4,
+      "paragraph_range": [
+        85,
+        124
+      ],
+      "question": "After leaked financials and a 42% enterprise miss, will OpenAI IPO in 2027 or get acquired by Microsoft?",
+      "topic_tags": [
+        "OpenAI",
+        "Microsoft M&A",
+        "IPO",
+        "Anthropic"
+      ],
+      "core_answer": "With profitable, public Anthropic ~1.6x larger and OpenAI still burning cash after a 42% Q4 enterprise miss, another private round looks unlikely. Rory says OpenAI can still IPO at a clearing price, yet both hosts think a massive Microsoft acquisition (~20% market cap) solves existential risks for both sides.",
+      "discussion_points": [
+        {
+          "point": "Leaked figures show OpenAI's enterprise product 42% behind Q4 goals while price cuts failed to spark growth—leaving it trading at a steep mental discount to profitable, public Anthropic.",
+          "claim_ids": [
+            "C9"
+          ]
+        },
+        {
+          "point": "Rory argues 'price clears all markets': at $40B annual revenue and mass consumer reach, OpenAI can IPO if it accepts the market's price.",
+          "claim_ids": [
+            "C10"
+          ]
+        },
+        {
+          "point": "Both hosts view a Microsoft takeover (~20% of market cap) as strategically compelling so Microsoft doesn't lose knowledge work/Office, even though odds remain low.",
+          "claim_ids": [
+            "C11"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P102",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "price clears all markets, right? And there is a price at which, you know, an OpenAI could get done"
+      },
+      "boundary_note": "The 42% miss and $40B revenue figures cite leaked reports and verbal estimates; Microsoft M&A is hosts' strategic speculation.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "19:03–25:22",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=1143s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q05",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 5,
+      "paragraph_range": [
+        125,
+        170
+      ],
+      "question": "英伟达与比特币年内双双腰斩 50%：现在手握现金该买英伟达还是比特币？",
+      "topic_tags": [
+        "英伟达",
+        "比特币",
+        "估值倍差",
+        "安全隐忧"
+      ],
+      "core_answer": "Rory 毫不犹豫选英伟达：季度千亿营收、600 亿盈利且仅 10 倍市盈率的生息资产远胜 0% 收益的投机押注；Jason 同样看好一年后英伟达穿越不确定性涨回 120 美元上方，并认为币安被黑与量子/AI 破解隐忧将长期压制比特币。",
+      "discussion_points": [
+        {
+          "point": "英伟达虽从高点腰斩至 120 美元（市值 2.9 万亿美元）且未来在华业务与生态兜底变弱，但 Jason 押注“确定性胜过不确定性”，明年股价高于 120 美元。",
+          "claim_ids": [
+            "C12"
+          ]
+        },
+        {
+          "point": "Rory 以生息资产对比投机品：英伟达隐含约 10% 盈利收益率，而比特币 15 年仍无刚需场景；加上币安被黑、SVB 心理阴影及 Cloudflare CEO 警告加密安全风险，持有大额加密货币令人不安。",
+          "claim_ids": [
+            "C13"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P154",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "Nvidia has a 10% yield. Bitcoin has a 0% yield. Bitcoin is a speculative bet.",
+        "translation": "英伟达有 10% 的盈利收益率，比特币是 0% 收益率——比特币只是投机押注。"
+      },
+      "boundary_note": "Rory 坦言尚未深入验证内存与 GPU 长期需求是否会放缓；此处为两位投资人基于当下估值的个人看法，不构成投资建议。",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "25:21–32:39",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=1521s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q05",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 5,
+      "paragraph_range": [
+        125,
+        170
+      ],
+      "question": "Both Nvidia ($120, ~10–12x forward PE) and Bitcoin are down 50%—which is the better bet today?",
+      "topic_tags": [
+        "Nvidia",
+        "Bitcoin",
+        "Valuation",
+        "Security Overhang"
+      ],
+      "core_answer": "Rory picks Nvidia hands down—an earning asset making $100B revenue and $60B profit a quarter at ~10x PE versus Bitcoin's 0% yield—while Jason bets Nvidia clears $120 next year as uncertainty lifts and warns security fears create a lasting Bitcoin overhang.",
+      "discussion_points": [
+        {
+          "point": "Down 50% to $120 (~10–12x forward PE), Nvidia may emerge weaker in China and circular deal backstops, yet Jason bets greater predictability pushes it back above $120 next year.",
+          "claim_ids": [
+            "C12"
+          ]
+        },
+        {
+          "point": "Rory prefers Nvidia's ~10% earnings yield ($100B/qtr revenue, $60B/qtr profit) over Bitcoin's 0% yield, while Jason cites Binance hacks and Cloudflare's quantum/AI security warnings as a persistent overhang.",
+          "claim_ids": [
+            "C13"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P154",
+        "speaker": "Rory O'Driscoll",
+        "excerpt": "Nvidia has a 10% yield. Bitcoin has a 0% yield. Bitcoin is a speculative bet."
+      },
+      "boundary_note": "Rory notes he hasn't fully underwritten long-term compute demand attenuation; views are personal commentary, not investment advice.",
+      "narrative_potential": "medium",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "25:21–32:39",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=1521s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q06",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 6,
+      "paragraph_range": [
+        171,
+        218
+      ],
+      "question": "20VC 投委会三选一：ClickHouse（250 亿）、Rogo（37.5 亿）与 Exa（70 亿）怎么排序？",
+      "topic_tags": [
+        "投委会",
+        "Exa",
+        "ClickHouse",
+        "Rogo"
+      ],
+      "core_answer": "Rory 与 Jason 最终均排出“Exa > ClickHouse > Rogo”：因为真正 10 倍暴涨的都是横向紧贴大模型与 Agent 支出的底层基础设施，而 Rogo 虽产品极佳却受制于全球投行从业者的有限人头与单席位付费上限。",
+      "discussion_points": [
+        {
+          "point": "Exa 以 1 亿美元 ARR 融到 70 亿美元估值，Jason 指出它不只是“搜索”，而是帮 Agent 毫秒级补齐大模型盲区的“知识缺口填补层”，市场远大于狭义搜索。",
+          "claim_ids": [
+            "C14",
+            "C16"
+          ]
+        },
+        {
+          "point": "ClickHouse 稳居 OLAP 分析库龙头且天生适配 Agent，具备千亿美元潜力，但 Jason 担忧其在 250 亿美元估值下尚未像低端 Supabase 那样成为唯一既定赢家。",
+          "claim_ids": [
+            "C15"
+          ]
+        },
+        {
+          "point": "Rogo 作为华尔街版垂直 AI，关键瓶颈在于企业目前只把约 2% 助理预算投给 AI（而非 20% 替代人工）；一旦脱离彭博终端级实时数据，单人年费极难突破 6,000–10,000 美元。",
+          "claim_ids": [
+            "C14",
+            "C16"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P203",
+        "speaker": "Jason Lemkin",
+        "excerpt": "we talk about it as search, but search was a very narrow it's much it's order of magnitude larger than search.",
+        "translation": "我们嘴上管它叫搜索，但搜索太狭隘了——它实际指向的市场比搜索大一个数量级。"
+      },
+      "boundary_note": "Jason 明确披露自己已是 Exa 早期投资人；三家公司估值与 ARR 均为主持人开场引述的当周融资报道数据。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "32:37–46:36",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=1957s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q06",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 6,
+      "paragraph_range": [
+        171,
+        218
+      ],
+      "question": "Investment Committee: ClickHouse ($25B) vs. Rogo ($3.75B) vs. Exa ($7B)—how do the hosts rank them and why?",
+      "topic_tags": [
+        "Investment Committee",
+        "Exa",
+        "ClickHouse",
+        "Rogo"
+      ],
+      "core_answer": "Both Rory and Jason rank them Exa > ClickHouse > Rogo: horizontal infrastructure riding exponential LLM and agent spend offers far higher 10x compounding than vertical banker tools constrained by finite headcount and per-seat pricing.",
+      "discussion_points": [
+        {
+          "point": "At $7B ($100M ARR), Exa is more than agent search—Jason frames it as a millisecond 'gap filler' for everything LLMs lack, tightly coupled to enterprise AI spend.",
+          "claim_ids": [
+            "C14",
+            "C16"
+          ]
+        },
+        {
+          "point": "ClickHouse leads modern OLAP databases with $100B+ upside, though Jason worries it isn't yet an 'ordained' unassailable winner at $25B the way Supabase feels at the low end.",
+          "claim_ids": [
+            "C15"
+          ]
+        },
+        {
+          "point": "Rogo faces a vertical TAM cap: there are far more agents than investment bankers, and current AI budgets sit near ~2% of associate wages rather than 20% wholesale replacement.",
+          "claim_ids": [
+            "C14",
+            "C16"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P203",
+        "speaker": "Jason Lemkin",
+        "excerpt": "we talk about it as search, but search was a very narrow it's much it's order of magnitude larger than search."
+      },
+      "boundary_note": "Jason discloses he is an existing Exa investor; round valuations and ARR figures reflect the week's reported financings.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "32:37–46:36",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=1957s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q07",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 7,
+      "paragraph_range": [
+        219,
+        249
+      ],
+      "question": "为什么 Jason 宣称 2027 年绝不再投“以人为中心”的软件？未来两年三大 AI 投资主题是什么？",
+      "topic_tags": [
+        "Agent 优先",
+        "投资主题",
+        "SDLC",
+        "网络安全"
+      ],
+      "core_answer": "Jason 放话“只要产品需要人类登录就不投”，因为赋能人类软件只是抢存量份额、无法把 TAM 扩大 10 倍；Rory 则提炼出未来两年自带“企业巨型买单吸力”的三大赛道：自动化软件研发、Agent 基础设施与网络安全。",
+      "discussion_points": [
+        {
+          "point": "SaaStr 团队如今是 21 个 Agent 配 3 名人类，Jason 发现把平庸销售变成“超级人类”并没有改变世界，真正能把 TAM 放大十倍的是只为 Agent 存在的数据库、支付、权限与搜索基建。",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "point": "Rory 点出未来两年三大确定性买单浪潮：① 自动化软件开发全生命周期（SDLC 下游）；② Agent 编排/搜索/算力层；③ 网络安全——方向看对即便货币化估算略偏也能赚大钱。",
+          "claim_ids": [
+            "C18"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P219",
+        "speaker": "Jason Lemkin",
+        "excerpt": "I will not make an investment in 2027 that is humancentric. I just won't do it.",
+        "translation": "2027 年我绝不再投任何以人为中心的软件——我就是不投了。"
+      },
+      "boundary_note": "Jason 同时坦言未来 9/10 的人为中心软件难扩 TAM，但承认可能会有 1/10 的例外（如希望 Rogo 能成例外），且 Exa 等基建仍存在用量大但客单价偏低的风险。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "46:34–52:15",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=2794s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q07",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 7,
+      "paragraph_range": [
+        219,
+        249
+      ],
+      "question": "Why is Jason swearing off 'human-centric' software in 2027—and what are the three biggest AI themes ahead?",
+      "topic_tags": [
+        "Agent-First",
+        "AI Themes",
+        "SDLC",
+        "Cybersecurity"
+      ],
+      "core_answer": "Jason vows never to back another 'human-centric' app requiring human logins—arguing human-enabling tools steal share without expanding TAM 10x—while Rory names the three themes with a 'giant buying sucking sound': automated SDLC, agent infrastructure, and cybersecurity.",
+      "discussion_points": [
+        {
+          "point": "Running 21 agents with 3 humans at SaaStr, Jason concludes enabling human reps barely moves the needle; he will only fund agent-first infrastructure (databases, payments, permissions, search like Exa).",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "point": "Rory identifies three waves with a 'giant buying sucking sound': automated software development (downstream of Cursor/Cognition), agent orchestration/search/compute, and cybersecurity—stressing direction beats precision.",
+          "claim_ids": [
+            "C18"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P219",
+        "speaker": "Jason Lemkin",
+        "excerpt": "I will not make an investment in 2027 that is humancentric. I just won't do it."
+      },
+      "boundary_note": "Jason concedes ~1 in 10 human-centric apps (possibly Rogo) could still break out, and flags low unit monetization as a real risk in agent-infra bets.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "46:34–52:15",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=2794s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q08",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 8,
+      "paragraph_range": [
+        250,
+        317
+      ],
+      "question": "网安危机席卷大厂：网络安全支出会吞噬 AI 生产力红利、引爆 2027 大裁员吗？",
+      "topic_tags": [
+        "网络安全",
+        "AI 安全税",
+        "企业裁员",
+        "CrowdStrike"
+      ],
+      "core_answer": "从 HashiCorp 到管理数千万人 401k 的金融机构连续停摆超 10 天，连 CrowdStrike 都爆满到排不上预约；Rory 认为短期 1–2 年网安成本会让 CIO 感觉 AI 吃力不讨好，Jason 则预言企业将通过新一轮裁员同时凑齐 AI 与网安预算。",
+      "discussion_points": [
+        {
+          "point": "系统停摆 5–20 天根本不是 IT 故障，而是企业赶不走黑客不敢重启；全球 98% 公司缺乏顶尖安全团队，花七八位数都约不到 CrowdStrike。",
+          "claim_ids": [
+            "C19"
+          ]
+        },
+        {
+          "point": "AI 降本与网安暴涨正面撞车：Jason 直言 2026 年微软、Meta、Cloudflare 已证明“裁员 20% 业绩照样飙升”，2027 年企业若需额外 2,000–5,000 万安全预算，最直接的办法就是裁掉一两千人。",
+          "claim_ids": [
+            "C20"
+          ]
+        },
+        {
+          "point": "网安股大涨 50%（Okta 暴涨 147%）后，Rory 提醒警惕追高并关注现有架构能否防住 AI 攻击；Jason 则破天荒表示愿小买 10 万美元比特币，单赌行业拉响“红色警报”后最终会修补加密安全漏洞。",
+          "claim_ids": [
+            "C21"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P254",
+        "speaker": "Jason Lemkin",
+        "excerpt": "he said you can't even get an appointment at CrowdStrike. We're so overwhelmed with inbound demand.",
+        "translation": "他说现在连 CrowdStrike 的预约都排不上——蜂拥而至的客户需求已经把他们彻底淹没了。"
+      },
+      "boundary_note": "8,300 万人 401k 停摆与雀巢 8,000 万勒索等案例均为嘉宾录制当下的口头援引；裁员预判属 Jason 个人尖锐观点。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "52:12–01:08:10",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=3132s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q08",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 8,
+      "paragraph_range": [
+        250,
+        317
+      ],
+      "question": "As cyberattacks overwhelm CrowdStrike and freeze 401(k)s, will security spending wipe out AI gains and trigger layoffs?",
+      "topic_tags": [
+        "Cybersecurity",
+        "AI Security Tax",
+        "Layoffs",
+        "CrowdStrike"
+      ],
+      "core_answer": "With HashiCorp and major 401(k) platforms knocked offline for 10+ days and CrowdStrike booked solid, Rory sees cyber spend neutralizing short-term AI gains for CIOs while Jason predicts companies will fund both AI and security via accelerated 2027 headcount cuts.",
+      "discussion_points": [
+        {
+          "point": "Multi-week outages at HashiCorp and 401(k) providers aren't IT glitches—firms are too terrified to turn systems back on while hackers remain inside, and CrowdStrike can't even book new appointments.",
+          "claim_ids": [
+            "C19"
+          ]
+        },
+        {
+          "point": "Rory warns cyber spend may offset AI efficiency over the next 1–2 years; Jason predicts firms will pay for both via further layoffs after Microsoft, Meta, and Cloudflare cut staff without losing momentum.",
+          "claim_ids": [
+            "C20"
+          ]
+        },
+        {
+          "point": "With cyber stocks up ~50% (Okta +147%), Rory cautions against chasing and asks whether incumbent architectures fit AI threats; Jason says he'd buy $100K of Bitcoin purely betting security fixes arrive after Coinbase's code red.",
+          "claim_ids": [
+            "C21"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P254",
+        "speaker": "Jason Lemkin",
+        "excerpt": "he said you can't even get an appointment at CrowdStrike. We're so overwhelmed with inbound demand."
+      },
+      "boundary_note": "Cited breach figures (Nestlé ransom, 401k outages) reflect speakers' live references; Jason frames his layoff forecast explicitly as a blunt personal prediction.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "52:12–01:08:10",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=3132s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q09",
+      "locale": "zh",
+      "revision": 1,
+      "episode_order": 9,
+      "paragraph_range": [
+        318,
+        411
+      ],
+      "question": "Adobe 创意核心增速跌向 0%、AI 实验室洗牌与企业“去中国风险”：老软件巨头还有救吗？",
+      "topic_tags": [
+        "Adobe",
+        "交叉销售失灵",
+        "AI 实验室洗牌",
+        "地缘风险"
+      ],
+      "core_answer": "前 Adobe 副总裁 Jason 判定 Adobe 陷入长期零增长几乎无解：即便收购视频新秀，AI Agent 根本不认 Adobe 红标导致传统交叉销售彻底失灵；同时全球五六十家独立模型实验室正迎来大洗牌（Poolside 及时退钱堪称最佳逃生），大型企业 2027 年也将普遍回避涉华风险。",
+      "discussion_points": [
+        {
+          "point": "Adobe 明年整体增速指引仅 3%、核心创意接近 0% 或负增长，正退化为只靠高利润率守存量的“Dropbox/黄页式”现金牛；而且 200 亿美元买 Higgsfield 已超过其 740–780 亿市值的四分之一。",
+          "claim_ids": [
+            "C22",
+            "C23"
+          ]
+        },
+        {
+          "point": "Rory 认为创意市场正在向大众提示词创作十倍扩容，但 Jason 泼冷水：靠贴上大厂商标做交叉销售连人类都不买账，对自主选工具的 AI Agent 更是一点用都没有。",
+          "claim_ids": [
+            "C23"
+          ]
+        },
+        {
+          "point": "Magic 战略动摇折射出五六十家独立模型实验室无法全部存活（Poolside 认清算力现实及时向投资人返现堪称最佳逃生）；围绕 Mercor 的传闻虽被投资人 Harry 斥为同行抹黑，但 Jason 判定 2027 年大型企业都将极力规避涉华数据风险。",
+          "claim_ids": [
+            "C24",
+            "C25"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P367",
+        "speaker": "Jason Lemkin",
+        "excerpt": "Just because you slap an Adobe red logo on it doesn't make agents want to buy your product.",
+        "translation": "绝不会因为你在产品上贴了 Adobe 的红色商标，AI Agent 就愿意买你的单。"
+      },
+      "boundary_note": "Harry 明确披露自己是 Poolside 与 Mercor 投资人，且指出 Google 并未发布放弃供应商的官方声明；Adobe 退化判断属 Jason 个人悲观推演，他本人也提到历史上 Adobe 曾两次走出负增长。",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "01:08:07–01:22:53",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=4087s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    },
+    {
+      "card_id": "agentwars-q09",
+      "locale": "en",
+      "revision": 1,
+      "episode_order": 9,
+      "paragraph_range": [
+        318,
+        411
+      ],
+      "question": "Adobe guides ~0% Creative growth, Magic stumbles, and China risk rises—can legacy software giants ever recover?",
+      "topic_tags": [
+        "Adobe",
+        "Agent Procurement",
+        "AI Lab Shakeout",
+        "Geopolitical Risk"
+      ],
+      "core_answer": "Former Adobe VP Jason calls Adobe's 0% Creative growth outlook practically unrecoverable—buying a rival won't work because AI agents don't care about an Adobe red logo. Meanwhile, 50–60 neo-labs face a brutal shakeout (with Poolside pulling off a 'great save'), and enterprise buyers are shunning China exposure for 2027.",
+      "discussion_points": [
+        {
+          "point": "Adobe guiding 3% total and ~0% Creative growth mirrors a slide into a high-margin zero-growth cash cow like Dropbox or the Yellow Pages—and buying Higgsfield at ~$20B exceeds 25% of Adobe's ~$74B–$78B cap.",
+          "claim_ids": [
+            "C22",
+            "C23"
+          ]
+        },
+        {
+          "point": "While Rory asks if Adobe should build low-end prompt tools for 10x creator TAM expansion, Jason argues cross-selling fails completely in an agent world: agents don't care 1% about an Adobe red logo.",
+          "claim_ids": [
+            "C23"
+          ]
+        },
+        {
+          "point": "Magic's pivot signals most of 50–60 neo-labs won't survive as standalone model makers (contrasted with Poolside's smart exit/return); regarding Mercor rumors, investor Harry dismisses gossip while Jason sees enterprises avoiding any China-linked tech in 2027.",
+          "claim_ids": [
+            "C24",
+            "C25"
+          ]
+        }
+      ],
+      "key_quote": {
+        "paragraph": "P367",
+        "speaker": "Jason Lemkin",
+        "excerpt": "Just because you slap an Adobe red logo on it doesn't make agents want to buy your product."
+      },
+      "boundary_note": "Harry discloses investments in Poolside and Mercor and notes no official Google press release exists; Jason acknowledges Adobe historically recovered from negative growth twice before.",
+      "narrative_potential": "high",
+      "schema_version": "2.0",
+      "card_type": "question_unit",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "time_range": "01:08:07–01:22:53",
+      "jump_url": "https://www.youtube.com/watch?v=twwbpWMRvv8&t=4087s",
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00"
+    }
+  ],
+  "narrative_cards": [
+    {
+      "story_id": "agentwars-platform-lockout",
+      "locale": "zh",
+      "revision": 1,
+      "series_order": 1,
+      "source_question_ids": [
+        "agentwars-q01"
+      ],
+      "topic_tags": [
+        "横向 Agent",
+        "平台封锁",
+        "SaaS 隐形流失"
+      ],
+      "editorial_title": "Meta 在 WhatsApp 封杀 Instinct、Google 限流 Gmail：横向 Agent 的“平台绞杀战”打响",
+      "core_question": "当巨头陆续锁死自家通讯与邮箱接口，独立横向 Agent 还有活路吗？传统 B2B 软件又为何悄然失血？",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "2027 上半年迎来横向常驻 Agent 爆发，工作流全面自动化。",
+          "body": "Jason 认为 2027 上半年最大的故事属于全天候在线的横向 Agent——它们拥有单一对话与无限记忆，能自动读邮件、筛项目、跨软件干活，威力远超过去要反复新建窗口的聊天机器人。",
+          "claim_ids": [
+            "C1",
+            "C3"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "巨头立刻挥下封锁大棒：WhatsApp 禁 Instinct，Gmail 限 Muse。",
+          "body": "可横向 Agent 刚起势，超级平台就集体关门：Meta 在 WhatsApp 上封杀 Instinct，Amazon 屏蔽 Meta，Google 对 Muse 严卡 Gmail 速率限制并拟要求只能走自家 MCP 回溯 30 天记录。",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "独立 Agent 退守单独 App 寸步难行，欧洲离开 WhatsApp 就出局。",
+          "body": "软件世界永远是“阻力最低者胜”。Harry 直言在欧洲与南美，用户全天活在 WhatsApp 里，独立 Agent 被踢出原生入口后就算推出独立 App 也基本出局；连 Muse 死忠 Jason 都动念转向“最少被封锁”的 Gemini Agent。",
+          "claim_ids": [
+            "C2",
+            "C5"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "在 B2B 侧却彻底反转：传统记录系统堵不住横向 Agent 绕路。",
+          "body": "但放到企业软件战场，情况截然相反。Jason 指出，每当 Muse 替用户跑完一次邮件营销或跨系统操作，用户登录 CRM 或 ServiceTitan 的次数就少一次——传统“记录系统”就算学 Workday 封接口拖时间，也挡不住用户绕路。",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "十年前的 WhatsApp 成 Meta 核武器，同时引爆百倍电脑算力需求。",
+          "body": "Rory 感慨 Meta 十年前 160 亿美元买下 WhatsApp 并在抽屉里养了十年，如今成了 Agent 战争的最强分发筹码；而在底层，每个常驻 Agent 都需要一台专属电脑，继 GPU 之后百倍级 CPU 算力爆发已拉开帷幕。",
+          "claim_ids": [
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "series_id": "20vc-meta-agent-wars",
+      "curated_tag": null,
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "agentwars-platform-lockout",
+      "locale": "en",
+      "revision": 1,
+      "series_order": 1,
+      "source_question_ids": [
+        "agentwars-q01"
+      ],
+      "topic_tags": [
+        "Horizontal Agents",
+        "Platform Lockout",
+        "Stealth Churn"
+      ],
+      "editorial_title": "Meta Blocks Instinct, Google Throttles Gmail: Inside the Platform Lockout Wars and Stealth SaaS Churn",
+      "core_question": "As platform giants lock down WhatsApp and Gmail, can standalone agents survive—and why do B2B systems of record bleed quietly?",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Always-on horizontal agents are emerging as H1 2027's defining breakthrough.",
+          "body": "Jason sees persistent horizontal agents—with infinite memory and a single mono-chat—as 2027's biggest shift, handling outbound, inbox triage, and cross-app workflows far beyond forgetful chat windows.",
+          "claim_ids": [
+            "C1",
+            "C3"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Incumbent platforms instantly threw up walls across WhatsApp and Gmail.",
+          "body": "Almost overnight, platform lockouts erupted: Meta blocked Instinct on WhatsApp, Amazon blocked Meta, and Google enforced strict Gmail rate limits on Muse while preparing 30-day MCP-only access caps.",
+          "claim_ids": [
+            "C1"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Standalone agent apps face fatal friction once kicked off native surfaces.",
+          "body": "Users always pick the lowest-friction surface. Harry warned that losing WhatsApp in Europe or South America is game over for Instinct, and even Muse superfan Jason considered switching to Google's agent simply because it won't block his Gmail.",
+          "claim_ids": [
+            "C2",
+            "C5"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "In B2B, however, systems of record suffer unstoppable 'stealth churn.'",
+          "body": "Enterprise incumbents face the opposite bind: every task Jason's horizontal agent completes directly means one fewer reason to open a CRM or ServiceTitan. Systems of record can try Workday-style lockouts to stall, yet users will steadily route around them.",
+          "claim_ids": [
+            "C3"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Meta's 10-year-old WhatsApp buy pays off as agent computers explode 100x.",
+          "body": "Rory marveled that Meta's $16B WhatsApp acquisition sat in a drawer for a decade only to become supreme leverage in the agent wars. Beneath the surface, every persistent agent needs its own computer—triggering a projected 100x CPU compute boom.",
+          "claim_ids": [
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "series_id": "20vc-meta-agent-wars",
+      "curated_tag": null,
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "agentwars-no-human-software",
+      "locale": "zh",
+      "revision": 1,
+      "series_order": 2,
+      "source_question_ids": [
+        "agentwars-q06",
+        "agentwars-q07"
+      ],
+      "topic_tags": [
+        "Agent 优先",
+        "Exa",
+        "ClickHouse",
+        "Rogo"
+      ],
+      "editorial_title": "“如果你的软件还需要人类登录，我不投”：Exa、ClickHouse 与 Rogo 投委会背后的新铁律",
+      "core_question": "面对 250 亿的 ClickHouse、70 亿的 Exa 与 37.5 亿的 Rogo，为什么两位老牌 VC 决定告别“以人为中心”的软件？",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "投委会把三家当红独角兽摆上牌桌：ClickHouse、Exa 与 Rogo。",
+          "body": "本期 20VC 投委会摆出三份重磅融资：分析型数据库龙头 ClickHouse 估值 250 亿美元、华尔街垂直 AI Rogo 估值 37.5 亿美元、AI Agent 搜索引擎 Exa 营收破 1 亿美元且估值 70 亿美元。",
+          "claim_ids": [
+            "C14",
+            "C15"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Rogo 产品口碑极佳，却撞上“人类席位有限”的天花板。",
+          "body": "两位投资人都很欣赏 Rogo，但 Rory 算了一笔冷静的账：全球投行分析师总人数有限，目前机构只愿拿出约 2%（而非 20%）的助理人工预算买 AI；若只能按工具收每人每年几千美元，很难撑起 500 亿美元级回报。",
+          "claim_ids": [
+            "C14",
+            "C16"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "赋能人类成“超级员工”只是抢存量，2027 下半年恐迎泡沫破裂。",
+          "body": "Jason 一语道破痛点：2026 年初大家都迷信把平庸销售变成“超级人类”，结果发现根本没把市场蛋糕放大 10 倍。SaaStr 自己如今已用 21 个 Agent 配 3 个人，继续为那 3 个人做软件根本没有足够大的 TAM。",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "转向“Agent 优先”基建：Exa 卖的不是搜索，而是毫秒级知识补丁。",
+          "body": "Jason 当场立下 2027 铁律：“只要你的应用需要人类登录，我不投。”两人一致把第一名投给 Exa——它本质上是紧贴大模型支出的毫秒级“知识缺口填补层”，而 ClickHouse 则承接 Agent 指数级爆发的数据吞吐。",
+          "claim_ids": [
+            "C14",
+            "C16",
+            "C17"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "锁定自带买单吸力的三大方向：研发自动化、Agent 基建与网安。",
+          "body": "Rory 将底层逻辑压缩为一句话：投那些企业天然排着队买单的方向——自动化软件研发、Agent 基础设施与网络安全。方向看对了，哪怕客单价估算偏一点也能赚大钱；方向押错在旧人类流程上，则是致命失误。",
+          "claim_ids": [
+            "C18"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "series_id": "20vc-meta-agent-wars",
+      "curated_tag": null,
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "agentwars-no-human-software",
+      "locale": "en",
+      "revision": 1,
+      "series_order": 2,
+      "source_question_ids": [
+        "agentwars-q06",
+        "agentwars-q07"
+      ],
+      "topic_tags": [
+        "Agent-First",
+        "Exa",
+        "ClickHouse",
+        "Rogo"
+      ],
+      "editorial_title": "'If a Human Has to Log In, I'm Out': Inside the Exa vs. ClickHouse vs. Rogo Debate",
+      "core_question": "Forced to rank ClickHouse ($25B), Exa ($7B), and Rogo ($3.75B), why are veteran VCs abandoning human-centric software?",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "The investment committee put ClickHouse, Exa, and Rogo head to head.",
+          "body": "Harry pitched three red-hot growth rounds: OLAP leader ClickHouse at $25B, Wall Street AI specialist Rogo at $3.75B, and agent search engine Exa at $7B after crossing $100M ARR.",
+          "claim_ids": [
+            "C14",
+            "C15"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "Rogo wins raves, yet hits the finite ceiling of human headcount.",
+          "body": "Both hosts admired Rogo, but Rory ran the TAM math: there are far fewer investment bankers than agents. Unless banks shift ~20% of associate wages to AI—rather than today's ~2% tool budgets—per-seat pricing limits a $50B exit.",
+          "claim_ids": [
+            "C14",
+            "C16"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Turning reps into 'superhumans' steals share without expanding TAM 10x.",
+          "body": "Jason diagnosed 2027's coming venture hangover: human-enabling AI tools look exciting yet rarely grow the pie 10x. Running 21 agents with just 3 humans at SaaStr, he sees no reason left to invest for those 3 seats.",
+          "claim_ids": [
+            "C17"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Both ranked Exa first as horizontal 'gap-filler' infrastructure for agents.",
+          "body": "Jason drew a bright line for 2027: 'If your app requires a human to log in, I'm out.' Both hosts ranked Exa #1—calling it a millisecond 'gap filler' for everything LLMs miss—ahead of ClickHouse's agent-friendly database boom and Rogo.",
+          "claim_ids": [
+            "C14",
+            "C16",
+            "C17"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Follow the 'giant buying sucking sound': SDLC, agent infra, and cyber.",
+          "body": "Rory distilled the next two years into three waves corporations can't avoid buying: automated software development, agent infrastructure, and cybersecurity. Being right on direction survives pricing misses; betting on human-centric legacy workflows is fatal.",
+          "claim_ids": [
+            "C18"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "series_id": "20vc-meta-agent-wars",
+      "curated_tag": null,
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "agentwars-cyber-tax-adobe",
+      "locale": "zh",
+      "revision": 1,
+      "series_order": 3,
+      "source_question_ids": [
+        "agentwars-q08",
+        "agentwars-q09"
+      ],
+      "topic_tags": [
+        "网安危机",
+        "Adobe",
+        "AI 裁员",
+        "品牌失效"
+      ],
+      "editorial_title": "“我们刚举盾牌，黑客发明了机枪”：网安危机税与 Adobe 0% 增长背后的“Agent 不认红标”",
+      "core_question": "为什么网安危机正在倒逼企业裁员腾预算，而连 Adobe 这样的软件帝国也难以靠收购和品牌翻身？",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "AI 浪潮正反面同时降临：黑客攻瘫大厂，Adobe 创意跌向零增长。",
+          "body": "节目后半程揭开了 AI 时代最冷峻的另一面：一边是 HashiCorp 与大型 401k 养老金平台遭勒索停摆超 10 天；另一边是软件霸主 Adobe 明年核心创意业务增速指引跌向 0% 甚至负增长。",
+          "claim_ids": [
+            "C19",
+            "C22"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "CrowdStrike 连预约都排不上，CIO 被 AI 与网安两头挤爆预算。",
+          "body": "停摆两位数天数并非 IT 故障，而是企业赶不走黑客不敢开机。CrowdStrike 需求爆满到七八位数支票都约不上专家，Rory 形容企业“刚举起盾牌，对方已发明机枪”，CIO 短期内可能眼看网安支出吃光 AI 效率红利。",
+          "claim_ids": [
+            "C19",
+            "C20"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "想靠收购自救？Adobe 买不起新王，传统交叉销售也对 Agent 失效。",
+          "body": "面对 Adobe 困境，Harry 提议收购估值 150 亿的 Higgsfield，却发现 200 亿美元已超 Adobe 市值四分之一；前 Adobe 副总裁 Jason 更泼出一盆冷水：就算买下视频新秀，AI Agent 根本不在乎你贴没贴 Adobe 红色商标，老套交叉销售彻底失灵。",
+          "claim_ids": [
+            "C22",
+            "C23"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "企业用新一轮裁员给 AI 和网安买单，软件巨头分化成两极。",
+          "body": "Jason 尖锐预言：大厂在 2026 年已验证“裁员 20% 业绩丝毫不掉”，2027 年若需额外 2,000–5,000 万美元网安预算，最现实的钱袋就是裁掉一两千人；安全巨头如 Okta 暴涨 147%，而动作太慢的老软件则滑向零增长现金牛。",
+          "claim_ids": [
+            "C20",
+            "C21",
+            "C22"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "AI 时代不认老商标，只有扛住安全刚需与 Agent 入口才能活。",
+          "body": "从 Adobe 难回增长到五六十家独立模型实验室大洗牌（Poolside 及时退钱堪称最佳逃生），旧世界的品牌光环正在迅速褪色：企业预算正无情流向防攻击的刚性网安与被 Agent 主动调用的新基础设施。",
+          "claim_ids": [
+            "C23",
+            "C24"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "series_id": "20vc-meta-agent-wars",
+      "curated_tag": null,
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00",
+      "audio_url": null
+    },
+    {
+      "story_id": "agentwars-cyber-tax-adobe",
+      "locale": "en",
+      "revision": 1,
+      "series_order": 3,
+      "source_question_ids": [
+        "agentwars-q08",
+        "agentwars-q09"
+      ],
+      "topic_tags": [
+        "Cybersecurity",
+        "Adobe",
+        "Layoffs",
+        "Agent Buying"
+      ],
+      "editorial_title": "'Shields vs. Machine Guns': Why AI Cyber Costs Trigger Layoffs—and Why Agents Ignore Adobe's Logo",
+      "core_question": "How is the AI cybersecurity surge forcing 2027 layoffs—and why can't even Adobe buy or cross-sell its way out of 0% growth?",
+      "stages": [
+        {
+          "stage": "start",
+          "preview": "Two harsh realities hit together: mega-breaches and Adobe's 0% guide.",
+          "body": "The show's second half exposed AI's brutal flip side: HashiCorp and major 401(k) platforms were knocked offline for 10+ days by ransomware, while software titan Adobe guided its core Creative business to roughly 0% or negative growth.",
+          "claim_ids": [
+            "C19",
+            "C22"
+          ]
+        },
+        {
+          "stage": "obstacle",
+          "preview": "CrowdStrike can't even book appointments as cyber costs crush CIO budgets.",
+          "body": "Double-digit outage days mean firms can't keep hackers out long enough to reboot. CrowdStrike is too backlogged even for seven-figure checks; as Rory put it, enterprises hold shields while attackers invented machine guns—threatening to erase near-term AI productivity gains.",
+          "claim_ids": [
+            "C19",
+            "C20"
+          ]
+        },
+        {
+          "stage": "conflict",
+          "preview": "Buying a hot AI rival won't save Adobe because agents ignore brand logos.",
+          "body": "When Harry asked if Adobe should buy Higgsfield, Rory noted a $20B price exceeds 25% of Adobe's market cap. Worse, ex-Adobe VP Jason warned that even buying a #2 rival fails today: slapping an Adobe red logo on a tool means nothing to autonomous agents picking software.",
+          "claim_ids": [
+            "C22",
+            "C23"
+          ]
+        },
+        {
+          "stage": "turn",
+          "preview": "Firms fund AI and security through layoffs while legacy logos fade.",
+          "body": "Jason bluntly predicted enterprises will finance $20M–$50M security hikes by cutting another 1,000–2,000 workers—citing Microsoft, Meta, and Cloudflare cutting staff without losing speed. Security stocks like Okta surged 147%, while slow incumbents drift into zero-growth cash cows.",
+          "claim_ids": [
+            "C20",
+            "C21",
+            "C22"
+          ]
+        },
+        {
+          "stage": "development",
+          "preview": "Brand halos vanish as budgets consolidate into security and agent-native tools.",
+          "body": "Paired with a shakeout across 50–60 standalone AI neo-labs (where Poolside pulled off a timely exit), the takeaway is stark: legacy logos no longer protect renewals. Budgets are flowing ruthlessly toward mission-critical cyber defense and tools agents choose themselves.",
+          "claim_ids": [
+            "C23",
+            "C24"
+          ]
+        }
+      ],
+      "schema_version": "2.0",
+      "card_type": "narrative_story",
+      "source_id": "20vc-meta-agent-wars",
+      "status": "reviewed",
+      "series_id": "20vc-meta-agent-wars",
+      "curated_tag": null,
+      "reviewer": "thuandylqw1993",
+      "reviewed_at": "2026-12-26T04:32:45+00:00",
+      "updated_at": "2026-12-26T04:32:12+00:00",
+      "audio_url": null
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "C1: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P12)",
+    "C2: speaker 'Harry Stebbings' is inferred from unlabeled transcript (P27)",
+    "C3: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P37)",
+    "C4: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P41)",
+    "C5: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P53)",
+    "C6: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P57)",
+    "C7: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P69)",
+    "C8: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P79)",
+    "C9: speaker 'Harry Stebbings' is inferred from unlabeled transcript (P85)",
+    "C10: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P102)",
+    "C11: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P114)",
+    "C12: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P131)",
+    "C13: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P154)",
+    "C14: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P174)",
+    "C15: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P179)",
+    "C16: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P203)",
+    "C17: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P219)",
+    "C18: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P240)",
+    "C19: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P254)",
+    "C20: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P287)",
+    "C21: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P292)",
+    "C22: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P320)",
+    "C23: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P367)",
+    "C24: speaker 'Rory O'Driscoll' is inferred from unlabeled transcript (P388)",
+    "C25: speaker 'Jason Lemkin' is inferred from unlabeled transcript (P408)"
+  ],
+  "transcript_sha256": "8c73fb1408523fdb34c417de2020f230eb46b5b5f77d2d26933e6cb39b92233a",
+  "library_meta": {
+    "episode_slug": "20vc-meta-agent-wars",
+    "added_at": "2026-12-26T04:32:45+00:00",
+    "week": "2026-W52",
+    "editor_note": "横向 AI Agent 平台封杀战、Exa/ClickHouse/Rogo 投委会“Agent 优先”铁律与网安危机税/Adobe 零增长警示",
+    "review_status": "reviewed",
+    "reviewed_by": "thuandylqw1993",
+    "reviewed_at": "2026-12-26T04:32:45+00:00",
+    "source_run": "20vc-meta-agent-wars-full-r1"
+  }
+}
