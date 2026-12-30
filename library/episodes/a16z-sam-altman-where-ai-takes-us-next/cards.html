@@ -1,0 +1,1337 @@
+<!doctype html>
+<!-- ==========================================================================
+     📐 卡片页面结构编辑窗口 / CARD HTML SHELL — Follow Podcast
+     ==========================================================================
+     在这里修改页面标题区、自定义 Brand Logo、顶部切换栏或页脚署名。
+     安全覆盖方式（升级仓库不丢修改）：
+       mkdir -p ~/.follow-podcast/templates
+       cp templates/card-shell.html ~/.follow-podcast/templates/card-shell.html
+
+     可用占位符（用双花括号包裹，由 scripts/podcast.py 单次替换填充）：
+       PAGE_TITLE    页面 <title>
+       THEME_CSS     内联 card-theme.css
+       BRAND_LABEL   左上角品牌标签（可在下方直接替换成你的 Logo SVG）
+       EPISODE_TITLE 原单集标题
+       EPISODE_URL   原单集链接
+       EPISODE_META  平台 / 嘉宾 / 发布日期 / 核对范围
+       HEADER_COVER  右置 16:9 封面（视频平台官方封面 + 断网/无图文字封面兜底）
+       TOOLBAR       阶段、语言、五行点缀与深浅色切换按钮
+       CONTENT       卡片主体（阶段 A + 阶段 B）
+       FOOTER        页脚署名
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenAI CEO on Where AI Takes Us Next · Story Cards</title>
+  <style>
+/* ============================================================================
+   🎨 UI 风格编辑窗口 / CARD UI THEME — Follow Podcast
+   ============================================================================
+   这是整个仓库里【唯一的视觉样式主入口】。
+   默认采用极简暖纸白卡 + 暖炭黑衬线标题 + 右上角三组五行点缀色（A 宋瓷 / B 唐卡 / C 纸刊，默认 A·金）。
+   改完后重新运行 `python3 scripts/podcast.py render ...` 即可刷新 cards.html。
+
+   安全覆盖方式（升级仓库不丢修改）：
+     mkdir -p ~/.follow-podcast/templates
+     cp templates/card-theme.css ~/.follow-podcast/templates/card-theme.css
+   然后直接编辑 ~/.follow-podcast/templates/card-theme.css。
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ── [窗口 1] 浅色模式基础配色 / Light Editorial Palette ────────────────── */
+  --bg-page: #f6f4ef;          /* 页面背景色（暖纸白） */
+  --bg-card: #ffffff;          /* 卡片纯白底色 */
+  --bg-subtle: #f1efe9;        /* 预览/引用/次级区块底色 */
+  --bg-pill: #ece9e1;          /* 标签胶囊底色 */
+  --text-primary: #1c1917;     /* 暖炭黑主文字 & 标题 */
+  --text-secondary: #57534e;   /* 次文字 / 元数据 */
+  --text-muted: #78716c;       /* 辅助说明 */
+  --border-color: #e4e0d8;     /* 卡片细边框 */
+
+  /* 默认点缀色：A 组 · 宋瓷矿石 · 金（鎏金青铜） */
+  --accent: #7D6333;           /* 激活按钮/圆点/引用竖线 */
+  --accent-text: #7D6333;      /* 标签文字/链接悬停色 */
+  --accent-soft: rgba(125, 99, 51, 0.10);
+  --accent-border: rgba(125, 99, 51, 0.22);
+  --accent-ink: #ffffff;       /* 激活胶囊内文字 */
+
+  /* ── [窗口 2] 五段叙事专属色条 / 5-Stage Accent Colors ─────────────────── */
+  --stage-start: #0f766e;        /* 起点 / Start */
+  --stage-obstacle: #b45309;     /* 阻力 / Obstacle */
+  --stage-conflict: #be123c;     /* 冲突 / Conflict */
+  --stage-turn: #6d28d9;         /* 转折 / Turn */
+  --stage-development: #1d4ed8;  /* 发展 / Development */
+
+  /* ── [窗口 3] 叙事潜力徽章色 / Narrative Potential Badges ──────────────── */
+  --pot-high-bg: #dcfce7;
+  --pot-high-fg: #166534;
+  --pot-medium-bg: #fef3c7;
+  --pot-medium-fg: #92400e;
+  --pot-low-bg: #e7e5e4;
+  --pot-low-fg: #44403c;
+
+  /* ── [窗口 4] 字体与字号 / Typography ──────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --title-size: 1.24rem;       /* 故事卡标题字号 */
+  --body-size: 0.94rem;        /* 正文字号 */
+  --line-height: 1.72;         /* 正文行高 */
+
+  /* ── [窗口 5] 布局尺寸、圆角与阴影 / Layout & Shape ────────────────────── */
+  --page-max-width: 1120px;    /* 页面最大宽度（双语并排） */
+  --single-max-width: 760px;   /* 单语模式卡片最大宽度 */
+  --card-radius: 16px;         /* 卡片圆角 */
+  --inner-radius: 10px;        /* 内部区块圆角 */
+  --card-padding: 24px;        /* 卡片内边距 */
+  --card-gap: 20px;            /* 卡片间距 */
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.04);
+}
+
+/* ── [窗口 6] 深色模式配色 / Dark Editorial Palette ───────────────────────── */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #141311;
+  --bg-card: #1d1b18;
+  --bg-subtle: #262420;
+  --bg-pill: #2e2b26;
+  --text-primary: #f5f2eb;
+  --text-secondary: #c2bcb2;
+  --text-muted: #938d83;
+  --border-color: #33302a;
+
+  /* 默认深色双 Token：A 组 · 宋瓷矿石 · 金（同色相保真，按钮深沉 + 标签清晰） */
+  --accent: #856A36;
+  --accent-text: #B89A60;
+  --accent-soft: rgba(133, 106, 54, 0.22);
+  --accent-border: rgba(133, 106, 54, 0.42);
+  --accent-ink: #f7f4ee;
+
+  /* 深色校准五段竖条与标签（WCAG AA >= 5.0:1 vs #1d1b18，低饱和矿石感） */
+  --stage-start: #3ca39a;
+  --stage-obstacle: #d49048;
+  --stage-conflict: #d6687e;
+  --stage-turn: #a382dc;
+  --stage-development: #6a9ce2;
+
+  --pot-high-bg: #14432a;
+  --pot-high-fg: #a7e4be;
+  --pot-medium-bg: #4c2d0d;
+  --pot-medium-fg: #f3cc84;
+  --pot-low-bg: #2e2b26;
+  --pot-low-fg: #d6d3cd;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.42), 0 8px 24px rgba(0, 0, 0, 0.34);
+}
+
+/* ── 基础样式（一般无需改动，如需深度改版可继续编辑） ────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+.fp-wrap {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.fp-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 22px var(--card-padding);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 22px;
+  align-items: center;
+}
+
+.fp-header:not(:has(.fp-cover-link, .fp-cover-box)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fp-header-copy {
+  min-width: 0;
+}
+
+.fp-cover-link,
+.fp-cover-box {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  text-decoration: none;
+  color: inherit;
+}
+
+.fp-cover-link:hover {
+  text-decoration: none;
+}
+
+.fp-cover-img,
+.fp-cover-scrim,
+.fp-play-badge {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.28s ease, background 0.15s ease;
+}
+
+.fp-cover-link[data-loaded="true"] .fp-cover-img,
+.fp-cover-link[data-loaded="true"] .fp-cover-scrim,
+.fp-cover-link[data-loaded="true"] .fp-play-badge {
+  opacity: 1;
+}
+
+.fp-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+}
+
+.fp-cover-link[data-loaded="true"]:hover .fp-cover-img {
+  transform: scale(1.025);
+}
+
+.fp-cover-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.fp-play-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(20, 19, 17, 0.82);
+  color: #f7f4ee;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.fp-cover-link[data-loaded="true"]:hover .fp-play-badge {
+  background: var(--accent);
+  border-color: transparent;
+}
+
+/* Typographic editorial cover (local transcripts & zero-broken-image offline fallback) */
+.fp-typo-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-subtle);
+  padding: 14px 16px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fp-typo-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--accent);
+  transition: background 0.2s ease;
+}
+
+.fp-typo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.fp-typo-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 68%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.68rem;
+}
+
+.fp-typo-main {
+  min-width: 0;
+}
+
+.fp-typo-channel {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fp-typo-sub {
+  margin: 4px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fp-typo-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.69rem;
+  color: var(--text-muted);
+}
+
+.fp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.fp-episode-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.62rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.fp-episode-title a {
+  color: inherit;
+  transition: color 0.15s ease;
+}
+.fp-episode-title a:hover {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.fp-episode-meta {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+
+.fp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-page) 90%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 6px 0;
+}
+
+.fp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fp-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.fp-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 5px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fp-btn:hover { color: var(--text-primary); }
+.fp-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.fp-btn[data-theme-toggle][aria-pressed="true"] {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.fp-btn[data-theme-toggle][aria-pressed="true"]:hover {
+  color: var(--text-primary);
+}
+
+.fp-section {
+  margin-bottom: 34px;
+}
+
+.fp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.fp-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+
+.fp-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--card-gap);
+  margin-bottom: var(--card-gap);
+  align-items: start;
+}
+
+body[data-locale="zh"] .fp-pair,
+body[data-locale="en"] .fp-pair {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: var(--single-max-width);
+}
+
+body[data-locale="zh"] .fp-card[data-locale="en"],
+body[data-locale="en"] .fp-card[data-locale="zh"],
+body[data-stage="a"] .fp-section[data-stage-section="b"],
+body[data-stage="b"] .fp-section[data-stage-section="a"] {
+  display: none;
+}
+
+.fp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.fp-card[lang="en"] {
+  line-height: 1.62;
+}
+
+.fp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.fp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.fp-pill--mono { font-family: var(--font-mono); }
+.fp-pill--high { background: var(--pot-high-bg); color: var(--pot-high-fg); font-weight: 600; }
+.fp-pill--medium { background: var(--pot-medium-bg); color: var(--pot-medium-fg); font-weight: 600; }
+.fp-pill--low { background: var(--pot-low-bg); color: var(--pot-low-fg); }
+
+.fp-pill--jump {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+.fp-pill--jump:hover {
+  text-decoration: none;
+  border-color: var(--accent-text);
+}
+
+.fp-copy-btn {
+  margin-left: auto;
+  appearance: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fp-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-text);
+}
+.fp-copy-btn[data-copied="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.fp-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--title-size);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.fp-card-title a {
+  color: inherit;
+}
+.fp-card-title a:hover {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.fp-followup {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.fp-core-q {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.fp-answer {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.fp-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fp-claim-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 5px;
+}
+
+.fp-quote {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--inner-radius) var(--inner-radius) 0;
+  font-family: var(--font-serif);
+  font-size: 0.93rem;
+}
+
+.fp-quote-trans {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+}
+
+.fp-quote-cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fp-boundary {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ── 五段叙事卡片样式 ────────────────────────────────────────────────────── */
+.fp-preview-box {
+  background: var(--bg-subtle);
+  border-radius: var(--inner-radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.87rem;
+}
+
+.fp-preview-row { margin: 0; }
+
+.fp-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fp-stage {
+  border-left: 3.5px solid var(--border-color);
+  padding: 2px 0 2px 12px;
+}
+.fp-stage[data-stage="start"] { border-left-color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] { border-left-color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] { border-left-color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] { border-left-color: var(--stage-turn); }
+.fp-stage[data-stage="development"] { border-left-color: var(--stage-development); }
+
+.fp-stage-label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+.fp-stage[data-stage="start"] .fp-stage-label { color: var(--stage-start); }
+.fp-stage[data-stage="obstacle"] .fp-stage-label { color: var(--stage-obstacle); }
+.fp-stage[data-stage="conflict"] .fp-stage-label { color: var(--stage-conflict); }
+.fp-stage[data-stage="turn"] .fp-stage-label { color: var(--stage-turn); }
+.fp-stage[data-stage="development"] .fp-stage-label { color: var(--stage-development); }
+
+.fp-stage-body { margin: 0; }
+
+.fp-sources {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fp-sources summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.fp-sources ul {
+  margin: 8px 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fp-sources code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.fp-provenance:not(:empty) {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.78rem;
+}
+
+.fp-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.fp-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 780px) {
+  .fp-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .fp-cover-link,
+  .fp-cover-box {
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .fp-wrap { padding: 18px 14px 44px; }
+  .fp-toolbar { position: static; }
+  .fp-pair { grid-template-columns: minmax(0, 1fr); }
+  .fp-card { padding: 18px; }
+}
+
+/* ── [窗口 7] 打印 / 导出 PDF / 截图样式 ─────────────────────────────────── */
+@media print {
+  .fp-toolbar,
+  .fp-copy-btn { display: none !important; }
+  body { background: #ffffff; color: #111111; }
+  .fp-card { break-inside: avoid; box-shadow: none; }
+}
+
+html:root:not([data-palette-set]),html:root[data-palette-set="song"]{--dot-metal:#7D6333;--dot-wood:#2F5D46;--dot-water:#2C4E6E;--dot-fire:#9B3B2E;--dot-earth:#6E4B32;}
+html:root[data-theme="dark"]:not([data-palette-set]),html:root[data-theme="dark"][data-palette-set="song"]{--dot-metal:#856A36;--dot-wood:#3A7156;--dot-water:#3B6891;--dot-fire:#AD4234;--dot-earth:#8A5E3E;}
+html:root[data-palette-set="tibet"]{--dot-metal:#8A5A16;--dot-wood:#1F5E54;--dot-water:#34506B;--dot-fire:#7A2E46;--dot-earth:#7B4326;}
+html:root[data-theme="dark"][data-palette-set="tibet"]{--dot-metal:#96641C;--dot-wood:#277568;--dot-water:#466A8E;--dot-fire:#A13E5D;--dot-earth:#9B5531;}
+html:root[data-palette-set="editorial"]{--dot-metal:#565E68;--dot-wood:#3F6152;--dot-water:#3A5F78;--dot-fire:#8F4742;--dot-earth:#6F533E;}
+html:root[data-theme="dark"][data-palette-set="editorial"]{--dot-metal:#626B77;--dot-wood:#4C7563;--dot-water:#46718E;--dot-fire:#9E4F49;--dot-earth:#86644B;}
+html:root:not([data-reading]),html:root[data-reading="song-metal"]{--accent:#7D6333;--accent-text:#7D6333;--accent-soft:rgba(125, 99, 51, 0.10);--accent-border:rgba(125, 99, 51, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"]:not([data-reading]),html:root[data-theme="dark"][data-reading="song-metal"]{--accent:#856A36;--accent-text:#B89A60;--accent-soft:rgba(133, 106, 54, 0.22);--accent-border:rgba(133, 106, 54, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-wood"]{--accent:#2F5D46;--accent-text:#2F5D46;--accent-soft:rgba(47, 93, 70, 0.10);--accent-border:rgba(47, 93, 70, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-wood"]{--accent:#3A7156;--accent-text:#64A585;--accent-soft:rgba(58, 113, 86, 0.22);--accent-border:rgba(58, 113, 86, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-water"]{--accent:#2C4E6E;--accent-text:#2C4E6E;--accent-soft:rgba(44, 78, 110, 0.10);--accent-border:rgba(44, 78, 110, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-water"]{--accent:#3B6891;--accent-text:#6D99C1;--accent-soft:rgba(59, 104, 145, 0.22);--accent-border:rgba(59, 104, 145, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-fire"]{--accent:#9B3B2E;--accent-text:#9B3B2E;--accent-soft:rgba(155, 59, 46, 0.10);--accent-border:rgba(155, 59, 46, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-fire"]{--accent:#AD4234;--accent-text:#D07C70;--accent-soft:rgba(173, 66, 52, 0.22);--accent-border:rgba(173, 66, 52, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="song-earth"]{--accent:#6E4B32;--accent-text:#6E4B32;--accent-soft:rgba(110, 75, 50, 0.10);--accent-border:rgba(110, 75, 50, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="song-earth"]{--accent:#8A5E3E;--accent-text:#B68866;--accent-soft:rgba(138, 94, 62, 0.22);--accent-border:rgba(138, 94, 62, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-metal"]{--accent:#8A5A16;--accent-text:#8A5A16;--accent-soft:rgba(138, 90, 22, 0.10);--accent-border:rgba(138, 90, 22, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-metal"]{--accent:#96641C;--accent-text:#C29046;--accent-soft:rgba(150, 100, 28, 0.22);--accent-border:rgba(150, 100, 28, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-wood"]{--accent:#1F5E54;--accent-text:#1F5E54;--accent-soft:rgba(31, 94, 84, 0.10);--accent-border:rgba(31, 94, 84, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-wood"]{--accent:#277568;--accent-text:#4DA899;--accent-soft:rgba(39, 117, 104, 0.22);--accent-border:rgba(39, 117, 104, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-water"]{--accent:#34506B;--accent-text:#34506B;--accent-soft:rgba(52, 80, 107, 0.10);--accent-border:rgba(52, 80, 107, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-water"]{--accent:#466A8E;--accent-text:#7294B6;--accent-soft:rgba(70, 106, 142, 0.22);--accent-border:rgba(70, 106, 142, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-fire"]{--accent:#7A2E46;--accent-text:#7A2E46;--accent-soft:rgba(122, 46, 70, 0.10);--accent-border:rgba(122, 46, 70, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-fire"]{--accent:#A13E5D;--accent-text:#C57890;--accent-soft:rgba(161, 62, 93, 0.22);--accent-border:rgba(161, 62, 93, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="tibet-earth"]{--accent:#7B4326;--accent-text:#7B4326;--accent-soft:rgba(123, 67, 38, 0.10);--accent-border:rgba(123, 67, 38, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="tibet-earth"]{--accent:#9B5531;--accent-text:#C47F5B;--accent-soft:rgba(155, 85, 49, 0.22);--accent-border:rgba(155, 85, 49, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-metal"]{--accent:#565E68;--accent-text:#565E68;--accent-soft:rgba(86, 94, 104, 0.10);--accent-border:rgba(86, 94, 104, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-metal"]{--accent:#626B77;--accent-text:#8E98A4;--accent-soft:rgba(98, 107, 119, 0.22);--accent-border:rgba(98, 107, 119, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-wood"]{--accent:#3F6152;--accent-text:#3F6152;--accent-soft:rgba(63, 97, 82, 0.10);--accent-border:rgba(63, 97, 82, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-wood"]{--accent:#4C7563;--accent-text:#709D89;--accent-soft:rgba(76, 117, 99, 0.22);--accent-border:rgba(76, 117, 99, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-water"]{--accent:#3A5F78;--accent-text:#3A5F78;--accent-soft:rgba(58, 95, 120, 0.10);--accent-border:rgba(58, 95, 120, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-water"]{--accent:#46718E;--accent-text:#709BB7;--accent-soft:rgba(70, 113, 142, 0.22);--accent-border:rgba(70, 113, 142, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-fire"]{--accent:#8F4742;--accent-text:#8F4742;--accent-soft:rgba(143, 71, 66, 0.10);--accent-border:rgba(143, 71, 66, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-fire"]{--accent:#9E4F49;--accent-text:#C27E79;--accent-soft:rgba(158, 79, 73, 0.22);--accent-border:rgba(158, 79, 73, 0.42);--accent-ink:#f7f4ee;}
+html:root[data-reading="editorial-earth"]{--accent:#6F533E;--accent-text:#6F533E;--accent-soft:rgba(111, 83, 62, 0.10);--accent-border:rgba(111, 83, 62, 0.22);--accent-ink:#ffffff;}
+html:root[data-theme="dark"][data-reading="editorial-earth"]{--accent:#86644B;--accent-text:#AF8C72;--accent-soft:rgba(134, 100, 75, 0.22);--accent-border:rgba(134, 100, 75, 0.42);--accent-ink:#f7f4ee;}
+/* Five-Element inline accent picker (A Song Mineral / B Tibetan Thangka / C Morandi Print) */
+.fp-reading {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fp-palette-group {
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+}
+
+.fp-set-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.fp-set-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 600 0.78rem/1.3 var(--font-sans);
+  padding: 4px 18px 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.fp-set-select:hover,
+.fp-set-select:focus-visible {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.fp-set-select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.fp-set-caret {
+  position: absolute;
+  right: 5px;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+.fp-pill-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border-color);
+  flex-shrink: 0;
+}
+
+.fp-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fp-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(128, 128, 128, 0.24);
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.fp-dot[data-element="metal"] { background: var(--dot-metal); }
+.fp-dot[data-element="wood"] { background: var(--dot-wood); }
+.fp-dot[data-element="water"] { background: var(--dot-water); }
+.fp-dot[data-element="fire"] { background: var(--dot-fire); }
+.fp-dot[data-element="earth"] { background: var(--dot-earth); }
+
+.fp-dot:hover {
+  transform: scale(1.16);
+}
+
+.fp-dot:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.fp-dot[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 3.7px var(--accent-text);
+  transform: scale(1.1);
+}
+
+@media (max-width: 640px) {
+  .fp-palette-group {
+    padding: 4px 8px 4px 4px;
+  }
+  .fp-dots {
+    gap: 5px;
+  }
+}
+
+@media print {
+  .fp-reading {
+    display: none !important;
+  }
+}
+
+  </style>
+</head>
+<body data-stage="all" data-locale="both">
+  <main class="fp-wrap">
+    <!-- [插槽 A] 顶部单集头图 / 品牌标识区（左文右图 16:9） -->
+    <header class="fp-header">
+      <div class="fp-header-copy">
+        <div class="fp-brand">Follow Podcast · Story Cards</div>
+        <h1 class="fp-episode-title">
+          <a href="https://www.youtube.com/watch?v=oXqDllZfe5g" target="_blank" rel="noopener noreferrer">OpenAI CEO on Where AI Takes Us Next</a>
+        </h1>
+        <p class="fp-episode-meta">YouTube · a16z · Sam Altman（CEO, OpenAI）、Ben Horowitz（Co-founder, a16z）、Erik Torenberg（General Partner, a16z） · 2026-12-06 · 本次核对范围 / Reviewed range · P1–P266</p>
+      </div>
+      <a class="fp-cover-link" href="https://www.youtube.com/watch?v=oXqDllZfe5g" target="_blank" rel="noopener noreferrer" title="▶ 原视频 · OpenAI CEO on Where AI Takes Us Next" data-loaded="false"><img class="fp-cover-img" src="https://i.ytimg.com/vi/oXqDllZfe5g/maxresdefault.jpg" data-fallback-src="https://i.ytimg.com/vi/oXqDllZfe5g/hqdefault.jpg" data-min-width="121" alt="OpenAI CEO on Where AI Takes Us Next" loading="lazy" referrerpolicy="no-referrer" /><span class="fp-cover-scrim" aria-hidden="true"></span><span class="fp-play-badge" aria-hidden="true">▶ 原视频</span><div class="fp-typo-cover"><span class="fp-typo-bar" aria-hidden="true"></span><div class="fp-typo-top"><span class="fp-typo-tag">a16z</span><span>2026-12-06</span></div><div class="fp-typo-main"><p class="fp-typo-channel">Sam Altman 做客 a16z：奇点前夜的机器时间、万人 Agent 蜂群与拒绝「快乐宠物」叙事</p><p class="fp-typo-sub">Sam Altman · Ben Horowitz · Erik Torenberg</p></div><div class="fp-typo-foot"><span>9 问题卡 · 3 故事卡</span><span>▶ 原视频 · 离线封面</span></div></div></a>
+    </header>
+
+    <!-- [插槽 B] 交互筛选栏（阶段 / 语言 / 三组五行点缀 / 深浅色） -->
+    <nav class="fp-toolbar" aria-label="Card view controls"><div class="fp-filters"><div class="fp-btn-group" role="group" aria-label="Stage filter"><button class="fp-btn" type="button" data-stage-btn data-value="all" aria-pressed="true">全部 / All</button><button class="fp-btn" type="button" data-stage-btn data-value="a" aria-pressed="false">阶段 A · 问题卡</button><button class="fp-btn" type="button" data-stage-btn data-value="b" aria-pressed="false">阶段 B · 五段叙事卡</button></div><div class="fp-btn-group" role="group" aria-label="Language filter"><button class="fp-btn" type="button" data-locale-btn data-value="both" aria-pressed="true" aria-label="双语对照 / Bilingual">双语对照</button><button class="fp-btn" type="button" data-locale-btn data-value="zh" aria-pressed="false">中文</button><button class="fp-btn" type="button" data-locale-btn data-value="en" aria-pressed="false">EN</button></div></div><div class="fp-reading" data-initial="song-metal" data-auto="true">
+  <div class="fp-btn-group fp-palette-group" role="group" aria-label="五行点缀配色 / Five-element accent">
+    <label class="fp-set-wrap">
+      <select class="fp-set-select" data-set-select aria-label="选择五行色系 / Palette set">
+        <option value="song" selected>A · 宋瓷</option><option value="tibet">B · 唐卡</option><option value="editorial">C · 纸刊</option>
+      </select>
+      <svg class="fp-set-caret" aria-hidden="true" width="10" height="10" viewBox="0 0 12 12">
+        <path d="M2.5 4.2L6 7.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </label>
+    <span class="fp-pill-sep" aria-hidden="true"></span>
+    <div class="fp-dots" role="group" aria-label="五行圆点 / Five elements">
+      <button type="button" class="fp-dot" data-element="metal" data-label-song="A · 宋瓷 · 金 鎏金青铜" data-label-tibet="B · 唐卡 · 金 佛顶暗金" data-label-editorial="C · 纸刊 · 金 铂灰银锡" title="A · 宋瓷 · 金 鎏金青铜" aria-label="A · 宋瓷 · 金 鎏金青铜" aria-pressed="true"></button><button type="button" class="fp-dot" data-element="wood" data-label-song="A · 宋瓷 · 木 竹影青苔" data-label-tibet="B · 唐卡 · 木 藏青绿松" data-label-editorial="C · 纸刊 · 木 鼠尾草墨" title="A · 宋瓷 · 木 竹影青苔" aria-label="A · 宋瓷 · 木 竹影青苔" aria-pressed="false"></button><button type="button" class="fp-dot" data-element="water" data-label-song="A · 宋瓷 · 水 远山徽靛" data-label-tibet="B · 唐卡 · 水 拉萨暮青" data-label-editorial="C · 纸刊 · 水 雾海灰蓝" title="A · 宋瓷 · 水 远山徽靛" aria-label="A · 宋瓷 · 水 远山徽靛" aria-pressed="false"></button><button type="button" class="fp-dot" data-element="fire" data-label-song="A · 宋瓷 · 火 哑光朱砂" data-label-tibet="B · 唐卡 · 火 宫墙绛紫" data-label-editorial="C · 纸刊 · 火 枯玫瑰陶" title="A · 宋瓷 · 火 哑光朱砂" aria-label="A · 宋瓷 · 火 哑光朱砂" aria-pressed="false"></button><button type="button" class="fp-dot" data-element="earth" data-label-song="A · 宋瓷 · 土 赭石茶棕" data-label-tibet="B · 唐卡 · 土 庭院藤褐" data-label-editorial="C · 纸刊 · 土 焦糖胡桃" title="A · 宋瓷 · 土 赭石茶棕" aria-label="A · 宋瓷 · 土 赭石茶棕" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="fp-btn-group">
+    <button class="fp-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至深色主题" title="切换至深色主题">🌙 深色</button>
+  </div>
+</div>
+<script>
+(() => {
+  const box = document.currentScript.previousElementSibling;
+  const root = document.documentElement;
+  const select = box.querySelector("[data-set-select]");
+  const dots = Array.from(box.querySelectorAll("[data-element]"));
+  const storageKey = "follow-podcast.five.v1";
+  const validSets = Array.from(select.options).map(o => o.value);
+  const validEls = dots.map(d => d.dataset.element);
+
+  function parseKey(key) {
+    const parts = String(key || "").split("-");
+    const s = validSets.includes(parts[0]) ? parts[0] : validSets[0];
+    const e = validEls.includes(parts[1]) ? parts[1] : validEls[0];
+    return [s, e];
+  }
+
+  let [curSet, curEl] = parseKey(box.dataset.initial);
+
+  function apply(setKey, elKey, persist) {
+    curSet = validSets.includes(setKey) ? setKey : validSets[0];
+    curEl = validEls.includes(elKey) ? elKey : validEls[0];
+    const full = curSet + "-" + curEl;
+    root.setAttribute("data-palette-set", curSet);
+    root.setAttribute("data-reading", full);
+    select.value = curSet;
+    dots.forEach(btn => {
+      const el = btn.dataset.element;
+      const active = el === curEl;
+      btn.setAttribute("aria-pressed", String(active));
+      const tip = btn.getAttribute("data-label-" + curSet);
+      if (tip) {
+        btn.title = tip;
+        btn.setAttribute("aria-label", tip);
+      }
+    });
+    if (persist) {
+      try { localStorage.setItem(storageKey, full); } catch (_) {}
+    }
+  }
+
+  if (box.dataset.auto === "true") {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) [curSet, curEl] = parseKey(saved);
+    } catch (_) {}
+  }
+
+  apply(curSet, curEl, false);
+
+  select.addEventListener("change", () => apply(select.value, curEl, true));
+  dots.forEach(btn => {
+    btn.addEventListener("click", () => apply(curSet, btn.dataset.element, true));
+  });
+})();
+</script>
+</nav>
+
+    <!-- [插槽 C] 故事卡主体内容 -->
+    <section class="fp-section" data-stage-section="a"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE A</span>讨论问题单元卡 / Question Unit Cards (9)</h2><div class="fp-pair" id="q-1"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q1 · OpenAI 为何联合 7 家公司呼吁加速向后量子加密迁移？如何防止大厂先攻破加密再出新协议？
+核心回应：AI 数学能力正极速突破，Sam 预计先进模型将找出当前加密体系的严重漏洞；虽无迫在眉睫的崩盘危机，但全网迁移耗时漫长必须立刻启动，且因加密事关核心国家安全，发布次序与攻防规则应由政府与实验室紧密协作主导。
+- Sam 预计全球多款数学模型将持续提速并发现现有密码学漏洞，虽不必恐慌跳窗，但应立即带着紧迫感推进后量子加密并研发更耐抗的新协议。
+- 构建抗攻击新算法与寻找现有攻击面天然相伴，因此“先防后攻、谁在何时看到什么”必须由政府设定交战规则并与大厂深度协同。
+“I expect models that are very good at math to find serious flaws in current cryptographic systems.” — Sam Altman (P17 · 00:01:31.099–00:01:57.300)
+结论边界：Sam 明确指出目前并不知道存在迫在眉睫的加密崩溃危机，此举是针对未来迁移周期的提前预警。
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=78s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=78s" target="_blank" rel="noopener noreferrer">▶ P15–P25 · 01:18–04:04</a><span class="fp-pill">后量子加密</span><span class="fp-pill">AI 数学能力</span><span class="fp-pill">国家安全</span><span class="fp-pill">政企协作</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">OpenAI 为何联合 7 家公司呼吁加速向后量子加密迁移？<span class="fp-followup">如何防止大厂先攻破加密再出新协议？</span></h3><p class="fp-answer"><strong>核心回应：</strong>AI 数学能力正极速突破，Sam 预计先进模型将找出当前加密体系的严重漏洞；虽无迫在眉睫的崩盘危机，但全网迁移耗时漫长必须立刻启动，且因加密事关核心国家安全，发布次序与攻防规则应由政府与实验室紧密协作主导。</p><ul class="fp-points"><li>Sam 预计全球多款数学模型将持续提速并发现现有密码学漏洞，虽不必恐慌跳窗，但应立即带着紧迫感推进后量子加密并研发更耐抗的新协议。<span class="fp-claim-tag">(C1)</span></li><li>构建抗攻击新算法与寻找现有攻击面天然相伴，因此“先防后攻、谁在何时看到什么”必须由政府设定交战规则并与大厂深度协同。<span class="fp-claim-tag">(C2)</span></li></ul><blockquote class="fp-quote">“I expect models that are very good at math to find serious flaws in current cryptographic systems.”<p class="fp-quote-trans">我预计非常擅长数学的模型将会找出现有加密体系中的严重漏洞。</p><cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=91s" target="_blank" rel="noopener noreferrer">P17 · 00:01:31.099–00:01:57.300</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Sam 明确指出目前并不知道存在迫在眉睫的加密崩溃危机，此举是针对未来迁移周期的提前预警。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q1 · Why did OpenAI join 7 companies urging a faster post-quantum encryption shift—and who controls the rollout order?
+Core Answer：Rapidly advancing math models will likely expose serious flaws in current cryptography. While there is no immediate crisis to panic over, migration is slow and urgent—and because cryptography is a core national security issue, government must lead rollout order alongside frontier labs.
+- Altman expects math-capable models globally to uncover serious flaws in legacy cryptography—no immediate panic, yet transitioning takes long enough to demand urgency now.
+- Building stronger protocols requires probing attacks too, so national security puts government in the driver&#x27;s seat to coordinate verification and rollout order with AI labs.
+“I expect models that are very good at math to find serious flaws in current cryptographic systems.” — Sam Altman (P17 · 00:01:31.099–00:01:57.300)
+Boundary：Altman explicitly states he knows of no impending immediate crisis; the call is preemptive given long migration timelines.
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=78s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q1 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=78s" target="_blank" rel="noopener noreferrer">▶ P15–P25 · 01:18–04:04</a><span class="fp-pill">Post-Quantum Encryption</span><span class="fp-pill">AI Math</span><span class="fp-pill">National Security</span><span class="fp-pill">Gov-Lab Coordination</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why did OpenAI join 7 companies urging a faster post-quantum encryption shift—and who controls the rollout order?</h3><p class="fp-answer"><strong>Core Answer：</strong>Rapidly advancing math models will likely expose serious flaws in current cryptography. While there is no immediate crisis to panic over, migration is slow and urgent—and because cryptography is a core national security issue, government must lead rollout order alongside frontier labs.</p><ul class="fp-points"><li>Altman expects math-capable models globally to uncover serious flaws in legacy cryptography—no immediate panic, yet transitioning takes long enough to demand urgency now.<span class="fp-claim-tag">(C1)</span></li><li>Building stronger protocols requires probing attacks too, so national security puts government in the driver&#x27;s seat to coordinate verification and rollout order with AI labs.<span class="fp-claim-tag">(C2)</span></li></ul><blockquote class="fp-quote">“I expect models that are very good at math to find serious flaws in current cryptographic systems.”<cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=91s" target="_blank" rel="noopener noreferrer">P17 · 00:01:31.099–00:01:57.300</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Altman explicitly states he knows of no impending immediate crisis; the call is preemptive given long migration timelines.</p></article></div><div class="fp-pair" id="q-2"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q2 · 奇点前夜时间感彻底变怪：为何 Sam Altman 提出要给 AI 相对人类的智力差距设上限？
+核心回应：下一代模型叠加海量算力与数据闭环将引爆净新增科学发明，让人深感时间流速失真；Sam 提出需对“AI 相对人类的智力差值”设动态上限并守住多元制衡，核心目标是确保人类始终理解并掌控未来，避免权力向单一 AI 或公司失衡。
+- 下一代模型将借巨量算力与数据闭环发明芯片、内核乃至太空电梯级别的新突破，令人最震撼的切身感受是“时间变怪”且历史不再可参考。
+- 若 AI 远超人类理解范围便极难控制，因此社会可能需要设定相对人类的智力差上限；该上限随人类自身增强（如脑机接口、生物突破）可动态抬升。
+- 开源是重要一环，但根本原则有二：人类始终掌握未来控制权、权力不向单一模型或公司集中（需多家前沿厂商、开源与算力可及性共同制衡）。
+“I think we will want a limit for society about how smart models can be relative to people” — Sam Altman (P42 · 00:06:49.195–00:07:17.695)
+结论边界：关于太空电梯、纳米机器人与脑机接口属于 Sam 用来说明未来可能空间与动态上限的举例，并非已定时间表。
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=241s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=241s" target="_blank" rel="noopener noreferrer">▶ P26–P51 · 04:01–09:01</a><span class="fp-pill">奇点前夜</span><span class="fp-pill">时间压缩</span><span class="fp-pill">智力上限</span><span class="fp-pill">多元制衡</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">奇点前夜时间感彻底变怪：为何 Sam Altman 提出要给 AI 相对人类的智力差距设上限？</h3><p class="fp-answer"><strong>核心回应：</strong>下一代模型叠加海量算力与数据闭环将引爆净新增科学发明，让人深感时间流速失真；Sam 提出需对“AI 相对人类的智力差值”设动态上限并守住多元制衡，核心目标是确保人类始终理解并掌控未来，避免权力向单一 AI 或公司失衡。</p><ul class="fp-points"><li>下一代模型将借巨量算力与数据闭环发明芯片、内核乃至太空电梯级别的新突破，令人最震撼的切身感受是“时间变怪”且历史不再可参考。<span class="fp-claim-tag">(C3, C4)</span></li><li>若 AI 远超人类理解范围便极难控制，因此社会可能需要设定相对人类的智力差上限；该上限随人类自身增强（如脑机接口、生物突破）可动态抬升。<span class="fp-claim-tag">(C5)</span></li><li>开源是重要一环，但根本原则有二：人类始终掌握未来控制权、权力不向单一模型或公司集中（需多家前沿厂商、开源与算力可及性共同制衡）。<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“I think we will want a limit for society about how smart models can be relative to people”<p class="fp-quote-trans">我认为社会会希望对模型相对人类能有多聪明设定一个上限。</p><cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=409s" target="_blank" rel="noopener noreferrer">P42 · 00:06:49.195–00:07:17.695</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>关于太空电梯、纳米机器人与脑机接口属于 Sam 用来说明未来可能空间与动态上限的举例，并非已定时间表。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q2 · How should society navigate time compression on the eve of the singularity—and why cap the AI-human intelligence gap?
+Core Answer：Next-gen models with massive compute and data loops will unlock net-new inventions and warp our sense of time. Altman proposes a dynamic limit on the AI-human capability delta—plus pluralism across labs and open source—so humans stay firmly in control and power never concentrates in one entity.
+- Pairing next-gen models with huge compute and data loops will invent things from new chips to sci-fi breakthroughs, creating a disorienting sense of warped time where history no longer guides.
+- A relative intelligence cap isn&#x27;t permanent—humans will also get smarter via better explanations, biology, or neural interfaces—but keeping the human-AI delta manageable preserves control.
+- Two core principles matter most: humans stay in control, and power stays plural across multiple frontier labs, open source, and broader compute access.
+“I think we will want a limit for society about how smart models can be relative to people” — Sam Altman (P42 · 00:06:49.195–00:07:17.695)
+Boundary：References to space elevators, nanobots, and neural interfaces are illustrative examples of possibility space rather than timelines.
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=241s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q2 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=241s" target="_blank" rel="noopener noreferrer">▶ P26–P51 · 04:01–09:01</a><span class="fp-pill">Singularity</span><span class="fp-pill">Time Compression</span><span class="fp-pill">Intelligence Cap</span><span class="fp-pill">Pluralism</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">How should society navigate time compression on the eve of the singularity—and why cap the AI-human intelligence gap?</h3><p class="fp-answer"><strong>Core Answer：</strong>Next-gen models with massive compute and data loops will unlock net-new inventions and warp our sense of time. Altman proposes a dynamic limit on the AI-human capability delta—plus pluralism across labs and open source—so humans stay firmly in control and power never concentrates in one entity.</p><ul class="fp-points"><li>Pairing next-gen models with huge compute and data loops will invent things from new chips to sci-fi breakthroughs, creating a disorienting sense of warped time where history no longer guides.<span class="fp-claim-tag">(C3, C4)</span></li><li>A relative intelligence cap isn&#x27;t permanent—humans will also get smarter via better explanations, biology, or neural interfaces—but keeping the human-AI delta manageable preserves control.<span class="fp-claim-tag">(C5)</span></li><li>Two core principles matter most: humans stay in control, and power stays plural across multiple frontier labs, open source, and broader compute access.<span class="fp-claim-tag">(C6)</span></li></ul><blockquote class="fp-quote">“I think we will want a limit for society about how smart models can be relative to people”<cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=409s" target="_blank" rel="noopener noreferrer">P42 · 00:06:49.195–00:07:17.695</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>References to space elevators, nanobots, and neural interfaces are illustrative examples of possibility space rather than timelines.</p></article></div><div class="fp-pair" id="q-3"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q3 · 天生技术加速派为何对递归自我改进（RSI）踩刹车？OpenAI 的「困惑度上限」提案能成吗？
+核心回应：Sam 坦言对全速按下 RSI 按钮且不出意外缺乏足够把握，核心症结在于“机器按机器时间狂奔，人类仍按人类时间反应”；他与 Ben 一致认为应先用好现有智能、推动跨实验室困惑度上限共识，并警惕“无聊但真实”的人类滥用风险而非只盯着科幻觉醒。
+- Sam 承认主张限速与设共同边界令自己倍感遗憾，但机器时间与人类时间严重错配（加密危机即为预警），不能在未建好新防线前砸毁旧体系。
+- Sam 当场向 Ben 请教 RSI 决策；Ben 转述 Demis Hassabis 也曾暂缓此路线——用现有智能已能解决海量问题，难点在于需要全球所有前沿实验室同步遵守。
+- OpenAI 已公开困惑度指标并提出与安全/人机差距挂钩的上限方案；两人指出公众讨论过于科幻（怕 AI 有自主意志），真正危险反而是人类拿超强工具干蠢事。
+“that issue of time compression and the machines get to work in machine time and people still have to work at people time.” — Sam Altman (P63 · 00:12:18.499–00:12:26.299)
+结论边界：P52 原字幕中提及某外部提案人被 ASR 识别为 &#x27;Drakes&#x27;，未在对话中拼写核实，故不作人物臆测；OpenAI 困惑度上限目前仍在与各方探讨细化中。
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=540s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=540s" target="_blank" rel="noopener noreferrer">▶ P52–P89 · 09:00–17:47</a><span class="fp-pill">递归自我改进</span><span class="fp-pill">机器时间</span><span class="fp-pill">困惑度上限</span><span class="fp-pill">AI 安全</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">天生技术加速派为何对递归自我改进（RSI）踩刹车？<span class="fp-followup">OpenAI 的「困惑度上限」提案能成吗？</span></h3><p class="fp-answer"><strong>核心回应：</strong>Sam 坦言对全速按下 RSI 按钮且不出意外缺乏足够把握，核心症结在于“机器按机器时间狂奔，人类仍按人类时间反应”；他与 Ben 一致认为应先用好现有智能、推动跨实验室困惑度上限共识，并警惕“无聊但真实”的人类滥用风险而非只盯着科幻觉醒。</p><ul class="fp-points"><li>Sam 承认主张限速与设共同边界令自己倍感遗憾，但机器时间与人类时间严重错配（加密危机即为预警），不能在未建好新防线前砸毁旧体系。<span class="fp-claim-tag">(C7, C8)</span></li><li>Sam 当场向 Ben 请教 RSI 决策；Ben 转述 Demis Hassabis 也曾暂缓此路线——用现有智能已能解决海量问题，难点在于需要全球所有前沿实验室同步遵守。<span class="fp-claim-tag">(C9)</span></li><li>OpenAI 已公开困惑度指标并提出与安全/人机差距挂钩的上限方案；两人指出公众讨论过于科幻（怕 AI 有自主意志），真正危险反而是人类拿超强工具干蠢事。<span class="fp-claim-tag">(C10)</span></li></ul><blockquote class="fp-quote">“that issue of time compression and the machines get to work in machine time and people still have to work at people time.”<p class="fp-quote-trans">核心问题在于时间压缩——机器在机器时间里运转，而人类仍然必须在人类时间里运转。</p><cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=738s" target="_blank" rel="noopener noreferrer">P63 · 00:12:18.499–00:12:26.299</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>P52 原字幕中提及某外部提案人被 ASR 识别为 &#x27;Drakes&#x27;，未在对话中拼写核实，故不作人物臆测；OpenAI 困惑度上限目前仍在与各方探讨细化中。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q3 · Why is a natural-born accelerationist hesitating on recursive self-improvement (RSI), and what is OpenAI&#x27;s perplexity cap?
+Core Answer：Calling himself a natural-born accelerationist reaching a regretful conclusion, Altman doubts hitting full RSI would go smoothly given the mismatch between machine time and human time. Both he and Horowitz favor coordinated limits—like OpenAI&#x27;s perplexity cap—and warn that &#x27;boring&#x27; human misuse beats sci-fi sentience as the real risk.
+- Altman reluctantly backs common limits on RSI speed: unlike fire, today&#x27;s time compression strips away human adaptation buffers as machines run in machine time while people stay in people time.
+- Asked for strategic advice, Horowitz cites Demis Hassabis backing off premature RSI because current intelligence already unlocks massive gains—though halting requires global multi-lab coordination.
+- OpenAI published perplexity metrics and proposed a safety-gated perplexity cap; both agree public discourse is too sci-fi while &#x27;boring&#x27; human misuse can do far more immediate harm.
+“that issue of time compression and the machines get to work in machine time and people still have to work at people time.” — Sam Altman (P63 · 00:12:18.499–00:12:26.299)
+Boundary：An external proposal cited in P52 is transcribed as &#x27;Drakes&#x27; by auto-captions and left unspeculated; OpenAI&#x27;s perplexity cap remains an evolving proposal.
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=540s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q3 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=540s" target="_blank" rel="noopener noreferrer">▶ P52–P89 · 09:00–17:47</a><span class="fp-pill">RSI</span><span class="fp-pill">Machine Time</span><span class="fp-pill">Perplexity Cap</span><span class="fp-pill">AI Safety</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why is a natural-born accelerationist hesitating on recursive self-improvement (RSI), and what is OpenAI&#x27;s perplexity cap?</h3><p class="fp-answer"><strong>Core Answer：</strong>Calling himself a natural-born accelerationist reaching a regretful conclusion, Altman doubts hitting full RSI would go smoothly given the mismatch between machine time and human time. Both he and Horowitz favor coordinated limits—like OpenAI&#x27;s perplexity cap—and warn that &#x27;boring&#x27; human misuse beats sci-fi sentience as the real risk.</p><ul class="fp-points"><li>Altman reluctantly backs common limits on RSI speed: unlike fire, today&#x27;s time compression strips away human adaptation buffers as machines run in machine time while people stay in people time.<span class="fp-claim-tag">(C7, C8)</span></li><li>Asked for strategic advice, Horowitz cites Demis Hassabis backing off premature RSI because current intelligence already unlocks massive gains—though halting requires global multi-lab coordination.<span class="fp-claim-tag">(C9)</span></li><li>OpenAI published perplexity metrics and proposed a safety-gated perplexity cap; both agree public discourse is too sci-fi while &#x27;boring&#x27; human misuse can do far more immediate harm.<span class="fp-claim-tag">(C10)</span></li></ul><blockquote class="fp-quote">“that issue of time compression and the machines get to work in machine time and people still have to work at people time.”<cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=738s" target="_blank" rel="noopener noreferrer">P63 · 00:12:18.499–00:12:26.299</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>An external proposal cited in P52 is transcribed as &#x27;Drakes&#x27; by auto-captions and left unspeculated; OpenAI&#x27;s perplexity cap remains an evolving proposal.</p></article></div><div class="fp-pair" id="q-4"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q4 · 为什么今年 AI 在数学上实现了「非人类式」突破？生物、医学与科学发现会多快跟上？
+核心回应：最新内部模型彻底打破了人类专家的直觉边界：AI 展现的是“无需优雅”的另一种智能，几小时即可产出超千万行 Lean 形式化证明；Sam 预计生物与医学将迎大进展，但受限于物理实验数据闭环，具体提速节奏尚难预判。
+- Sam 坦言玩过最新内部模型后发现人类对 AI 边界的直觉屡屡失准，今年数学突破几乎超出所有数学与 AI 专家的年末预期。
+- 人类写不出 25 万页证明，被迫追求优雅；而机器能在数小时内吐出千万行 Lean 形式化验证，正重启沉寂数十年的理论与应用数学浪潮。
+- 生物医学领域势必迎大进展，但引入真实物理数据闭环后的减速幅度众说纷纭；最令人振奋的是初创公司已敢挑战过去绝不敢碰的硬核科学难题。
+“watching these like 10 plus million lines of lean formal verifications that the machines can just spit out in a few hours” — Sam Altman (P102 · 00:18:53.603–00:19:06.703)
+结论边界：关于生物医学进展速度，Sam 明确表示业内专家预测分歧极大，自己也没有很强的直觉判断。
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1066s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1066s" target="_blank" rel="noopener noreferrer">▶ P90–P114 · 17:46–21:23</a><span class="fp-pill">AI 数学</span><span class="fp-pill">Lean 验证</span><span class="fp-pill">非人类智能</span><span class="fp-pill">科学发现</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么今年 AI 在数学上实现了「非人类式」突破？<span class="fp-followup">生物、医学与科学发现会多快跟上？</span></h3><p class="fp-answer"><strong>核心回应：</strong>最新内部模型彻底打破了人类专家的直觉边界：AI 展现的是“无需优雅”的另一种智能，几小时即可产出超千万行 Lean 形式化证明；Sam 预计生物与医学将迎大进展，但受限于物理实验数据闭环，具体提速节奏尚难预判。</p><ul class="fp-points"><li>Sam 坦言玩过最新内部模型后发现人类对 AI 边界的直觉屡屡失准，今年数学突破几乎超出所有数学与 AI 专家的年末预期。<span class="fp-claim-tag">(C11)</span></li><li>人类写不出 25 万页证明，被迫追求优雅；而机器能在数小时内吐出千万行 Lean 形式化验证，正重启沉寂数十年的理论与应用数学浪潮。<span class="fp-claim-tag">(C12)</span></li><li>生物医学领域势必迎大进展，但引入真实物理数据闭环后的减速幅度众说纷纭；最令人振奋的是初创公司已敢挑战过去绝不敢碰的硬核科学难题。<span class="fp-claim-tag">(C13)</span></li></ul><blockquote class="fp-quote">“watching these like 10 plus million lines of lean formal verifications that the machines can just spit out in a few hours”<p class="fp-quote-trans">看着机器几小时内就能吐出超过一千万行 Lean 形式化验证代码。</p><cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1133s" target="_blank" rel="noopener noreferrer">P102 · 00:18:53.603–00:19:06.703</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>关于生物医学进展速度，Sam 明确表示业内专家预测分歧极大，自己也没有很强的直觉判断。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q4 · Why did AI deliver &#x27;non-human&#x27; math breakthroughs this year—and how fast will biology and science follow?
+Core Answer：Internal models shattered expert intuitions: unlike humans who require elegant proofs, AI embodies a different kind of intelligence capable of generating 10M+ lines of Lean formal verifications in hours. Altman expects major leaps in biology and medicine, though physical experimental loops make exact pacing hard to predict.
+- Playing with internal models convinced Altman that expert intuitions about what models can&#x27;t do are broken—almost no math or AI expert predicted this year&#x27;s leaps.
+- Human math had to be elegant because nobody writes a 250,000-page proof; machines sidestep elegance by outputting 10M+ lines of Lean formal verification in hours.
+- Altman expects big breakthroughs in biology and medicine, while staying honest that physical data loops make speed hard to gauge; startups are already tackling once-untouchable scientific problems.
+“watching these like 10 plus million lines of lean formal verifications that the machines can just spit out in a few hours” — Sam Altman (P102 · 00:18:53.603–00:19:06.703)
+Boundary：Altman explicitly notes domain experts give widely different predictions on biology timelines and that he lacks strong intuition on physical loop speeds.
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1066s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q4 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1066s" target="_blank" rel="noopener noreferrer">▶ P90–P114 · 17:46–21:23</a><span class="fp-pill">AI Math</span><span class="fp-pill">Lean Verification</span><span class="fp-pill">Alien Intelligence</span><span class="fp-pill">Scientific Discovery</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why did AI deliver &#x27;non-human&#x27; math breakthroughs this year—and how fast will biology and science follow?</h3><p class="fp-answer"><strong>Core Answer：</strong>Internal models shattered expert intuitions: unlike humans who require elegant proofs, AI embodies a different kind of intelligence capable of generating 10M+ lines of Lean formal verifications in hours. Altman expects major leaps in biology and medicine, though physical experimental loops make exact pacing hard to predict.</p><ul class="fp-points"><li>Playing with internal models convinced Altman that expert intuitions about what models can&#x27;t do are broken—almost no math or AI expert predicted this year&#x27;s leaps.<span class="fp-claim-tag">(C11)</span></li><li>Human math had to be elegant because nobody writes a 250,000-page proof; machines sidestep elegance by outputting 10M+ lines of Lean formal verification in hours.<span class="fp-claim-tag">(C12)</span></li><li>Altman expects big breakthroughs in biology and medicine, while staying honest that physical data loops make speed hard to gauge; startups are already tackling once-untouchable scientific problems.<span class="fp-claim-tag">(C13)</span></li></ul><blockquote class="fp-quote">“watching these like 10 plus million lines of lean formal verifications that the machines can just spit out in a few hours”<cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1133s" target="_blank" rel="noopener noreferrer">P102 · 00:18:53.603–00:19:06.703</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Altman explicitly notes domain experts give widely different predictions on biology timelines and that he lacks strong intuition on physical loop speeds.</p></article></div><div class="fp-pair" id="q-5"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q5 · AI 时代更像工业革命还是文艺复兴？如果 AI 超过白领，人类靠什么获得意义与价值？
+核心回应：Sam 认为进展顺利的话 AI 时代更像激发全民创造力的“新文艺复兴”，且语音等自然交互让老少皆可零门槛上手并带来剧烈通缩；至于工作意义，人类永远珍视真人的品味、判断与独特性，但 Sam 仍希望人类在陪伴娱乐之外继续保有实用创造价值。
+- 工业革命让人高度专精、流水线劳作反而削弱人性，而 AI 让每个人都能跨界成为“文艺复兴式通才”，不过年长者转型阵痛不可避免。
+- 从孩童到 85 岁老人都能用语音轻松上手 AI；AI 将造成强烈通缩，哪怕 GDP 显得失真，人类实际生活质量将大幅提升，后人看今日的感冒与 1.5 小时通勤将难以置信。
+- 没人想看 AI 网红，人类极度看重他人的品味与独特性；但 Sam 也坦白若人类只剩照护陪伴和娱乐岗位会很遗憾，希望仍有实用价值空间。
+“I think this is going to feel more like the Renaissance than the Industrial Revolution.” — Sam Altman (P119 · 00:22:32.106–00:22:41.706)
+结论边界：Sam 对“新文艺复兴”加了明确前提（“at least if things go well”），并坦言人类未来具体从事什么新工种尚难预先框定。
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1281s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1281s" target="_blank" rel="noopener noreferrer">▶ P115–P168 · 21:21–30:23</a><span class="fp-pill">新文艺复兴</span><span class="fp-pill">AI 通缩</span><span class="fp-pill">工作意义</span><span class="fp-pill">人类品味</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">AI 时代更像工业革命还是文艺复兴？<span class="fp-followup">如果 AI 超过白领，人类靠什么获得意义与价值？</span></h3><p class="fp-answer"><strong>核心回应：</strong>Sam 认为进展顺利的话 AI 时代更像激发全民创造力的“新文艺复兴”，且语音等自然交互让老少皆可零门槛上手并带来剧烈通缩；至于工作意义，人类永远珍视真人的品味、判断与独特性，但 Sam 仍希望人类在陪伴娱乐之外继续保有实用创造价值。</p><ul class="fp-points"><li>工业革命让人高度专精、流水线劳作反而削弱人性，而 AI 让每个人都能跨界成为“文艺复兴式通才”，不过年长者转型阵痛不可避免。<span class="fp-claim-tag">(C14)</span></li><li>从孩童到 85 岁老人都能用语音轻松上手 AI；AI 将造成强烈通缩，哪怕 GDP 显得失真，人类实际生活质量将大幅提升，后人看今日的感冒与 1.5 小时通勤将难以置信。<span class="fp-claim-tag">(C15, C16)</span></li><li>没人想看 AI 网红，人类极度看重他人的品味与独特性；但 Sam 也坦白若人类只剩照护陪伴和娱乐岗位会很遗憾，希望仍有实用价值空间。<span class="fp-claim-tag">(C17)</span></li></ul><blockquote class="fp-quote">“I think this is going to feel more like the Renaissance than the Industrial Revolution.”<p class="fp-quote-trans">我认为这最终给人的感受会更像文艺复兴，而不是工业革命。</p><cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1352s" target="_blank" rel="noopener noreferrer">P119 · 00:22:32.106–00:22:41.706</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Sam 对“新文艺复兴”加了明确前提（“at least if things go well”），并坦言人类未来具体从事什么新工种尚难预先框定。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q5 · Will the AI era feel like the Industrial Revolution or the Renaissance—and where do humans find meaning?
+Core Answer：Altman argues a well-managed AI era will feel more like the Renaissance—unleashing universal creativity—than factory specialization, bringing deep deflation and zero-barrier voice adoption. People will always value human taste and judgment over AI influencers, though Altman hopes humans still create real utility beyond companionship.
+- While the Industrial Revolution hyper-specialized workers into monotonous shifts, AI lets everyone become a Renaissance polymath—even if retraining older workers remains hard.
+- From kids to 85-year-olds on voice mode, AI is uniquely easy to adopt and massively deflationary: in 20–30 years, catching the flu or commuting 90 minutes each way will look barbaric.
+- Nobody wants to watch AI influencers—human taste, judgment, and uniqueness endure—yet Altman admits it would feel sad if humans only held care or entertainment roles without utility creation.
+“I think this is going to feel more like the Renaissance than the Industrial Revolution.” — Sam Altman (P119 · 00:22:32.106–00:22:41.706)
+Boundary：Altman explicitly conditions the Renaissance analogy on &#x27;if things go well&#x27; and avoids being overly prescriptive about future human roles.
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1281s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q5 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1281s" target="_blank" rel="noopener noreferrer">▶ P115–P168 · 21:21–30:23</a><span class="fp-pill">New Renaissance</span><span class="fp-pill">AI Deflation</span><span class="fp-pill">Meaning of Work</span><span class="fp-pill">Human Taste</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Will the AI era feel like the Industrial Revolution or the Renaissance—and where do humans find meaning?</h3><p class="fp-answer"><strong>Core Answer：</strong>Altman argues a well-managed AI era will feel more like the Renaissance—unleashing universal creativity—than factory specialization, bringing deep deflation and zero-barrier voice adoption. People will always value human taste and judgment over AI influencers, though Altman hopes humans still create real utility beyond companionship.</p><ul class="fp-points"><li>While the Industrial Revolution hyper-specialized workers into monotonous shifts, AI lets everyone become a Renaissance polymath—even if retraining older workers remains hard.<span class="fp-claim-tag">(C14)</span></li><li>From kids to 85-year-olds on voice mode, AI is uniquely easy to adopt and massively deflationary: in 20–30 years, catching the flu or commuting 90 minutes each way will look barbaric.<span class="fp-claim-tag">(C15, C16)</span></li><li>Nobody wants to watch AI influencers—human taste, judgment, and uniqueness endure—yet Altman admits it would feel sad if humans only held care or entertainment roles without utility creation.<span class="fp-claim-tag">(C17)</span></li></ul><blockquote class="fp-quote">“I think this is going to feel more like the Renaissance than the Industrial Revolution.”<cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1352s" target="_blank" rel="noopener noreferrer">P119 · 00:22:32.106–00:22:41.706</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Altman explicitly conditions the Renaissance analogy on &#x27;if things go well&#x27; and avoids being overly prescriptive about future human roles.</p></article></div><div class="fp-pair" id="q-6"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q6 · 为什么连 Sam Altman 都不敢预测 2029 年？万人级「Agent 蜂群」为何成了新的 Scaling Law？
+核心回应：未来可见视界正急剧缩短到连三年后的 2029 年都难以笃定预判；背后的关键引擎之一是“Agent 蜂群”——成千上万个没有自尊心、没有执念的 Agent 去中心化协作，开启了把巨量算力高效砸向单个难题的全新 Scaling Law 维度。
+- 2000 年能看清 2020，2020 年能看清 2025，如今却看不清 2029；不过 Sam 认为全球大规模建厂后数据中心算力紧缺有望缓解。
+- 大规模 Agent 团队在单一难题上去中心化协作，已成为全新的基础 Scaling Law 维度，大幅拉高了“单个问题每年能有效吃下多少美元算力”的上限。
+- 10,000 个 Agent 协作没有中心领导、没有自尊心和“作者骄傲”，能绝对冷静地放弃死路、立刻接力更优方向，在数学攻关中展现出一万个人类做不到的默契。
+“a fleet of 10,000 agents coordinated working together and and they can do something that you can&#x27;t really imagine” — Sam Altman (P188 · 00:32:58.013–00:33:28.813)
+结论边界：关于数据中心算力缓解的判断，Sam 主动补充“我一生错过很多次，但我认为会缓解”；蜂群对齐优势也用了试探语气（&#x27;maybe also&#x27;）。
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1820s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1820s" target="_blank" rel="noopener noreferrer">▶ P169–P189 · 30:20–33:35</a><span class="fp-pill">2029 视界</span><span class="fp-pill">Agent 蜂群</span><span class="fp-pill">Scaling Law</span><span class="fp-pill">去中心化协作</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么连 Sam Altman 都不敢预测 2029 年？<span class="fp-followup">万人级「Agent 蜂群」为何成了新的 Scaling Law？</span></h3><p class="fp-answer"><strong>核心回应：</strong>未来可见视界正急剧缩短到连三年后的 2029 年都难以笃定预判；背后的关键引擎之一是“Agent 蜂群”——成千上万个没有自尊心、没有执念的 Agent 去中心化协作，开启了把巨量算力高效砸向单个难题的全新 Scaling Law 维度。</p><ul class="fp-points"><li>2000 年能看清 2020，2020 年能看清 2025，如今却看不清 2029；不过 Sam 认为全球大规模建厂后数据中心算力紧缺有望缓解。<span class="fp-claim-tag">(C18)</span></li><li>大规模 Agent 团队在单一难题上去中心化协作，已成为全新的基础 Scaling Law 维度，大幅拉高了“单个问题每年能有效吃下多少美元算力”的上限。<span class="fp-claim-tag">(C19)</span></li><li>10,000 个 Agent 协作没有中心领导、没有自尊心和“作者骄傲”，能绝对冷静地放弃死路、立刻接力更优方向，在数学攻关中展现出一万个人类做不到的默契。<span class="fp-claim-tag">(C20)</span></li></ul><blockquote class="fp-quote">“a fleet of 10,000 agents coordinated working together and and they can do something that you can&#x27;t really imagine”<p class="fp-quote-trans">一支由一万个 Agent 协同作战的舰队，能干出你根本难以想象的事。</p><cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1978s" target="_blank" rel="noopener noreferrer">P188 · 00:32:58.013–00:33:28.813</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>关于数据中心算力缓解的判断，Sam 主动补充“我一生错过很多次，但我认为会缓解”；蜂群对齐优势也用了试探语气（&#x27;maybe also&#x27;）。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q6 · Why can&#x27;t Sam Altman confidently predict 2029—and why are 10,000-agent swarms a new scaling law vector?
+Core Answer：Forecasting horizons have shrunk so sharply that Altman can no longer confidently predict 2029. Driving this acceleration is a new scaling-law vector: decentralized fleets of up to 10,000 ego-free agents productively channeling vastly more compute into a single hard problem.
+- Whereas 2000 could predict 2020 and 2020 could predict 2025, Altman cannot confidently predict 2029—though he expects data-center capacity bottlenecks to ease.
+- Decentralized teams of agents tackling one problem represent a fundamental new scaling-law vector, multiplying how much compute can be productively spent per problem.
+- A 10,000-agent fleet coordinates without leaders, ego, or pride of authorship—dispassionately dropping weak paths to solve hard math problems humans couldn&#x27;t organize around.
+“a fleet of 10,000 agents coordinated working together and and they can do something that you can&#x27;t really imagine” — Sam Altman (P188 · 00:32:58.013–00:33:28.813)
+Boundary：Altman caveats his data-center capacity view (&#x27;I&#x27;ve been wrong about many things&#x27;) and frames swarm alignment benefits tentatively (&#x27;maybe also&#x27;).
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1820s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q6 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1820s" target="_blank" rel="noopener noreferrer">▶ P169–P189 · 30:20–33:35</a><span class="fp-pill">2029 Horizon</span><span class="fp-pill">Agent Swarms</span><span class="fp-pill">Scaling Laws</span><span class="fp-pill">Decentralized Coordination</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why can&#x27;t Sam Altman confidently predict 2029—and why are 10,000-agent swarms a new scaling law vector?</h3><p class="fp-answer"><strong>Core Answer：</strong>Forecasting horizons have shrunk so sharply that Altman can no longer confidently predict 2029. Driving this acceleration is a new scaling-law vector: decentralized fleets of up to 10,000 ego-free agents productively channeling vastly more compute into a single hard problem.</p><ul class="fp-points"><li>Whereas 2000 could predict 2020 and 2020 could predict 2025, Altman cannot confidently predict 2029—though he expects data-center capacity bottlenecks to ease.<span class="fp-claim-tag">(C18)</span></li><li>Decentralized teams of agents tackling one problem represent a fundamental new scaling-law vector, multiplying how much compute can be productively spent per problem.<span class="fp-claim-tag">(C19)</span></li><li>A 10,000-agent fleet coordinates without leaders, ego, or pride of authorship—dispassionately dropping weak paths to solve hard math problems humans couldn&#x27;t organize around.<span class="fp-claim-tag">(C20)</span></li></ul><blockquote class="fp-quote">“a fleet of 10,000 agents coordinated working together and and they can do something that you can&#x27;t really imagine”<cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1978s" target="_blank" rel="noopener noreferrer">P188 · 00:32:58.013–00:33:28.813</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Altman caveats his data-center capacity view (&#x27;I&#x27;ve been wrong about many things&#x27;) and frames swarm alignment benefits tentatively (&#x27;maybe also&#x27;).</p></article></div><div class="fp-pair" id="q-7"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q7 · 华尔街赌泡沫、旧金山喊奇点：幂律、10 年锁仓投资逻辑与机器人「ChatGPT 时刻」怎么变？
+核心回应：Sam 站队“旧金山派判断我们在奇点前夜是对的”，认为“3 名创始人 + 巨型 Agent 舰队”正预演未来经济；高变数令过去“10 年锁仓绝不卖公司”的投资铁律动摇、催生并购潮，而机器人的 ChatGPT 时刻必须靠非摆拍的实时交互任务引爆。
+- 企业尚未对 AI 展现足够大的野心；一旦“一年跑完百年科学”展开，巨量算力需求将令 AI 支出继续呈现强幂律，而“3 位创始人 + 庞大 Agent 舰队”的初创已开始成型。
+- Sam 坦言如今已不敢把投资锁仓 10 年；Ben 认同高营收赛道也能迅速被颠覆（点名 Astro 突袭机器人领域及 World Labs 售予 AMD），导致行业并购退出大幅上升。
+- 大众早已对波士顿动力式精编视频脱敏，机器人真正的“ChatGPT 时刻”必须是普通人能亲自（哪怕通过直播）下达任务并亲眼确认非作假地完成。
+“I think the SF crowd is right that we are on the eve of the singularity.” — Sam Altman (P200 · 00:35:39.414–00:35:48.014)
+结论边界：Erik 提及的普通企业 0.1% 与 Stripe 1% 算力支出占比为口头引述；Ben 同时补充 SaaS 衰退（SaaSpocalypse）的真实过渡期比市场以为的更长。
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2013s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2013s" target="_blank" rel="noopener noreferrer">▶ P190–P223 · 33:33–41:02</a><span class="fp-pill">泡沫 vs 奇点</span><span class="fp-pill">10年锁仓</span><span class="fp-pill">并购退出</span><span class="fp-pill">机器人拐点</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">华尔街赌泡沫、旧金山喊奇点：幂律、10 年锁仓投资逻辑与机器人「ChatGPT 时刻」怎么变？</h3><p class="fp-answer"><strong>核心回应：</strong>Sam 站队“旧金山派判断我们在奇点前夜是对的”，认为“3 名创始人 + 巨型 Agent 舰队”正预演未来经济；高变数令过去“10 年锁仓绝不卖公司”的投资铁律动摇、催生并购潮，而机器人的 ChatGPT 时刻必须靠非摆拍的实时交互任务引爆。</p><ul class="fp-points"><li>企业尚未对 AI 展现足够大的野心；一旦“一年跑完百年科学”展开，巨量算力需求将令 AI 支出继续呈现强幂律，而“3 位创始人 + 庞大 Agent 舰队”的初创已开始成型。<span class="fp-claim-tag">(C21, C22)</span></li><li>Sam 坦言如今已不敢把投资锁仓 10 年；Ben 认同高营收赛道也能迅速被颠覆（点名 Astro 突袭机器人领域及 World Labs 售予 AMD），导致行业并购退出大幅上升。<span class="fp-claim-tag">(C23)</span></li><li>大众早已对波士顿动力式精编视频脱敏，机器人真正的“ChatGPT 时刻”必须是普通人能亲自（哪怕通过直播）下达任务并亲眼确认非作假地完成。<span class="fp-claim-tag">(C24)</span></li></ul><blockquote class="fp-quote">“I think the SF crowd is right that we are on the eve of the singularity.”<p class="fp-quote-trans">我认为旧金山这帮人判断得没错——我们正站在奇点的前夜。</p><cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2139s" target="_blank" rel="noopener noreferrer">P200 · 00:35:39.414–00:35:48.014</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Erik 提及的普通企业 0.1% 与 Stripe 1% 算力支出占比为口头引述；Ben 同时补充 SaaS 衰退（SaaSpocalypse）的真实过渡期比市场以为的更长。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q7 · Wall Street prices a bubble while SF sees the singularity: how do power laws, 10-year VC bets, and robotics evolve?
+Core Answer：Altman sides with SF that we&#x27;re on the eve of the singularity—rendering traditional pricing and 10-year capital lockups uncomfortable, fueling faster M&amp;A as booming categories risk sudden obsolescence. For robotics, the true &#x27;ChatGPT moment&#x27; won&#x27;t be scripted dance clips, but live interactive tasks users watch happen for real.
+- Ambition is still too small: compressing centuries of science into a year keeps compute usage power-law shaped, while 3-founder startups with giant agent fleets preview future firms.
+- Altman would feel uneasy locking VC capital for 10 years now; Horowitz agrees rapid obsolescence—citing Astro surprising robotics and World Labs selling to AMD—is driving surging M&amp;A.
+- People are desensitized to scripted dancing robots; robotics&#x27; ChatGPT moment requires an impressive, real, interactive task—even via livestream—that users trust isn&#x27;t faked.
+“I think the SF crowd is right that we are on the eve of the singularity.” — Sam Altman (P200 · 00:35:39.414–00:35:48.014)
+Boundary：Enterprise token spend figures (0.1% avg, 1% Stripe) are verbal citations by Erik; Horowitz also notes the SaaSpocalypse runway is longer than perceived.
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2013s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q7 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2013s" target="_blank" rel="noopener noreferrer">▶ P190–P223 · 33:33–41:02</a><span class="fp-pill">Bubble vs Singularity</span><span class="fp-pill">10-Year Lockup</span><span class="fp-pill">M&amp;A Exits</span><span class="fp-pill">Robotics Moment</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Wall Street prices a bubble while SF sees the singularity: how do power laws, 10-year VC bets, and robotics evolve?</h3><p class="fp-answer"><strong>Core Answer：</strong>Altman sides with SF that we&#x27;re on the eve of the singularity—rendering traditional pricing and 10-year capital lockups uncomfortable, fueling faster M&amp;A as booming categories risk sudden obsolescence. For robotics, the true &#x27;ChatGPT moment&#x27; won&#x27;t be scripted dance clips, but live interactive tasks users watch happen for real.</p><ul class="fp-points"><li>Ambition is still too small: compressing centuries of science into a year keeps compute usage power-law shaped, while 3-founder startups with giant agent fleets preview future firms.<span class="fp-claim-tag">(C21, C22)</span></li><li>Altman would feel uneasy locking VC capital for 10 years now; Horowitz agrees rapid obsolescence—citing Astro surprising robotics and World Labs selling to AMD—is driving surging M&amp;A.<span class="fp-claim-tag">(C23)</span></li><li>People are desensitized to scripted dancing robots; robotics&#x27; ChatGPT moment requires an impressive, real, interactive task—even via livestream—that users trust isn&#x27;t faked.<span class="fp-claim-tag">(C24)</span></li></ul><blockquote class="fp-quote">“I think the SF crowd is right that we are on the eve of the singularity.”<cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2139s" target="_blank" rel="noopener noreferrer">P200 · 00:35:39.414–00:35:48.014</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Enterprise token spend figures (0.1% avg, 1% Stripe) are verbal citations by Erik; Horowitz also notes the SaaSpocalypse runway is longer than perceived.</p></article></div><div class="fp-pair" id="q-8"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q8 · 身处极端高压与不可预测的 AI 行业，创始人怎样稳住心态、让自己和团队「别发疯」？
+核心回应：Sam 认为在 AI 行业成功最重要的一条忠告就是“别发疯”——坚持做务实的中间派、拒绝在极端情绪之间剧烈摇摆，并在内部用“按不同能力阶梯务实调整”取代末日恐慌式动员。
+- 坚持做“合理务实的中间派”，避免滑向任何极端或剧烈情绪震荡，因为极端立场最容易让人发疯或造成破坏。
+- 至交曾提醒他“大多数干 AI 的人最后都发疯了，你只要不发疯就能赢”；在高压下，清晰讲明不同能力阶段的应对计划比渲染恐怖更能稳住团队。
+“The thing you need to succeed is you just need to not go crazy.” — Sam Altman (P228 · 00:41:38.718–00:42:06.018)
+结论边界：此处为 Sam 结合个人与行业观察的心得分享，并非系统化心理学方法论。
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2462s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · ZH</span><span class="fp-pill fp-pill--medium">中潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2462s" target="_blank" rel="noopener noreferrer">▶ P224–P235 · 41:02–42:56</a><span class="fp-pill">创始人心理</span><span class="fp-pill">务实中间派</span><span class="fp-pill">别发疯</span><span class="fp-pill">团队沟通</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">身处极端高压与不可预测的 AI 行业，创始人怎样稳住心态、让自己和团队「别发疯」？</h3><p class="fp-answer"><strong>核心回应：</strong>Sam 认为在 AI 行业成功最重要的一条忠告就是“别发疯”——坚持做务实的中间派、拒绝在极端情绪之间剧烈摇摆，并在内部用“按不同能力阶梯务实调整”取代末日恐慌式动员。</p><ul class="fp-points"><li>坚持做“合理务实的中间派”，避免滑向任何极端或剧烈情绪震荡，因为极端立场最容易让人发疯或造成破坏。<span class="fp-claim-tag">(C25)</span></li><li>至交曾提醒他“大多数干 AI 的人最后都发疯了，你只要不发疯就能赢”；在高压下，清晰讲明不同能力阶段的应对计划比渲染恐怖更能稳住团队。<span class="fp-claim-tag">(C26, C25)</span></li></ul><blockquote class="fp-quote">“The thing you need to succeed is you just need to not go crazy.”<p class="fp-quote-trans">你要想成功，真正需要的只是做到一件事——别发疯。</p><cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2498s" target="_blank" rel="noopener noreferrer">P228 · 00:41:38.718–00:42:06.018</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>此处为 Sam 结合个人与行业观察的心得分享，并非系统化心理学方法论。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q8 · Under relentless stress and uncertainty in AI, how do founders keep themselves and their teams from going crazy?
+Core Answer：Altman recalls a confidant&#x27;s blunt rule for succeeding in AI—&#x27;just don&#x27;t go crazy&#x27;—which feels far truer after watching the industry up close. His playbook is pragmatic centrism: avoiding ideological extremes, wild emotional swings, and apocalyptic internal framing.
+- Stay a &#x27;reasonably pragmatic centrist&#x27;: extremes and wild oscillations make it easy to lose perspective or cause real harm.
+- A confidant told Altman most AI workers go crazy and succeeding simply requires not doing that; calm, capability-tiered plans keep teams steadier than fear-driven slogans.
+“The thing you need to succeed is you just need to not go crazy.” — Sam Altman (P228 · 00:41:38.718–00:42:06.018)
+Boundary：Personal leadership reflections rather than a formal psychological framework.
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2462s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q8 · EN</span><span class="fp-pill fp-pill--medium">potential: medium</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2462s" target="_blank" rel="noopener noreferrer">▶ P224–P235 · 41:02–42:56</a><span class="fp-pill">Founder Psychology</span><span class="fp-pill">Pragmatic Centrism</span><span class="fp-pill">Stay Sane</span><span class="fp-pill">Team Framing</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Under relentless stress and uncertainty in AI, how do founders keep themselves and their teams from going crazy?</h3><p class="fp-answer"><strong>Core Answer：</strong>Altman recalls a confidant&#x27;s blunt rule for succeeding in AI—&#x27;just don&#x27;t go crazy&#x27;—which feels far truer after watching the industry up close. His playbook is pragmatic centrism: avoiding ideological extremes, wild emotional swings, and apocalyptic internal framing.</p><ul class="fp-points"><li>Stay a &#x27;reasonably pragmatic centrist&#x27;: extremes and wild oscillations make it easy to lose perspective or cause real harm.<span class="fp-claim-tag">(C25)</span></li><li>A confidant told Altman most AI workers go crazy and succeeding simply requires not doing that; calm, capability-tiered plans keep teams steadier than fear-driven slogans.<span class="fp-claim-tag">(C26, C25)</span></li></ul><blockquote class="fp-quote">“The thing you need to succeed is you just need to not go crazy.”<cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2498s" target="_blank" rel="noopener noreferrer">P228 · 00:41:38.718–00:42:06.018</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Personal leadership reflections rather than a formal psychological framework.</p></article></div><div class="fp-pair" id="q-9"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="Q9 · 为什么美国公众对 AI 的好感度明显低于中国等国家？AI 行业错在哪句「推销词」？
+核心回应：一方面，富裕且个人主义的美国民众觉得自己“可能失去的比得到的多”，而医疗紧缺的发展中国家把 AI 医生视为奇迹；另一方面，AI 行业潜台词成了“用物质财富换走你的自由与主导权、把人当快乐宠物养”，这不仅话术失败，更是必须纠偏的错误方向。
+- Sam 引述一张（未核实）图表指出：国家越富、越个人主义越不喜欢 AI；对比之下，人均医疗支出仅美国 1/40 的墨西哥推出 AI 医生被视为奇迹。
+- AI 行业无意间向本就富裕且珍视自主权的美国人推销“拿财富换走你的自由和书写未来的能力（像快乐宠物一样活着）”——Sam 与 Ben 均认为这是既糟糕又走偏的方向。
+“we will give you material wealth in exchange for your freedom and agency and ability to author the future.” — Sam Altman (P259 · 00:44:54.221–00:45:15.321)
+结论边界：Sam 明确声明“财富-个人主义-AI 好感度”图表未经自己核实，相关性也并不完美。
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2575s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · ZH</span><span class="fp-pill fp-pill--high">高潜力</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2575s" target="_blank" rel="noopener noreferrer">▶ P236–P266 · 42:55–46:16</a><span class="fp-pill">美国 AI 情绪</span><span class="fp-pill">自由与能动性</span><span class="fp-pill">快乐宠物陷阱</span><span class="fp-pill">正和社会</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">为什么美国公众对 AI 的好感度明显低于中国等国家？<span class="fp-followup">AI 行业错在哪句「推销词」？</span></h3><p class="fp-answer"><strong>核心回应：</strong>一方面，富裕且个人主义的美国民众觉得自己“可能失去的比得到的多”，而医疗紧缺的发展中国家把 AI 医生视为奇迹；另一方面，AI 行业潜台词成了“用物质财富换走你的自由与主导权、把人当快乐宠物养”，这不仅话术失败，更是必须纠偏的错误方向。</p><ul class="fp-points"><li>Sam 引述一张（未核实）图表指出：国家越富、越个人主义越不喜欢 AI；对比之下，人均医疗支出仅美国 1/40 的墨西哥推出 AI 医生被视为奇迹。<span class="fp-claim-tag">(C27)</span></li><li>AI 行业无意间向本就富裕且珍视自主权的美国人推销“拿财富换走你的自由和书写未来的能力（像快乐宠物一样活着）”——Sam 与 Ben 均认为这是既糟糕又走偏的方向。<span class="fp-claim-tag">(C28)</span></li></ul><blockquote class="fp-quote">“we will give you material wealth in exchange for your freedom and agency and ability to author the future.”<p class="fp-quote-trans">我们给你物质财富，换走你的自由、能动性与亲自书写未来的能力。</p><cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2694s" target="_blank" rel="noopener noreferrer">P259 · 00:44:54.221–00:45:15.321</a>)</cite></blockquote><p class="fp-boundary"><strong>结论边界：</strong>Sam 明确声明“财富-个人主义-AI 好感度”图表未经自己核实，相关性也并不完美。</p></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Q9 · Why is US public sentiment toward AI uniquely low compared to China and other nations—and what did AI pitch wrong?
+Core Answer：Wealthy, individualistic Americans feel they have far more to lose than nations where an AI doctor is a miracle. Worse, the AI industry&#x27;s implicit pitch—trading freedom and agency for material wealth like &#x27;a happy pet&#x27;—alienates Americans and represents a bad direction that must pivot to empowering human creation.
+- Citing an unverified wealth-vs-individualism chart, Altman notes Americans feel they have much to lose, whereas countries like Mexico (1/40th US healthcare spend) view an AI doctor as a miracle.
+- Pitching &#x27;material wealth in exchange for freedom and agency&#x27;—implying humans become &#x27;a happy pet&#x27;—is both terrible messaging and a bad direction; AI must visibly expand human agency and positive-sum contribution.
+“we will give you material wealth in exchange for your freedom and agency and ability to author the future.” — Sam Altman (P259 · 00:44:54.221–00:45:15.321)
+Boundary：Altman explicitly states he has not verified the wealth-vs-individualism chart and notes the correlation is imperfect.
+Source: https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2575s"><div class="fp-card-top"><span class="fp-pill fp-pill--mono">Q9 · EN</span><span class="fp-pill fp-pill--high">potential: high</span><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2575s" target="_blank" rel="noopener noreferrer">▶ P236–P266 · 42:55–46:16</a><span class="fp-pill">US AI Sentiment</span><span class="fp-pill">Freedom &amp; Agency</span><span class="fp-pill">Happy Pet Trap</span><span class="fp-pill">Positive-Sum AI</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why is US public sentiment toward AI uniquely low compared to China and other nations—and what did AI pitch wrong?</h3><p class="fp-answer"><strong>Core Answer：</strong>Wealthy, individualistic Americans feel they have far more to lose than nations where an AI doctor is a miracle. Worse, the AI industry&#x27;s implicit pitch—trading freedom and agency for material wealth like &#x27;a happy pet&#x27;—alienates Americans and represents a bad direction that must pivot to empowering human creation.</p><ul class="fp-points"><li>Citing an unverified wealth-vs-individualism chart, Altman notes Americans feel they have much to lose, whereas countries like Mexico (1/40th US healthcare spend) view an AI doctor as a miracle.<span class="fp-claim-tag">(C27)</span></li><li>Pitching &#x27;material wealth in exchange for freedom and agency&#x27;—implying humans become &#x27;a happy pet&#x27;—is both terrible messaging and a bad direction; AI must visibly expand human agency and positive-sum contribution.<span class="fp-claim-tag">(C28)</span></li></ul><blockquote class="fp-quote">“we will give you material wealth in exchange for your freedom and agency and ability to author the future.”<cite class="fp-quote-cite">— Sam Altman (<a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2694s" target="_blank" rel="noopener noreferrer">P259 · 00:44:54.221–00:45:15.321</a>)</cite></blockquote><p class="fp-boundary"><strong>Boundary：</strong>Altman explicitly states he has not verified the wealth-vs-individualism chart and notes the correlation is imperfect.</p></article></div></section>
+<section class="fp-section" data-stage-section="b"><h2 class="fp-section-title"><span class="fp-section-badge">STAGE B</span>五段叙事故事卡 / 5-Stage Narrative Cards (3)</h2><div class="fp-pair" id="s-1"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="天生加速派为何罕见踩刹车？Sam Altman 谈「机器时间」、后量子加密警报与给 AI 设上限
+当 AI 数学能力逼近破解现有加密、一年可能压缩千年发明，为什么连最坚定的技术加速派也开始呼吁设上限？
+
+【起点】访谈一开场就切入最硬核的警报：OpenAI 联合七家公司呼吁加速转向后量子加密。Sam 直言，模型数学能力正高速跃升，预计很快会找出当前加密体系的严重漏洞——虽尚无即刻崩盘危机，但全网切换耗日持久，必须立刻动手。
+【阻力】Ben 指出从钻木取火以来，人类总能靠时间缓冲消化副作用，但今天“还没建好新加密就先砸毁旧体系”成了煤矿里的金丝雀。Sam 深有同感：奇点前夜最怪的体验就是时间压缩——机器在机器时间里狂奔，人类与社会制度仍停留在人类时间。
+【冲突】作为自认的“天生技术加速派”，Sam 罕见承认自己对“按下全速递归自我改进（RSI）按钮且不出错”缺乏足够把握；更棘手的是，公众讨论沉迷于 AI 觉醒的科幻桥段，却忽略了“人类拿超强工具干蠢事”这种无聊却致命的现实风险。
+【转折】Sam 转而提出务实防线：密码学事关国家安全，由政府主导推进次序与政企协同；更广泛的 AI 演进则应探讨“困惑度上限”——把 AI 相对人类的智力差值控在人类可理解、可掌控范围内，待人类自身增强后再动态上移。
+【发展】OpenAI 已率先公开困惑度指标并起草具体上限方案，虽需全球各大实验室协同才能避免单边失速，但 Sam 保持审慎乐观：唯有守住“人类掌控未来”与“权力不向单一实体集中”两条底线，才能平稳穿过时间压缩带。
+
+Source: OpenAI CEO on Where AI Takes Us Next (https://www.youtube.com/watch?v=oXqDllZfe5g)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=91s" target="_blank" rel="noopener noreferrer">▶ S1 · 00:01:31.099–00:01:57.300</a><span class="fp-pill">时间压缩</span><span class="fp-pill">后量子加密</span><span class="fp-pill">智力上限</span><span class="fp-pill">RSI</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">天生加速派为何罕见踩刹车？Sam Altman 谈「机器时间」、后量子加密警报与给 AI 设上限</h3><p class="fp-core-q">当 AI 数学能力逼近破解现有加密、一年可能压缩千年发明，为什么连最坚定的技术加速派也开始呼吁设上限？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> OpenAI 联合 7 家公司急呼后量子加密迁移，拉响奇点前夜第一声警报。</p><p class="fp-preview-row"><strong>阻力</strong> 真正的险情是时间感失真：机器按机器时间跑，人类却只能按人类时间活。</p><p class="fp-preview-row"><strong>冲突</strong> 天生技术加速派撞上自我拷问：敢不敢按下全速递归自我改进按钮？</p><p class="fp-preview-row"><strong>转折</strong> 提出动态「人机智力差上限」与困惑度门槛，并交由政府主导加密攻防。</p><p class="fp-preview-row"><strong>发展</strong> 守住人类控制权与多元制衡，正推动跨实验室形成共同安全底线。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C1, C2</span><p class="fp-stage-body">访谈一开场就切入最硬核的警报：OpenAI 联合七家公司呼吁加速转向后量子加密。Sam 直言，模型数学能力正高速跃升，预计很快会找出当前加密体系的严重漏洞——虽尚无即刻崩盘危机，但全网切换耗日持久，必须立刻动手。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C4, C8</span><p class="fp-stage-body">Ben 指出从钻木取火以来，人类总能靠时间缓冲消化副作用，但今天“还没建好新加密就先砸毁旧体系”成了煤矿里的金丝雀。Sam 深有同感：奇点前夜最怪的体验就是时间压缩——机器在机器时间里狂奔，人类与社会制度仍停留在人类时间。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C7, C10</span><p class="fp-stage-body">作为自认的“天生技术加速派”，Sam 罕见承认自己对“按下全速递归自我改进（RSI）按钮且不出错”缺乏足够把握；更棘手的是，公众讨论沉迷于 AI 觉醒的科幻桥段，却忽略了“人类拿超强工具干蠢事”这种无聊却致命的现实风险。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C2, C5, C10</span><p class="fp-stage-body">Sam 转而提出务实防线：密码学事关国家安全，由政府主导推进次序与政企协同；更广泛的 AI 演进则应探讨“困惑度上限”——把 AI 相对人类的智力差值控在人类可理解、可掌控范围内，待人类自身增强后再动态上移。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C5, C6, C10</span><p class="fp-stage-body">OpenAI 已率先公开困惑度指标并起草具体上限方案，虽需全球各大实验室协同才能避免单边失速，但 Sam 保持审慎乐观：唯有守住“人类掌控未来”与“权力不向单一实体集中”两条底线，才能平稳穿过时间压缩带。</p></div></div><details class="fp-sources"><summary>查看原文溯源（8 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C1</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=91s" target="_blank" rel="noopener noreferrer">P17 · 00:01:31.099–00:01:57.300</a> · Sam Altman（推断） — “I expect models that are very good at math to find serious flaws in current cryptographic systems.”</li><li><code>C2</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=219s" target="_blank" rel="noopener noreferrer">P25 · 00:03:39.092–00:04:04.094</a> · Sam Altman（推断） — “cryptography is one of the it&#x27;s such a huge national security issue that I believe they&#x27;re going to drive this one”</li><li><code>C4</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=346s" target="_blank" rel="noopener noreferrer">P33 · 00:05:46.594–00:05:58.894</a> · Sam Altman（推断） — “the strangest experiential part so far of living through the singularity is how weird time has gotten.”</li><li><code>C8</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=738s" target="_blank" rel="noopener noreferrer">P63 · 00:12:18.499–00:12:26.299</a> · Sam Altman（推断） — “that issue of time compression and the machines get to work in machine time and people still have to work at people time.”</li><li><code>C7</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=578s" target="_blank" rel="noopener noreferrer">P54 · 00:09:38.697–00:10:06.097</a> · Sam Altman（推断） — “I am a natural born tech accelerationist. So this is not an easy position for me to take”</li><li><code>C10</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=950s" target="_blank" rel="noopener noreferrer">P78 · 00:15:50.401–00:16:04.801</a> · Sam Altman（推断） — “the public discourse has mostly been too sci-fi and not enough boring.”</li><li><code>C5</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=409s" target="_blank" rel="noopener noreferrer">P42 · 00:06:49.195–00:07:17.695</a> · Sam Altman（推断） — “I think we will want a limit for society about how smart models can be relative to people”</li><li><code>C6</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=487s" target="_blank" rel="noopener noreferrer">P49 · 00:08:07.995–00:08:25.197</a> · Sam Altman（推断） — “both of these are about not letting power get too imbalanced, either between people and AI or people in one company.”</li></ul><div class="fp-provenance">Sam Altman 做客 a16z：奇点前夜的机器时间、万人 Agent 蜂群与拒绝「快乐宠物」叙事<br>← a16z-altman-q01<br>← a16z-altman-q02<br>← a16z-altman-q03</div></details></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="Why a Self-Described Accelerationist Hit the Brakes: Machine Time, Cryptography, and Capping AI
+As AI math threatens legacy encryption and compresses centuries into a year, why is Altman proposing limits on AI?
+
+【Start】The episode opens with a concrete warning: OpenAI joined seven companies pushing an urgent shift to post-quantum cryptography. Altman says math capabilities are accelerating so fast that models will find serious flaws in current encryption—not an overnight panic, yet far too hard a migration to delay.
+【Obstacle】Horowitz calls encryption a canary in the coal mine: from fire onward, humanity always had time buffers to fix downsides, whereas wrecking legacy encryption before deploying replacements could be catastrophic. Altman agrees the strangest sensation of the singularity is warped time—machines working in machine time while people live in people time.
+【Conflict】Calling himself a &#x27;natural born tech accelerationist,&#x27; Altman calls backing limits on recursive self-improvement (RSI) a &#x27;regretful conclusion,&#x27; admitting low confidence that full RSI would go right. Meanwhile, public debate fixates on sci-fi sentience instead of &#x27;boring&#x27; human misuse doing massive real-world damage.
+【Turn】Altman sketches two guardrails: let national-security authorities drive cryptographic rollout order alongside frontier labs, and establish a dynamic cap on how much smarter AI can get relative to humans—raising that ceiling only as humans also grow smarter through tools, biology, or interfaces.
+【Development】Having published perplexity numbers and floated a safety-gated perplexity cap, Altman is refining a concrete proposal for multi-lab consensus. Grounded in keeping humans in control and preserving pluralism across multiple companies and open source, he remains cautiously optimistic labs can agree.
+
+Source: OpenAI CEO on Where AI Takes Us Next (https://www.youtube.com/watch?v=oXqDllZfe5g)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=91s" target="_blank" rel="noopener noreferrer">▶ S1 · 00:01:31.099–00:01:57.300</a><span class="fp-pill">Time Compression</span><span class="fp-pill">Post-Quantum</span><span class="fp-pill">Intelligence Cap</span><span class="fp-pill">RSI</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">Why a Self-Described Accelerationist Hit the Brakes: Machine Time, Cryptography, and Capping AI</h3><p class="fp-core-q">As AI math threatens legacy encryption and compresses centuries into a year, why is Altman proposing limits on AI?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> OpenAI joined seven firms urging a rapid shift to post-quantum encryption.</p><p class="fp-preview-row"><strong>Obstacle</strong> The real shock is time compression: machines run in machine time, humans don&#x27;t.</p><p class="fp-preview-row"><strong>Conflict</strong> A natural-born accelerationist doubts hitting the full RSI button safely.</p><p class="fp-preview-row"><strong>Turn</strong> He backs government-led crypto rollouts and a dynamic human-AI delta cap.</p><p class="fp-preview-row"><strong>Development</strong> OpenAI published perplexity metrics and is refining a cross-lab cap proposal.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C1, C2</span><p class="fp-stage-body">The episode opens with a concrete warning: OpenAI joined seven companies pushing an urgent shift to post-quantum cryptography. Altman says math capabilities are accelerating so fast that models will find serious flaws in current encryption—not an overnight panic, yet far too hard a migration to delay.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C4, C8</span><p class="fp-stage-body">Horowitz calls encryption a canary in the coal mine: from fire onward, humanity always had time buffers to fix downsides, whereas wrecking legacy encryption before deploying replacements could be catastrophic. Altman agrees the strangest sensation of the singularity is warped time—machines working in machine time while people live in people time.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C7, C10</span><p class="fp-stage-body">Calling himself a &#x27;natural born tech accelerationist,&#x27; Altman calls backing limits on recursive self-improvement (RSI) a &#x27;regretful conclusion,&#x27; admitting low confidence that full RSI would go right. Meanwhile, public debate fixates on sci-fi sentience instead of &#x27;boring&#x27; human misuse doing massive real-world damage.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C2, C5, C10</span><p class="fp-stage-body">Altman sketches two guardrails: let national-security authorities drive cryptographic rollout order alongside frontier labs, and establish a dynamic cap on how much smarter AI can get relative to humans—raising that ceiling only as humans also grow smarter through tools, biology, or interfaces.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C5, C6, C10</span><p class="fp-stage-body">Having published perplexity numbers and floated a safety-gated perplexity cap, Altman is refining a concrete proposal for multi-lab consensus. Grounded in keeping humans in control and preserving pluralism across multiple companies and open source, he remains cautiously optimistic labs can agree.</p></div></div><details class="fp-sources"><summary>Trace evidence (8 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C1</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=91s" target="_blank" rel="noopener noreferrer">P17 · 00:01:31.099–00:01:57.300</a> · Sam Altman（推断） — “I expect models that are very good at math to find serious flaws in current cryptographic systems.”</li><li><code>C2</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=219s" target="_blank" rel="noopener noreferrer">P25 · 00:03:39.092–00:04:04.094</a> · Sam Altman（推断） — “cryptography is one of the it&#x27;s such a huge national security issue that I believe they&#x27;re going to drive this one”</li><li><code>C4</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=346s" target="_blank" rel="noopener noreferrer">P33 · 00:05:46.594–00:05:58.894</a> · Sam Altman（推断） — “the strangest experiential part so far of living through the singularity is how weird time has gotten.”</li><li><code>C8</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=738s" target="_blank" rel="noopener noreferrer">P63 · 00:12:18.499–00:12:26.299</a> · Sam Altman（推断） — “that issue of time compression and the machines get to work in machine time and people still have to work at people time.”</li><li><code>C7</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=578s" target="_blank" rel="noopener noreferrer">P54 · 00:09:38.697–00:10:06.097</a> · Sam Altman（推断） — “I am a natural born tech accelerationist. So this is not an easy position for me to take”</li><li><code>C10</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=950s" target="_blank" rel="noopener noreferrer">P78 · 00:15:50.401–00:16:04.801</a> · Sam Altman（推断） — “the public discourse has mostly been too sci-fi and not enough boring.”</li><li><code>C5</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=409s" target="_blank" rel="noopener noreferrer">P42 · 00:06:49.195–00:07:17.695</a> · Sam Altman（推断） — “I think we will want a limit for society about how smart models can be relative to people”</li><li><code>C6</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=487s" target="_blank" rel="noopener noreferrer">P49 · 00:08:07.995–00:08:25.197</a> · Sam Altman（推断） — “both of these are about not letting power get too imbalanced, either between people and AI or people in one company.”</li></ul><div class="fp-provenance">Sam Altman 做客 a16z：奇点前夜的机器时间、万人 Agent 蜂群与拒绝「快乐宠物」叙事<br>← a16z-altman-q01<br>← a16z-altman-q02<br>← a16z-altman-q03</div></details></article></div><div class="fp-pair" id="s-2"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="10,000 个没有自尊心的 Agent 围攻难题：非人类数学突破、新文艺复兴与「三人舰队」
+AI 数学突破背后究竟藏着什么全新 Scaling Law？它又会把人类社会推向工业革命式异化，还是新文艺复兴？
+
+【起点】回顾今年最大惊喜，Sam 直指数学领域：几乎没有一位数学教授或 AI 专家预料到模型能这么快取得突破。更颠覆认知的是，AI 靠的不是模仿人类灵感，而是展现出一种完全不同的智能形态。
+【阻力】人类之所以推崇优雅简洁的数学证明，是因为凡人绝不可能写出 25 万页推理；同样，一万名人类专家凑在一起必然被层级、自尊心与“方案归属感”拖垮，根本无法对单个难题无缝投入巨额脑力。
+【冲突】面对速度惊人的机器智能，外界普遍拿工业革命做类比，担心重现流水线式的异化与失业潮——甚至连华尔街与旧金山都分裂成“泡沫崩盘”与“奇点临近”两个平行世界。
+【转折】破局引擎正是去中心化协作的“Agent 蜂群”：多达 10,000 个 Agent 组成舰队，没有自尊心也不恋战旧方案，随时冷静切换最优路径，几小时就能吐出超千万行 Lean 形式化验证，成为把海量算力高效砸向单题的新 Scaling Law。
+【发展】Sam 站队旧金山的奇点判断，却认为结局更像文艺复兴而非工厂异化：从孩童到 85 岁老人都能借语音创造，剧烈通缩大幅抬升生活质量，而“三位创始人配庞大 Agent 舰队”的新公司形态已开始预演未来经济。
+
+Source: OpenAI CEO on Where AI Takes Us Next (https://www.youtube.com/watch?v=oXqDllZfe5g)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1066s" target="_blank" rel="noopener noreferrer">▶ S2 · 00:17:46.102–00:18:01.902</a><span class="fp-pill">Agent 蜂群</span><span class="fp-pill">Lean 证明</span><span class="fp-pill">新文艺复兴</span><span class="fp-pill">3人舰队</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">10,000 个没有自尊心的 Agent 围攻难题：非人类数学突破、新文艺复兴与「三人舰队」</h3><p class="fp-core-q">AI 数学突破背后究竟藏着什么全新 Scaling Law？它又会把人类社会推向工业革命式异化，还是新文艺复兴？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> 今年 AI 数学突飞猛进，彻底打破了数学家与 AI 专家的集体预期。</p><p class="fp-preview-row"><strong>阻力</strong> 人类科研受限于“必须优雅”与万人协作内耗，单打独斗早已撞墙。</p><p class="fp-preview-row"><strong>冲突</strong> 大众却在担心工业革命重演：白领与普通人会被机器彻底边缘化吗？</p><p class="fp-preview-row"><strong>转折</strong> 万人级「Agent 蜂群」开启新维度：无领导、无骄傲，数小时吐千万行验证。</p><p class="fp-preview-row"><strong>发展</strong> 老少零门槛上手 + 3 人配 Agent 舰队，正把时代推向通缩型「新文艺复兴」。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C11, C12</span><p class="fp-stage-body">回顾今年最大惊喜，Sam 直指数学领域：几乎没有一位数学教授或 AI 专家预料到模型能这么快取得突破。更颠覆认知的是，AI 靠的不是模仿人类灵感，而是展现出一种完全不同的智能形态。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C12, C20</span><p class="fp-stage-body">人类之所以推崇优雅简洁的数学证明，是因为凡人绝不可能写出 25 万页推理；同样，一万名人类专家凑在一起必然被层级、自尊心与“方案归属感”拖垮，根本无法对单个难题无缝投入巨额脑力。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C14, C22</span><p class="fp-stage-body">面对速度惊人的机器智能，外界普遍拿工业革命做类比，担心重现流水线式的异化与失业潮——甚至连华尔街与旧金山都分裂成“泡沫崩盘”与“奇点临近”两个平行世界。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C12, C19, C20</span><p class="fp-stage-body">破局引擎正是去中心化协作的“Agent 蜂群”：多达 10,000 个 Agent 组成舰队，没有自尊心也不恋战旧方案，随时冷静切换最优路径，几小时就能吐出超千万行 Lean 形式化验证，成为把海量算力高效砸向单题的新 Scaling Law。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C14, C15, C22</span><p class="fp-stage-body">Sam 站队旧金山的奇点判断，却认为结局更像文艺复兴而非工厂异化：从孩童到 85 岁老人都能借语音创造，剧烈通缩大幅抬升生活质量，而“三位创始人配庞大 Agent 舰队”的新公司形态已开始预演未来经济。</p></div></div><details class="fp-sources"><summary>查看原文溯源（7 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C11</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1066s" target="_blank" rel="noopener noreferrer">P90 · 00:17:46.102–00:18:01.902</a> · Sam Altman（推断） — “our intuitions about what is possible and not possible for these models to do is just kind of wrong.”</li><li><code>C12</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1133s" target="_blank" rel="noopener noreferrer">P102 · 00:18:53.603–00:19:06.703</a> · Sam Altman（推断） — “watching these like 10 plus million lines of lean formal verifications that the machines can just spit out in a few hours”</li><li><code>C20</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1978s" target="_blank" rel="noopener noreferrer">P188 · 00:32:58.013–00:33:28.813</a> · Sam Altman（推断） — “a fleet of 10,000 agents coordinated working together and and they can do something that you can&#x27;t really imagine”</li><li><code>C14</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1352s" target="_blank" rel="noopener noreferrer">P119 · 00:22:32.106–00:22:41.706</a> · Sam Altman（推断） — “I think this is going to feel more like the Renaissance than the Industrial Revolution.”</li><li><code>C22</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2139s" target="_blank" rel="noopener noreferrer">P200 · 00:35:39.414–00:35:48.014</a> · Sam Altman（推断） — “I think the SF crowd is right that we are on the eve of the singularity.”</li><li><code>C19</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1937s" target="_blank" rel="noopener noreferrer">P186 · 00:32:17.011–00:32:34.212</a> · Sam Altman（推断） — “large teams of agents working on the same problem and kind of coordinating in a fairly decentralized way”</li><li><code>C15</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1495s" target="_blank" rel="noopener noreferrer">P135 · 00:24:55.907–00:25:09.207</a> · Sam Altman（推断） — “One of the great joys for me of watching people use AI for the first time is everybody can do it.”</li></ul><div class="fp-provenance">Sam Altman 做客 a16z：奇点前夜的机器时间、万人 Agent 蜂群与拒绝「快乐宠物」叙事<br>← a16z-altman-q04<br>← a16z-altman-q05<br>← a16z-altman-q06<br>← a16z-altman-q07</div></details></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="10,000 Agents With Zero Ego: Alien Math Breakthroughs, Swarms, and the New Renaissance
+What new scaling law powered AI&#x27;s math leaps—and why does Altman expect a Renaissance rather than factory alienation?
+
+【Start】Looking at the year&#x27;s biggest surprise, Altman points to math: almost no AI researcher or math professor believed models would break through this fast. Even stranger, models didn&#x27;t copy human brilliance—they revealed a different kind of intelligence altogether.
+【Obstacle】Human mathematics had to be elegant because no mortal can write a 250,000-page proof. Likewise, coordinating 10,000 human researchers on one problem collapses under management overhead, personal egos, and stubborn pride of authorship.
+【Conflict】As machine intelligence surges, onlookers default to Industrial Revolution analogies—fearing soulless displacement—while Wall Street prices a bubble collapse and San Francisco insists the singularity is right around the corner.
+【Turn】The breakthrough vector is decentralized agent swarms: fleets of 10,000 agents collaborating without leaders, ego, or pride of authorship, dispassionately abandoning dead ends and spitting out 10M+ lines of Lean formal verifications in hours—multiplying productive compute per problem.
+【Development】Siding with SF on the eve of the singularity, Altman still expects a Renaissance rather than factory drudgery: from kids to 85-year-olds on voice mode, AI is deeply deflationary and universally accessible, while startups of three founders running giant agent fleets preview tomorrow&#x27;s economy.
+
+Source: OpenAI CEO on Where AI Takes Us Next (https://www.youtube.com/watch?v=oXqDllZfe5g)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1066s" target="_blank" rel="noopener noreferrer">▶ S2 · 00:17:46.102–00:18:01.902</a><span class="fp-pill">Agent Swarms</span><span class="fp-pill">Lean Proofs</span><span class="fp-pill">Renaissance</span><span class="fp-pill">3-Founder Fleets</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">10,000 Agents With Zero Ego: Alien Math Breakthroughs, Swarms, and the New Renaissance</h3><p class="fp-core-q">What new scaling law powered AI&#x27;s math leaps—and why does Altman expect a Renaissance rather than factory alienation?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> AI&#x27;s rapid math breakthroughs blindsided both mathematicians and AI experts.</p><p class="fp-preview-row"><strong>Obstacle</strong> Human proofs need elegance, and 10,000 humans drown in ego and hierarchy.</p><p class="fp-preview-row"><strong>Conflict</strong> Yet many fear an Industrial Revolution replay that alienates everyday workers.</p><p class="fp-preview-row"><strong>Turn</strong> Decentralized 10,000-agent swarms unlock a new scaling law with zero ego.</p><p class="fp-preview-row"><strong>Development</strong> Zero-barrier voice AI and 3-founder agent fleets point to a new Renaissance.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C11, C12</span><p class="fp-stage-body">Looking at the year&#x27;s biggest surprise, Altman points to math: almost no AI researcher or math professor believed models would break through this fast. Even stranger, models didn&#x27;t copy human brilliance—they revealed a different kind of intelligence altogether.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C12, C20</span><p class="fp-stage-body">Human mathematics had to be elegant because no mortal can write a 250,000-page proof. Likewise, coordinating 10,000 human researchers on one problem collapses under management overhead, personal egos, and stubborn pride of authorship.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C14, C22</span><p class="fp-stage-body">As machine intelligence surges, onlookers default to Industrial Revolution analogies—fearing soulless displacement—while Wall Street prices a bubble collapse and San Francisco insists the singularity is right around the corner.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C12, C19, C20</span><p class="fp-stage-body">The breakthrough vector is decentralized agent swarms: fleets of 10,000 agents collaborating without leaders, ego, or pride of authorship, dispassionately abandoning dead ends and spitting out 10M+ lines of Lean formal verifications in hours—multiplying productive compute per problem.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C14, C15, C22</span><p class="fp-stage-body">Siding with SF on the eve of the singularity, Altman still expects a Renaissance rather than factory drudgery: from kids to 85-year-olds on voice mode, AI is deeply deflationary and universally accessible, while startups of three founders running giant agent fleets preview tomorrow&#x27;s economy.</p></div></div><details class="fp-sources"><summary>Trace evidence (7 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C11</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1066s" target="_blank" rel="noopener noreferrer">P90 · 00:17:46.102–00:18:01.902</a> · Sam Altman（推断） — “our intuitions about what is possible and not possible for these models to do is just kind of wrong.”</li><li><code>C12</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1133s" target="_blank" rel="noopener noreferrer">P102 · 00:18:53.603–00:19:06.703</a> · Sam Altman（推断） — “watching these like 10 plus million lines of lean formal verifications that the machines can just spit out in a few hours”</li><li><code>C20</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1978s" target="_blank" rel="noopener noreferrer">P188 · 00:32:58.013–00:33:28.813</a> · Sam Altman（推断） — “a fleet of 10,000 agents coordinated working together and and they can do something that you can&#x27;t really imagine”</li><li><code>C14</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1352s" target="_blank" rel="noopener noreferrer">P119 · 00:22:32.106–00:22:41.706</a> · Sam Altman（推断） — “I think this is going to feel more like the Renaissance than the Industrial Revolution.”</li><li><code>C22</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2139s" target="_blank" rel="noopener noreferrer">P200 · 00:35:39.414–00:35:48.014</a> · Sam Altman（推断） — “I think the SF crowd is right that we are on the eve of the singularity.”</li><li><code>C19</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1937s" target="_blank" rel="noopener noreferrer">P186 · 00:32:17.011–00:32:34.212</a> · Sam Altman（推断） — “large teams of agents working on the same problem and kind of coordinating in a fairly decentralized way”</li><li><code>C15</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1495s" target="_blank" rel="noopener noreferrer">P135 · 00:24:55.907–00:25:09.207</a> · Sam Altman（推断） — “One of the great joys for me of watching people use AI for the first time is everybody can do it.”</li></ul><div class="fp-provenance">Sam Altman 做客 a16z：奇点前夜的机器时间、万人 Agent 蜂群与拒绝「快乐宠物」叙事<br>← a16z-altman-q04<br>← a16z-altman-q05<br>← a16z-altman-q06<br>← a16z-altman-q07</div></details></article></div><div class="fp-pair" id="s-3"><article class="fp-card" data-locale="zh" lang="zh" data-copy-text="「别把美国人当快乐宠物养」：AI 行业最失败的推销词、失灵的 10 年投资铁律与「别发疯」法则
+为什么技术最领先的美国对 AI 情绪反而垫底？在看不清 2029 年的时代，创业者与投资人如何避免失控？
+
+【起点】访谈尾声，Erik 抛出一个令人费解的反差：美国手握最前沿的 AI 实验室，民众对 AI 的好感度却在全球垫底，远低于中国等国家；与此同时，连业内顶级投资人也感到未来视界被压缩到看不清短短三年后的 2029 年。
+【阻力】Sam 坦言如今连自己都不敢把资本锁仓 10 年；Ben 证实高现金流赛道随时可能被新模型突袭（如 Astro 震动机器人赛道、World Labs 售予 AMD），逼出并购大潮。在大众侧，富裕且个人主义的美国人总觉得要失去现有地位，不像医疗支出仅美国 1/40 的墨西哥把 AI 医生当奇迹。
+【冲突】更致命的是行业自己的叙事翻车。Sam 尖锐复盘：AI 公司的潜台词听起来像“我们给你物质财富，换走你的自由、能动性与书写未来的权利”——对本就富裕且酷爱自主的美国人而言，被当成“快乐宠物”不仅话术糟糕，更是彻底走偏的方向。
+【转折】面对内外部高压，Sam 给出一套极度冷静的解法：在公司内部牢记至交忠告——“大多数做 AI 的人都发疯了，你要赢只需别发疯”，坚持做务实中间派、拒绝末日摇摆；对外则必须把 AI 重塑为放大人类自主创造的正和工具。
+【发展】Sam 与 Ben 在收尾达成共识：AI 的终极考题不只是算力与基准分，而是能否证明普通人可以借助一切所需 AI 亲自创造价值、把世界推向自己选择的大方向——让人成为书写未来的主角，而非被圈养的受益者。
+
+Source: OpenAI CEO on Where AI Takes Us Next (https://www.youtube.com/watch?v=oXqDllZfe5g)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1841s" target="_blank" rel="noopener noreferrer">▶ S3 · 00:30:41.712–00:30:57.611</a><span class="fp-pill">美国 AI 情绪</span><span class="fp-pill">快乐宠物</span><span class="fp-pill">10年锁仓</span><span class="fp-pill">创始人心理</span><button class="fp-copy-btn" type="button" data-copy-card>📋 复制</button></div><h3 class="fp-card-title">「别把美国人当快乐宠物养」：AI 行业最失败的推销词、失灵的 10 年投资铁律与「别发疯」法则</h3><p class="fp-core-q">为什么技术最领先的美国对 AI 情绪反而垫底？在看不清 2029 年的时代，创业者与投资人如何避免失控？</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>起点</strong> AI 浪潮狂飙之下，美国公众对 AI 的好感度却显著落后于中国等国家。</p><p class="fp-preview-row"><strong>阻力</strong> 既不敢锁仓 10 年，又觉自己“可失去的太多”——焦虑席卷资本与大众。</p><p class="fp-preview-row"><strong>冲突</strong> AI 行业错把愿景讲成“拿物质财富换走你的自由，当一只快乐宠物”。</p><p class="fp-preview-row"><strong>转折</strong> 对内守住「务实中间派、别发疯」，对外转向正和赋能人类自主创造。</p><p class="fp-preview-row"><strong>发展</strong> 唯有让人用 AI 亲自推动大方向，技术繁荣才能赢得真正的社会信任。</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">起点</span><span class="fp-claim-tag">C18, C27</span><p class="fp-stage-body">访谈尾声，Erik 抛出一个令人费解的反差：美国手握最前沿的 AI 实验室，民众对 AI 的好感度却在全球垫底，远低于中国等国家；与此同时，连业内顶级投资人也感到未来视界被压缩到看不清短短三年后的 2029 年。</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">阻力</span><span class="fp-claim-tag">C23, C27</span><p class="fp-stage-body">Sam 坦言如今连自己都不敢把资本锁仓 10 年；Ben 证实高现金流赛道随时可能被新模型突袭（如 Astro 震动机器人赛道、World Labs 售予 AMD），逼出并购大潮。在大众侧，富裕且个人主义的美国人总觉得要失去现有地位，不像医疗支出仅美国 1/40 的墨西哥把 AI 医生当奇迹。</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">冲突</span><span class="fp-claim-tag">C28</span><p class="fp-stage-body">更致命的是行业自己的叙事翻车。Sam 尖锐复盘：AI 公司的潜台词听起来像“我们给你物质财富，换走你的自由、能动性与书写未来的权利”——对本就富裕且酷爱自主的美国人而言，被当成“快乐宠物”不仅话术糟糕，更是彻底走偏的方向。</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">转折</span><span class="fp-claim-tag">C25, C26, C28</span><p class="fp-stage-body">面对内外部高压，Sam 给出一套极度冷静的解法：在公司内部牢记至交忠告——“大多数做 AI 的人都发疯了，你要赢只需别发疯”，坚持做务实中间派、拒绝末日摇摆；对外则必须把 AI 重塑为放大人类自主创造的正和工具。</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">发展</span><span class="fp-claim-tag">C28</span><p class="fp-stage-body">Sam 与 Ben 在收尾达成共识：AI 的终极考题不只是算力与基准分，而是能否证明普通人可以借助一切所需 AI 亲自创造价值、把世界推向自己选择的大方向——让人成为书写未来的主角，而非被圈养的受益者。</p></div></div><details class="fp-sources"><summary>查看原文溯源（6 条主张）</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C18</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1841s" target="_blank" rel="noopener noreferrer">P175 · 00:30:41.712–00:30:57.611</a> · Sam Altman（推断） — “It felt like in 2000 you could predict 2020 very accurately.”</li><li><code>C27</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2612s" target="_blank" rel="noopener noreferrer">P239 · 00:43:32.720–00:43:43.220</a> · Sam Altman（推断） — “the richer you are and the more individualistic you are, the less you like AI”</li><li><code>C23</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2283s" target="_blank" rel="noopener noreferrer">P211 · 00:38:03.416–00:38:28.916</a> · Ben Horowitz（推断） — “fields today that are extremely interesting and generated a ton of customers in cash do feel like they can disappear rather quickly.”</li><li><code>C28</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2694s" target="_blank" rel="noopener noreferrer">P259 · 00:44:54.221–00:45:15.321</a> · Sam Altman（推断） — “we will give you material wealth in exchange for your freedom and agency and ability to author the future.”</li><li><code>C25</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2487s" target="_blank" rel="noopener noreferrer">P226 · 00:41:27.918–00:41:38.718</a> · Sam Altman（推断） — “One thing is we try to sort of stay as reasonably pragmatic centrists.”</li><li><code>C26</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2498s" target="_blank" rel="noopener noreferrer">P228 · 00:41:38.718–00:42:06.018</a> · Sam Altman（推断） — “The thing you need to succeed is you just need to not go crazy.”</li></ul><div class="fp-provenance">Sam Altman 做客 a16z：奇点前夜的机器时间、万人 Agent 蜂群与拒绝「快乐宠物」叙事<br>← a16z-altman-q07<br>← a16z-altman-q08<br>← a16z-altman-q09</div></details></article><article class="fp-card" data-locale="en" lang="en" data-copy-text="&#x27;Nobody Wants to Be a Happy Pet&#x27;: Why US AI Sentiment Sinks and Founders Fight Just Not to Go Crazy
+Why is US public sentiment toward AI uniquely low—and how do investors and founders stay grounded when 2029 is unreadable?
+
+【Start】Near the close, Erik flags a sharp paradox: the US houses frontier AI labs yet shows uniquely low public sentiment toward AI compared to China and other countries—just as even Sam Altman admits he can no longer make a confident prediction about 2029.
+【Obstacle】Altman says he&#x27;d now feel uneasy locking capital for 10 years, and Horowitz agrees thriving categories can vanish fast (citing Astro jolting robotics and World Labs selling to AMD), fueling M&amp;A. Meanwhile, wealthy, individualistic Americans feel they have far more to lose than nations like Mexico (at 1/40th US healthcare spend) where an AI doctor feels miraculous.
+【Conflict】Altman diagnoses a self-inflicted wound: the AI industry&#x27;s implicit pitch sounded like &#x27;we will give you material wealth in exchange for your freedom and agency and ability to author the future.&#x27; Implying freedom-loving Americans can live as &#x27;a happy pet&#x27; isn&#x27;t just bad messaging—it&#x27;s a bad direction.
+【Turn】Inside AI labs, Altman relies on pragmatic centrism and a close friend&#x27;s blunt rule: &#x27;most people that work on AI seem to go crazy—just don&#x27;t do that one thing.&#x27; Outwardly, he urges replacing apocalyptic swings and passive-wealth narratives with a positive-sum vision of human contribution.
+【Development】Altman and Horowitz close on a clear test for the industry: public trust will only turn when people see themselves using all the AI they need to create real value and push the world in big directions through their own work—remaining authors of the future, never pampered pets.
+
+Source: OpenAI CEO on Where AI Takes Us Next (https://www.youtube.com/watch?v=oXqDllZfe5g)"><div class="fp-card-top"><a class="fp-pill fp-pill--jump" href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1841s" target="_blank" rel="noopener noreferrer">▶ S3 · 00:30:41.712–00:30:57.611</a><span class="fp-pill">US AI Sentiment</span><span class="fp-pill">Happy Pet</span><span class="fp-pill">10-Year Lockup</span><span class="fp-pill">Stay Sane</span><button class="fp-copy-btn" type="button" data-copy-card>📋 Copy</button></div><h3 class="fp-card-title">&#x27;Nobody Wants to Be a Happy Pet&#x27;: Why US AI Sentiment Sinks and Founders Fight Just Not to Go Crazy</h3><p class="fp-core-q">Why is US public sentiment toward AI uniquely low—and how do investors and founders stay grounded when 2029 is unreadable?</p><div class="fp-preview-box"><p class="fp-preview-row"><strong>Start</strong> Despite leading frontier labs, US public sentiment on AI trails other nations.</p><p class="fp-preview-row"><strong>Obstacle</strong> Ten-year VC lockups feel risky, and wealthy citizens fear having much to lose.</p><p class="fp-preview-row"><strong>Conflict</strong> Worst of all, AI pitched material wealth in exchange for human agency.</p><p class="fp-preview-row"><strong>Turn</strong> Stay a pragmatic centrist who doesn&#x27;t go crazy—and put agency back at the center.</p><p class="fp-preview-row"><strong>Development</strong> Winning public trust means showing people authoring big directions with AI.</p></div><div class="fp-stages"><div class="fp-stage" data-stage="start"><span class="fp-stage-label">Start</span><span class="fp-claim-tag">C18, C27</span><p class="fp-stage-body">Near the close, Erik flags a sharp paradox: the US houses frontier AI labs yet shows uniquely low public sentiment toward AI compared to China and other countries—just as even Sam Altman admits he can no longer make a confident prediction about 2029.</p></div><div class="fp-stage" data-stage="obstacle"><span class="fp-stage-label">Obstacle</span><span class="fp-claim-tag">C23, C27</span><p class="fp-stage-body">Altman says he&#x27;d now feel uneasy locking capital for 10 years, and Horowitz agrees thriving categories can vanish fast (citing Astro jolting robotics and World Labs selling to AMD), fueling M&amp;A. Meanwhile, wealthy, individualistic Americans feel they have far more to lose than nations like Mexico (at 1/40th US healthcare spend) where an AI doctor feels miraculous.</p></div><div class="fp-stage" data-stage="conflict"><span class="fp-stage-label">Conflict</span><span class="fp-claim-tag">C28</span><p class="fp-stage-body">Altman diagnoses a self-inflicted wound: the AI industry&#x27;s implicit pitch sounded like &#x27;we will give you material wealth in exchange for your freedom and agency and ability to author the future.&#x27; Implying freedom-loving Americans can live as &#x27;a happy pet&#x27; isn&#x27;t just bad messaging—it&#x27;s a bad direction.</p></div><div class="fp-stage" data-stage="turn"><span class="fp-stage-label">Turn</span><span class="fp-claim-tag">C25, C26, C28</span><p class="fp-stage-body">Inside AI labs, Altman relies on pragmatic centrism and a close friend&#x27;s blunt rule: &#x27;most people that work on AI seem to go crazy—just don&#x27;t do that one thing.&#x27; Outwardly, he urges replacing apocalyptic swings and passive-wealth narratives with a positive-sum vision of human contribution.</p></div><div class="fp-stage" data-stage="development"><span class="fp-stage-label">Development</span><span class="fp-claim-tag">C28</span><p class="fp-stage-body">Altman and Horowitz close on a clear test for the industry: public trust will only turn when people see themselves using all the AI they need to create real value and push the world in big directions through their own work—remaining authors of the future, never pampered pets.</p></div></div><details class="fp-sources"><summary>Trace evidence (6 claims)</summary><p style="margin:6px 0 4px;">时间戳来自 YouTube 自动字幕，不含可靠说话人标签 / YouTube auto-captions without speaker diarization.</p><ul><li><code>C18</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=1841s" target="_blank" rel="noopener noreferrer">P175 · 00:30:41.712–00:30:57.611</a> · Sam Altman（推断） — “It felt like in 2000 you could predict 2020 very accurately.”</li><li><code>C27</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2612s" target="_blank" rel="noopener noreferrer">P239 · 00:43:32.720–00:43:43.220</a> · Sam Altman（推断） — “the richer you are and the more individualistic you are, the less you like AI”</li><li><code>C23</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2283s" target="_blank" rel="noopener noreferrer">P211 · 00:38:03.416–00:38:28.916</a> · Ben Horowitz（推断） — “fields today that are extremely interesting and generated a ton of customers in cash do feel like they can disappear rather quickly.”</li><li><code>C28</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2694s" target="_blank" rel="noopener noreferrer">P259 · 00:44:54.221–00:45:15.321</a> · Sam Altman（推断） — “we will give you material wealth in exchange for your freedom and agency and ability to author the future.”</li><li><code>C25</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2487s" target="_blank" rel="noopener noreferrer">P226 · 00:41:27.918–00:41:38.718</a> · Sam Altman（推断） — “One thing is we try to sort of stay as reasonably pragmatic centrists.”</li><li><code>C26</code> · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g&amp;t=2498s" target="_blank" rel="noopener noreferrer">P228 · 00:41:38.718–00:42:06.018</a> · Sam Altman（推断） — “The thing you need to succeed is you just need to not go crazy.”</li></ul><div class="fp-provenance">Sam Altman 做客 a16z：奇点前夜的机器时间、万人 Agent 蜂群与拒绝「快乐宠物」叙事<br>← a16z-altman-q07<br>← a16z-altman-q08<br>← a16z-altman-q09</div></details></article></div></section>
+
+    <!-- [插槽 D] 页脚署名 / 二维码 / 订阅入口 -->
+    <footer class="fp-footer">
+      Generated with Follow Podcast · https://github.com/thuandylqw1993/follow-podcast (inspired by Follow Builders)
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const body = document.body;
+      const modeKey = "follow-podcast.mode.v1";
+
+      // Expand evidence drawers when printing without changing the on-screen state.
+      let closedDrawers = [];
+      window.addEventListener("beforeprint", () => {
+        for (const el of document.querySelectorAll(".fp-sources:not([open])")) {
+          closedDrawers.push(el);
+          el.open = true;
+        }
+      });
+      window.addEventListener("afterprint", () => {
+        for (const el of closedDrawers) el.open = false;
+        closedDrawers = [];
+      });
+
+      function bindGroup(selector, attr) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            if (!val) return;
+            body.setAttribute(attr, val);
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          });
+        });
+      }
+
+      bindGroup("[data-stage-btn]", "data-stage");
+      bindGroup("[data-locale-btn]", "data-locale");
+
+      // Symmetric Light/Dark toggle: Light shows "🌙 深色", Dark shows "☀️ 浅色".
+      const themeBtn = document.querySelector("[data-theme-toggle]");
+      function syncThemeBtn(mode) {
+        if (!themeBtn) return;
+        const dark = mode === "dark";
+        themeBtn.textContent = dark ? "☀️ 浅色" : "🌙 深色";
+        themeBtn.setAttribute("aria-pressed", String(dark));
+        themeBtn.setAttribute("aria-label", dark ? "切换至浅色主题" : "切换至深色主题");
+        themeBtn.title = dark ? "切换至浅色主题" : "切换至深色主题";
+      }
+
+      if (themeBtn) {
+        let initialMode = root.getAttribute("data-theme") || "light";
+        try {
+          const saved = localStorage.getItem(modeKey);
+          if (saved === "dark" || saved === "light") initialMode = saved;
+        } catch (_) {}
+        if (initialMode === "dark") root.setAttribute("data-theme", "dark");
+        else root.removeAttribute("data-theme");
+        syncThemeBtn(initialMode);
+
+        themeBtn.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          if (next === "dark") root.setAttribute("data-theme", "dark");
+          else root.removeAttribute("data-theme");
+          syncThemeBtn(next);
+          try { localStorage.setItem(modeKey, next); } catch (_) {}
+        });
+      }
+
+      async function copyText(str) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(str);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll("[data-copy-card]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".fp-card");
+          if (!card) return;
+          const payload = card.getAttribute("data-copy-text") || card.innerText.trim();
+          try {
+            await copyText(payload);
+            const orig = btn.textContent;
+            btn.setAttribute("data-copied", "true");
+            btn.textContent = card.lang === "en" ? "✅ Copied" : "✅ 已复制";
+            setTimeout(() => {
+              btn.removeAttribute("data-copied");
+              btn.textContent = orig;
+            }, 1600);
+          } catch (_) {
+            btn.textContent = card.lang === "en" ? "Copy failed" : "复制失败";
+          }
+        });
+      });
+
+      // Platform cover progressive reveal: typographic cover stays visible until
+      // the official thumbnail verifies cleanly (avoiding broken icons or 120x90 stubs).
+      document.querySelectorAll(".fp-cover-link").forEach((box) => {
+        const img = box.querySelector(".fp-cover-img");
+        if (!img) return;
+        const minWidth = Number(img.getAttribute("data-min-width") || "121");
+        let triedFallback = false;
+
+        function tryFallback() {
+          const fb = img.getAttribute("data-fallback-src");
+          if (fb && !triedFallback) {
+            triedFallback = true;
+            img.setAttribute("data-min-width", "1");
+            img.src = fb;
+            return true;
+          }
+          box.setAttribute("data-loaded", "false");
+          return false;
+        }
+
+        function checkLoaded() {
+          const threshold = triedFallback ? 1 : minWidth;
+          if (img.naturalWidth >= threshold && img.naturalHeight > 0) {
+            box.setAttribute("data-loaded", "true");
+          } else {
+            tryFallback();
+          }
+        }
+
+        img.addEventListener("load", checkLoaded);
+        img.addEventListener("error", () => { tryFallback(); });
+        if (img.complete) {
+          if (img.naturalWidth > 0) checkLoaded();
+          else tryFallback();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

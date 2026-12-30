@@ -49,7 +49,7 @@ class ReadingLayout(unittest.TestCase):
 
     def test_public_and_sample_views(self):
         paths = list(ROOT.glob("library/episodes/*/cards.html")) + list(ROOT.glob("examples/runs/*/cards.html"))
-        self.assertEqual(len(paths), 24)
+        self.assertEqual(len(paths), 25)
         for path in paths:
             with self.subTest(view=path.parent.name):
                 with tempfile.TemporaryDirectory() as clean:
@@ -139,6 +139,33 @@ class ReadingLayout(unittest.TestCase):
         self.assertIn("▶ B站原视频", bili_html)
         self.assertIn('class="fp-typo-cover"', bili_html)
 
+        # 2b) Xiaoyuzhou explicit cover_url -> official cover + 小宇宙 badge + typographic fallback
+        xyz_src = {
+            "source_id": "xyz-test",
+            "original_title": "小宇宙测试单集",
+            "platform": "小宇宙 · 晚点聊 LateTalk",
+            "source_url": "https://www.xiaoyuzhoufm.com/episode/674d1234567890abcdef1234",
+            "cover_url": "https://image.xyzcdn.net/demo-cover.jpg",
+            "participants": [{"name": "张璐"}],
+            "source_published_at": "2026-12-20",
+        }
+        xyz_html = podcast._render_header_cover({"series": None}, xyz_src, [], [], False)
+        self.assertIn('class="fp-cover-link"', xyz_html)
+        self.assertIn("https://image.xyzcdn.net/demo-cover.jpg", xyz_html)
+        self.assertIn("▶ 小宇宙原节目", xyz_html)
+        self.assertIn('referrerpolicy="no-referrer"', xyz_html)
+        self.assertIn('class="fp-typo-cover"', xyz_html)
+
+        # Jump URL helpers across YouTube, Bilibili, and Xiaoyuzhou
+        self.assertEqual(
+            podcast.make_jump_url("https://www.bilibili.com/video/BV1xx411c7mD?p=1", 95),
+            "https://www.bilibili.com/video/BV1xx411c7mD?t=95",
+        )
+        self.assertEqual(
+            podcast.make_jump_url("https://www.xiaoyuzhoufm.com/episode/674d1234567890abcdef1234?s=abc", 95),
+            "https://www.xiaoyuzhoufm.com/episode/674d1234567890abcdef1234",
+        )
+
         # 3) Local transcript without video URL -> pure offline typographic cover (zero <img>)
         local_src = {
             "source_id": "local-test",
@@ -155,7 +182,7 @@ class ReadingLayout(unittest.TestCase):
         self.assertIn("📄 文稿精读", local_html)
         self.assertNotIn("<img", local_html)
 
-        # 4) Verify bundled 21 library episodes: 9 YouTube covers + 12 pure typographic covers
+        # 4) Verify bundled 22 library episodes: 10 YouTube covers + 12 pure typographic covers
         yt_count = 0
         local_count = 0
         for p in sorted((ROOT / "library/episodes").glob("*/cards.html")):
@@ -168,5 +195,5 @@ class ReadingLayout(unittest.TestCase):
                 self.assertIn('class="fp-cover-box"', doc, p.parent.name)
                 self.assertNotIn("<img", doc, p.parent.name)
                 local_count += 1
-        self.assertEqual(yt_count, 9)
+        self.assertEqual(yt_count, 10)
         self.assertEqual(local_count, 12)

@@ -1671,6 +1671,192 @@ class V09Prd32Tests(unittest.TestCase):
                 txt = fp.read_text(encoding="utf-8", errors="ignore")
                 self.assertIsNone(forbidden_re.search(txt), f"Forbidden string in {fp}")
 
+    def test_v015_bilibili_and_xiaoyuzhou_multiplatform_pipeline(self):
+        """Native Bilibili + Xiaoyuzhou metadata parsing, CSV ingest, search/weekly merge, and promotion."""
+        cn = import_module_from(ROOT / "scripts" / "fetch_cn_podcast.py", "fetch_cn_podcast")
+        ingest_mod = import_module_from(ROOT / "scripts" / "ingest_csv.py", "ingest_csv_mp")
+        pub_mod = import_module_from(ROOT / "scripts" / "publish_to_library.py", "pub_mp")
+        search_mod = import_module_from(ROOT / "scripts" / "search_library.py", "search_mp")
+
+        # 1) Offline Xiaoyuzhou episode & podcast homepage HTML parsing
+        xyz_eid = "674d1234567890abcdef1234"
+        xyz_ep_html = (
+            '<html><head><script id="__NEXT_DATA__" type="application/json">'
+            + json.dumps(
+                {
+                    "props": {
+                        "pageProps": {
+                            "episode": {
+                                "eid": xyz_eid,
+                                "title": "深度对谈：AI Agent 与开源模型",
+                                "pubDate": "2026-12-24T01:00:00.000Z",
+                                "duration": 3600,
+                                "image": {"picUrl": "https://image.xyzcdn.net/ep-cover.jpg"},
+                                "podcast": {
+                                    "pid": "600000000000000000000001",
+                                    "title": "科技早知道",
+                                    "author": "主播甲",
+                                },
+                            }
+                        }
+                    }
+                },
+                ensure_ascii=False,
+            )
+            + "</script></head></html>"
+        )
+        ep_meta = cn.parse_xiaoyuzhou_episode_html(xyz_ep_html, f"https://www.xiaoyuzhoufm.com/episode/{xyz_eid}")
+        self.assertEqual(ep_meta["platform_type"], "xiaoyuzhou")
+        self.assertEqual(ep_meta["published_at"], "2026-12-24")
+        self.assertEqual(ep_meta["channel"], "小宇宙 · 科技早知道")
+        self.assertEqual(ep_meta["cover_url"], "https://image.xyzcdn.net/ep-cover.jpg")
+
+        xyz_pod_html = (
+            '<html><head><script id="__NEXT_DATA__" type="application/json">'
+            + json.dumps(
+                {
+                    "props": {
+                        "pageProps": {
+                            "podcast": {
+                                "pid": "600000000000000000000001",
+                                "title": "科技早知道",
+                                "image": {"picUrl": "https://image.xyzcdn.net/pod.jpg"},
+                                "episodes": [
+                                    {"eid": xyz_eid, "title": "深度对谈：AI Agent 与开源模型", "pubDate": "2026-12-24T01:00:00.000Z", "duration": 3600},
+                                    {"eid": "674d1234567890abcdef9999", "title": "30秒预告", "pubDate": "2026-12-25T01:00:00.000Z", "duration": 30},
+                                ],
+                            }
+                        }
+                    }
+                },
+                ensure_ascii=False,
+            )
+            + "</script></head></html>"
+        )
+        pod_meta, pod_eps = cn.parse_xiaoyuzhou_podcast_html(xyz_pod_html, "https://www.xiaoyuzhoufm.com/podcast/600000000000000000000001")
+        kept_xyz, skipped_xyz = cn.filter_fetched_episodes(pod_eps)
+        self.assertEqual(pod_meta["show_name"], "科技早知道")
+        self.assertEqual(len(kept_xyz), 1)
+        self.assertEqual(skipped_xyz.get("too_short"), 1)
+
+        # 2) Offline Bilibili view & space JSON parsing
+        bili_bvid = "BV1xx411c7mD"
+        bili_meta = cn.parse_bilibili_view_json(
+            {
+                "code": 0,
+                "data": {
+                    "bvid": bili_bvid,
+                    "cid": 123456,
+                    "title": "硅谷101：多模态芯片与算力新周期",
+                    "pubdate": 1798156800,  # 2026-12-25 UTC+8
+                    "duration": 2700,
+                    "pic": "http://i0.hdslb.com/bfs/archive/demo.jpg",
+                    "owner": {"name": "硅谷101"},
+                },
+            }
+        )
+        self.assertEqual(bili_meta["platform_type"], "bilibili")
+        self.assertEqual(bili_meta["cover_url"], "https://i0.hdslb.com/bfs/archive/demo.jpg")
+        self.assertEqual(bili_meta["channel"], "B站 · 硅谷101")
+
+        # 3) Pure-stdlib .docx staging + CSV ingest + pick + search + weekly + publish promotion
+        import zipfile as _zf
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lib_dir = root / "library"
+            lib_dir.mkdir(parents=True)
+            (lib_dir / "index.json").write_text(
+                json.dumps({"schema_version": "3.1", "episode_count": 0, "total_question_cards": 0, "total_narrative_cards": 0, "weeks": [], "all_tags": [], "episodes": []}),
+                encoding="utf-8",
+            )
+
+            # Build a tiny valid .docx to verify stdlib extraction
+            docx_path = root / "demo.docx"
+            doc_xml = (
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                '<w:body><w:p><w:r><w:t>第一段访谈原文。</w:t></w:r></w:p>'
+                '<w:p><w:r><w:t>第二段访谈原文。</w:t></w:r></w:p></w:body></w:document>'
+            )
+            with _zf.ZipFile(docx_path, "w") as zf:
+                zf.writestr("word/document.xml", doc_xml)
+
+            ws_report = cn.write_episode_workspace(ep_meta, root / "work-xyz", source_id="xyz-demo", transcript_path=docx_path)
+            self.assertEqual(ws_report["status"], "ready_for_prepare")
+            staged_txt = Path(ws_report["transcript_path"]).read_text(encoding="utf-8")
+            self.assertIn("第一段访谈原文。", staged_txt)
+            self.assertIn("第二段访谈原文。", staged_txt)
+
+            # Write canonical CN CSV & ingest into library
+            cn_csv = cn.write_cn_catalog_csv(root / "cn_eps.csv", [ep_meta, bili_meta])
+            imp = ingest_mod.ingest_csvs([cn_csv], lib_dir)
+            self.assertEqual(imp["total_items"], 2)
+            self.assertEqual(imp["queued_count"], 2)
+
+            wl = json.loads((lib_dir / "watchlist.json").read_text(encoding="utf-8"))
+            self.assertEqual({it["platform"] for it in wl["items"]}, {"xiaoyuzhou", "bilibili"})
+            picks = ingest_mod.pick_next(lib_dir, limit=2)
+            self.assertEqual(len(picks), 2)
+            self.assertTrue(all("fetch_cn_podcast.py episode" in p["fetch_cmd"] for p in picks))
+
+            # Weekly recommendation surfaces native Bilibili & Xiaoyuzhou items cleanly
+            from datetime import datetime as _dt
+            from zoneinfo import ZoneInfo as _zi
+            idx_doc = json.loads((lib_dir / "index.json").read_text(encoding="utf-8"))
+            w_res = search_mod.select_weekly_v32(
+                idx_doc,
+                wl,
+                basis="published",
+                window="7d",
+                now_dt=_dt(2026, 12, 27, 12, 0, tzinfo=_zi("Asia/Shanghai")),
+                limit=5,
+            )
+            self.assertEqual(len(w_res["items"]), 2)
+            self.assertEqual(
+                {it["identity_key"] for it in w_res["items"]},
+                {f"xyz:{xyz_eid}", f"bili:{bili_bvid}"},
+            )
+            self.assertTrue(all("fetch_cn_podcast.py episode" in it["fetch_cmd"] for it in w_res["items"]))
+
+            # Publish a rendered Xiaoyuzhou run -> auto-promotes out of on-demand pool with zero duplicates
+            src_mod = json.loads((EX / "source.json").read_text(encoding="utf-8"))
+            src_mod["source_id"] = "xyz-demo"
+            src_mod["platform"] = ep_meta["channel"]
+            src_mod["source_url"] = ep_meta["url"]
+            src_mod["cover_url"] = ep_meta["cover_url"]
+            src_mod["source_published_at"] = ep_meta["published_at"]
+            src_path = root / "xyz_source.json"
+            src_path.write_text(json.dumps(src_mod, ensure_ascii=False), encoding="utf-8")
+            dr = json.loads((EX / "draft-full.json").read_text(encoding="utf-8"))
+            dr["source_id"] = "xyz-demo"
+            if isinstance(dr.get("series"), dict):
+                dr["series"]["source_id"] = "xyz-demo"
+            for c in dr["claims"]:
+                c["source_id"] = "xyz-demo"
+            dr_path = root / "xyz_draft.json"
+            dr_path.write_text(json.dumps(dr, ensure_ascii=False), encoding="utf-8")
+            run_dir = root / "run-xyz"
+            proc = subprocess.run(
+                [sys.executable, str(PODCAST), "render", "--source", str(src_path), "--transcript", str(EX / "transcript.md"), "--draft", str(dr_path), "--out", str(run_dir)],
+                capture_output=True, text=True, timeout=10,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertIn("▶ 小宇宙原节目", (run_dir / "cards.html").read_text(encoding="utf-8"))
+
+            pub_mod.publish_run(run_dir, lib_dir, slug="xyz-demo", week="2026-W52", editor_note="小宇宙实测入库")
+            wl_after = json.loads((lib_dir / "watchlist.json").read_text(encoding="utf-8"))
+            self.assertEqual(wl_after["published_count"], 1)
+            self.assertEqual(wl_after["queued_count"], 1)
+            by_plat = {it["platform"]: it for it in wl_after["items"]}
+            self.assertEqual(by_plat["xiaoyuzhou"]["status"], "published")
+            self.assertEqual(by_plat["xiaoyuzhou"]["episode_slug"], "xyz-demo")
+            self.assertEqual(by_plat["bilibili"]["status"], "on_demand")
+
+            cat_md = (lib_dir / "CATALOG.md").read_text(encoding="utf-8")
+            self.assertIn("## 可点播生成池 / On-Demand Story-Card Pool (1)", cat_md)
+            self.assertIn("https://www.bilibili.com/video/BV1xx411c7mD", cat_md)
+            self.assertIn("https://www.xiaoyuzhoufm.com/episode/" + xyz_eid, cat_md)
+
 
 if __name__ == "__main__":
     unittest.main()

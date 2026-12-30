@@ -223,16 +223,23 @@ def _sync_watchlist(library_dir: Path, episodes: list[dict[str, Any]]) -> dict[s
         wl = load_json(wl_path)
     except Exception:
         return None
-    vid_to_slug: dict[str, str] = {}
+    key_to_slug: dict[str, str] = {}
     for ep in episodes:
-        vid = _extract_yt_vid(ep.get("source_url"))
-        if vid and ep.get("episode_slug"):
-            vid_to_slug[vid] = ep["episode_slug"]
+        slug = ep.get("episode_slug")
+        if not slug:
+            continue
+        vid, url = RULES.canonical_url(ep.get("source_url"))
+        if vid or url:
+            key_to_slug[RULES.dedupe_key(vid, url, None)] = slug
+        if vid:
+            key_to_slug[vid] = slug
     items = wl.get("items") or []
     changed = False
     for it in items:
-        vid = it.get("video_id") or _extract_yt_vid(it.get("youtube_url"))
-        slug = vid_to_slug.get(vid) if vid else None
+        raw_u = it.get("url") or it.get("youtube_url")
+        vid = it.get("video_id") or _extract_yt_vid(raw_u)
+        k = RULES.dedupe_key(vid, raw_u, None) if (vid or raw_u) else None
+        slug = (key_to_slug.get(k) if k else None) or (key_to_slug.get(vid) if vid else None)
         new_status = "published" if slug else "on_demand"
         if it.get("status") != new_status or it.get("episode_slug") != slug:
             it["status"] = new_status
@@ -318,11 +325,12 @@ def render_catalog_md(index_doc: dict[str, Any], watchlist: dict[str, Any] | Non
             title_col = f"[{title}]({url})" if url else title
             note = (row.get("note") or "").replace("|", "｜")
             b_url = row.get("_bilibili_url") or ""
-            if note and b_url:
+            show_b_link = bool(b_url and b_url.rstrip("/") != url.rstrip("/"))
+            if note and show_b_link:
                 note_col = f"[{note}]({b_url})"
             elif note:
                 note_col = note
-            elif b_url:
+            elif show_b_link:
                 note_col = f"[中文参考]({b_url})"
             else:
                 note_col = "—"
@@ -367,15 +375,16 @@ def rebuild_index(
         except Exception:
             pass
 
-    wl_by_vid: dict[str, dict[str, Any]] = {}
+    wl_by_key: dict[str, dict[str, Any]] = {}
     wl_path = library_dir / "watchlist.json"
     if wl_path.exists():
         try:
             wl_doc = load_json(wl_path)
             for it in wl_doc.get("items") or []:
-                vid = it.get("video_id") or _extract_yt_vid(it.get("youtube_url") or it.get("url"))
-                if vid:
-                    wl_by_vid[vid] = it
+                raw_u = it.get("url") or it.get("youtube_url")
+                vid = it.get("video_id") or _extract_yt_vid(raw_u)
+                if vid or raw_u:
+                    wl_by_key[RULES.dedupe_key(vid, raw_u, None)] = it
         except Exception:
             pass
 
@@ -386,14 +395,15 @@ def rebuild_index(
             continue
         pkg = load_json(pkg_path)
         src0 = (pkg.get("sources") or [{}])[0]
-        vid = _extract_yt_vid(src0.get("source_url"))
+        vid, canon_u = RULES.canonical_url(src0.get("source_url"))
+        ep_key = RULES.dedupe_key(vid, canon_u, None) if (vid or canon_u) else None
         entries.append(
             summarize_episode(
                 ep_dir.name,
                 ep_dir,
                 pkg,
                 existing_meta=existing_by_slug.get(ep_dir.name),
-                watchlist_item=wl_by_vid.get(vid) if vid else None,
+                watchlist_item=wl_by_key.get(ep_key) if ep_key else None,
             )
         )
 

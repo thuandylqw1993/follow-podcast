@@ -63,6 +63,72 @@ def extract_video_id(url: str | None) -> str | None:
     return None
 
 
+def extract_bilibili_bvid(url: str | None) -> str | None:
+    """Extract a case-sensitive Bilibili BV ID (BV + 10 base58 chars) from a URL or bare ID."""
+    if not url:
+        return None
+    text = str(url).strip()
+    if not text:
+        return None
+    if re.fullmatch(r"BV[0-9A-Za-z]{10}", text):
+        return text
+    parsed = urlsplit(text)
+    host = (parsed.hostname or "").lower()
+    if host.endswith("bilibili.com"):
+        m = re.search(r"/video/(BV[0-9A-Za-z]{10})(?:/|$|\?)", parsed.path)
+        if m:
+            return m.group(1)
+    return None
+
+
+def extract_xiaoyuzhou_episode_id(url: str | None) -> str | None:
+    """Extract a 24-hex Xiaoyuzhou episode ID from xiaoyuzhoufm.com/episode/<id>."""
+    if not url:
+        return None
+    text = str(url).strip()
+    if not text:
+        return None
+    parsed = urlsplit(text)
+    host = (parsed.hostname or "").lower()
+    if host.endswith("xiaoyuzhoufm.com"):
+        m = re.search(r"/episodes?/([0-9a-fA-F]{24})(?:/|$|\?)", parsed.path)
+        if m:
+            return m.group(1).lower()
+    return None
+
+
+def extract_platform_id(url: str | None) -> tuple[str | None, str | None]:
+    """Return (platform, stable_id) for YouTube, Bilibili, or Xiaoyuzhou URLs."""
+    vid = extract_video_id(url)
+    if vid:
+        return "youtube", vid
+    bvid = extract_bilibili_bvid(url)
+    if bvid:
+        return "bilibili", bvid
+    eid = extract_xiaoyuzhou_episode_id(url)
+    if eid:
+        return "xiaoyuzhou", eid
+    return None, None
+
+
+def detect_platform(url: str | None) -> str:
+    """Classify a podcast source URL into youtube | bilibili | xiaoyuzhou | web | local."""
+    if not url or not str(url).strip():
+        return "local"
+    plat, _ = extract_platform_id(url)
+    if plat:
+        return plat
+    parsed = urlsplit(str(url).strip())
+    host = (parsed.hostname or "").lower()
+    if host.endswith("bilibili.com") or host == "b23.tv":
+        return "bilibili"
+    if host.endswith("xiaoyuzhoufm.com"):
+        return "xiaoyuzhou"
+    if parsed.scheme in ("http", "https") and host:
+        return "web"
+    return "local"
+
+
 def is_youtube_short_url(url: str | None) -> bool:
     if not url:
         return False
@@ -71,10 +137,16 @@ def is_youtube_short_url(url: str | None) -> bool:
 
 
 def canonical_url(url: str | None) -> tuple[str | None, str | None]:
-    """Return (video_id, canonical_watch_url)."""
+    """Return (youtube_video_id, canonical_episode_url) for YouTube, Bilibili, or Xiaoyuzhou."""
     vid = extract_video_id(url)
     if vid:
         return vid, f"https://www.youtube.com/watch?v={vid}"
+    bvid = extract_bilibili_bvid(url)
+    if bvid:
+        return None, f"https://www.bilibili.com/video/{bvid}"
+    eid = extract_xiaoyuzhou_episode_id(url)
+    if eid:
+        return None, f"https://www.xiaoyuzhoufm.com/episode/{eid}"
     cleaned = (url or "").strip()
     return None, (cleaned or None)
 
@@ -118,22 +190,26 @@ def check_filter_rules(
     match_confidence: str | None = None,
     require_verified_confidence: bool = False,
     since: str | None = None,
-    only_youtube: bool = True,
+    only_youtube: bool = False,
+    only_supported_platforms: bool = True,
     exclude_non_podcast: bool = True,
     min_duration: int = DEFAULT_MIN_DURATION_SEC,
 ) -> str | None:
-    """Apply unified podcast eligibility rules.
+    """Apply unified podcast eligibility rules across YouTube, Bilibili & Xiaoyuzhou.
 
     Returns None when the item passes, or a short skip reason code:
       'missing_title' | 'short_url' | 'no_youtube' | 'unverified' |
       'non_podcast' | 'before_since' | 'too_short'
     """
     clean_title = (title or "").strip()
-    if not clean_title and not video_id:
+    plat, plat_id = extract_platform_id(url)
+    if not clean_title and not video_id and not plat_id:
         return "missing_title"
     if exclude_non_podcast and is_youtube_short_url(url):
         return "short_url"
     if only_youtube and not video_id:
+        return "no_youtube"
+    if only_supported_platforms and not video_id and not plat_id:
         return "no_youtube"
     if require_verified_confidence and match_confidence not in VERIFIED_CONFIDENCE:
         return "unverified"
@@ -153,8 +229,15 @@ def check_filter_rules(
 def dedupe_key(video_id: str | None, url: str | None, title: str | None) -> str:
     if video_id:
         return f"yt:{video_id}"
+    plat, pid = extract_platform_id(url)
+    if plat == "youtube" and pid:
+        return f"yt:{pid}"
+    if plat == "bilibili" and pid:
+        return f"bili:{pid}"
+    if plat == "xiaoyuzhou" and pid:
+        return f"xyz:{pid}"
     if url:
-        return f"url:{url.strip().lower()}"
+        return f"url:{url.strip().rstrip('/').lower()}"
     return f"title:{(title or '').strip().lower()}"
 
 
@@ -180,20 +263,22 @@ def build_catalog_rows(
     published, sorted newest-first.
     """
     wl_items = (watchlist or {}).get("items") or []
-    wl_by_vid: dict[str, dict[str, Any]] = {}
+    wl_by_key: dict[str, dict[str, Any]] = {}
     for it in wl_items:
-        vid = it.get("video_id") or extract_video_id(it.get("youtube_url") or it.get("url"))
-        if vid:
-            wl_by_vid[vid] = it
+        raw_u = it.get("url") or it.get("youtube_url")
+        vid = it.get("video_id") or extract_video_id(raw_u)
+        if vid or raw_u:
+            wl_by_key[dedupe_key(vid, raw_u, it.get("title"))] = it
 
     published_rows: list[dict[str, Any]] = []
-    published_vids: set[str] = set()
+    published_keys: set[str] = set()
     for ep in index_doc.get("episodes") or []:
         slug = ep.get("episode_slug") or ""
         vid, url = canonical_url(ep.get("source_url"))
-        if vid:
-            published_vids.add(vid)
-        wl_match = wl_by_vid.get(vid) if vid else None
+        ep_key = dedupe_key(vid, url, None) if (vid or url) else None
+        if ep_key:
+            published_keys.add(ep_key)
+        wl_match = wl_by_key.get(ep_key) if ep_key else None
         date_val = normalize_date(ep.get("published_at") or (wl_match or {}).get("published_at") or "")
         plat = (ep.get("platform") or "").strip()
         channel = plat.replace("YouTube · ", "").strip() if plat.startswith("YouTube · ") else (plat or (wl_match or {}).get("channel") or "—")
@@ -226,10 +311,11 @@ def build_catalog_rows(
     queued_rows: list[dict[str, Any]] = []
     seen_queued: set[str] = set()
     for it in wl_items:
-        vid, url = canonical_url(it.get("youtube_url") or it.get("url"))
-        if (vid and vid in published_vids) or it.get("status") == "published":
-            continue
+        raw_u = it.get("url") or it.get("youtube_url")
+        vid, url = canonical_url(raw_u)
         k = dedupe_key(vid, url, it.get("title"))
+        if k in published_keys or it.get("status") == "published":
+            continue
         if k in seen_queued:
             continue
         seen_queued.add(k)
@@ -246,6 +332,7 @@ def build_catalog_rows(
                 # Extra rendering metadata (ignored when writing CSV)
                 "_source_feed": (it.get("source_feed") or it.get("channel") or "其他").strip(),
                 "_bilibili_url": (it.get("bilibili_url") or "").strip(),
+                "_platform": it.get("platform") or detect_platform(url),
             }
         )
 

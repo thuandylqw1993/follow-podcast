@@ -1,8 +1,14 @@
 # Follow Podcast · 公共精选播客总表 / Curated Podcast Catalog
 
-> 更新时间：`2026-12-26T04:32:45+00:00` · 现货双语故事卡 **21** 期（**172** 组问题卡 · **58** 组五段叙事卡） · 可点播生成池 **166** 期
+> 更新时间：`2026-12-30T11:39:45+00:00` · 现货双语故事卡 **22** 期（**181** 组问题卡 · **61** 组五段叙事卡） · 可点播生成池 **166** 期
 >
 > 同步表格：[catalog.csv](catalog.csv)（7 列标准结构：`date, channel, title, url, note, status, cards`，与下表字段 1:1 对应；由脚本自动生成，请勿手工修改）。公共库仅保留核验故事卡与公开片单索引，不含第三方完整逐字稿。
+
+## 2026-W53 · 已出双语故事卡 / Published Story Cards
+
+| 发布日期 | 频道 | 标题与原链接 | 看点 / 中文标题 | 状态 | 故事卡 |
+|---|---|---|---|---|---|
+| 2026-12-06 | a16z | [OpenAI CEO on Where AI Takes Us Next](https://www.youtube.com/watch?v=oXqDllZfe5g) | Sam Altman 做客 a16z：后量子加密警报与「机器时间」智力上限、10,000 个零自尊 Agent 蜂群与拒绝「快乐宠物」叙事 | ✅ 已出故事卡 | [五段卡(3)](episodes/a16z-sam-altman-where-ai-takes-us-next/stories.md) · [问题卡(9)](episodes/a16z-sam-altman-where-ai-takes-us-next/units.md) · [HTML](episodes/a16z-sam-altman-where-ai-takes-us-next/cards.html) |
 
 ## 2026-W52 · 已出双语故事卡 / Published Story Cards
 
@@ -215,5 +221,5 @@
 
 ## 全库热门关键词 / Top Tags
 
-`年度创始人`, `Agent 大战`, `AI工程`, `网飞收购华纳`, `PhysicalAI`, `中美AI格局`, `李飞飞`, `精力管理`, `具身大脑`, `Acquired`, `Anthropic招股书`, `哈佛商学院`, `AI出海`, `投资纪律`, `本体论`, `Vibe Coding`, `模型PM`, `产品起源`, `Claude用法`, `Agent vs Chatbot`, `创始人传播`, `Palantir`, `平台封锁`, `软件工厂`, `HBO`, `具身智能`, `NewLab`, `以人为本AI`, `第六个愿望`, `人形机器人`, `播客选题`, `企业级AI`
+`后量子加密`, `年度创始人`, `Agent 大战`, `AI工程`, `网飞收购华纳`, `PhysicalAI`, `中美AI格局`, `李飞飞`, `精力管理`, `具身大脑`, `Acquired`, `Anthropic招股书`, `哈佛商学院`, `AI出海`, `投资纪律`, `本体论`, `Vibe Coding`, `模型PM`, `产品起源`, `Claude用法`, `Agent vs Chatbot`, `创始人传播`, `AI 数学能力`, `Palantir`, `平台封锁`, `软件工厂`, `HBO`, `具身智能`, `NewLab`, `以人为本AI`, `第六个愿望`, `人形机器人`
 

@@ -431,13 +431,44 @@ def video_id(value: Any) -> str | None:
     return None
 
 
+def bilibili_bvid(raw: str | None) -> str | None:
+    if not raw or not isinstance(raw, str):
+        return None
+    s = raw.strip()
+    if re.fullmatch(r"BV[0-9A-Za-z]{10}", s):
+        return s
+    url = urlsplit(s)
+    if (url.hostname or "").lower().endswith("bilibili.com"):
+        m = re.search(r"/video/(BV[0-9A-Za-z]{10})(?:/|$|\?)", url.path)
+        if m:
+            return m.group(1)
+    return None
+
+
+def xiaoyuzhou_episode_id(raw: str | None) -> str | None:
+    if not raw or not isinstance(raw, str):
+        return None
+    url = urlsplit(raw.strip())
+    if (url.hostname or "").lower().endswith("xiaoyuzhoufm.com"):
+        m = re.search(r"/episodes?/([0-9a-fA-F]{24})(?:/|$|\?)", url.path)
+        if m:
+            return m.group(1).lower()
+    return None
+
+
 def make_jump_url(source_url: str | None, start_sec: int | None) -> str | None:
     if start_sec is None:
         return None
     vid = video_id(source_url)
-    if not vid:
-        return None
-    return f"https://www.youtube.com/watch?v={vid}&t={max(0, int(start_sec))}s"
+    if vid:
+        return f"https://www.youtube.com/watch?v={vid}&t={max(0, int(start_sec))}s"
+    bvid = bilibili_bvid(source_url)
+    if bvid:
+        return f"https://www.bilibili.com/video/{bvid}?t={max(0, int(start_sec))}"
+    eid = xiaoyuzhou_episode_id(source_url)
+    if eid:
+        return f"https://www.xiaoyuzhoufm.com/episode/{eid}"
+    return None
 
 
 def parse_clock_seconds(ts: str | None) -> float | None:
@@ -1174,6 +1205,8 @@ def _detect_platform_badge(source: dict[str, Any]) -> str:
     plat = str(source.get("platform") or "").lower()
     if "bilibili.com" in url or "b23.tv" in url or "bilibili" in plat or "b站" in plat:
         return "▶ B站原视频"
+    if "xiaoyuzhoufm.com" in url or "xiaoyuzhou" in plat or "小宇宙" in plat:
+        return "▶ 小宇宙原节目"
     if video_id(source.get("source_url")) or "youtube" in plat:
         return "▶ 原视频"
     return "▶ 原节目"
@@ -1244,7 +1277,7 @@ def _render_header_cover(
     blocked: bool,
 ) -> str:
     raw_plat = str(source.get("platform") or "Follow Podcast").strip()
-    tag = re.sub(r"^(?:YouTube|Bilibili|B站)\s*[·|/\-]\s*", "", raw_plat, flags=re.IGNORECASE).strip() or raw_plat
+    tag = re.sub(r"^(?:YouTube|Bilibili|B站|小宇宙|Xiaoyuzhou)\s*[·|/\-]\s*", "", raw_plat, flags=re.IGNORECASE).strip() or raw_plat
     date_label = str(source.get("source_published_at") or "").strip()
     series = package.get("series") or {}
     headline = str(series.get("series_title") or source.get("original_title") or source.get("source_id") or "").strip()

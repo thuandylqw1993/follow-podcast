@@ -494,7 +494,7 @@ def search_watchlist(
                     matched.append(t)
         if not matched:
             continue
-        yt = it.get("youtube_url") or it.get("url") or ""
+        ep_url = it.get("url") or it.get("youtube_url") or ""
         slug = it.get("suggested_slug") or f"ep-{(it.get('video_id') or 'x')[:6]}"
         scored.append(
             {
@@ -502,7 +502,7 @@ def search_watchlist(
                 "matched_terms": matched,
                 **it,
                 "slug": slug,
-                "fetch_cmd": f'python3 scripts/fetch_youtube.py episode --url "{yt}" --out work/{slug} --source-id {slug}' if yt else "",
+                "fetch_cmd": _build_fetch_cmd(ep_url, slug),
             }
         )
     scored.sort(key=lambda x: (x["score"], x.get("published_at") or ""), reverse=True)
@@ -535,13 +535,13 @@ def select_on_demand_recommendations(
         k = keys[idx % len(keys)]
         if by_feed[k]:
             it = by_feed[k].pop(0)
-            yt = it.get("youtube_url") or it.get("url") or ""
+            ep_url = it.get("url") or it.get("youtube_url") or ""
             slug = it.get("suggested_slug") or f"ep-{(it.get('video_id') or 'x')[:6]}"
             picked.append(
                 {
                     **it,
                     "slug": slug,
-                    "fetch_cmd": f'python3 scripts/fetch_youtube.py episode --url "{yt}" --out work/{slug} --source-id {slug}',
+                    "fetch_cmd": _build_fetch_cmd(ep_url, slug),
                 }
             )
         idx += 1
@@ -574,6 +574,42 @@ def _extract_yt_vid(url: str | None) -> str | None:
     return None
 
 
+def _extract_bili_bvid(url: str | None) -> str | None:
+    if not url:
+        return None
+    s = str(url).strip()
+    if re.fullmatch(r"BV[0-9A-Za-z]{10}", s):
+        return s
+    parsed = urlsplit(s)
+    if (parsed.hostname or "").lower().endswith("bilibili.com"):
+        m = re.search(r"/video/(BV[0-9A-Za-z]{10})(?:/|$|\?)", parsed.path)
+        if m:
+            return m.group(1)
+    return None
+
+
+def _extract_xyz_eid(url: str | None) -> str | None:
+    if not url:
+        return None
+    parsed = urlsplit(str(url).strip())
+    if (parsed.hostname or "").lower().endswith("xiaoyuzhoufm.com"):
+        m = re.search(r"/episodes?/([0-9a-fA-F]{24})(?:/|$|\?)", parsed.path)
+        if m:
+            return m.group(1).lower()
+    return None
+
+
+def _build_fetch_cmd(url: str | None, slug: str) -> str:
+    if not url:
+        return ""
+    if _extract_bili_bvid(url) or _extract_xyz_eid(url):
+        return f'python3 scripts/fetch_cn_podcast.py episode --url "{url}" --out work/{slug} --source-id {slug}'
+    host = (urlsplit(url).hostname or "").lower()
+    if host.endswith("bilibili.com") or host == "b23.tv" or host.endswith("xiaoyuzhoufm.com"):
+        return f'python3 scripts/fetch_cn_podcast.py episode --url "{url}" --out work/{slug} --source-id {slug}'
+    return f'python3 scripts/fetch_youtube.py episode --url "{url}" --out work/{slug} --source-id {slug}'
+
+
 def _normalize_web_url(url: str | None) -> str | None:
     if not url:
         return None
@@ -583,6 +619,12 @@ def _normalize_web_url(url: str | None) -> str | None:
     vid = _extract_yt_vid(s)
     if vid:
         return f"https://www.youtube.com/watch?v={vid}"
+    bvid = _extract_bili_bvid(s)
+    if bvid:
+        return f"https://www.bilibili.com/video/{bvid}"
+    eid = _extract_xyz_eid(s)
+    if eid:
+        return f"https://www.xiaoyuzhoufm.com/episode/{eid}"
     parsed = urlsplit(s)
     if parsed.scheme in ("http", "https") and parsed.hostname:
         path = parsed.path.rstrip("/") or "/"
@@ -676,10 +718,17 @@ def _clean_channel(raw: str | None) -> str:
 
 
 def _identity_for_ready(ep: dict[str, Any]) -> tuple[str, str]:
-    vid = _extract_yt_vid(ep.get("source_url"))
+    src_u = ep.get("source_url")
+    vid = _extract_yt_vid(src_u)
     if vid:
         return f"yt:{vid}", str(ep.get("source_id") or vid)
-    nurl = _normalize_web_url(ep.get("source_url"))
+    bvid = _extract_bili_bvid(src_u)
+    if bvid:
+        return f"bili:{bvid}", str(ep.get("source_id") or bvid)
+    eid = _extract_xyz_eid(src_u)
+    if eid:
+        return f"xyz:{eid}", str(ep.get("source_id") or eid)
+    nurl = _normalize_web_url(src_u)
     if nurl:
         return f"url:{nurl}", str(ep.get("source_id") or ep.get("episode_slug") or nurl)
     sid = str(ep.get("source_id") or ep.get("episode_slug") or ep.get("id") or "")
@@ -687,11 +736,17 @@ def _identity_for_ready(ep: dict[str, Any]) -> tuple[str, str]:
 
 
 def _identity_for_watchlist(it: dict[str, Any]) -> tuple[str, str]:
-    yt = it.get("youtube_url") or it.get("url")
-    vid = it.get("video_id") or _extract_yt_vid(yt)
+    ep_u = it.get("url") or it.get("youtube_url")
+    vid = it.get("video_id") or _extract_yt_vid(ep_u)
     if vid:
         return f"yt:{vid}", str(it.get("id") or vid)
-    nurl = _normalize_web_url(yt)
+    bvid = _extract_bili_bvid(ep_u)
+    if bvid:
+        return f"bili:{bvid}", str(it.get("id") or bvid)
+    eid = _extract_xyz_eid(ep_u)
+    if eid:
+        return f"xyz:{eid}", str(it.get("id") or eid)
+    nurl = _normalize_web_url(ep_u)
     if nurl:
         return f"url:{nurl}", str(it.get("id") or it.get("episode_slug") or it.get("suggested_slug") or nurl)
     sid = str(it.get("id") or it.get("source_id") or it.get("episode_slug") or it.get("suggested_slug") or "")
@@ -737,7 +792,7 @@ def merge_candidate_pools(
 
     for it in (watchlist_doc or {}).get("items") or []:
         ident, wl_stable = _identity_for_watchlist(it)
-        yt = it.get("youtube_url") or it.get("url") or ""
+        yt = it.get("url") or it.get("youtube_url") or ""
         sug_slug = it.get("suggested_slug") or (
             f"ep-{(it.get('video_id') or 'x')[:6]}" if it.get("video_id") else wl_stable
         )
@@ -784,12 +839,7 @@ def merge_candidate_pools(
             "cards_html_rel": None,
             "story_summaries": [],
             "question_summaries": [],
-            "fetch_cmd": (
-                f'python3 scripts/fetch_youtube.py episode --url "{norm_yt}" '
-                f'--out work/{sug_slug} --source-id {sug_slug}'
-                if norm_yt
-                else ""
-            ),
+            "fetch_cmd": _build_fetch_cmd(norm_yt, sug_slug) if norm_yt else "",
         }
 
     return list(merged.values())
@@ -1349,7 +1399,7 @@ def format_on_demand_section(
     rows = []
     for idx, w in enumerate(items, 1):
         title = w.get("title") or w.get("note") or w.get("title_zh") or "—"
-        yt = w.get("youtube_url") or w.get("url") or ""
+        yt = w.get("url") or w.get("youtube_url") or ""
         link = f"[{title}]({yt})" if yt else title
         note = w.get("note") or w.get("title_zh") or ""
         zh = f" · {note}" if note and note != title else ""
@@ -1432,7 +1482,7 @@ def format_catalog_markdown(
         )
         for it in wl_queued[:10]:
             t = (it.get("title") or "—").replace("|", "｜")
-            yt = it.get("youtube_url") or ""
+            yt = it.get("url") or it.get("youtube_url") or ""
             tcol = f"[{t}]({yt})" if yt else t
             ch = (it.get("channel") or "—").replace("|", "｜")
             note = (it.get("note") or it.get("title_zh") or "—").replace("|", "｜")
